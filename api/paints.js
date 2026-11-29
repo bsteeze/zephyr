@@ -30,15 +30,16 @@ async function checkPin(req, { url, token, pin }) {
 function publicCopy(d) {
   if (!d) return null;
   const o = JSON.parse(JSON.stringify(d));
+  delete o.trash;                                   // Recently Deleted is admin-only
   (o.palettes || []).forEach(p => { delete p.client; });
   (o.paints || []).forEach(p => { delete p.client; });
-  if (o.portfolio && Array.isArray(o.portfolio.themes)) {
-    o.portfolio.themes = o.portfolio.themes.filter(t => !t.private).map(t => {
-      delete t.client;
-      t.figures = (t.figures || []).filter(f => !f.private).map(f => { delete f.client; return f; });
-      return t;
-    });
-  }
+  const clean = nodes => (nodes || []).filter(n => !n.private).map(n => {
+    delete n.client;
+    n.figures = (n.figures || []).filter(f => !f.private).map(f => { delete f.client; return f; });
+    n.children = clean(n.children);                 // groups can nest to any depth
+    return n;
+  });
+  if (o.portfolio) o.portfolio.themes = clean(o.portfolio.themes);
   o.public = true;
   return o;
 }
