@@ -947,6 +947,68 @@ header.top{background:
 .sitefoot small{color:var(--muted)}
 @media(min-width:700px){.sitefoot{padding-bottom:40px}}
 @media(prefers-reduced-motion:reduce){.cogArt,.sync.busy::before{animation:none}}
+
+/* ===== brand kit ===== */
+#kitDialog{width:min(860px,96vw)}
+.kitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.kititem{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #3a3226;border-radius:12px;text-decoration:none;color:inherit;
+  background:linear-gradient(180deg,#1a1d22,#111317);box-shadow:inset 0 1px 0 #f3d58a1a;transition:border-color .15s,box-shadow .15s}
+.kititem:hover{border-color:var(--gold);box-shadow:0 0 14px #d4a64a44}
+.kprev{width:84px;height:84px;flex:none;border-radius:8px;display:grid;place-items:center;overflow:hidden;border:1px solid #2c323a;
+  background:repeating-conic-gradient(#1b1e23 0 25%,#121418 0 50%) 0 0/14px 14px}
+.kprev.light{background:repeating-conic-gradient(#f2f2f2 0 25%,#dcdcdc 0 50%) 0 0/14px 14px}
+.kprev img{max-width:92%;max-height:92%;object-fit:contain}
+.kmeta{flex:1;min-width:0}.kmeta b{display:block;color:#f6ead0;font-size:14px}
+.kmeta small{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin:2px 0}
+.kmeta em{font-style:normal;font-size:11px;color:var(--gold3);letter-spacing:.06em}
+.kdl{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(circle at 50% 35%,#ff6a62,#c4121b 65%,#5a0a0e);border:1px solid #ff8a8a;box-shadow:0 0 10px #ff2a2a66}
+.kdl .ico{width:18px;height:18px}
+.kitsum{color:var(--muted);font-size:13px;align-self:center}
+#kitOpen,#kitOpen2{font-family:Bungee,Impact,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:10px 18px}
+@media(max-width:520px){.kitgrid{grid-template-columns:1fr}.kprev{width:72px;height:72px}}
+
+.adminbar{display:flex;justify-content:flex-end;margin-top:8px}
+.adminbar button{font-family:Bungee,Impact,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px!important;min-height:0!important;color:var(--gold3)!important;border-color:var(--gold2)!important}
+@media(max-width:699px){.adminbar{justify-content:center;margin-top:6px}}
+
+/* ===== wheel: frozen instrument ===== */
+.wheelchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;flex-wrap:nowrap!important}
+.wheelchips::-webkit-scrollbar{display:none}
+.wheelchips button{flex:none;white-space:nowrap}
+#tab-wheel .wheelwrap{grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+.wheelstage{position:relative;display:flex;justify-content:center;padding:4px 0 6px}
+#wheel{border-radius:50%;filter:drop-shadow(0 0 24px #3fa9ff33) drop-shadow(0 12px 22px #000)}
+.wheelinfo{position:sticky;top:12px}
+.wgrip{display:none}
+.whead{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.whead h2{margin:0!important;font-size:19px}
+.whead small{color:var(--muted)}
+.wsw{width:44px;height:44px;border-radius:10px;flex:none;border:1px solid #0008;box-shadow:inset 0 1px 0 #fff4,0 0 12px #0008}
+.wcodes{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.wcodes span{font:500 12px "JetBrains Mono",monospace;background:#0c0e11;border:1px solid #2c323a;border-radius:6px;padding:3px 7px;color:#bfe6ff}
+@media(max-width:699px){
+  #tab-wheel .wheelwrap{grid-template-columns:1fr}
+  .wheelinfo{position:fixed!important;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));top:auto;z-index:15;margin:0;max-height:52vh;overflow:auto;
+    border-radius:18px 18px 14px 14px!important;transform:translateY(calc(100% - 64px));transition:transform .28s cubic-bezier(.2,.9,.3,1);box-shadow:0 -10px 30px #000c!important;padding-top:6px!important}
+  .wheelinfo.open{transform:none}
+  .wgrip{display:block;width:100%;height:20px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;margin-bottom:2px}
+  .wgrip i{display:block;width:44px;height:5px;border-radius:9px;background:#5b6773;margin:6px auto}
+  #tab-wheel{padding-bottom:80px}
+}
+
+@media(max-width:699px){body:has(#tab-wheel.on) #toast{bottom:calc(150px + env(safe-area-inset-bottom))}}
+
+/* ===== paint attributes ===== */
+.attrbox{grid-template-columns:1fr 1fr!important;gap:12px 14px!important}
+.appwrap{grid-column:1/-1}
+.seg{display:flex;border:1px solid #4a535e;border-radius:999px;padding:3px;background:#0c0e11;box-shadow:inset 0 2px 6px #000;margin-top:5px}
+.seg button{flex:1;border:0!important;box-shadow:none!important;background:none!important;border-radius:999px!important;padding:9px 8px!important;min-height:0!important;color:var(--muted);font-weight:600}
+.seg button.on{background:linear-gradient(180deg,#2f5f8f,#10243b)!important;color:#f2fbff;box-shadow:0 0 10px #3fa9ff55!important}
+.airfields{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;padding-top:10px;border-top:1px dashed #23404f}
+@media(max-width:520px){.airfields{grid-template-columns:1fr 1fr}.airfields label:first-child{grid-column:1/-1}}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.tags i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:99px;background:#1d2630;border:1px solid #33465a;color:#bfe6ff}
 </style>
 </head>
 <body>
@@ -984,6 +1046,7 @@ header.top{background:
   <button data-tab="schemes"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="15.5" y="4" width="5" height="16" rx="1.5"/><path d="M3.5 9h5M9.5 13h5M15.5 16h5"/></svg></span>Schemes</button>
   <button data-tab="gallery"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9.5" r="1.4"/></svg></span>Gallery</button>
 </nav>
+    <div class="adminbar admin-only"><button id="kitOpen3" type="button">Brand kit</button></div>
     <div class="sync" id="syncState" style="text-align:right;margin-top:6px"></div>
   </div>
 </header>
@@ -1023,9 +1086,10 @@ header.top{background:
 
 <!-- WHEEL -->
 <section id="tab-wheel" class="tab">
+  <div class="chips wheelchips" id="wheelChips"></div>
   <div class="wheelwrap">
-    <div class="card wheelbox"><canvas id="wheel"></canvas></div>
-    <div class="card" id="wheelSide"></div>
+    <div class="wheelstage"><canvas id="wheel" aria-label="Color wheel of your paints"></canvas></div>
+    <div class="card wheelinfo" id="wheelInfo"><button class="wgrip" id="wheelGrip" aria-label="Show or hide details"><i></i></button><div id="wheelSide"></div></div>
   </div>
 </section>
 
@@ -1095,6 +1159,7 @@ header.top{background:
   <details class="card">
     <summary>Backups &amp; sync</summary>
     <p class="tip" id="modeNote"></p>
+    <div class="row"><button id="kitOpen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Brand kit · logo files</button></div>
     <div class="row"><button id="lockBtn" class="hidden"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Lock editing on this device</button></div>
     <div class="row">
       <button id="exportBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download backup</button>
@@ -1108,6 +1173,7 @@ header.top{background:
   <picture><source srcset="/colortheory/brand/wordmark-900.webp" type="image/webp"><img src="/colortheory/brand/wordmark-900.png" alt="Iron Yeti Studio" loading="lazy" width="900" height="859" onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove();this.src='brand/wordmark-900.png'"></picture>
   <p>Commissioned &amp; competition miniature painting</p>
   <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio</small>
+  <div class="admin-only" style="margin-top:14px"><button id="kitOpen2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Brand kit</button></div>
 </footer>
 
 <!-- (gallery section is inside main) -->
@@ -1129,9 +1195,16 @@ header.top{background:
 </dialog>
 <!-- Move dialog -->
 <dialog id="moveDialog"><form method="dialog">
-  <div class="dhead steel"><div><h2 id="mvTitle">Move</h2><span>Pick where it should live</span></div><button value="cancel" class="x" aria-label="Close">CLOSEX</button></div>
+  <div class="dhead steel"><div><h2 id="mvTitle">Move</h2><span>Pick where it should live</span></div><button value="cancel" class="x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dbody"><label>Move into<select id="mvTarget"></select></label></div>
   <div class="dfoot"><span></span><button type="button" class="primary" id="mvGo">Move here</button></div>
+</form></dialog>
+<!-- Brand kit -->
+<dialog id="kitDialog"><form method="dialog">
+  <div class="dhead steel"><img src="/colortheory/brand/cog-256.webp" alt="" class="dcog" onerror="this.remove()"><div style="flex:1"><h2>Brand Kit</h2><span>Iron Yeti Studio logo files · tap to download</span></div><button value="cancel" class="x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dbody"><div class="kitgrid" id="kitGrid"></div>
+    <p class="tip" style="font-size:12px">Tip: use the transparent files on dark backgrounds. For white shirts or stickers, use “Cog badge for light backgrounds”.</p></div>
+  <div class="dfoot"><span class="kitsum" id="kitSum"></span><button type="button" class="primary" id="kitAll"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download all (.zip)</button></div>
 </form></dialog>
 <!-- Forge Master unlock -->
 <dialog id="pinDialog">
@@ -1187,10 +1260,17 @@ header.top{background:
         <label>Size<div class="sizerow"><input type="number" id="f_size" min="0.1" step="any" inputmode="decimal"><select id="f_unit"><option value="ml">ml</option><option value="fl oz">fl oz</option><option value="oz">oz (wt)</option><option value="g">g</option></select></div></label>
         <div class="onhand" id="onhand"></div>
       </div>
-      <div class="secplate"><span>Airbrush</span></div>
-      <div class="airbox">
-        <label class="chk"><input type="checkbox" id="f_air"> Airbrush-ready</label>
-        <label>Thinning ratio / notes<input id="f_thin" placeholder="e.g., 1:1 with Vallejo thinner @ 20 psi"></label>
+      <div class="secplate"><span>Use &amp; Finish</span></div>
+      <div class="airbox attrbox">
+        <div class="appwrap"><span class="lbl">Application</span><div class="seg" id="f_app" role="radiogroup"><button type="button" data-v="Brush">Brush</button><button type="button" data-v="Airbrush">Airbrush</button><button type="button" data-v="Both">Both</button></div></div>
+        <label>Finish<select id="f_finish"></select></label>
+        <label>Chemistry<select id="f_chem"></select></label>
+        <div class="airfields" id="airFields">
+          <label>Thinning<input id="f_thin" placeholder="e.g., 1:1 Vallejo thinner"></label>
+          <label>PSI<input id="f_psi" inputmode="decimal" placeholder="e.g., 18–25"></label>
+          <label>Needle<input id="f_needle" placeholder="e.g., 0.3 mm"></label>
+        </div>
+        <input type="checkbox" id="f_air" hidden>
       </div>
       <div class="secplate"><span>Notes</span></div>
       <label class="nolbl"><textarea id="f_notes" rows="2" placeholder="Used on… / recipe ideas / client"></textarea></label>
@@ -1220,13 +1300,22 @@ header.top{background:
 <script>
 /* ============ Iron Yeti Paint Forge ============ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const ICO={"folder": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>", "edit": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/></svg>", "move": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20\"/></svg>", "left": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg>", "right": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg>", "restore": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 3-6.7\"/><path d=\"M3 4v5h5\"/></svg>", "sort": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4\"/></svg>", "bin": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6\"/></svg>","x":"<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg>","schemes": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4\" width=\"5\" height=\"16\" rx=\"1.5\"/><rect x=\"9.5\" y=\"4\" width=\"5\" height=\"16\" rx=\"1.5\"/><rect x=\"15.5\" y=\"4\" width=\"5\" height=\"16\" rx=\"1.5\"/><path d=\"M3.5 9h5M9.5 13h5M15.5 16h5\"/></svg>", "scan": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3\"/><path d=\"M8 8v8M11 8v8M13.5 8v8M16 8v8\"/></svg>", "stop": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/></svg>", "plus": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>", "lock": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg>", "trash": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/></svg>", "star": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/></svg>"};
+const ICO={"down":"<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/></svg>","folder": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>", "edit": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/></svg>", "move": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20\"/></svg>", "left": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg>", "right": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg>", "restore": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 3-6.7\"/><path d=\"M3 4v5h5\"/></svg>", "sort": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4\"/></svg>", "bin": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6\"/></svg>","x":"<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg>","schemes": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4\" width=\"5\" height=\"16\" rx=\"1.5\"/><rect x=\"9.5\" y=\"4\" width=\"5\" height=\"16\" rx=\"1.5\"/><rect x=\"15.5\" y=\"4\" width=\"5\" height=\"16\" rx=\"1.5\"/><path d=\"M3.5 9h5M9.5 13h5M15.5 16h5\"/></svg>", "scan": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3\"/><path d=\"M8 8v8M11 8v8M13.5 8v8M16 8v8\"/></svg>", "stop": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/></svg>", "plus": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>", "lock": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg>", "trash": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/></svg>", "star": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/></svg>"};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const STORE='ironyeti.forge.v1', PINKEY='ironyeti.forge.pin';
 
-const SUPPLY_TYPES=['Thinner','Varnish','Medium','Cleaner','Brush','Other supply'];
+const FINISHES=['Matte','Satin','Gloss','Metallic','Color-shift','Fluorescent','Transparent'];
+const CHEMS=['Acrylic','Enamel','Lacquer','Oil','Alcohol ink','Other'];
+function attrs(p){ // fills sensible defaults for older paints (non-destructive)
+  const t=p.type||'',low=((p.name||'')+' '+(p.notes||'')+' '+(p.line||'')).toLowerCase();
+  const app=p.app||(t==='Air'?'Airbrush':p.air?'Both':'Brush');
+  const finish=p.finish||(t==='Metallic'?'Metallic':t==='Colorshift'||(p.shift&&p.shift.length)?'Color-shift':/fluor|neon/.test(low)?'Fluorescent':/gloss/.test(low)?'Gloss':/satin/.test(low)?'Satin':['Shade / Wash','Ink','Contrast'].includes(t)?'Satin':'Matte');
+  const chem=p.chem||(t==='Enamel'?'Enamel':t==='Lacquer'||/lacquer|mr\. ?colou?r|real colou?r/.test(low)?'Lacquer':'Acrylic');
+  return{app,finish,chem,airOk:app!=='Brush'};
+}
+const SUPPLY_TYPES=['Thinner','Varnish','Medium','Flow improver','Cleaner','Primer (supply)','Brush','Airbrush part','Other supply'];
 const TYPES=['Base','Layer','Shade / Wash','Contrast','Air','Metallic','Colorshift','Dry','Technical','Primer','Ink','Acrylic','Enamel','Lacquer','Other',...SUPPLY_TYPES];
 const BRANDS=['Turbo Dork','Pro Acryl','Monument','Citadel','Vallejo','The Army Painter','Tamiya','Reaper','AK Interactive','Scale75','Pro Acryl','Monument Hobbies','Two Thin Coats','Green Stuff World','Kimera','Ammo by Mig','Mr. Hobby','Createx','Golden','Liquitex','Testors','Humbrol','Revell'];
 
@@ -1383,7 +1472,7 @@ const swBg=(hex,shift)=>shift&&shift.length?`linear-gradient(135deg,${[hex,...sh
 const parseShift=v=>String(v||'').split(/[\s,]+/).filter(validHex).map(normHex).slice(0,5);
 /* ---------- render: stats ---------- */
 function renderStats(){
-  const P=state.paints,pots=P.reduce((a,p)=>a+(+p.qty||0),0),low=P.filter(isLow).length,air=P.filter(p=>p.air).length;
+  const P=state.paints,pots=P.reduce((a,p)=>a+(+p.qty||0),0),low=P.filter(isLow).length,air=P.filter(p=>attrs(p).airOk).length;
   const nice=v=>{for(const m of [8,20,40,60,80,100,120,160,200,300,400,600,800,1000,1200,1600,2000])if(v<=m)return m;return Math.ceil(v/1000)*1000};
   $('#stats').innerHTML=gauge(P.length,nice(P.length),'Paints','g1',0)+gauge(pots,nice(pots),'Pots','g2',0)+gauge(low,Math.max(8,nice(low)),'Resupply','resup'+(low?' alert':''),.6);
   if(!window._gaugeBoot){window._gaugeBoot=1;$('#stats').classList.add('boot');setTimeout(()=>$('#stats').classList.remove('boot'),1600)}
@@ -1430,15 +1519,16 @@ function card(p){
   const t=p.type==='Metallic'?'metal':(p.type==='Shade / Wash'||p.type==='Ink')?'shade':'';
   const flag=isOut(p)?'<span class="flag">OUT</span>':isLow(p)?'<span class="flag">LOW</span>':'';
   return`<div class="pcard ${isOut(p)?'out':''}" data-id="${p.id}">
-   <div class="sw ${t}" style="--c:${p.hex};${p.shift&&p.shift.length?'background:'+swBg(p.hex,p.shift):''}">${p.shift&&p.shift.length?'<span class="flag air" style="background:#2a1030;color:#f0c8ff">SHIFT</span>':''}${p.air?'<span class="flag air">AIR</span>':''}${flag}<span class="hx">${p.hex}</span></div>
+   <div class="sw ${t}" style="--c:${p.hex};${p.shift&&p.shift.length?'background:'+swBg(p.hex,p.shift):''}">${p.shift&&p.shift.length?'<span class="flag air" style="background:#2a1030;color:#f0c8ff">SHIFT</span>':''}${attrs(p).airOk?'<span class="flag air">AIR</span>':''}${flag}<span class="hx">${p.hex}</span></div>
    <div class="pinfo"><b>${esc(p.name)}</b><small class="cname">${paintColor(p)}</small><small>${esc(p.brand||'—')}${p.line?' · '+esc(p.line):''}</small>
+    ${(()=>{if(SUPPLY_TYPES.includes(p.type))return'';const A=attrs(p),tg=[];if(A.finish!=='Matte')tg.push(A.finish);if(A.chem!=='Acrylic')tg.push(A.chem);if(A.app==='Both')tg.push('Brush + Air');return tg.length?`<div class="tags">${tg.map(t=>`<i>${t}</i>`).join('')}</div>`:''})()}
     <div class="fill"><i style="width:${p.qty?(p.fill??100):0}%"></i></div>
     <div class="qrow"><button data-act="dec" aria-label="Used up a pot">−</button><span>${p.qty||0} pot${p.qty==1?'':'s'}</span><button data-act="inc" aria-label="Add a pot">+</button></div>
    </div></div>`;
 }
 let view=(()=>{try{return localStorage.getItem('ironyeti.view')||'cards'}catch(e){return'cards'}})(),tSort={k:'spectrum',d:1};
-const TCOLS=[['name','Paint'],['color','Color'],['brand','Brand'],['line','Line'],['type','Type'],['qty','Pots'],['fill','Fill'],['size','Size'],['onhand','On hand'],['status','Status'],['notes','Notes']];
-function tVal(p,k){return k==='color'?paintColor(p):k==='onhand'?onHand(p):k==='status'?(!p.qty?2:isLow(p)?1:0):k==='size'?(+p.size||12):k==='fill'?(p.fill??100):k==='qty'?(p.qty||0):(p[k]||'')}
+const TCOLS=[['name','Paint'],['color','Color'],['brand','Brand'],['line','Line'],['type','Type'],['qty','Pots'],['fill','Fill'],['size','Size'],['onhand','On hand'],['status','Status'],['use','Use'],['finish','Finish'],['notes','Notes']];
+function tVal(p,k){if(k==='use')return attrs(p).app;if(k==='finish')return attrs(p).finish;return k==='color'?paintColor(p):k==='onhand'?onHand(p):k==='status'?(!p.qty?2:isLow(p)?1:0):k==='size'?(+p.size||12):k==='fill'?(p.fill??100):k==='qty'?(p.qty||0):(p[k]||'')}
 function tableHtml(list){
   let rows=tSort.k==='spectrum'?spectrum(list):[...list].sort((a,b)=>{const x=tVal(a,tSort.k),y=tVal(b,tSort.k);return(typeof x==='number'?x-y:String(x).localeCompare(String(y)))*tSort.d});
   const head=TCOLS.map(([k,l])=>`<th data-sort="${k}" class="${tSort.k===k?'on':''}">${l}${tSort.k===k?(tSort.d>0?' ▲':' ▼'):''}</th>`).join('');
@@ -1448,7 +1538,7 @@ function tableHtml(list){
     const unitSel=ed?`<select class="tsel tu" data-f="unit">${['ml','fl oz','oz','g'].map(u=>`<option ${u===(p.unit||'ml')?'selected':''}>${u}</option>`).join('')}</select>`:esc(p.unit||'ml');
     return`<tr class="pcard" data-id="${p.id}"><td class="tn"><div><button class="sw" aria-label="Open ${esc(p.name)}" style="--sw:${swBg(p.hex,p.shift)}"></button>${ed?`<b class="ec" contenteditable="plaintext-only" spellcheck="false" data-f="name">${esc(p.name)}</b>`:`<b>${esc(p.name)}</b>`}</div></td><td>${paintColor(p)}</td>${c('brand',p.brand||'')}${c('line',p.line||'')}${typeSel}
     <td class="tq"><button data-act="dec" class="admin-only" aria-label="Used up a pot">−</button><span>${p.qty||0}</span><button data-act="inc" class="admin-only" aria-label="Add a pot">+</button></td>
-    <td>${ed?`<input class="tfill" type="range" min="0" max="100" step="5" value="${p.fill??100}" data-f="fill" aria-label="Open pot fill">`:`<div class="fill tf"><i style="width:${p.qty?(p.fill??100):0}%"></i></div>`}</td><td class="tsz">${ed?`<span class="ec num" contenteditable="plaintext-only" data-f="size">${p.size||12}</span>`:(p.size||12)} ${unitSel}</td><td>${+onHand(p).toFixed(1)} ${p.unit||'ml'}</td><td>${st}</td>${c('notes',p.notes||'','tnotes')}</tr>`}).join('')}</tbody></table></div>`;
+    <td>${ed?`<input class="tfill" type="range" min="0" max="100" step="5" value="${p.fill??100}" data-f="fill" aria-label="Open pot fill">`:`<div class="fill tf"><i style="width:${p.qty?(p.fill??100):0}%"></i></div>`}</td><td class="tsz">${ed?`<span class="ec num" contenteditable="plaintext-only" data-f="size">${p.size||12}</span>`:(p.size||12)} ${unitSel}</td><td>${+onHand(p).toFixed(1)} ${p.unit||'ml'}</td><td>${st}</td>${ed?`<td><select class="tsel" data-f="app">${['Brush','Airbrush','Both'].map(o=>`<option ${o===attrs(p).app?'selected':''}>${o}</option>`).join('')}</select></td><td><select class="tsel" data-f="finish">${FINISHES.map(o=>`<option ${o===attrs(p).finish?'selected':''}>${o}</option>`).join('')}</select></td>`:`<td>${attrs(p).app}</td><td>${attrs(p).finish}</td>`}${c('notes',p.notes||'','tnotes')}</tr>`}).join('')}</tbody></table></div>`;
 }
 function renderArmoury(){
   const P=state.paints;
@@ -1456,7 +1546,7 @@ function renderArmoury(){
   $('#ribbon').classList.toggle('hidden',!P.length);
   $('#empty').classList.toggle('hidden',!!P.length);
   const q=$('#q').value.trim().toLowerCase(),t=$('#fType').value,low=$('#fLow').checked,air=$('#fAir').checked,sort=$('#sortBy').value;
-  const list=P.filter(p=>(!q||[p.name,p.brand,p.line,p.hex,p.upc,p.notes,p.thin].join(' ').toLowerCase().includes(q))&&(!t||p.type===t)&&(!low||isLow(p))&&(!air||p.air));
+  const list=P.filter(p=>(!q||[p.name,p.brand,p.line,p.hex,p.upc,p.notes,p.thin,attrs(p).finish,attrs(p).chem,attrs(p).app].join(' ').toLowerCase().includes(q))&&(!t||p.type===t)&&(!low||isLow(p))&&(!air||attrs(p).airOk));
   let html='';
   if(sort==='spectrum'){
     const g={};spectrum(list).forEach(p=>(g[groupOf(p)]=g[groupOf(p)]||[]).push(p));
@@ -1478,7 +1568,7 @@ function cellCommit(el){
   if(f==='size'){const n=parseFloat(v);if(!(n>0)){el.textContent=p.size||12;return}v=n}
   if(f==='fill')v=+v;
   if(p[f]===v||(p[f]??'')===v)return;
-  p[f]=v;if(f==='type'&&v==='Air')p.air=true;save();toast(`${p.name}: ${f==='fill'?'fill '+v+'%':f} updated`);
+  p[f]=v;if(f==='app')p.air=v!=='Brush';if(f==='type'&&v==='Air'){p.app='Airbrush';p.air=true}save();toast(`${p.name}: ${f==='fill'?'fill '+v+'%':f} updated`);
 }
 $('#groups').addEventListener('focusout',e=>{if(e.target.matches('.ec'))cellCommit(e.target)});
 $('#groups').addEventListener('change',e=>{if(e.target.matches('.tsel,.tfill'))cellCommit(e.target)});
@@ -1518,6 +1608,11 @@ function updateEditorColor(){
   $('#dTitle').textContent=$('#f_name').value||'New paint';
   $('#dSub').textContent=[SUPPLY_TYPES.includes($('#f_type').value)?$('#f_type').value:colorName(hex),$('#f_brand').value,$('#f_line').value].filter(Boolean).join(' · ');
 }
+let curApp='Brush';
+function setApp(v){curApp=v;$$('#f_app button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-checked',b.dataset.v===v)});$('#airFields').classList.toggle('hidden',v==='Brush')}
+$('#f_app').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b&&editable())setApp(b.dataset.v)});
+$('#f_type').addEventListener('change',()=>{const t=$('#f_type').value;if(t==='Air')setApp('Airbrush');if(t==='Metallic')$('#f_finish').value='Metallic';if(t==='Colorshift')$('#f_finish').value='Color-shift';if(t==='Enamel')$('#f_chem').value='Enamel';if(t==='Lacquer')$('#f_chem').value='Lacquer';
+  const sup=SUPPLY_TYPES.includes(t);$('.appwrap').classList.toggle('hidden',sup||t==='Brush');if(sup)$('#airFields').classList.add('hidden')});
 function updateStock(){
   {const f=+$('#f_fill').value/100,pf=$('#potFill');if(pf){const h=eQty?38*f:0;pf.setAttribute('y',(56-h).toFixed(1));pf.setAttribute('height',h.toFixed(1))}}
   $('#f_qty').textContent=eQty;$('#fillLbl').textContent=$('#f_fill').value+'%';
@@ -1529,7 +1624,7 @@ function openPaint(p,found){
   const d=Object.assign({name:'',brand:'',line:'',type:'Base',hex:'#808080',upc:'',qty:1,fill:100,size:12,notes:'',air:false,thin:''},p||{});
   $('#f_name').value=d.name;$('#f_brand').value=d.brand;$('#f_line').value=d.line;$('#f_type').value=TYPES.includes(d.type)?d.type:'Other';
   $('#f_hex').value=d.hex;$('#f_color').value=d.hex;$('#f_upc').value=d.upc||'';$('#f_fill').value=d.fill??100;$('#f_size').value=d.size||12;$('#f_unit').value=d.unit||'ml';
-  $('#f_notes').value=d.notes||'';$('#f_shift').value=(d.shift||[]).join(', ');$('#f_air').checked=!!d.air;$('#f_thin').value=d.thin||'';eQty=d.qty??1;
+  $('#f_notes').value=d.notes||'';$('#f_shift').value=(d.shift||[]).join(', ');{const A=attrs(d);setApp(A.app);$('#f_finish').value=A.finish;$('#f_chem').value=A.chem}$('#f_thin').value=d.thin||'';$('#f_psi').value=d.psi||'';$('#f_needle').value=d.needle||'';eQty=d.qty??1;
   $('#dDelete').classList.toggle('hidden',!editing);$('#dScheme').classList.toggle('hidden',!editing);
   $('#dSave').textContent=editing?'Save changes':'Add to Armoury';
   const f=$('#dFound');
@@ -1549,7 +1644,7 @@ $('#dSave').addEventListener('click',()=>{
   const name=$('#f_name').value.trim();if(!name){toast('Give it a name first');$('#f_name').focus();return}
   if(!validHex($('#f_hex').value)){toast('Color should look like #9A1115');return}
   const data={name,brand:$('#f_brand').value.trim(),line:$('#f_line').value.trim(),type:$('#f_type').value,hex:normHex($('#f_hex').value),
-    upc:$('#f_upc').value.replace(/\D/g,''),qty:eQty,fill:+$('#f_fill').value,size:+$('#f_size').value||12,unit:$('#f_unit').value||'ml',notes:$('#f_notes').value.trim(),air:$('#f_air').checked,thin:$('#f_thin').value.trim(),shift:parseShift($('#f_shift').value)};
+    upc:$('#f_upc').value.replace(/\D/g,''),qty:eQty,fill:+$('#f_fill').value,size:+$('#f_size').value||12,unit:$('#f_unit').value||'ml',notes:$('#f_notes').value.trim(),app:curApp,air:curApp!=='Brush',finish:$('#f_finish').value,chem:$('#f_chem').value,psi:$('#f_psi').value.trim(),needle:$('#f_needle').value.trim(),thin:$('#f_thin').value.trim(),shift:parseShift($('#f_shift').value)};
   {const old=editing?byId(editing):null;data.colorUnknown=!!(old&&old.colorUnknown&&old.hex===data.hex&&JSON.stringify(old.shift||[])===JSON.stringify(data.shift))}
   if(data.shift.length&&data.type!=='Colorshift'&&!['Metallic'].includes(data.type))data.type='Colorshift';
   if(editing)Object.assign(byId(editing),data);else state.paints.push(Object.assign({id:uid(),added:Date.now()},data));
@@ -1662,57 +1757,100 @@ function renderMixer(){
 }
 ['#mA','#mB','#mR'].forEach(s=>$(s).addEventListener('input',renderMixer));
 
-/* ---------- wheel ---------- */
-let wheelImg=null,wheelW=0,dots=[],wheelSel=null,wheelPick=null;
+/* ---------- wheel: frozen instrument ---------- */
+let wheelImg=null,wheelW=0,dots=[],wheelSel=null,wheelPick=null,wheelOpen=false;
+const HUE_LABELS=[[0,'RED'],[60,'YELLOW'],[120,'GREEN'],[180,'CYAN'],[240,'BLUE'],[300,'MAGENTA']];
+function wheelGeom(cv){const W=cv.width,dpr=W/parseFloat(cv.style.width||W);const B=24*dpr;return{W,dpr,cx:W/2,cy:W/2-9*dpr,R:W/2-B-14*dpr,B}}
 function drawWheel(){
   const cv=$('#wheel');if(!$('#tab-wheel').classList.contains('on'))return;
-  let avail=cv.parentElement.clientWidth-(innerWidth<700?28:36);
+  const phone=innerWidth<700;
+  let avail=cv.parentElement.clientWidth;
   const segs=window.viewport&&window.viewport.segments;
-  let maxH=innerWidth>=700?innerHeight-200:innerHeight*0.62;
-  if(segs&&segs.length===2&&segs[0].width===segs[1].width)maxH=segs[0].height-150; // Flex Mode: keep wheel above the hinge
-  const css=Math.floor(Math.min(avail,560,Math.max(260,maxH)));if(css<=0)return;
+  let maxH=phone?innerHeight-260:innerHeight-230;
+  if(segs&&segs.length===2&&segs[0].width===segs[1].width)maxH=segs[0].height-150;
+  const css=Math.floor(Math.min(avail,600,Math.max(280,maxH)));if(css<=0)return;
   const dpr=Math.min(window.devicePixelRatio||1,2),W=Math.round(css*dpr);
   cv.style.width=css+'px';cv.style.height=css+'px';
   if(wheelW!==W){cv.width=W;cv.height=W;wheelW=W;wheelImg=null}
-  const ctx=cv.getContext('2d'),cx=W/2,cy=W/2,R=W/2-10*dpr;
+  const ctx=cv.getContext('2d'),{cx,cy,R,B}=wheelGeom(cv);
   if(!wheelImg){const img=ctx.createImageData(W,W),d=img.data;
-    for(let y=0;y<W;y++)for(let x=0;x<W;x++){const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy);if(r>R)continue;let h=Math.atan2(dy,dx)*180/Math.PI;if(h<0)h+=360;const c=hslToRgb(h,r/R*100,50),i=(y*W+x)*4;d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255}
+    for(let y=0;y<W;y++)for(let x=0;x<W;x++){const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy);if(r>R)continue;let h=Math.atan2(dy,dx)*180/Math.PI;if(h<0)h+=360;
+      const c=hslToRgb(h,r/R*100,50-6*Math.pow(1-r/R,2)),i=(y*W+x)*4;d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255}
     wheelImg=img}
-  ctx.putImageData(wheelImg,0,0);
-  ctx.lineWidth=3*dpr;ctx.strokeStyle='#17191e';ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
-  const pos=hex=>{const[h,s]=rgbToHsl(hexToRgb(hex));const a=h*Math.PI/180,r=s/100*R;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
-  const sel=byId(wheelSel);
-  if(sel){const[sx,sy]=pos(sel.hex);ctx.setLineDash([6*dpr,5*dpr]);ctx.strokeStyle='#ffffffcc';ctx.lineWidth=2*dpr;
-    targets(sel.hex,harmony).forEach(t=>{const[tx,ty]=pos(t);ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(tx,ty);ctx.stroke();ctx.beginPath();ctx.arc(tx,ty,11*dpr,0,7);ctx.stroke()});
-    ctx.setLineDash([])}
+  ctx.clearRect(0,0,W,W);
+  // bezel: brushed steel ring + gold inner trim + ticks + hue labels
+  const g=ctx.createLinearGradient(0,0,W,W);g.addColorStop(0,'#eef2f5');g.addColorStop(.25,'#8d97a2');g.addColorStop(.5,'#3b434c');g.addColorStop(.75,'#c9d1d8');g.addColorStop(1,'#59626c');
+  ctx.beginPath();ctx.arc(cx,cy,R+B,0,7);ctx.fillStyle=g;ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy,R+B-3*dpr,0,7);ctx.fillStyle='#14171b';ctx.fill();
+  ctx.putImageData(wheelImg,0,0,cx-R-1,cy-R-1,2*R+2,2*R+2);
+  ctx.beginPath();ctx.arc(cx,cy,R+1*dpr,0,7);ctx.lineWidth=2.5*dpr;ctx.strokeStyle='#d4a64a';ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy,R+B-3*dpr,0,7);ctx.lineWidth=1*dpr;ctx.strokeStyle='#000';ctx.stroke();
+  for(let a=0;a<360;a+=5){const t=a*Math.PI/180,big=a%30===0,r1=R+3*dpr,r2=R+(big?11:6)*dpr;ctx.beginPath();ctx.moveTo(cx+Math.cos(t)*r1,cy+Math.sin(t)*r1);ctx.lineTo(cx+Math.cos(t)*r2,cy+Math.sin(t)*r2);ctx.lineWidth=(big?1.8:.8)*dpr;ctx.strokeStyle=big?'#8fd4ff':'#5b6773';ctx.stroke()}
+  ctx.font=`700 ${Math.round(8*dpr)}px Inter,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  HUE_LABELS.forEach(([h,l])=>{const t=h*Math.PI/180,r=R+17*dpr;ctx.save();ctx.translate(cx+Math.cos(t)*r,cy+Math.sin(t)*r);ctx.rotate(t+Math.PI/2);ctx.fillStyle='#cfe9ff';ctx.fillText(l,0,0);ctx.restore()});
+  [45,135,225,315].forEach(a=>{const t=a*Math.PI/180,r=R+B-11*dpr,x=cx+Math.cos(t)*r,y=cy+Math.sin(t)*r;const sg=ctx.createRadialGradient(x-1.5*dpr,y-1.5*dpr,0,x,y,4*dpr);sg.addColorStop(0,'#fff');sg.addColorStop(.6,'#9aa4ae');sg.addColorStop(1,'#2b3137');ctx.beginPath();ctx.arc(x,y,4*dpr,0,7);ctx.fillStyle=sg;ctx.fill()});
+  { let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+    for(let a=38;a<=142;a+=4.2){const t=a*Math.PI/180,rr=R+B-2*dpr,x=cx+Math.cos(t)*rr,y=cy+Math.sin(t)*rr,len=(6+rnd()*14)*dpr*(1-Math.abs(a-90)/110),w=(3+rnd()*2.4)*dpr;
+      const ig=ctx.createLinearGradient(x,y,x,y+len);ig.addColorStop(0,'#ffffff');ig.addColorStop(.45,'#bfeaff');ig.addColorStop(1,'#3fa9ff22');
+      ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.quadraticCurveTo(x-w/4,y+len*.55,x,y+len);ctx.quadraticCurveTo(x+w/4,y+len*.55,x+w/2,y);ctx.closePath();ctx.fillStyle=ig;ctx.shadowColor='#7fd0ff';ctx.shadowBlur=4*dpr;ctx.fill();ctx.shadowBlur=0}
+    ctx.beginPath();ctx.arc(cx,cy,R+B-1*dpr,Math.PI*.18,Math.PI*.82);ctx.lineWidth=4*dpr;ctx.strokeStyle='#eaf8ffcc';ctx.stroke(); }
+  // inner vignette for depth
+  const v=ctx.createRadialGradient(cx,cy,R*.55,cx,cy,R);v.addColorStop(0,'#0000');v.addColorStop(1,'#00000040');ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle=v;ctx.fill();
+  const pos=hex=>{const[h,s]=rgbToHsl(hexToRgb(hex));const a=h*Math.PI/180,r=Math.max(.06,s/100)*R*.96;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
+  const sel=byId(wheelSel);let matches=[];
+  if(sel){const[sx,sy]=pos(sel.hex);const used=[sel.id];
+    targets(sel.hex,harmony).filter(t=>t!==sel.hex).forEach(t=>{const[tx,ty]=pos(t);
+      ctx.setLineDash([7*dpr,6*dpr]);ctx.lineWidth=2*dpr;ctx.strokeStyle='#ffffffd0';ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(tx,ty);ctx.stroke();ctx.setLineDash([]);
+      ctx.beginPath();ctx.arc(tx,ty,13*dpr,0,7);ctx.lineWidth=3*dpr;ctx.strokeStyle='#000a';ctx.stroke();ctx.lineWidth=2*dpr;ctx.strokeStyle='#bfe6ff';ctx.shadowColor='#3fa9ff';ctx.shadowBlur=10*dpr;ctx.stroke();ctx.shadowBlur=0;
+      ctx.beginPath();ctx.arc(tx,ty,6*dpr,0,7);ctx.fillStyle=t;ctx.fill();
+      const n=nearest(t,used)[0];if(n){used.push(n.p.id);matches.push(n.p.id);const[mx,my]=pos(n.p.hex);ctx.setLineDash([2*dpr,4*dpr]);ctx.strokeStyle='#bfe6ffaa';ctx.lineWidth=1.5*dpr;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(mx,my);ctx.stroke();ctx.setLineDash([])}})}
+  // paint pots
   dots=[];
-  state.paints.forEach(p=>{const[x,y]=pos(p.hex);dots.push({x,y,id:p.id});const r=(p.id===wheelSel?11:7)*dpr;
-    ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=p.hex;ctx.fill();ctx.lineWidth=(p.id===wheelSel?3:2)*dpr;ctx.strokeStyle=p.type==='Metallic'?'#f3dc9a':'#fff';ctx.stroke()});
-  if(wheelPick){const[x,y]=pos(wheelPick);ctx.beginPath();ctx.arc(x,y,9*dpr,0,7);ctx.lineWidth=3*dpr;ctx.strokeStyle='#000';ctx.stroke();ctx.lineWidth=1.5*dpr;ctx.strokeStyle='#fff';ctx.stroke()}
-  renderWheelSide();
+  const pot=(x,y,hex,k,shift,isSel,isMatch,metal)=>{const w=10*k,h=11*k,cw=7*k,ch=4*k;
+    if(isSel||isMatch){ctx.beginPath();ctx.arc(x,y+1*k,(isSel?15:12)*k,0,7);ctx.fillStyle=isSel?'#3fa9ff55':'#bfe6ff33';ctx.fill()}
+    ctx.shadowColor='#000';ctx.shadowBlur=4*k;ctx.shadowOffsetY=1.5*k;
+    ctx.beginPath();ctx.roundRect(x-w/2,y-h/2+ch/2,w,h,2.2*k);
+    if(shift&&shift.length){const lg=ctx.createLinearGradient(x-w/2,y-h/2,x+w/2,y+h/2);[hex,...shift].forEach((c,i,arr)=>lg.addColorStop(i/(arr.length-1),c));ctx.fillStyle=lg}else ctx.fillStyle=hex;
+    ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+    ctx.lineWidth=(isSel?2.2:1.4)*k;ctx.strokeStyle=isSel?'#ffffff':metal?'#f3dc9a':'#e9eef2';ctx.stroke();
+    ctx.beginPath();ctx.roundRect(x-cw/2,y-h/2-ch/2,cw,ch,1.2*k);ctx.fillStyle='#1b1f25';ctx.fill();ctx.lineWidth=1*k;ctx.strokeStyle='#8d97a2';ctx.stroke();
+    ctx.beginPath();ctx.rect(x-w/2+1.6*k,y-h/2+ch/2+1.6*k,1.4*k,h-4*k);ctx.fillStyle='#ffffff55';ctx.fill()};
+  state.paints.filter(p=>!SUPPLY_TYPES.includes(p.type)).forEach(p=>{const[x,y]=pos(p.hex);dots.push({x,y,id:p.id});const isSel=p.id===wheelSel,isM=matches.includes(p.id);
+    pot(x,y,p.hex,(isSel?1.75:isM?1.5:1.3)*dpr,p.shift,isSel,isM,p.type==='Metallic')});
+  if(wheelPick){const[x,y]=pos(wheelPick);ctx.beginPath();ctx.arc(x,y,11*dpr,0,7);ctx.lineWidth=3*dpr;ctx.strokeStyle='#000';ctx.stroke();ctx.lineWidth=2*dpr;ctx.strokeStyle='#fff';ctx.stroke();ctx.beginPath();ctx.arc(x,y,5*dpr,0,7);ctx.fillStyle=wheelPick;ctx.fill()}
+  renderWheelChips();renderWheelSide();
 }
-function nearHtml(n){const[c,l]=matchBadge(n.d);return`<div class="near" data-id="${n.p.id}"><div class="s" style="background:${n.p.hex}"></div><div style="flex:1"><b>${esc(n.p.name)}</b><small>${colorName(n.p.hex)} · ${esc(n.p.brand||'')}</small></div><span class="badge ${c}">${l}</span></div>`}
+function renderWheelChips(){$('#wheelChips').innerHTML=Object.entries(HARM).map(([k,v])=>`<button data-h="${k}" class="${k===harmony?'on':''}">${v.label}</button>`).join('')}
+function nearHtml(n){const[c,l]=matchBadge(n.d);return`<div class="near" data-id="${n.p.id}"><div class="s" style="background:${swBg(n.p.hex,n.p.shift)}"></div><div style="flex:1;min-width:0"><b>${esc(n.p.name)}</b><small>${paintColor(n.p)} · ${esc(n.p.brand||'')}</small></div><span class="badge ${c}">${l}</span></div>`}
 function renderWheelSide(){
   const el=$('#wheelSide'),sel=byId(wheelSel);
-  const chips=`<div class="chips" style="margin:10px 0">${Object.entries(HARM).map(([k,v])=>`<button data-h="${k}" class="${k===harmony?'on':''}">${v.label}</button>`).join('')}</div>`;
   if(sel){
     const used=[sel.id],list=targets(sel.hex,harmony).filter(t=>t!==sel.hex).map(t=>{const n=nearest(t,used)[0];if(n)used.push(n.p.id);return n}).filter(Boolean);
-    el.innerHTML=`<h2>${esc(sel.name)}</h2><div class="values" style="margin:10px 0">${valuesHtml(sel.hex)}</div>${chips}<p class="tip">${HARM[harmony].tip}</p>${list.map(nearHtml).join('')}<div class="row"><button data-open="${sel.id}">Open paint</button><button data-scheme="${sel.id}">${ICO.schemes}Full scheme</button></div>`;
+    const[h,sa,l]=rgbToHsl(hexToRgb(sel.hex));
+    el.innerHTML=`<div class="whead"><span class="wsw" style="background:${swBg(sel.hex,sel.shift)}"></span><div style="flex:1;min-width:0"><h2>${esc(sel.name)}</h2><small>${paintColor(sel)} · ${esc(sel.brand||'')}${sel.line?' · '+esc(sel.line):''}</small></div></div>
+      <div class="wcodes"><span>${sel.hex}</span><span>H ${Math.round(h)}°</span><span>S ${Math.round(sa)}%</span><span>L ${Math.round(l)}%</span></div>
+      <p class="tip">${HARM[harmony].label}: ${HARM[harmony].tip}</p>
+      ${list.length?`<span class="lbl">Matches you own</span>${list.map(nearHtml).join('')}`:'<p class="tip">Add more paints to see matches.</p>'}
+      <div class="row"><button data-open="${sel.id}">Open paint</button><button class="primary" data-scheme="${sel.id}">${ICO.schemes}Full scheme</button></div>`;
   }else if(wheelPick){
-    el.innerHTML=`<h2>Closest to ${colorName(wheelPick).toLowerCase()}</h2><div style="height:60px;border-radius:10px;background:${wheelPick};margin:10px 0"></div>${nearest(wheelPick).slice(0,4).map(nearHtml).join('')||'<p class="tip">No paints yet.</p>'}`;
+    el.innerHTML=`<div class="whead"><span class="wsw" style="background:${wheelPick}"></span><div style="flex:1"><h2>${colorName(wheelPick)}</h2><small>Closest paints you own</small></div></div>${nearest(wheelPick).slice(0,4).map(nearHtml).join('')||'<p class="tip">No paints yet.</p>'}`;
   }else{
-    el.innerHTML=`<h2>The Color Wheel</h2><p class="tip">Every dot is a paint you own. Hue goes around the circle; strong, punchy colors sit near the rim and dull or grey ones drift toward the middle.</p><p><b>Tap a dot</b> to see that paint and the colors that harmonize with it.<br><b>Tap anywhere else</b> to find the pot in your Armoury that's closest to that color.</p>${chips}`;
+    el.innerHTML=`<div class="whead"><div style="flex:1"><h2>Color Wheel</h2><small>Every pot is a paint you own</small></div></div>
+      <p class="tip">Hue runs around the dial. Bold colors sit near the rim; muted and grey paints drift to the center.</p>
+      <p style="margin:6px 0"><b>Tap a pot</b> to see paints that harmonize with it.<br><b>Tap anywhere else</b> to find your closest paint to that color.</p>`;
   }
+  $('#wheelInfo').classList.toggle('open',wheelOpen);
 }
 $('#wheel').addEventListener('click',e=>{
-  const cv=e.currentTarget,r=cv.getBoundingClientRect(),k=cv.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;
-  let best=null,bd=(matchMedia('(pointer:coarse)').matches?24:16)*k;dots.forEach(d=>{const dd=Math.hypot(d.x-x,d.y-y);if(dd<bd){bd=dd;best=d}});
+  const cv=e.currentTarget,r=cv.getBoundingClientRect(),k=cv.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k,{cx,cy,R}=wheelGeom(cv);
+  let best=null,bd=(matchMedia('(pointer:coarse)').matches?22:15)*k;dots.forEach(d=>{const dd=Math.hypot(d.x-x,d.y-y);if(dd<bd){bd=dd;best=d}});
   if(best){wheelSel=best.id;wheelPick=null}
-  else{const R=cv.width/2-10*Math.min(window.devicePixelRatio||1,2),dx=x-cv.width/2,dy=y-cv.height/2,rr=Math.hypot(dx,dy);if(rr>R)return;let h=Math.atan2(dy,dx)*180/Math.PI;if(h<0)h+=360;wheelPick=rgbToHex(hslToRgb(h,rr/R*100,50));wheelSel=null}
-  drawWheel();
+  else{const dx=x-cx,dy=y-cy,rr=Math.hypot(dx,dy);if(rr>R)return;let h=Math.atan2(dy,dx)*180/Math.PI;if(h<0)h+=360;wheelPick=rgbToHex(hslToRgb(h,rr/R*100,50));wheelSel=null}
+  wheelOpen=true;drawWheel();
 });
+$('#wheelChips').addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(h){harmony=h.dataset.h;resetSlots();drawWheel()}});
+$('#wheelGrip').addEventListener('click',()=>{wheelOpen=!wheelOpen;$('#wheelInfo').classList.toggle('open',wheelOpen)});
 $('#wheelSide').addEventListener('click',e=>{
-  const h=e.target.closest('[data-h]');if(h){harmony=h.dataset.h;resetSlots();drawWheel();return}
   const n=e.target.closest('.near');if(n){wheelSel=n.dataset.id;wheelPick=null;drawWheel();return}
   const o=e.target.closest('[data-open]');if(o){openPaint(byId(o.dataset.open));return}
   const s=e.target.closest('[data-scheme]');if(s){go('schemes');$('#pBase').value=s.dataset.scheme;resetSlots();renderSchemes()}
@@ -2126,7 +2264,7 @@ $('#figPhotoInput').addEventListener('change',async e=>{
 function sheetRows(){
   const isSup=p=>SUPPLY_TYPES.includes(p.type),st=p=>!p.qty?'OUT':isLow(p)?'LOW':'';
   const H=['Name','Brand','Line','Type','Color','Hex','Pots','Open pot %','Size','Unit','On hand','Status','Airbrush','Thinning','UPC','Notes'];
-  const row=p=>[p.name,p.brand,p.line,p.type,isSup(p)?'':paintColor(p),p.hex,p.qty||0,p.fill??100,p.size||12,p.unit||'ml',+onHand(p).toFixed(2),st(p),p.air?'Yes':'',p.thin||'',p.upc||'',p.notes||''];
+  const row=p=>[p.name,p.brand,p.line,p.type,isSup(p)?'':paintColor(p),p.hex,p.qty||0,p.fill??100,p.size||12,p.unit||'ml',+onHand(p).toFixed(2),st(p),attrs(p).app,attrs(p).finish,attrs(p).chem,p.thin||'',p.psi||'',p.needle||'',p.upc||'',p.notes||''];
   const paints=spectrum(state.paints.filter(p=>!isSup(p))).map(row),sup=state.paints.filter(isSup).map(row);
   const schemes=[['Scheme','Client','Harmony','Role','Paint','Brand','Hex']];
   (state.palettes||[]).forEach(pl=>(pl.items||[]).forEach(it=>schemes.push([pl.name,pl.client||'',HARM[pl.mode]?.label||pl.mode,it.role,it.name,it.brand,it.hex])));
@@ -2139,10 +2277,10 @@ function sheetRows(){
 function loadXlsx(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=(location.protocol==='file:'?'':'/colortheory/')+'xlsx.mini.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 /* ---------- spreadsheet export / import ---------- */
 function loadXlsx(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=(location.protocol==='file:'?'':'/colortheory/')+'xlsx.mini.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-const XH=['Name','Brand','Line','Type','Color','Hex','Pots','Open pot %','Size','Unit','On hand','Status','Airbrush','Thinning','UPC','Notes'];
+const XH=['Name','Brand','Line','Type','Color','Hex','Pots','Open pot %','Size','Unit','On hand','Status','Application','Finish','Chemistry','Thinning','PSI','Needle','UPC','Notes'];
 function sheetRows(){
   const isSup=p=>SUPPLY_TYPES.includes(p.type),st=p=>!p.qty?'OUT':isLow(p)?'LOW':'';
-  const row=p=>[p.name,p.brand,p.line,p.type,isSup(p)?'':paintColor(p),p.hex,p.qty||0,p.fill??100,p.size||12,p.unit||'ml',+onHand(p).toFixed(2),st(p),p.air?'Yes':'',p.thin||'',p.upc||'',p.notes||''];
+  const row=p=>[p.name,p.brand,p.line,p.type,isSup(p)?'':paintColor(p),p.hex,p.qty||0,p.fill??100,p.size||12,p.unit||'ml',+onHand(p).toFixed(2),st(p),attrs(p).app,attrs(p).finish,attrs(p).chem,p.thin||'',p.psi||'',p.needle||'',p.upc||'',p.notes||''];
   return{Paints:[XH,...spectrum(state.paints.filter(p=>!isSup(p))).map(row)],Supplies:[XH,...state.paints.filter(isSup).map(row)]};
 }
 $('#xlsBtn').addEventListener('click',async()=>{
@@ -2176,6 +2314,10 @@ $('#xlsIn').addEventListener('change',async e=>{
     if(k.unit&&['ml','fl oz','oz','g'].includes(String(k.unit).trim().toLowerCase()))d.unit=String(k.unit).trim().toLowerCase();
     if(k.airbrush!==undefined&&k.airbrush!=='')d.air=/^(y|yes|true|1|x)$/i.test(String(k.airbrush).trim());
     if(k.thinning!==undefined)d.thin=String(k.thinning).trim();
+    if(k.application&&['brush','airbrush','both'].includes(String(k.application).trim().toLowerCase())){const v=String(k.application).trim().toLowerCase();d.app=v[0].toUpperCase()+v.slice(1);d.air=d.app!=='Brush'}
+    if(k.finish&&FINISHES.map(x=>x.toLowerCase()).includes(String(k.finish).trim().toLowerCase()))d.finish=FINISHES.find(x=>x.toLowerCase()===String(k.finish).trim().toLowerCase());
+    if(k.chemistry&&CHEMS.map(x=>x.toLowerCase()).includes(String(k.chemistry).trim().toLowerCase()))d.chem=CHEMS.find(x=>x.toLowerCase()===String(k.chemistry).trim().toLowerCase());
+    if(k.psi!==undefined&&k.psi!=='')d.psi=String(k.psi).trim();if(k.needle!==undefined&&k.needle!=='')d.needle=String(k.needle).trim();
     if(upc)d.upc=upc;
     if(k.notes!==undefined)d.notes=String(k.notes).trim();
     if(p){Object.assign(p,d);updated++}
@@ -2201,12 +2343,36 @@ function gaugeGo(k){
 $('#stats').addEventListener('click',e=>{const g=e.target.closest('[data-gauge]');if(g)gaugeGo(g.dataset.gauge)});
 $('#stats').addEventListener('keydown',e=>{const g=e.target.closest('[data-gauge]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();gaugeGo(g.dataset.gauge)}});
 
+/* ---------- brand kit ---------- */
+const KIT=[["Iron_Yeti_Master_Print.png", "Full logo \u00b7 print (2560)", "Primary logo, transparent. Big prints, banners, display boards, shirts on dark fabric.", "dark", 11422391], ["Iron_Yeti_Transparent_2048.png", "Full logo \u00b7 2048", "Same logo, lighter file. Websites, social posts, overlays.", "dark", 7963794], ["Iron_Yeti_Black_2048.png", "Full logo on black \u00b7 2048", "Ready-made square with black background. Instagram, Facebook, YouTube art.", "dark", 6268657], ["Iron_Yeti_Wordmark_Print.png", "Wordmark \u00b7 print (2560)", "\"IRON YETI STUDIO\" lettering only. Headers, letterheads, video intros.", "dark", 6165080], ["Iron_Yeti_Cog_2048.png", "Cog badge \u00b7 2048", "Yeti head in the frosted cog, transparent. Profile pictures, watermarks, stickers on dark.", "dark", 5606462], ["Iron_Yeti_Cog_LightBG_2048.png", "Cog badge for light backgrounds", "Dark-filled cog that pops on white shirts, white stickers and light pages.", "light", 4938189], ["Iron_Yeti_App_512.png", "App icon \u00b7 512", "Square icon for apps, Discord, small avatars.", "dark", 506723], ["Iron_Yeti_Favicon_64.png", "Favicon \u00b7 64", "Tiny icon for browser tabs.", "dark", 12137], ["Iron_Yeti_Favicon.ico", "Favicon \u00b7 .ico", "Multi-size browser icon (16\u201364 px) for websites.", "dark", 23992]],KITBASE=(location.protocol==='file:'?'':'/colortheory/')+'brand/kit/';
+const mb=b=>b>1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+function openKit(){
+  $('#kitGrid').innerHTML=KIT.map(([f,t,d,bg,sz])=>`<a class="kititem" href="${KITBASE}${f}" download="${f}">
+    <span class="kprev ${bg}">${f.endsWith('.ico')?`<img src="${KITBASE}prev/Iron_Yeti_Favicon_64.webp" alt="">`:`<img src="${KITBASE}prev/${f.replace('.png','.webp')}" alt="" loading="lazy">`}</span>
+    <span class="kmeta"><b>${t}</b><small>${d}</small><em>${f.split('.').pop().toUpperCase()} · ${mb(sz)}</em></span><span class="kdl">${ICO.down}</span></a>`).join('');
+  $('#kitSum').textContent=`${KIT.length} files · ${mb(KIT.reduce((a,k)=>a+k[4],0))}`;
+  $('#kitDialog').showModal();
+}
+['#kitOpen','#kitOpen2','#kitOpen3'].forEach(id=>$(id)&&$(id).addEventListener('click',openKit));
+$('#kitAll').addEventListener('click',async()=>{
+  const b=$('#kitAll'),old=b.innerHTML;b.disabled=true;
+  try{
+    if(!window.JSZip)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://unpkg.com/jszip@3.10.1/dist/jszip.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+    const z=new JSZip(),dir=z.folder('Iron_Yeti_Brand_Kit');let n=0;
+    for(const[f]of KIT){b.textContent=`Packing ${++n}/${KIT.length}…`;const r=await fetch(KITBASE+f);if(!r.ok)throw 0;dir.file(f,await r.blob(),{compression:'STORE'})}
+    dir.file('README.txt',KIT.map(([f,t,d])=>`${f}\n  ${t} — ${d}`).join('\n\n'));
+    b.textContent='Zipping…';const blob=await z.generateAsync({type:'blob'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Iron_Yeti_Brand_Kit.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Brand kit downloaded');
+  }catch(e){toast('Download all needs a connection. Tap files one at a time instead.')}
+  b.disabled=false;b.innerHTML=old;
+});
+
 /* ---------- tabs & boot ---------- */
 function go(tab){$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));if(tab==='wheel')drawWheel();if(tab==='schemes')renderSchemes();if(tab==='gallery')renderGallery();if(tab==='scan')loadCatalog();if(tab!=='scan'&&scanning)stopScan();window.scrollTo({top:0})}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 function renderAll(){renderStats();renderArmoury();renderResupply();renderGallery();if($('#tab-schemes').classList.contains('on'))renderSchemes();drawWheel()}
-fillTypes($('#fType'),true);fillTypes($('#f_type'));
+fillTypes($('#fType'),true);fillTypes($('#f_type'));$('#f_finish').innerHTML=FINISHES.map(f=>`<option>${f}</option>`).join('');$('#f_chem').innerHTML=CHEMS.map(f=>`<option>${f}</option>`).join('');
 $('#brandList').innerHTML=BRANDS.map(b=>`<option value="${esc(b)}">`).join('');
 $('#factionList').innerHTML=FACTIONS.map(f=>`<option value="${esc(f)}">`).join('');
 document.body.dataset.mode=MODE;renderAll();syncBoot();$('#yr').textContent=new Date().getFullYear();
