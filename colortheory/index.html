@@ -1167,6 +1167,26 @@ dialog.wide{max-width:860px;width:96vw}
 .near .otag{margin-left:6px}
 .addcat{padding:5px 10px!important;min-height:0!important;font-size:11px;font-weight:700;color:var(--gold3)!important;border-color:var(--gold2)!important;margin-left:6px;flex:none}
 .onlist{grid-column:1/-1;text-align:center;font-size:11px;font-weight:700;color:var(--gold3);padding:6px;border:1px dashed var(--gold2);border-radius:999px}
+
+/* ===== mix to match ===== */
+.mixTarget{align-items:flex-end}
+.mixTarget input[type=color]{width:64px;height:44px;padding:3px}
+.mxHead{display:flex;gap:12px;align-items:center;margin:10px 0}
+.mxHead b{display:block;font-size:16px}.mxHead small{color:var(--muted)}
+.mxsw{width:52px;height:52px;border-radius:12px;border:1px solid #0008;box-shadow:inset 0 1px 0 #fff3}
+.mxRec{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px;border:1px solid #2a3440;border-radius:14px;background:#0b0f13;margin-top:8px}
+.mxRec.best{border-color:var(--gold2);background:#14110a}
+.mxCmp{display:grid;grid-template-rows:1fr 1fr;height:64px;border-radius:10px;overflow:hidden;border:1px solid #0008}
+.mxCmp i{display:block}
+.mxTop{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.mxRec ul{list-style:none;margin:0;padding:0}
+.mxRec li{display:flex;gap:6px;align-items:center;font-size:14px;line-height:1.6}
+.mxRec li small{color:var(--muted)}
+.pdot{width:12px;height:12px;border-radius:50%;border:1px solid #0008;flex:none}
+.mxDrops{display:block;color:#8fa0b0;font-size:11px;margin-top:2px}
+.mxCopy{padding:6px 12px!important;min-height:0!important;font-size:12px}
+@media(max-width:520px){.mxRec{grid-template-columns:48px 1fr}.mxCopy{grid-column:2;justify-self:start;width:auto!important}}
+.mixit{margin-top:6px;padding:5px 10px!important;min-height:0!important;font-size:11px;font-weight:700;align-self:stretch}
 </style>
 </head>
 <body>
@@ -1272,6 +1292,15 @@ dialog.wide{max-width:860px;width:96vw}
     </div>
   </div>
   <div class="card"><h2>Saved schemes &amp; recipes</h2><div id="saved"></div></div>
+  <div class="card" id="mixCard">
+    <h2>Mix to match</h2>
+    <p class="tip">Pick the color you want. The forge finds the closest recipe using only paints you own, in simple parts.</p>
+    <div class="row mixTarget">
+      <label style="flex:2">Match a paint (any brand)<input id="mxName" list="mxList" placeholder="Type a paint name, e.g. Kantor Blue" autocomplete="off"></label><datalist id="mxList"></datalist>
+      <label style="flex:0 0 auto">…or a color<input type="color" id="mxHex" value="#2a5fa8"></label>
+    </div>
+    <div id="mxOut"></div>
+  </div>
   <div class="card">
     <h2>Mixing lab</h2>
     <p class="tip">Preview what two of your paints make together. It's an estimate — real pigments can surprise you, so test on a palette first.</p>
@@ -1978,15 +2007,16 @@ function renderSchemes(){
     const p=sl.paint,[cls,lbl]=!p?['b-miss','Need to buy']:matchBadge(sl.d);
     const pc=p?swBg(p.hex,p.shift):sl.target,b=sl.buy;
     return`<div class="slot" data-i="${i}" title="Tap for the next-best pot"><div class="big" style="--c:${p?p.hex:sl.target};${p&&p.shift&&p.shift.length?'background:'+pc:''}"><span class="role">${sl.role}</span><span class="ideal" style="--t:${sl.target}" title="Ideal ${sl.target}"></span></div>
-      <div class="meta">${p?otag(p.qty>0?'owned':'list'):''}<b>${p?esc(p.name):'Nothing close yet'}</b><small>${p?esc(p.type||'')+' · '+colorName(p.hex):''}</small><small class="idl">ideal: ${colorName(sl.target).toLowerCase()} · ${(ROLE[sl.roleKey]||ROLE.accent).hint}</small><span class="badge ${cls}">${lbl}</span>
+      <div class="meta">${p?otag(p.qty>0?'owned':'list'):''}<b>${p?esc(p.name):'Nothing close yet'}</b><small>${p?esc(p.type||'')+' · '+colorName(p.hex):''}</small><small class="idl">ideal: ${colorName(sl.target).toLowerCase()} · ${(ROLE[sl.roleKey]||ROLE.accent).hint}</small>${sl.d>=6?`<button class="mixit" data-mixit="${i}">Mix it from my paints</button>`:''}<span class="badge ${cls}">${lbl}</span>
       ${b?(()=>{const st=ownState(b);return`<div class="buy"><i style="background:${b.hex}"></i><span><em>${p?'Closer match to buy':'Buy to finish'}</em>${esc(b.brand)} ${esc(b.name)}</span>${st==='list'?'<span class="onlist">On your list</span>':editable()?`<button data-buy="${i}" aria-label="Add to shopping list">+ List</button>`:''}</div>`})():''}</div></div>`}).join('');
-  renderSaved();renderMixer();
+  renderSaved();renderMixer();renderMixMatch();
 }
 $('#pBase').addEventListener('change',()=>{resetSlots();renderSchemes()});
 $('#pCustom').addEventListener('input',()=>{$('#pBase').value='';resetSlots();renderSchemes()});
 $('#hChips').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;harmony=b.dataset.h;resetSlots();renderSchemes();drawWheel()});
 $('#pRecipe').addEventListener('change',()=>{recipeId=$('#pRecipe').value;resetSlots();renderSchemes()});
 $('#pResult').addEventListener('click',e=>{
+  const mi=e.target.closest('[data-mixit]');if(mi){const sl=buildSlots()[+mi.dataset.mixit];if(sl)mixFor(sl.target,sl.role+' · '+colorName(sl.target).toLowerCase());return}
   const bb=e.target.closest('[data-buy]');if(bb){const sl=buildSlots()[+bb.dataset.buy],c=sl&&sl.buy;if(c)addToList(c,'for a scheme');return}
   const s=e.target.closest('.slot');if(!s)return;const i=+s.dataset.i;slotOffsets[i]=(slotOffsets[i]||0)+1;renderSchemes()});
 $('#surprise').addEventListener('click',()=>{
@@ -2108,7 +2138,7 @@ function renderWheelSide(){
         return buys.length?`<span class="lbl">Available to buy</span>${buys.map(catRow).join('')}`:''})()}
       <div class="row"><button data-open="${sel.id}">Open paint</button><button class="primary" data-scheme="${sel.id}">${ICO.schemes}Full scheme</button></div>`;
   }else if(wheelPick){
-    el.innerHTML=`<div class="whead"><span class="wsw" style="background:${wheelPick}"></span><div style="flex:1"><h2>${colorName(wheelPick)}</h2><small>Closest paints you own, then ones to buy</small></div></div>${nearest(wheelPick).slice(0,3).map(nearHtml).join('')||'<p class="tip">You don’t own anything close yet.</p>'}${CATALOG?`<span class="lbl">Available to buy</span>${catNear(wheelPick,4).map(catRow).join('')}`:(loadCatalog().then(()=>renderWheelSide()),'')}`;
+    el.innerHTML=`<div class="whead"><span class="wsw" style="background:${wheelPick}"></span><div style="flex:1"><h2>${colorName(wheelPick)}</h2><small>Closest paints you own, then ones to buy</small></div></div><button class="mixit" data-wmix="1">Mix this color from my paints</button>${nearest(wheelPick).slice(0,3).map(nearHtml).join('')||'<p class="tip">You don’t own anything close yet.</p>'}${CATALOG?`<span class="lbl">Available to buy</span>${catNear(wheelPick,4).map(catRow).join('')}`:(loadCatalog().then(()=>renderWheelSide()),'')}`;
   }else{
     el.innerHTML=`<div class="whead"><div style="flex:1"><h2>Color Wheel</h2><small>Every pot is a paint you own</small></div></div>
       <p class="tip">Hue runs around the dial. Bold colors sit near the rim; muted and grey paints drift to the center.</p>
@@ -2131,6 +2161,7 @@ $('#wheelInfo').addEventListener('click',e=>{if(!wheelOpen&&!e.target.closest('#
 // keep fixed bottom bars above Safari's toolbar on iPhone
 (()=>{const vv=window.visualViewport;if(!vv)return;const f=()=>{const gap=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));document.documentElement.style.setProperty('--vvb',gap+'px')};vv.addEventListener('resize',f);vv.addEventListener('scroll',f);addEventListener('resize',f);f()})();
 $('#wheelSide').addEventListener('click',e=>{
+  if(e.target.closest('[data-wmix]')){mixFor(wheelPick,colorName(wheelPick));return}
   const ac=e.target.closest('[data-addcat]');if(ac){addToList(CATALOG[+ac.dataset.addcat],'from the wheel');return}
   const n=e.target.closest('.near');if(n&&!n.classList.contains('cat')){wheelSel=n.dataset.id;wheelPick=null;drawWheel();return}
   const o=e.target.closest('[data-open]');if(o){openPaint(byId(o.dataset.open));return}
@@ -2871,6 +2902,54 @@ function propDocHTML(q){const P=pricing(),S=studio(),c=propCalc(q),sc=(state.pal
 function openPropDoc(q){$('#propDocBody').innerHTML=propDocHTML(q);$('#propDocDialog').showModal()}
 $('#propPrint').addEventListener('click',()=>{const q=props().find(x=>x.id===propOpen);if(!q)return;$('#printArea').innerHTML=propDocHTML(q);$('#propDocDialog').close();document.body.classList.add('printing');
   const done=()=>{document.body.classList.remove('printing');$('#printArea').innerHTML='';window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),150)});
+/* ---------- mix to match: recipe solver ---------- */
+function mixN(hs,ws){const tot=ws.reduce((a,b)=>a+b,0),L=hs.map(h=>hexToRgb(h).map(lin));return rgbToHex([0,1,2].map(i=>delin(Math.exp(L.reduce((a,c,k)=>a+ws[k]/tot*Math.log(Math.max(c[i],.02)),0)))))}
+const NOMIX=['Metallic','Colorshift'];
+let mxTarget=null,mxLabel='';
+function solveMix(target){
+  const own=state.paints.filter(p=>p.qty>0&&!SUPPLY_TYPES.includes(p.type)&&!NOMIX.includes(p.type)&&!(p.shift&&p.shift.length));
+  if(!own.length)return[];
+  const byD=own.map(p=>({p,d:dE(target,p.hex)})).sort((a,b)=>a.d-b.d);
+  const L=p=>rgbToHsl(hexToRgb(p.hex))[2];
+  const pool=[...new Set([...byD.slice(0,10).map(x=>x.p),...[...own].sort((a,b)=>L(a)-L(b)).slice(0,2),...[...own].sort((a,b)=>L(b)-L(a)).slice(0,2)])];
+  const res=[],push=(ps,ws,pen)=>{const hex=ps.length===1?ps[0].hex:mixN(ps.map(p=>p.hex),ws),d=dE(target,hex);res.push({ps,ws,hex,d,score:d+pen})};
+  pool.forEach(p=>push([p],[1],0));
+  const R2=[[1,1],[2,1],[1,2],[3,1],[1,3],[3,2],[2,3],[4,1],[1,4],[5,1],[1,5]];
+  for(let i=0;i<pool.length;i++)for(let j=i+1;j<pool.length;j++)R2.forEach(w=>push([pool[i],pool[j]],w,1.5));
+  const P3=pool.slice(0,8),gcd=(a,b)=>b?gcd(b,a%b):a;
+  for(let i=0;i<P3.length;i++)for(let j=i+1;j<P3.length;j++)for(let k=j+1;k<P3.length;k++)
+    for(let a=1;a<=4;a++)for(let b=1;b<=4;b++)for(let c=1;c<=4;c++){if(a+b+c>7||gcd(gcd(a,b),c)>1)continue;push([P3[i],P3[j],P3[k]],[a,b,c],4)}
+  res.sort((x,y)=>x.score-y.score);
+  const out=[],sig=r=>r.ps.map(p=>p.id).sort().join();
+  for(const r of res){if(out.some(o=>sig(o)===sig(r)))continue;out.push(r);if(out.length===3)break}
+  return out;
+}
+function recipeText(r){return r.ps.map((p,i)=>`${r.ws[i]} part${r.ws[i]>1?'s':''} ${p.name}${p.brand?' ('+p.brand+')':''}`).join(' + ')}
+function renderMixMatch(){
+  const el=$('#mxOut');if(!el)return;
+  if(CATALOG&&!$('#mxList').options.length)$('#mxList').innerHTML=CATALOG.filter(c=>!NOT_PAINT.test(c.name)).map(c=>`<option value="${esc(c.name)} — ${esc(c.brand)}">`).join('');
+  if(!CATALOG)loadCatalog().then(renderMixMatch);
+  const t=mxTarget||$('#mxHex').value;
+  const R=solveMix(t);
+  if(!R.length){el.innerHTML='<p class="tip">Add a few paints to the Armoury (with at least 1 pot) to get recipes.</p>';return}
+  el.innerHTML=`<div class="mxHead"><div class="mxsw" style="background:${t}"></div><div><span class="lbl">Target</span><b>${esc(mxLabel||colorName(t))}</b><small class="mono">${t.toUpperCase()}</small></div></div>
+   ${R.map((r,n)=>{const[cls,lbl]=matchBadge(r.d);return`<div class="mxRec${n?'':' best'}">
+     <div class="mxCmp"><i style="background:${t}"></i><i style="background:${r.hex}"></i></div>
+     <div class="mxBody"><div class="mxTop"><span class="lbl">${n?'Option '+(n+1):'Best recipe'}</span><span class="badge ${cls}">${lbl}</span></div>
+      <ul>${r.ps.map((p,i)=>`<li><span class="pdot" style="background:${p.hex}"></span><b>${r.ps.length>1?r.ws[i]+' part'+(r.ws[i]>1?'s':''):'Use'}</b> ${esc(p.name)} <small>${esc(p.brand||'')}</small></li>`).join('')}</ul>
+      ${r.ps.length>1?`<small class="mxDrops">Small batch: ${r.ps.map((p,i)=>`${r.ws[i]*2} drops ${esc(p.name)}`).join(' · ')}</small>`:'<small class="mxDrops">Straight from the pot — no mixing needed.</small>'}
+     </div><button class="mxCopy" data-mxcopy="${n}" aria-label="Copy recipe">Copy</button></div>`}).join('')}
+   ${R[0].d>=14?`<p class="tip">Nothing you own mixes this closely. ${(()=>{const b=CATALOG&&catNear(t,1)[0];return b?`Closest paint to buy: <b>${esc(b.c.brand)} ${esc(b.c.name)}</b> ${otag(b.st)}${b.st==='buy'&&editable()?` <button class="addcat" data-mxbuy="${CATALOG.indexOf(b.c)}">+ List</button>`:''}`:''})()}</p>`:''}
+   <p class="tip" style="font-size:12px">Estimates assume opaque acrylics. Mix on a wet palette, test on a spare bit of sprue, and remember most paints dry a touch darker.</p>`;
+  el._recipes=R;
+}
+$('#mxHex').addEventListener('input',()=>{mxTarget=null;mxLabel='';$('#mxName').value='';renderMixMatch()});
+$('#mxName').addEventListener('change',()=>{const v=$('#mxName').value.trim();if(!v||!CATALOG)return;const[nm,br]=v.split(' — ');
+  const c=CATALOG.find(x=>x.name===nm&&(!br||x.brand===br))||CATALOG.find(x=>x.key===nrm(nm));if(!c){toast('No paint by that name in the catalog');return}
+  mxTarget=c.hex;mxLabel=c.brand+' '+c.name;$('#mxHex').value=c.hex.toLowerCase();renderMixMatch()});
+$('#mxOut').addEventListener('click',e=>{const c=e.target.closest('[data-mxcopy]');if(c){const r=$('#mxOut')._recipes[+c.dataset.mxcopy],txt=`Mix for ${mxLabel||colorName(mxTarget||$('#mxHex').value)}: ${recipeText(r)}`;navigator.clipboard.writeText(txt).then(()=>toast('Recipe copied')).catch(()=>prompt('Copy:',txt));return}
+  const b=e.target.closest('[data-mxbuy]');if(b)addToList(CATALOG[+b.dataset.mxbuy],'to mix a color')});
+function mixFor(hex,label){mxTarget=hex;mxLabel=label||'';$('#mxHex').value=hex.toLowerCase();$('#mxName').value='';go('schemes');renderMixMatch();setTimeout(()=>$('#mixCard').scrollIntoView({behavior:'smooth',block:'start'}),60)}
 function renderAll(){upgradeTD();renderLowCfg();if($('#tab-studio').classList.contains('on'))renderStudio();renderStats();renderArmoury();renderResupply();renderGallery();if($('#tab-schemes').classList.contains('on'))renderSchemes();drawWheel()}
 fillTypes($('#fType'),true);fillTypes($('#f_type'));$('#f_finish').innerHTML=FINISHES.map(f=>`<option>${f}</option>`).join('');$('#f_chem').innerHTML=CHEMS.map(f=>`<option>${f}</option>`).join('');
 $('#brandList').innerHTML=BRANDS.map(b=>`<option value="${esc(b)}">`).join('');
