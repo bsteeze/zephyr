@@ -417,7 +417,7 @@ body{background:
 .sync{color:var(--ice2);text-shadow:0 0 8px #3fa9ff66}
 /* steel plates */
 .stat,.card,.pcard,.slot,.tcard,.fcard,.saved,dialog{background:linear-gradient(180deg,#1d2127 0%,#131519 55%,#0f1114 100%);border-color:#2f3640}
-.stat:nth-child(1) b{color:#ffffff}.stat:nth-child(2) b{color:var(--ice2)}.stat:nth-child(3) b{color:var(--ice)}.stat:nth-child(4) b,.stat.alert b{color:var(--eye)}
+.stat:nth-child(1) b{color:#ffffff}.stat:nth-child(2) b{color:var(--ice2)}.stat.resup b{color:var(--eye)}.stat:nth-child(4) b,.stat.alert b{color:var(--eye)}
 .stat b{text-shadow:0 0 10px currentColor}
 .card::before{background:linear-gradient(180deg,#eaf6ff 0%,#8fd4ff 45%,#3fa9ff00 100%)}
 .card h2,.galtop h2,.thhead h2,.empty h2{filter:drop-shadow(0 0 7px #3fa9ff66) drop-shadow(0 2px 0 #000)}
@@ -446,6 +446,34 @@ dialog{box-shadow:0 0 0 1px #3fa9ff40,0 20px 60px #000}
 @media(max-width:699px){.heroArt{width:min(70vw,280px)}}
 .logoWrap{text-align:center}
 .tagline{position:relative;right:auto;bottom:auto;transform:none;display:inline-block;white-space:nowrap;margin-top:4px;padding:4px 18px 3px}
+
+/* ---- tighter layout: fill the space ---- */
+.quick{display:none;gap:8px;margin-top:10px}
+.quick button{flex:1;padding:11px 10px;font-weight:600}
+.grid.flow{margin-top:14px}
+.famTile{border-radius:12px;border:1px solid #2f3640;background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 38%,#14171b) 0%,#121418 70%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:12px;min-height:150px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff12}
+.famTile i{position:absolute;top:12px;left:12px;width:26px;height:26px;border-radius:50%;background:var(--fc);box-shadow:0 0 14px var(--fc),inset 0 -3px 6px #0006}
+.famTile b{font-family:Bungee,Impact,sans-serif;font-size:17px;line-height:1.1;color:#eef3f8;text-shadow:0 2px 0 #000}
+.famTile em{font-style:normal;color:var(--muted);font-size:12px;margin-top:2px}
+@media(min-width:700px){
+  .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:14px 20px}
+  .hero{flex:none}
+  .heroArt{width:clamp(170px,22vw,230px)}
+  .heroSide{align-items:stretch;width:100%}
+  .stats{flex-wrap:nowrap;gap:10px}
+  .stat{flex:1;padding:14px 10px 12px}
+  .stat b{font-size:clamp(26px,3.4vw,38px);line-height:1.1}
+  .stat span{font-size:12px}
+  .quick{display:flex}
+  .sync{text-align:left!important}
+}
+@media(min-width:700px) and (max-width:1000px){
+  main{padding:12px 14px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+  .famTile{min-height:140px}
+}
+@media(max-width:699px){.famTile{min-height:128px}.famTile b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -459,6 +487,7 @@ dialog{box-shadow:0 0 0 1px #3fa9ff40,0 20px 60px #000}
   </div>
   <div class="heroSide">
     <div class="stats" id="stats"></div>
+    <div class="quick"><button class="primary admin-only" data-go="scan">📷 Scan a paint</button><button data-go="gallery">🖼️ Gallery</button><button data-go="schemes">📜 Schemes</button></div>
     <div class="sync" id="syncState" style="text-align:right;margin-top:6px"></div>
   </div>
 </header>
@@ -738,9 +767,26 @@ const SEED=[
 const KNOWN_UPC={
  '850052885434':{name:'Laserface',brand:'Turbo Dork',line:'TurboShift',type:'Colorshift',size:22,hex:'#5A0F2A',shift:['#8A7A1E','#2F6B2E'],
    notes:'Shifts deep purplish red → greenish yellow → yellow-green. Use over a black basecoat (looks grey over white). Gloss/satin varnish recommended. SKU TDK015434.'},
+ '850052885694':{name:'Shell Shocked',brand:'Turbo Dork',line:'TurboShift',type:'Colorshift',size:22,hex:'#8E4FC9',shift:['#C9E68F'],
+   notes:'SKU TDK015694. Shifts strong purple → light yellowish green. Use over a black basecoat (looks white over white). Gloss/satin varnish recommended.'},
  '8435568347328':{name:'Fluor Blue',brand:'AK Interactive',line:'The Inks',type:'Ink',size:30,hex:'#1F5AE0',
    notes:'Code AK16046. Semi-transparent fluorescent acrylic ink, gloss. Brightest over white or a pale base. Brush or airbrush.'}
 };
+const TURBO_DORK=[["5014","TDK015014","3D Glasses","T"],["5069","TDK015069","4D Glasses","T"],["5083","TDK015083","Afterburner","T"],["5137","TDK015137","Blue Raspberry","T"],["5175","TDK015175","Bubblegum Crisis","Z"],["5199","TDK015199","Cloud Nine","T"],["5205","TDK015205","Cold Open","T"],["5229","TDK015229","Crystal Cavern","T"],["5243","TDK015243","Cyberia","T"],["5267","TDK015267","Dark Net","T"],["5274","TDK015274","Dark Ritual","T"],["5304","TDK015304","Dream On","T"],["5311","TDK015311","Electrum","T"],["5328","TDK015328","Fae Wylds","Z"],["5342","TDK015342","Forrest Flux","T"],["5359","TDK015359","Galaxia","T"],["5380","TDK015380","Grave Robber","T"],["5397","TDK015397","Ground Is Lava","T"],["5403","TDK015403","Hemogoblin","Z"],["5427","TDK015427","Ice to Never","T"],["5434","TDK015434","LaserFace","T"],["5441","TDK015441","Let Them Eat Cake","T"],["5458","TDK015458","Leviathan","T"],["5472","TDK015472","Lunar Eclipse","T"],["5502","TDK015502","Miami Sunset","T"],["5519","TDK015519","Midnight City","Z"],["5526","TDK015526","Molten Mantle","T"],["5533","TDK015533","Mother Lode","T"],["5564","TDK015564","Peacock","T"],["5595","TDK015595","Prism Power","Z"],["5625","TDK015625","Radium","T"],["5632","TDK015632","Rainbow Roll","T"],["5663","TDK015663","Romeo/Juliet","Z"],["5687","TDK015687","Scarab","T"],["5694","TDK015694","Shell Shocked","T"],["5700","TDK015700","Shifting Sands","T"],["5731","TDK015731","Skyrat","T"],["5762","TDK015762","Sugar Rush","T"],["5823","TDK015823","Twin Sons","Z"],["5847","TDK015847","Wavelength","T"],["5076","TDK025076","Absinthe","M"],["5090","TDK025090","All That Glitters","M"],["5106","TDK025106","Apple Seed","M"],["5113","TDK025113","Bees Knees","M"],["5120","TDK025120","Black ICE","M"],["5144","TDK025144","Cartridge Family","M"],["5151","TDK025151","Blue Steel","M"],["5168","TDK025168","Box Wine","M"],["5182","TDK025182","Bullion","M"],["5212","TDK025212","Cool Ranch","M"],["5236","TDK025236","Curacao","M"],["5250","TDK025250","Da Ba Dee","M"],["5281","TDK025281","Death By","M"],["5298","TDK025298","Dork","M"],["5335","TDK025335","Fahrenheit","M"],["5366","TDK025366","Gold Rush","M"],["5373","TDK025373","Gordian Knot","M"],["5410","TDK025410","Hotline","M"],["5465","TDK025465","Life On Mars","M"],["5489","TDK025489","Maguro","M"],["5496","TDK025496","Malum Malus","M"],["5540","TDK025540","Multi Pass","M"],["5557","TDK025557","Orange You Glad","M"],["5571","TDK025571","Pearly Gates","M"],["5588","TDK025588","People Eater","M"],["5601","TDK025601","Pucker","M"],["5618","TDK025618","Purl Grey","M"],["5649","TDK025649","Red Queen","M"],["5656","TDK025656","Redrum","M"],["5670","TDK025670","Sakura","M"],["5717","TDK025717","Silver Fox","M"],["5724","TDK025724","Six Shooter","M"],["5748","TDK025748","Sparkle Motion","M"],["5755","TDK025755","Spicy Meatball","M"],["5779","TDK025779","Summoning Sickness","M"],["5786","TDK025786","Syringa","M"],["5793","TDK025793","Taro","M"],["5809","TDK025809","Tin Star","M"],["5816","TDK025816","Turbo","M"],["5830","TDK025830","Two Cents","M"]];
+/* Turbo Dork barcodes = 85005288 + last 4 digits of the SKU */
+const TD_SHIFTS={'LaserFace':['#5A0F2A','#8A7A1E','#2F6B2E'],'Shell Shocked':['#8E4FC9','#C9E68F']};
+function turboDorkByUpc(code){
+  const c=String(code).replace(/\D/g,'');if(!/^85005288\d{4}$/.test(c))return null;
+  const r=TURBO_DORK.find(x=>x[0]===c.slice(-4));if(!r)return null;
+  const[,sku,name,k]=r,line=k==='T'?'TurboShift':k==='Z'?'ZeniShift':'Metallic',type=k==='M'?'Metallic':'Colorshift';
+  const cat=CATALOG&&CATALOG.find(x=>x.brand==='Turbo Dork'&&x.key===nrm(name));
+  const sh=TD_SHIFTS[name];
+  const d={name,brand:'Turbo Dork',line,type,size:22,hex:sh?sh[0]:cat?cat.hex:(k==='M'?'#9AA3AD':'#55585F'),notes:`SKU ${sku}.`};
+  if(sh)d.shift=sh.slice(1);
+  if(type==='Colorshift'){d.notes+=' Color-shift: use over a black basecoat.';if(!sh)d.colorUnknown=true}
+  else if(!cat)d.colorUnknown=true;
+  return d;
+}
 const KEYWORDS={black:'#1A1A1A',white:'#F2F2F2',grey:'#808080',gray:'#808080',red:'#B22222',crimson:'#9E1B32',scarlet:'#D0281E',
  orange:'#E8731C',yellow:'#F2C81E',gold:'#C9A44A',green:'#2E7D32',olive:'#6B6B2E',teal:'#138A8A',turquoise:'#2BB3B0',
  blue:'#1E4FA0',navy:'#1B2A5A',purple:'#6A2C91',violet:'#6A2C91',pink:'#E05A9A',magenta:'#B0287A',brown:'#6B4423',
@@ -768,7 +814,7 @@ function colorName(hex){
   const[h,s,l]=rgbToHsl(hexToRgb(hex));
   if(l<9)return'Black';if(l>94&&s<40)return'White';
   if(s<10)return l<25?'Charcoal grey':l<45?'Dark grey':l<70?'Mid grey':'Light grey';
-  let hue=h<10||h>=345?'red':h<20?'red-orange':h<40?'orange':h<52?'amber':h<66?'yellow':h<80?'yellow-green':h<150?'green':h<175?'teal':h<195?'cyan':h<220?'sky blue':h<250?'blue':h<275?'indigo':h<295?'purple':h<325?'magenta':'pink';
+  let hue=h<10||h>=345?'red':h<20?'red-orange':h<40?'orange':h<52?'amber':h<66?'yellow':h<80?'yellow-green':h<150?'green':h<175?'teal':h<195?'cyan':h<220?'sky blue':h<248?'blue':h<262?'indigo':h<295?'purple':h<325?'magenta':'pink';
   if(h>=10&&h<52&&(l<42||s<45))hue=l>62?'tan':'brown';
   if(hue==='red'&&l>70)hue='pink';
   if((hue==='pink'||hue==='magenta')&&l<38)hue='wine red';
@@ -777,7 +823,7 @@ function colorName(hex){
   const sat=s<28?'greyish ':s<50?'muted ':s>85&&l>35&&l<70?'bright ':'';
   const out=(light+sat+hue).trim();return out.charAt(0).toUpperCase()+out.slice(1);
 }
-const paintColor=p=>p.shift&&p.shift.length?'Shifts '+[p.hex,...p.shift].map(h=>colorName(h).toLowerCase()).join(' → '):colorName(p.hex);
+const paintColor=p=>p.colorUnknown?(p.type==='Colorshift'?'Color-shift (colors not recorded yet)':'Color not recorded yet'):p.shift&&p.shift.length?'Shifts '+[p.hex,...p.shift].map(h=>colorName(h).toLowerCase()).join(' → '):colorName(p.hex);
 const validHex=h=>/^#?[0-9a-f]{6}$/i.test(String(h).trim());
 const normHex=h=>('#'+String(h).trim().replace('#','')).toUpperCase();
 
@@ -829,7 +875,7 @@ const parseShift=v=>String(v||'').split(/[\s,]+/).filter(validHex).map(normHex).
 /* ---------- render: stats ---------- */
 function renderStats(){
   const P=state.paints,pots=P.reduce((a,p)=>a+(+p.qty||0),0),low=P.filter(isLow).length,air=P.filter(p=>p.air).length;
-  $('#stats').innerHTML=`<div class="stat"><b>${P.length}</b><span>Paints</span></div><div class="stat"><b>${pots}</b><span>Pots</span></div><div class="stat"><b>${air}</b><span>Airbrush</span></div><div class="stat ${low?'alert':''}"><b>${low}</b><span>Resupply</span></div>`;
+  $('#stats').innerHTML=`<div class="stat"><b>${P.length}</b><span>Paints</span></div><div class="stat"><b>${pots}</b><span>Pots</span></div><div class="stat resup ${low?'alert':''}"><b>${low}</b><span>Resupply</span></div>`;
 }
 
 /* ---------- render: armoury ---------- */
@@ -853,7 +899,9 @@ function renderArmoury(){
   let html='';
   if(sort==='spectrum'){
     const g={};spectrum(list).forEach(p=>(g[groupOf(p)]=g[groupOf(p)]||[]).push(p));
-    GROUPS.forEach(name=>{if(g[name])html+=`<div class="group"><h3><span class="dot" style="background:${GROUP_DOT[name]}"></span>${name}<em>${g[name].length}</em></h3><div class="grid">${g[name].map(card).join('')}</div></div>`});
+    html='<div class="grid flow">';
+    GROUPS.forEach(name=>{if(g[name])html+=`<div class="famTile" style="--fc:${GROUP_DOT[name].startsWith('conic')?'#7a5ea8':GROUP_DOT[name]}"><i></i><b>${name}</b><em>${g[name].length} paint${g[name].length==1?'':'s'}</em></div>`+g[name].map(card).join('')});
+    html+='</div>';
   }else{
     const s=[...list].sort(sort==='name'?(a,b)=>a.name.localeCompare(b.name):sort==='brand'?(a,b)=>(a.brand||'').localeCompare(b.brand||'')||a.name.localeCompare(b.name):(a,b)=>(b.added||0)-(a.added||0));
     if(s.length)html=`<div class="group"><h3>All paints<em>${s.length}</em></h3><div class="grid">${s.map(card).join('')}</div></div>`;
@@ -919,6 +967,7 @@ $('#dSave').addEventListener('click',()=>{
   if(!validHex($('#f_hex').value)){toast('Color should look like #9A1115');return}
   const data={name,brand:$('#f_brand').value.trim(),line:$('#f_line').value.trim(),type:$('#f_type').value,hex:normHex($('#f_hex').value),
     upc:$('#f_upc').value.replace(/\D/g,''),qty:eQty,fill:+$('#f_fill').value,size:+$('#f_size').value||12,notes:$('#f_notes').value.trim(),air:$('#f_air').checked,thin:$('#f_thin').value.trim(),shift:parseShift($('#f_shift').value)};
+  {const old=editing?byId(editing):null;data.colorUnknown=!!(old&&old.colorUnknown&&old.hex===data.hex&&JSON.stringify(old.shift||[])===JSON.stringify(data.shift))}
   if(data.shift.length&&data.type!=='Colorshift'&&!['Metallic'].includes(data.type))data.type='Colorshift';
   if(editing)Object.assign(byId(editing),data);else state.paints.push(Object.assign({id:uid(),added:Date.now()},data));
   save();$('#paintDialog').close();toast(editing?'Saved':`${name} added to the Armoury ⚒️`);
@@ -1152,6 +1201,8 @@ function askWhich(code,guess,g){
 async function lookup(code){
   const known=KNOWN_UPC[code]||KNOWN_UPC[code.replace(/^0+/,'')];
   if(known){const p=quickAdd(Object.assign({upc:code},known));showAdded(p);return}
+  await loadCatalog();const td=turboDorkByUpc(code);
+  if(td){const p=quickAdd(Object.assign({upc:code},td));showAdded(p);return}
   $('#scanStatus').textContent=`Looking up ${code}…`;
   let j=null;await loadCatalog();
   try{const r=await fetch('/api/upc?code='+encodeURIComponent(code));if(r.ok)j=await r.json()}catch(e){}
