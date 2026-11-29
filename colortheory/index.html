@@ -6,12 +6,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Paint Forge">
+<meta name="apple-mobile-web-app-title" content="Iron Yeti">
 <link rel="manifest" href="/colortheory/manifest.webmanifest">
 <link rel="icon" href="/colortheory/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/colortheory/icon-192.png">
-<title>Iron Yeti · Paint Forge</title>
-<meta name="theme-color" content="#0b0c0e">
+<title>Iron Yeti Studio · Paint Forge</title>
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -394,6 +394,58 @@ dialog{box-shadow:0 0 0 1px #7fe3ff33,0 20px 60px #000}
   .heroSide{align-items:stretch;flex-basis:100%}
   .sync{text-align:center!important}
 }
+
+/* ================= IRON YETI STUDIO — black · steel · ice · red eye ================= */
+:root{--bg:#030405;--panel:#111317;--panel2:#1a1d22;--line:#2c323b;--text:#eef3f8;--muted:#94a0ad;
+  --ice:#3fa9ff;--ice2:#8fd4ff;--ice3:#1b6fd1;--eye:#ff2a2a;--eye2:#b50f17;
+  --brass:#ff2a2a;--brass2:#7d0d12;--frost:#8fd4ff;--frost2:#3fa9ff;--lime:#8fd4ff;--cyan:#3fa9ff;--orange:#ff2a2a}
+body{background:
+  radial-gradient(ellipse 900px 500px at 50% -120px,#3fa9ff1f 0%,transparent 70%),
+  radial-gradient(ellipse at 50% 60%,transparent 45%,#000 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000'%3E%3Cg fill='%233fa9ff' opacity='.07'%3E%3Ccircle cx='90' cy='160' r='50'/%3E%3Ccircle cx='150' cy='120' r='12'/%3E%3Crect x='82' y='190' width='8' height='80' rx='4'/%3E%3Ccircle cx='860' cy='340' r='42'/%3E%3Crect x='852' y='360' width='7' height='70' rx='3'/%3E%3Ccircle cx='470' cy='780' r='36'/%3E%3Ccircle cx='520' cy='750' r='10'/%3E%3C/g%3E%3C/svg%3E") 0 0/1000px 1000px,
+  linear-gradient(180deg,#07090c 0%,#030405 60%);background-attachment:fixed,fixed,scroll,scroll,fixed}
+/* header: logo floats on black */
+.top{background:radial-gradient(ellipse at 50% 55%,#3fa9ff26 0%,transparent 62%),#000;border-bottom:1px solid #1b2430;box-shadow:0 1px 0 #3fa9ff40,0 14px 34px #000}
+.top::before{background:none}
+.heroArt{width:clamp(210px,32vw,320px);border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 22px #3fa9ff40)}
+.tagline{right:50%;transform:translateX(50%) rotate(0deg);bottom:-6px;font-family:Bungee,Impact,sans-serif;letter-spacing:.18em;font-size:clamp(12px,2vw,15px);
+  color:#d8ecff;background:linear-gradient(180deg,#3a414b,#1b1f25 55%,#2a3038);border:1px solid #5a6573;border-radius:4px;padding:4px 14px 3px;
+  box-shadow:0 0 0 1px #000,0 0 14px #3fa9ff55,0 4px 10px #000;text-shadow:0 0 8px #3fa9ffaa}
+.tagline::before,.tagline::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#8d97a2 50%,#2a3036)}
+.tagline::before{left:5px}.tagline::after{right:5px}
+.sync{color:var(--ice2);text-shadow:0 0 8px #3fa9ff66}
+/* steel plates */
+.stat,.card,.pcard,.slot,.tcard,.fcard,.saved,dialog{background:linear-gradient(180deg,#1d2127 0%,#131519 55%,#0f1114 100%);border-color:#2f3640}
+.stat:nth-child(1) b{color:#ffffff}.stat:nth-child(2) b{color:var(--ice2)}.stat:nth-child(3) b{color:var(--ice)}.stat:nth-child(4) b,.stat.alert b{color:var(--eye)}
+.stat b{text-shadow:0 0 10px currentColor}
+.card::before{background:linear-gradient(180deg,#eaf6ff 0%,#8fd4ff 45%,#3fa9ff00 100%)}
+.card h2,.galtop h2,.thhead h2,.empty h2{filter:drop-shadow(0 0 7px #3fa9ff66) drop-shadow(0 2px 0 #000)}
+.thhead .fac{color:var(--ice2)}
+/* tabs */
+.tabs{background:linear-gradient(180deg,#0d1014,#000);box-shadow:0 -1px 0 #3fa9ff40}
+.tabs button.on{color:var(--ice2);text-shadow:0 0 10px #3fa9ffbb}
+@media(min-width:700px){.tabs{box-shadow:0 1px 0 #3fa9ff40,0 8px 20px #000}.tabs button.on{background:#3fa9ff14;box-shadow:inset 0 0 0 1px #3fa9ff66}}
+/* the red eye: primary actions */
+button.primary{background:linear-gradient(180deg,#ff4a43,#c4121b);border:1px solid #000;color:#fff;box-shadow:0 0 0 1px #ff2a2a55,0 0 16px #ff2a2a55,0 3px 0 #000}
+button.primary:active{transform:translateY(2px);box-shadow:0 0 0 1px #ff2a2a55,0 1px 0 #000}
+.tabs button[data-tab=scan] span{background:radial-gradient(circle at 50% 40%,#ff5a52,#c4121b 70%);border:1px solid #000;box-shadow:0 0 18px #ff2a2a99,0 4px 14px #000,0 0 0 4px #000}
+.chips button.on{background:linear-gradient(180deg,#cfeaff,#5bb6ff);color:#02121f;box-shadow:0 0 12px #3fa9ff88}
+input:focus,select:focus,textarea:focus{outline-color:var(--ice);box-shadow:0 0 12px #3fa9ff55}
+button:hover{border-color:var(--ice)}
+.pcard:hover,.tcard:hover,.fcard:hover{border-color:var(--ice);box-shadow:0 0 16px #3fa9ff40}
+.fill i,.prog i{background:linear-gradient(90deg,var(--ice3),var(--ice2))}
+.flag{background:var(--eye2)}.flag.air{background:#06223a;color:var(--ice2)}
+#toast{border-color:var(--ice);box-shadow:0 0 18px #3fa9ff55}
+.ribbon{box-shadow:0 0 0 1px #3fa9ff40,0 6px 18px #000}
+.emptyArt{border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 18px #3fa9ff40);width:220px;height:220px}
+.stepper b{color:var(--ice2)}
+input[type=range]{accent-color:var(--ice)}
+dialog{box-shadow:0 0 0 1px #3fa9ff40,0 20px 60px #000}
+.admin-badge{background:var(--eye);color:#fff}
+@media(max-width:699px){.heroArt{width:min(70vw,280px)}}
+.logoWrap{text-align:center}
+.tagline{position:relative;right:auto;bottom:auto;transform:none;display:inline-block;white-space:nowrap;margin-top:4px;padding:4px 18px 3px}
 </style>
 </head>
 <body>
@@ -401,7 +453,7 @@ dialog{box-shadow:0 0 0 1px #7fe3ff33,0 20px 60px #000}
 <header class="top">
   <div class="hero">
     <div class="logoWrap">
-      <img class="heroArt" src="/colortheory/iron-yeti.jpg" alt="Iron Yeti" width="900" height="900" onerror="this.src='iron-yeti.jpg'">
+      <img class="heroArt" src="/colortheory/iron-yeti.jpg" alt="Iron Yeti Studio" width="900" height="900" onerror="this.src='iron-yeti.jpg'">
       <span class="tagline">PAINT FORGE</span>
     </div>
   </div>
@@ -685,7 +737,9 @@ const SEED=[
 /* Built-in barcode library: scans of these work instantly, even offline. Add more as you go. */
 const KNOWN_UPC={
  '850052885434':{name:'Laserface',brand:'Turbo Dork',line:'TurboShift',type:'Colorshift',size:22,hex:'#5A0F2A',shift:['#8A7A1E','#2F6B2E'],
-   notes:'Shifts deep purplish red → greenish yellow → yellow-green. Use over a black basecoat (looks grey over white). Gloss/satin varnish recommended. SKU TDK015434.'}
+   notes:'Shifts deep purplish red → greenish yellow → yellow-green. Use over a black basecoat (looks grey over white). Gloss/satin varnish recommended. SKU TDK015434.'},
+ '8435568347328':{name:'Fluor Blue',brand:'AK Interactive',line:'The Inks',type:'Ink',size:30,hex:'#1F5AE0',
+   notes:'Code AK16046. Semi-transparent fluorescent acrylic ink, gloss. Brightest over white or a pale base. Brush or airbrush.'}
 };
 const KEYWORDS={black:'#1A1A1A',white:'#F2F2F2',grey:'#808080',gray:'#808080',red:'#B22222',crimson:'#9E1B32',scarlet:'#D0281E',
  orange:'#E8731C',yellow:'#F2C81E',gold:'#C9A44A',green:'#2E7D32',olive:'#6B6B2E',teal:'#138A8A',turquoise:'#2BB3B0',
@@ -1067,23 +1121,31 @@ function onCode(code){
 }
 function parseTitle(title,brandHint){
   const t=String(title||''),low=t.toLowerCase(),norm=low.replace(/[^a-z0-9]/g,'');
-  let brand=BRANDS.find(b=>low.includes(b.toLowerCase()))||(/games workshop|warhammer/.test(low)?'Citadel':/army painter/.test(low)?'The Army Painter':'')||brandHint||'';
+  let brand=BRANDS.find(b=>low.includes(b.toLowerCase()))||(/\bak\b|ak-?\d{4,5}/i.test(t)?'AK Interactive':'')||(/games workshop|warhammer/.test(low)?'Citadel':/army painter/.test(low)?'The Army Painter':'')||brandHint||'';
   const cat=catalogMatch(t,brand||brandHint);
-  let seed=null;SEED.forEach(s=>{const k=s[2].toLowerCase().replace(/[^a-z0-9]/g,'');if(k.length>3&&norm.includes(k)&&(!seed||k.length>seed[2].length))seed=s});
+  const cnm=nrm(cleanName(t,brand||brandHint)),bwd=brandWord(brand||brandHint);
+  let seed=null;SEED.forEach(s=>{const k=nrm(s[2]);if(bwd&&!brandWord(s[0]).startsWith(bwd)&&!bwd.startsWith(brandWord(s[0])))return;if(k.length>3&&cnm.includes(k)&&k.length>=Math.max(5,cnm.length*0.7)&&(!seed||k.length>nrm(seed[2]).length))seed=s});
   let type=seed?.[4]||(seed&&TYPES.includes(seed[1])?seed[1]:null);
   if(!type){const m=[['turboshift','Colorshift'],['zenishift','Colorshift'],['colorshift','Colorshift'],['color shift','Colorshift'],['chameleon','Colorshift'],['contrast','Contrast'],['shade','Shade / Wash'],['wash','Shade / Wash'],['metal','Metallic'],['model air','Air'],['air','Air'],['dry','Dry'],['technical','Technical'],['primer','Primer'],['ink','Ink'],['layer','Layer'],['base','Base']].find(([k])=>low.includes(k));type=m?m[1]:'Acrylic'}
   const size=(t.match(/(\d+(?:\.\d+)?)\s?ml/i)||[])[1];
-  let name=seed?seed[2]:t.replace(new RegExp(brand.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),'').replace(/\(.*?\)|\d+(\.\d+)?\s?ml|paint|citadel|games workshop|warhammer|acrylic/ig,'').replace(/[:\-–|]+/g,' ').replace(/\s+/g,' ').trim();
+  const pcode=(t.match(/\b(AK-?\d{4,5}|RC\d{3,4}|TDK\d{5,7}|\d{2}\.\d{3})\b/i)||[])[1]||'';
+  let lineHint='';if(/the inks/i.test(t)){lineHint='The Inks';type='Ink'}
+  let name=seed?seed[2]:cleanName(t,brand||brandHint).replace(/\b(turboshift|zenishift|model colou?r|model air|game colou?r|game air|layer|base|shade|contrast)\b/ig,' ').replace(/\s+/g,' ').trim();
+  if(name&&name===name.toUpperCase())name=name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
   if(cat&&(!seed||cat.key.length>=nrm(seed[2]).length)){return{name:cat.name,brand:cat.brand,line:cat.line,type:catType(cat.line,cat.brand),size:size?+size:12,hex:cat.hex,guessed:true,sure:true}}
   let hex=seed?.[3],guessed=!!seed;
-  if(!hex){const w=Object.keys(KEYWORDS).find(k=>new RegExp('\\b'+k+'\\b','i').test(t));if(w){hex=KEYWORDS[w];guessed=true}}
-  return{name:name||t,brand:brand||seed?.[0]||'',line:seed?.[1]||'',type,size:size?+size:12,hex:hex||'#808080',guessed,sure:!!seed};
+  if(!hex){const w=Object.keys(KEYWORDS).find(k=>new RegExp('\\b'+k+'\\b','i').test(name||t));if(w){hex=KEYWORDS[w];guessed=true;
+    if(/fluor|neon|fluorescent/i.test(t)){const[hh]=rgbToHsl(hexToRgb(hex));hex=rgbToHex(hslToRgb(hh,95,52))}}}
+  return{name:name||t,brand:brand||seed?.[0]||'',line:seed?.[1]||lineHint,type,size:size?+size:(lineHint==='The Inks'?30:12),hex:hex||'#808080',guessed,sure:!!seed,code:pcode};
 }
 function showAdded(p){$('#scanStatus').innerHTML=`<div class="hit"><div class="s" style="background:${swBg(p.hex,p.shift)}"></div><div style="flex:1"><b>${esc(p.name)}</b> · ${paintColor(p)}<br><small>${esc(p.brand||'')} · ${p.qty} pot${p.qty==1?'':'s'}. Scan the next one!</small></div></div>`}
 let pendingUpc=null;
-function askWhich(code,guess){
-  pendingUpc=code;
-  $('#scanStatus').innerHTML=`<div class="hit" style="display:block"><b>Which paint is this?</b><br><small>Type part of the name on the bottle and tap the match. I'll remember barcode ${code} for next time.</small></div>`;
+let pendingGuess=null;
+function askWhich(code,guess,g){
+  pendingUpc=code;pendingGuess=g&&g.name?g:null;
+  const quick=pendingGuess?`<div class="near" id="guessAdd" style="margin-top:10px;border:1px solid var(--frost2);border-radius:10px"><div class="s" style="background:${g.hex}"></div><div style="flex:1;min-width:0"><b>${esc(g.name)}</b><small>${esc(g.brand||'')}${g.line?' · '+esc(g.line):''} · ${g.guessed?colorName(g.hex):'color unknown — set it later'}</small></div><span class="badge b-close">Tap to add</span></div>`:'';
+  $('#scanStatus').innerHTML=`<div class="hit" style="display:block"><b>${pendingGuess?'Found it online:':'Which paint is this?'}</b><br><small>${pendingGuess?'Tap it to add it, or search the catalog below for an exact match.':'Type part of the name on the bottle and tap the match.'} I'll remember barcode ${code} for next time.</small>${quick}</div>`;
+  const ga=$('#guessAdd');if(ga)ga.onclick=()=>{const x=pendingGuess;const p=quickAdd({name:x.name,brand:x.brand,line:x.line,type:x.type,size:x.size,hex:x.hex,upc:pendingUpc,air:x.type==='Air',notes:x.code?'Code '+x.code:''});pendingUpc=null;pendingGuess=null;if(p)showAdded(p)};
   const q=$('#catQ');q.value=(guess||'').replace(/\b(paint|acrylic|bottle|dropper|ml|oz)\b/ig,'').trim().split(/\s+/).slice(-2).join(' ');
   q.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>q.focus(),350);renderCatalog();
 }
@@ -1096,7 +1158,7 @@ async function lookup(code){
   if(j&&j.found){
     const g=parseTitle(j.title,j.brand);
     if(g.sure){const p=quickAdd({name:g.name,brand:g.brand,line:g.line,type:g.type,size:g.size,hex:g.hex,upc:code,air:g.type==='Air'});showAdded(p);return}
-    askWhich(code,g.name);
+    askWhich(code,g.name,g);
   }else askWhich(code,'');
 }
 $('#addManual').addEventListener('click',()=>openPaint(null));
@@ -1117,11 +1179,24 @@ function loadCatalog(){
     $('#catBrand').innerHTML='<option value="">All brands</option>'+j.brands.slice().sort().map(b=>`<option>${esc(b)}</option>`).join('');return CATALOG}}catch(e){}}return null})();
   return catLoading;
 }
+const CODE_RE=/\b(AK-?\d{4,5}|RC\d{3,4}|TDK\d{5,7}|\d{2}\.\d{3})\b/ig;
+function cleanName(title,brand){
+  let t=String(title||'');
+  if(brand)t=t.replace(new RegExp(brand.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),' ');
+  return t.replace(/\(.*?\)/g,' ').replace(CODE_RE,' ').replace(/\d+(\.\d+)?\s?(ml|oz)\b/ig,' ')
+    .replace(/\b(the inks|soul of colou?r|games workshop|citadel|warhammer|interactive|the army painter|army painter|warpaints?|vallejo|turbo ?dork|turboshift|paints?|acrylics?|inks?|bottle|dropper|pot|3rd gen(eration)?|gen ?3|new)\b/ig,' ')
+    .replace(/[:\-–|,/]+/g,' ').replace(/\s+/g,' ').trim();
+}
+const brandWord=b=>String(b||'').toLowerCase().replace(/^the\s+/,'').split(/\s+/)[0]||'';
 function catalogMatch(title,brand){
-  if(!CATALOG)return null;const t=nrm(title),b=(brand||'').toLowerCase();let best=null,score=0;
-  for(const c of CATALOG){if(c.key.length<4)continue;
-    const hitName=t.includes(c.key),hitCode=c.code&&c.code.length>=4&&t.includes(nrm(c.code));if(!hitName&&!hitCode)continue;
-    let sc=(hitName?c.key.length:0)+(hitCode?20:0)+(b&&c.brand.toLowerCase().includes(b.split(' ')[0])?15:0)+(c.line&&t.includes(nrm(c.line))?5:0);
+  if(!CATALOG)return null;const t=nrm(title),cn=nrm(cleanName(title,brand)),bw=brandWord(brand);let best=null,score=0;
+  for(const c of CATALOG){
+    if(bw&&!brandWord(c.brand).startsWith(bw)&&!bw.startsWith(brandWord(c.brand)))continue;
+    const codeHit=!!(c.code&&nrm(c.code).length>=4&&t.includes(nrm(c.code)));
+    const nameHit=c.key.length>=4&&cn.includes(c.key)&&c.key.length>=Math.max(5,cn.length*0.7);
+    if(!codeHit&&!nameHit)continue;
+    if(!bw&&!codeHit&&c.key.length<8)continue;
+    const sc=(codeHit?100:0)+c.key.length+(c.line&&t.includes(nrm(c.line))?5:0);
     if(sc>score){score=sc;best=c}}
   return best;
 }
