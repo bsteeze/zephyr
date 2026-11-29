@@ -8,8 +8,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Iron Yeti">
 <link rel="manifest" href="/colortheory/manifest.webmanifest">
-<link rel="icon" href="/colortheory/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="/colortheory/icon-192.png">
+<link rel="icon" href="/colortheory/brand/favicon.ico" sizes="any">
+<link rel="icon" href="/colortheory/brand/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/colortheory/brand/apple-touch-icon.png">
+<meta name="description" content="Iron Yeti Studio — commissioned and competition miniature painting. Paint Forge: the studio's paint armoury, color theory tools and portfolio.">
+<meta property="og:title" content="Iron Yeti Studio · Paint Forge">
+<meta property="og:description" content="Commissioned and competition miniature painting — paints, color schemes and portfolio.">
+<meta property="og:image" content="https://www.zephyr.guru/colortheory/brand/og-card.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <title>Iron Yeti Studio · Paint Forge</title>
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -890,6 +897,56 @@ details.codes[open] summary{margin-bottom:8px}
   .toolbar input[type=search]{order:1}.toolbar #fType{order:2}.toolbar #sortBy{order:3}.toolbar>div:not(.viewsw){order:4}.toolbar .viewsw{order:5}
   .toolbar:has(#sortBy.hidden) #fType{grid-column:1/-1}
 }
+
+/* ================= IRON YETI STUDIO BRAND v2 — gold trim · parchment · gothic forge ================= */
+:root{--gold:#d4a64a;--gold2:#8a6420;--gold3:#f3d58a;--parch:#d9c08e;--parch2:#a8865a;--ink:#1c140b}
+/* header: gothic skyline + forge glow behind the logo */
+header.top{background:
+  url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271200%27%20height%3D%27140%27%20viewBox%3D%270%200%201200%20140%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27%230a0e13%27%3E%0A%3Cpath%20d%3D%27M0%20140V96h30V70l10-20%2010%2020v26h24V60l14-34%2014%2034v36h20V84l8-14%208%2014v12h30V50l18-46%2018%2046v46h26V78l10-18%2010%2018v18h40V88h20V60l12-28%2012%2028v36h30V140z%27/%3E%0A%3Cpath%20d%3D%27M1200%20140V96h-30V70l-10-20-10%2020v26h-24V60l-14-34-14%2034v36h-20V84l-8-14-8%2014v12h-30V50l-18-46-18%2046v46h-26V78l-10-18-10%2018v18h-40V88h-20V60l-12-28-12%2028v36h-30V140z%27/%3E%3C/g%3E%0A%3Cg%20fill%3D%27%23ff9a3a%27%20opacity%3D%27.55%27%3E%3Crect%20x%3D%27112%27%20y%3D%2770%27%20width%3D%274%27%20height%3D%279%27%20rx%3D%272%27/%3E%3Crect%20x%3D%27240%27%20y%3D%2762%27%20width%3D%274%27%20height%3D%2710%27%20rx%3D%272%27/%3E%3Crect%20x%3D%271084%27%20y%3D%2770%27%20width%3D%274%27%20height%3D%279%27%20rx%3D%272%27/%3E%3Crect%20x%3D%27956%27%20y%3D%2762%27%20width%3D%274%27%20height%3D%2710%27%20rx%3D%272%27/%3E%3Crect%20x%3D%27420%27%20y%3D%27104%27%20width%3D%273%27%20height%3D%277%27%20rx%3D%271.5%27/%3E%3Crect%20x%3D%27777%27%20y%3D%27104%27%20width%3D%273%27%20height%3D%277%27%20rx%3D%271.5%27/%3E%3C/g%3E%3C/svg%3E") left bottom/100% 120px no-repeat,
+  radial-gradient(ellipse 60% 90% at 18% 100%,#ff6a0026,transparent 70%),
+  radial-gradient(ellipse at 50% 40%,#3fa9ff1c,transparent 65%),#000!important;
+  border-bottom:2px solid var(--gold2)!important;box-shadow:0 1px 0 var(--gold),0 0 22px #d4a64a33,0 14px 34px #000!important}
+.heroArt{filter:drop-shadow(0 0 22px #3fa9ff38) drop-shadow(0 10px 18px #000)!important}
+/* PAINT FORGE plate → parchment scroll */
+.tagline{font-family:"Permanent Marker",cursive!important;letter-spacing:.14em!important;color:var(--ink)!important;text-shadow:none!important;
+  background:radial-gradient(circle at 20% 30%,#0000 0 60%,#7a5a2a33),linear-gradient(180deg,#ead6a6,#c9a96e 70%,#a8865a)!important;
+  border:1px solid #5e4520!important;border-radius:2px!important;box-shadow:0 2px 0 #000,0 0 0 1px #d4a64a55,inset 0 0 10px #7a5a2a66!important;
+  clip-path:polygon(0 10%,4% 0,96% 6%,100% 0,98% 50%,100% 100%,95% 92%,5% 100%,0 92%,2% 50%)}
+.tagline::before,.tagline::after{display:none!important}
+/* gold trim on steel */
+.card,.stat.gauge.rect svg,.tcard,.fcard,dialog{--trim:var(--gold2)}
+.card{border-color:#3a3226!important;box-shadow:inset 0 1px 0 #f3d58a22,0 0 0 1px #00000080,0 10px 28px #000b!important}
+.card h2{background:linear-gradient(180deg,#fff7df 0%,#f3d58a 40%,#a8792a 55%,#f0d28a 90%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.top .tabs button{border-bottom-color:var(--gold2)!important}
+.top .tabs button.on{box-shadow:0 0 0 1px #3fa9ff66,0 0 18px #3fa9ff55,inset 0 -2px 0 var(--gold),0 3px 0 #000!important}
+.famTile{border-color:#3a3226!important;box-shadow:inset 0 1px 0 #f3d58a1f!important}
+.famTile b{color:#f6ead0!important}
+.pcard{border-color:#2f2c27!important}.pcard:hover{border-color:var(--gold)!important;box-shadow:0 0 14px #d4a64a33!important}
+/* section plates → parchment banners with ink lettering */
+.secplate span,.galsub{font-family:"Permanent Marker",cursive!important;letter-spacing:.12em!important;color:var(--ink)!important;text-shadow:none!important;
+  background:linear-gradient(180deg,#ead6a6,#c9a96e 70%,#a8865a)!important;border:1px solid #5e4520!important;padding:3px 14px!important;display:inline-block;
+  clip-path:polygon(0 12%,5% 0,95% 8%,100% 0,98% 50%,100% 100%,94% 90%,6% 100%,0 90%,2% 50%);box-shadow:none!important}
+.secplate::after{background:linear-gradient(90deg,var(--gold2),transparent)!important}
+/* dialog headers: gold under-rail */
+.dhead{border-bottom-color:var(--gold2)!important}
+.dhead.steel h2,.galtop h2,.thhead h2{color:#f6ead0}
+.dcog{width:46px;height:46px;flex:none;margin-right:12px;filter:drop-shadow(0 0 8px #3fa9ff66)}
+/* wax-seal badges for LOW / OUT */
+.flag:not(.air){background:radial-gradient(circle at 35% 30%,#e04a3a,#9e1616 60%,#5a0a0a)!important;border:1px solid #3a0606;border-radius:999px!important;
+  box-shadow:0 2px 0 #0008,inset 0 1px 0 #ffffff33;padding:3px 9px!important;color:#ffe9d6!important;letter-spacing:.08em}
+/* empty-state cog */
+.cogArt{width:180px!important;height:180px!important;object-fit:contain;animation:cogSpin 40s linear infinite}
+@keyframes cogSpin{to{transform:rotate(360deg)}}
+/* syncing: a tiny cog spins next to the status */
+.sync.busy::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:url("/colortheory/brand/cog-256.webp") center/contain no-repeat;animation:cogSpin 1.2s linear infinite}
+/* footer: wordmark on the forge floor */
+.sitefoot{text-align:center;padding:40px 16px calc(110px + env(safe-area-inset-bottom));margin-top:30px;border-top:1px solid var(--gold2);
+  background:radial-gradient(ellipse 60% 80% at 50% 100%,#ff6a0022,transparent 70%),radial-gradient(ellipse at 50% 0,#3fa9ff14,transparent 60%),#000;box-shadow:0 -1px 0 #d4a64a44}
+.sitefoot img{width:min(340px,70vw);height:auto;filter:drop-shadow(0 0 18px #3fa9ff33)}
+.sitefoot p{font-family:"Permanent Marker",cursive;color:var(--parch);letter-spacing:.06em;margin:8px 0 4px;font-size:17px}
+.sitefoot small{color:var(--muted)}
+@media(min-width:700px){.sitefoot{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){.cogArt,.sync.busy::before{animation:none}}
 </style>
 </head>
 <body>
@@ -914,7 +971,7 @@ details.codes[open] summary{margin-bottom:8px}
 <header class="top">
   <div class="hero">
     <div class="logoWrap">
-      <img class="heroArt" src="/colortheory/iron-yeti.jpg" alt="Iron Yeti Studio" width="900" height="900" onerror="this.src='iron-yeti.jpg'">
+      <picture><source srcset="/colortheory/brand/logo-720.webp 720w, /colortheory/brand/logo-1400.webp 1400w" sizes="(max-width:699px) 42vw, 230px" type="image/webp"><img class="heroArt" src="/colortheory/brand/logo-720.png" alt="Iron Yeti Studio" width="720" height="720" fetchpriority="high" onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove();this.src='brand/logo-720.png'"></picture>
       <span class="tagline">PAINT FORGE</span>
     </div>
   </div>
@@ -954,7 +1011,7 @@ details.codes[open] summary{margin-bottom:8px}
   <div id="groups"></div>
   <input type="file" id="xlsIn" accept=".xlsx,.xls,.csv" hidden>
   <div id="empty" class="empty hidden">
-    <img src="/colortheory/iron-yeti.jpg" alt="" class="emptyArt" onerror="this.src='iron-yeti.jpg'">
+    <img src="/colortheory/brand/cog-256.webp" alt="" class="emptyArt cogArt" onerror="this.onerror=null;this.src='brand/cog-256.png'">
     <h2>The forge is cold…</h2>
     <p class="admin-only">Scan a pot to stock the Armoury, or load a starter set to see how it works.</p><p class="public-only">The Armoury is being stocked. Check back soon.</p>
     <div class="row admin-only" style="justify-content:center">
@@ -1047,6 +1104,11 @@ details.codes[open] summary{margin-bottom:8px}
   </details>
 </section>
 </main>
+<footer class="sitefoot">
+  <picture><source srcset="/colortheory/brand/wordmark-900.webp" type="image/webp"><img src="/colortheory/brand/wordmark-900.png" alt="Iron Yeti Studio" loading="lazy" width="900" height="859" onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove();this.src='brand/wordmark-900.png'"></picture>
+  <p>Commissioned &amp; competition miniature painting</p>
+  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio</small>
+</footer>
 
 <!-- (gallery section is inside main) -->
 <!-- Figure dialog -->
@@ -1074,7 +1136,7 @@ details.codes[open] summary{margin-bottom:8px}
 <!-- Forge Master unlock -->
 <dialog id="pinDialog">
   <form method="dialog">
-    <div class="dhead steel"><div><h2>Forge Master</h2><span>Enter the PIN to unlock editing on this device</span></div><button value="cancel" class="x"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dhead steel"><img src="/colortheory/brand/cog-256.webp" alt="" class="dcog" onerror="this.remove()"><div style="flex:1"><h2>Forge Master</h2><span>Enter the PIN to unlock editing on this device</span></div><button value="cancel" class="x"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="dbody">
       <label>PIN<input id="pinEntry" type="password" autocomplete="current-password" inputmode="text"></label>
       <div id="pinMsg" class="tip"></div>
@@ -1812,7 +1874,7 @@ $('#importInput').addEventListener('change',async e=>{const f=e.target.files[0];
 
 /* ---------- optional cloud sync (Vercel function /api/paints) ---------- */
 let pin='';try{pin=localStorage.getItem(PINKEY)||''}catch(e){}
-function setSync(s){$('#syncState').textContent={off:'Saved on this device',ok:'Synced · Forge Master',err:'Sync problem — saved on this device',busy:'Syncing…',bad:'Wrong forge PIN',pub:''}[s]||''}
+function setSync(s){$('#syncState').classList.toggle('busy',s==='busy');$('#syncState').textContent={off:'Saved on this device',ok:'Synced · Forge Master',err:'Sync problem — saved on this device',busy:'Syncing…',bad:'Wrong forge PIN',pub:''}[s]||''}
 let st;function queueSync(){if(MODE!=='admin'||!pin)return;clearTimeout(st);st=setTimeout(pushSync,1200)}
 async function pushSync(){if(!pin)return;setSync('busy');try{const r=await fetch('/api/paints',{method:'POST',headers:{'Content-Type':'application/json','x-forge-pin':pin},body:JSON.stringify(state)});setSync(r.ok?'ok':r.status===401?'bad':'err')}catch(e){setSync('err')}}
 const blank=()=>({paints:[],palettes:[],portfolio:{themes:[]},trash:[],updatedAt:0});
@@ -1948,7 +2010,7 @@ function renderGallery(){
     ${node?`<div class="thhead"><h2>${esc(node.name)}${node.private?' <span class="admin-badge">PRIVATE</span>':''}</h2><span class="fac">${esc(node.faction||'')}</span>${node.client&&editable()?` · <small style="color:var(--muted)">Client: ${esc(node.client)}</small>`:''}<p>${esc(node.description||'')}</p><div class="prog" style="max-width:320px"><i style="width:${pct(node)}%"></i></div></div>`:''}
     ${groups.length?`${node?'<h3 class="galsub">Groups</h3>':''}<div class="tgrid">${groups.map((n,i)=>groupCard(n,i,groups.length)).join('')}</div>`:''}
     ${figs.length?`<h3 class="galsub">Figures</h3><div class="fgrid">${figs.map((f,i)=>figCard(f,i,figs.length)).join('')}</div>`:''}
-    ${!groups.length&&!figs.length?`<div class="empty"><img src="/colortheory/iron-yeti.jpg" alt="" class="emptyArt" onerror="this.src='iron-yeti.jpg'"><h2>${editable()?(node?'Empty group':'Start the portfolio'):'Portfolio coming soon'}</h2><p>${editable()?(node?'Add figures, or make subgroups to organize further.':'Create a group for a client, army or project. Groups can hold subgroups and figures.'):'Painted work will show up here.'}</p></div>`:''}`;
+    ${!groups.length&&!figs.length?`<div class="empty"><img src="/colortheory/brand/cog-256.webp" alt="" class="emptyArt cogArt" onerror="this.onerror=null;this.src='brand/cog-256.png'"><h2>${editable()?(node?'Empty group':'Start the portfolio'):'Portfolio coming soon'}</h2><p>${editable()?(node?'Add figures, or make subgroups to organize further.':'Create a group for a client, army or project. Groups can hold subgroups and figures.'):'Painted work will show up here.'}</p></div>`:''}`;
   hydrate(el);
 }
 function renderTrash(el){
@@ -2147,7 +2209,7 @@ function renderAll(){renderStats();renderArmoury();renderResupply();renderGaller
 fillTypes($('#fType'),true);fillTypes($('#f_type'));
 $('#brandList').innerHTML=BRANDS.map(b=>`<option value="${esc(b)}">`).join('');
 $('#factionList').innerHTML=FACTIONS.map(f=>`<option value="${esc(f)}">`).join('');
-document.body.dataset.mode=MODE;renderAll();syncBoot();
+document.body.dataset.mode=MODE;renderAll();syncBoot();$('#yr').textContent=new Date().getFullYear();
 
 
 
