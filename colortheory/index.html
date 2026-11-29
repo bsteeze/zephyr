@@ -1187,6 +1187,9 @@ dialog.wide{max-width:860px;width:96vw}
 .mxCopy{padding:6px 12px!important;min-height:0!important;font-size:12px}
 @media(max-width:520px){.mxRec{grid-template-columns:48px 1fr}.mxCopy{grid-column:2;justify-self:start;width:auto!important}}
 .mixit{margin-top:6px;padding:5px 10px!important;min-height:0!important;font-size:11px;font-weight:700;align-self:stretch}
+
+.top.navdock{display:contents}
+.top.navdock::before,.top.navdock::after{display:none!important;content:none!important}
 </style>
 </head>
 <body>
@@ -1781,7 +1784,8 @@ function renderArmoury(){
     if(s.length)html=`<div class="group"><h3>All paints<em>${s.length}</em></h3><div class="grid">${s.map(card).join('')}</div></div>`;
   }
   if(view==='table'){html=tableHtml(list);$('#sbinfo').textContent=`${list.length} item${list.length==1?'':'s'}${editable()?' · tap a cell to edit':''}`}
-  if(P.length&&!list.length)html='<p class="empty">No paints match that search.</p>';
+  if(P.length&&!list.length){const why=[low&&!q&&!t&&!air?'Nothing needs resupplying right now. Every paint is stocked.':'',q?`Nothing matches “${esc(q)}”.`:''].filter(Boolean)[0]||'No paints match these filters.';
+    html=`<div class="empty"><p>${why}</p><button id="clearFilters">Show all ${P.length} paint${P.length===1?'':'s'}</button></div>`}
   $('#groups').innerHTML=html;
 }
 function cellCommit(el){
@@ -1808,6 +1812,7 @@ $('#groups').addEventListener('click',e=>{
 });
 $('#ribbon').addEventListener('click',e=>{const id=e.target.dataset.id;if(id)openPaint(byId(id))});
 ['#q','#fType','#sortBy','#fLow','#fAir'].forEach(s=>$(s).addEventListener('input',renderArmoury));
+document.addEventListener('click',e=>{if(!e.target.closest('#clearFilters'))return;$('#q').value='';$('#fType').value='';$('#fLow').checked=false;$('#fAir').checked=false;renderArmoury()});
 document.querySelector('.viewsw').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;view=b.dataset.view;try{localStorage.setItem('ironyeti.view',view)}catch(_){}syncView();renderArmoury()});
 function syncView(){$$('.viewsw button').forEach(b=>b.classList.toggle('on',b.dataset.view===view));$('#sortBy').classList.toggle('hidden',view==='table');$('#sheetbar').classList.toggle('hidden',view!=='table')}
 syncView();
@@ -2950,6 +2955,10 @@ $('#mxName').addEventListener('change',()=>{const v=$('#mxName').value.trim();if
 $('#mxOut').addEventListener('click',e=>{const c=e.target.closest('[data-mxcopy]');if(c){const r=$('#mxOut')._recipes[+c.dataset.mxcopy],txt=`Mix for ${mxLabel||colorName(mxTarget||$('#mxHex').value)}: ${recipeText(r)}`;navigator.clipboard.writeText(txt).then(()=>toast('Recipe copied')).catch(()=>prompt('Copy:',txt));return}
   const b=e.target.closest('[data-mxbuy]');if(b)addToList(CATALOG[+b.dataset.mxbuy],'to mix a color')});
 function mixFor(hex,label){mxTarget=hex;mxLabel=label||'';$('#mxHex').value=hex.toLowerCase();$('#mxName').value='';go('schemes');renderMixMatch();setTimeout(()=>$('#mixCard').scrollIntoView({behavior:'smooth',block:'start'}),60)}
+/* phones: dock the bottom menu outside the header (iPhone Safari clips fixed bars inside it) */
+(()=>{const tabs=$('#tabs'),home=tabs.parentNode,next=tabs.nextSibling,dock=document.createElement('div');dock.className='top navdock';
+  const mq=matchMedia('(max-width:699px)'),place=()=>{if(mq.matches){if(tabs.parentNode!==dock){dock.appendChild(tabs);document.body.appendChild(dock)}}else if(tabs.parentNode!==home){home.insertBefore(tabs,next)}};
+  mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);place()})();
 function renderAll(){upgradeTD();renderLowCfg();if($('#tab-studio').classList.contains('on'))renderStudio();renderStats();renderArmoury();renderResupply();renderGallery();if($('#tab-schemes').classList.contains('on'))renderSchemes();drawWheel()}
 fillTypes($('#fType'),true);fillTypes($('#f_type'));$('#f_finish').innerHTML=FINISHES.map(f=>`<option>${f}</option>`).join('');$('#f_chem').innerHTML=CHEMS.map(f=>`<option>${f}</option>`).join('');
 $('#brandList').innerHTML=BRANDS.map(b=>`<option value="${esc(b)}">`).join('');
