@@ -1156,6 +1156,17 @@ dialog.wide{max-width:860px;width:96vw}
   .wheelinfo .whead{padding-right:40px}
   #tab-wheel{padding-bottom:110px}
 }
+
+/* ===== owned / on list / buy tags ===== */
+.otag{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid;flex:none}
+.o-owned{color:#7fe0a0;border-color:#2c6b44;background:#0f2418}
+.o-list{color:var(--gold3);border-color:var(--gold2);background:#221a0a}
+.o-buy{color:#9fd4ff;border-color:#2f5f8f;background:#0e1c2a}
+.slot .meta .otag{margin-bottom:4px}
+.near.cat{cursor:default}
+.near .otag{margin-left:6px}
+.addcat{padding:5px 10px!important;min-height:0!important;font-size:11px;font-weight:700;color:var(--gold3)!important;border-color:var(--gold2)!important;margin-left:6px;flex:none}
+.onlist{grid-column:1/-1;text-align:center;font-size:11px;font-weight:700;color:var(--gold3);padding:6px;border:1px dashed var(--gold2);border-radius:999px}
 </style>
 </head>
 <body>
@@ -1918,15 +1929,25 @@ function fitPenalty(p,role,baseP){
   if((t==='Colorshift'||(p.shift&&p.shift.length))&&!(baseP&&baseP.id===p.id))pen+=14;
   return pen;
 }
-function nearest(hex,exclude=[]){return state.paints.filter(p=>!exclude.includes(p.id)&&!SUPPLY_TYPES.includes(p.type)).map(p=>({p,d:dE(hex,p.hex)})).sort((a,b)=>a.d-b.d)}
-function rankFor(hex,role,exclude,baseP){return state.paints.filter(p=>!exclude.includes(p.id)).map(p=>{const d=dE(hex,p.hex);return{p,d,score:d+fitPenalty(p,role,baseP)}}).filter(x=>x.score<900).sort((a,b)=>a.score-b.score)}
-function matchBadge(d){return d<6?['b-great','Spot on']:d<14?['b-close','Close']:d<26?['b-kinda','Kinda']:['b-miss','Need to buy']}
+function nearest(hex,exclude=[]){return state.paints.filter(p=>p.qty>0&&!exclude.includes(p.id)&&!SUPPLY_TYPES.includes(p.type)).map(p=>({p,d:dE(hex,p.hex)})).sort((a,b)=>a.d-b.d)}
+function rankFor(hex,role,exclude,baseP){return state.paints.filter(p=>p.qty>0&&!exclude.includes(p.id)).map(p=>{const d=dE(hex,p.hex);return{p,d,score:d+fitPenalty(p,role,baseP)}}).filter(x=>x.score<900).sort((a,b)=>a.score-b.score)}
+function matchBadge(d){return d<6?['b-great','Spot on']:d<14?['b-close','Close']:d<26?['b-kinda','Kinda']:['b-miss','Poor match']}
 function baseHex(){const p=byId($('#pBase').value);return p?p.hex:normHex($('#pCustom').value)}
+const NOT_PAINT=/thinner|medium|varnish|primer|cleaner|retarder|flow|glaze medium|matt|gloss|satin|lahmian|technical|texture|clear/i;
+const ownState=c=>{const p=state.paints.find(p=>nrm(p.name)===c.key&&(p.brand||'')===c.brand);return !p?'buy':(p.qty>0?'owned':'list')};
+const otag=st=>`<span class="otag o-${st}">${st==='owned'?'Owned':st==='list'?'On list':'Buy'}</span>`;
+function catNear(hex,n,skip=[]){if(!CATALOG)return[];const out=[];
+  for(const c of CATALOG){if(SUPPLY_TYPES.includes(catType(c.line,c.brand))||NOT_PAINT.test(c.name+' '+(c.line||'')))continue;if(skip.includes(c))continue;const st=ownState(c);if(st==='owned')continue;out.push({c,d:dE(hex,c.hex),st})}
+  return out.sort((a,b)=>a.d-b.d).slice(0,n)}
+function addToList(c,why){if(!guard())return;if(ownState(c)!=='buy'){toast(`${c.name} is already on your list`);return}
+  const t=catType(c.line,c.brand);state.paints.push({id:uid(),added:Date.now(),name:c.name,brand:c.brand,line:c.line,type:t,hex:c.hex,upc:'',qty:0,fill:100,size:12,unit:'ml',notes:'Shopping list · '+(why||'suggested')+(c.code?' · Code '+c.code:''),air:t==='Air',thin:''});
+  save();toast(`${c.name} added to your Resupply list`)}
+function catRow(x){const c=x.c;return`<div class="near cat"><div class="s" style="background:${c.hex}"></div><div style="flex:1;min-width:0"><b>${esc(c.name)}</b><small>${esc(c.brand)}${c.line?' · '+esc(c.line):''}</small></div>${otag(x.st)}${x.st==='buy'&&editable()?`<button class="addcat" data-addcat="${CATALOG.indexOf(c)}" aria-label="Add to shopping list">+ List</button>`:''}</div>`}
 function buyFor(hex,role){
   if(!CATALOG)return null;const rr=ROLE[role]||ROLE.accent;let best=null,bs=1e9;
   for(const c of CATALOG){const t=catType(c.line,c.brand);if(SUPPLY_TYPES.includes(t))continue;if(/thinner|medium|varnish|primer|cleaner|retarder|flow|glaze medium|matt|gloss|satin|lahmian|technical|texture|clear/i.test(c.name+' '+(c.line||'')))continue;
     let sc=dE(hex,c.hex);if(rr.avoid.includes(t))sc+=30;if(rr.prefer.length&&!rr.prefer.includes(t))sc+=5;if(role==='metal'&&t!=='Metallic')sc+=18;if(role!=='metal'&&t==='Metallic')sc+=22;
-    if(state.paints.some(p=>nrm(p.name)===c.key&&p.brand===c.brand))continue;
+    if(ownState(c)==='owned')continue;
     if(sc<bs){bs=sc;best=c}}
   return best;
 }
@@ -1937,7 +1958,7 @@ function buildSlots(){
     if(baseP&&t===baseP.hex){pick=baseP;d=0}
     else{const tapped=slotOffsets[i]||0,n=rankFor(t,role,used,baseP).filter(x=>tapped||(x.d<30&&x.score<38));const k=n.length?tapped%n.length:0;if(n[k]){pick=n[k].p;d=n[k].d}}
     if(pick)used.push(pick.id);
-    const buy=(d>=14||!pick)?buyFor(t,role):null;
+    const buy=(d>=6||!pick)?buyFor(t,role):null;
     return{target:t,paint:pick,d,role:(ROLE[role]||ROLE.accent).name,roleKey:role,buy};
   });
 }
@@ -1954,11 +1975,11 @@ function renderSchemes(){
   $('#hTip').textContent=(rec&&R0?R0.name+': '+R0.note+' ':'')+HARM[harmony].tip+(s<12&&!['mono','recipe'].includes(harmony)?' (Heads up: greys and blacks have almost no hue, so wheel harmonies get weird. Try a colored base.)':'');
   if(!state.paints.length){$('#pResult').innerHTML='<p class="empty">Add some paints to the Armoury and they\'ll show up here.</p>';}
   else $('#pResult').innerHTML=buildSlots().map((sl,i)=>{
-    const p=sl.paint,[cls,lbl]=p&&sl.d>=26?['b-miss','Poor match']:matchBadge(sl.d);
+    const p=sl.paint,[cls,lbl]=!p?['b-miss','Need to buy']:matchBadge(sl.d);
     const pc=p?swBg(p.hex,p.shift):sl.target,b=sl.buy;
     return`<div class="slot" data-i="${i}" title="Tap for the next-best pot"><div class="big" style="--c:${p?p.hex:sl.target};${p&&p.shift&&p.shift.length?'background:'+pc:''}"><span class="role">${sl.role}</span><span class="ideal" style="--t:${sl.target}" title="Ideal ${sl.target}"></span></div>
-      <div class="meta"><b>${p?esc(p.name):'Nothing close yet'}</b><small>${p?esc(p.type||'')+' · '+colorName(p.hex):''}</small><small class="idl">ideal: ${colorName(sl.target).toLowerCase()} · ${(ROLE[sl.roleKey]||ROLE.accent).hint}</small><span class="badge ${cls}">${lbl}</span>
-      ${b?`<div class="buy"><i style="background:${b.hex}"></i><span><em>Buy to finish</em>${esc(b.brand)} ${esc(b.name)}</span>${editable()?`<button data-buy="${i}" aria-label="Add to shopping list">+ List</button>`:''}</div>`:''}</div></div>`}).join('');
+      <div class="meta">${p?otag(p.qty>0?'owned':'list'):''}<b>${p?esc(p.name):'Nothing close yet'}</b><small>${p?esc(p.type||'')+' · '+colorName(p.hex):''}</small><small class="idl">ideal: ${colorName(sl.target).toLowerCase()} · ${(ROLE[sl.roleKey]||ROLE.accent).hint}</small><span class="badge ${cls}">${lbl}</span>
+      ${b?(()=>{const st=ownState(b);return`<div class="buy"><i style="background:${b.hex}"></i><span><em>${p?'Closer match to buy':'Buy to finish'}</em>${esc(b.brand)} ${esc(b.name)}</span>${st==='list'?'<span class="onlist">On your list</span>':editable()?`<button data-buy="${i}" aria-label="Add to shopping list">+ List</button>`:''}</div>`})():''}</div></div>`}).join('');
   renderSaved();renderMixer();
 }
 $('#pBase').addEventListener('change',()=>{resetSlots();renderSchemes()});
@@ -1966,9 +1987,7 @@ $('#pCustom').addEventListener('input',()=>{$('#pBase').value='';resetSlots();re
 $('#hChips').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;harmony=b.dataset.h;resetSlots();renderSchemes();drawWheel()});
 $('#pRecipe').addEventListener('change',()=>{recipeId=$('#pRecipe').value;resetSlots();renderSchemes()});
 $('#pResult').addEventListener('click',e=>{
-  const bb=e.target.closest('[data-buy]');if(bb){const sl=buildSlots()[+bb.dataset.buy],c=sl&&sl.buy;if(!c||!guard())return;
-    const t=catType(c.line,c.brand);state.paints.push({id:uid(),added:Date.now(),name:c.name,brand:c.brand,line:c.line,type:t,hex:c.hex,upc:'',qty:0,fill:100,size:12,unit:'ml',notes:'Shopping list · for a scheme'+(c.code?' · Code '+c.code:''),air:t==='Air',thin:''});
-    save();toast(`${c.name} added to your Resupply list`);return}
+  const bb=e.target.closest('[data-buy]');if(bb){const sl=buildSlots()[+bb.dataset.buy],c=sl&&sl.buy;if(c)addToList(c,'for a scheme');return}
   const s=e.target.closest('.slot');if(!s)return;const i=+s.dataset.i;slotOffsets[i]=(slotOffsets[i]||0)+1;renderSchemes()});
 $('#surprise').addEventListener('click',()=>{
   const keys=Object.keys(HARM);harmony=keys[Math.floor(Math.random()*keys.length)];resetSlots();if(harmony==='recipe')recipeId=RECIPES[Math.floor(Math.random()*RECIPES.length)].id;
@@ -2075,7 +2094,7 @@ function drawWheel(){
   renderWheelChips();renderWheelSide();
 }
 function renderWheelChips(){if(harmony==='recipe')harmony='mono';$('#wheelChips').innerHTML=Object.entries(HARM).filter(([k])=>k!=='recipe').map(([k,v])=>`<button data-h="${k}" class="${k===harmony?'on':''}">${v.label}</button>`).join('')}
-function nearHtml(n){const[c,l]=n.d>=26?['b-miss','Poor match']:matchBadge(n.d);return`<div class="near" data-id="${n.p.id}"><div class="s" style="background:${swBg(n.p.hex,n.p.shift)}"></div><div style="flex:1;min-width:0"><b>${esc(n.p.name)}</b><small>${paintColor(n.p)} · ${esc(n.p.brand||'')}</small></div><span class="badge ${c}">${l}</span></div>`}
+function nearHtml(n){const[c,l]=n.d>=26?['b-miss','Poor match']:n.d>=14?['b-kinda','Rough match']:matchBadge(n.d);return`<div class="near" data-id="${n.p.id}"><div class="s" style="background:${swBg(n.p.hex,n.p.shift)}"></div><div style="flex:1;min-width:0"><b>${esc(n.p.name)}</b><small>${paintColor(n.p)} · ${esc(n.p.brand||'')}</small></div>${otag(n.p.qty>0?'owned':'list')}<span class="badge ${c}">${l}</span></div>`}
 function renderWheelSide(){
   const el=$('#wheelSide'),sel=byId(wheelSel);
   if(sel){
@@ -2085,9 +2104,11 @@ function renderWheelSide(){
       <div class="wcodes"><span>${sel.hex}</span><span>H ${Math.round(h)}°</span><span>S ${Math.round(sa)}%</span><span>L ${Math.round(l)}%</span></div>
       <p class="tip">${HARM[harmony].label}: ${HARM[harmony].tip}</p>
       ${list.length?`<span class="lbl">Matches you own</span>${list.map(nearHtml).join('')}`:'<p class="tip">Add more paints to see matches.</p>'}
+      ${(()=>{if(!CATALOG){loadCatalog().then(()=>renderWheelSide());return''}const seen=[];const buys=targets(sel.hex,harmony).filter(t=>t!==sel.hex).map(t=>{const own=nearest(t,[sel.id])[0];if(own&&own.d<6)return null;const x=catNear(t,1,seen)[0];if(x)seen.push(x.c);return x}).filter(Boolean);
+        return buys.length?`<span class="lbl">Available to buy</span>${buys.map(catRow).join('')}`:''})()}
       <div class="row"><button data-open="${sel.id}">Open paint</button><button class="primary" data-scheme="${sel.id}">${ICO.schemes}Full scheme</button></div>`;
   }else if(wheelPick){
-    el.innerHTML=`<div class="whead"><span class="wsw" style="background:${wheelPick}"></span><div style="flex:1"><h2>${colorName(wheelPick)}</h2><small>Closest paints you own</small></div></div>${nearest(wheelPick).slice(0,4).map(nearHtml).join('')||'<p class="tip">No paints yet.</p>'}`;
+    el.innerHTML=`<div class="whead"><span class="wsw" style="background:${wheelPick}"></span><div style="flex:1"><h2>${colorName(wheelPick)}</h2><small>Closest paints you own, then ones to buy</small></div></div>${nearest(wheelPick).slice(0,3).map(nearHtml).join('')||'<p class="tip">You don’t own anything close yet.</p>'}${CATALOG?`<span class="lbl">Available to buy</span>${catNear(wheelPick,4).map(catRow).join('')}`:(loadCatalog().then(()=>renderWheelSide()),'')}`;
   }else{
     el.innerHTML=`<div class="whead"><div style="flex:1"><h2>Color Wheel</h2><small>Every pot is a paint you own</small></div></div>
       <p class="tip">Hue runs around the dial. Bold colors sit near the rim; muted and grey paints drift to the center.</p>
@@ -2110,7 +2131,8 @@ $('#wheelInfo').addEventListener('click',e=>{if(!wheelOpen&&!e.target.closest('#
 // keep fixed bottom bars above Safari's toolbar on iPhone
 (()=>{const vv=window.visualViewport;if(!vv)return;const f=()=>{const gap=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));document.documentElement.style.setProperty('--vvb',gap+'px')};vv.addEventListener('resize',f);vv.addEventListener('scroll',f);addEventListener('resize',f);f()})();
 $('#wheelSide').addEventListener('click',e=>{
-  const n=e.target.closest('.near');if(n){wheelSel=n.dataset.id;wheelPick=null;drawWheel();return}
+  const ac=e.target.closest('[data-addcat]');if(ac){addToList(CATALOG[+ac.dataset.addcat],'from the wheel');return}
+  const n=e.target.closest('.near');if(n&&!n.classList.contains('cat')){wheelSel=n.dataset.id;wheelPick=null;drawWheel();return}
   const o=e.target.closest('[data-open]');if(o){openPaint(byId(o.dataset.open));return}
   const s=e.target.closest('[data-scheme]');if(s){go('schemes');$('#pBase').value=s.dataset.scheme;resetSlots();renderSchemes()}
 });
