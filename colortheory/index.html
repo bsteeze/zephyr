@@ -2295,7 +2295,7 @@ function landingHero(){
    <div class="lhead">
     <div class="lleft"><span class="lkick">Commission portfolio</span><h1>${esc(S.name)}</h1><p class="ltag">${esc(S.tag)}</p>${S.about?`<p class="labout">${esc(S.about)}</p>`:''}</div>
      <div class="lright"><div class="lstats"><span><b>${done}</b>models finished</span><span><b>${armies}</b>${armies===1?'project':'projects'}</span><span><b>${state.paints.filter(p=>!SUPPLY_TYPES.includes(p.type)).length}</b>paints in the armoury</span></div>
-     <div class="lcta">${href?`<a class="lbtn" id="ctaCommission" href="${esc(href)}" target="_blank" rel="noopener">${ICO.edit}Request a commission</a>`:''}<button id="ctaArmoury">See the paint armoury</button>${ed?`<button class="admin-only" id="editStudio">${ICO.edit}Edit studio info</button>`:''}</div>
+     <div class="lcta">${href?`<a class="lbtn" id="ctaCommission" href="${esc(href)}" target="_blank" rel="noopener">${ICO.edit}Request a commission</a>`:''}<button id="ctaShare"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Share portfolio</button><button id="ctaArmoury">See the paint armoury</button>${ed?`<button class="admin-only" id="editStudio">${ICO.edit}Edit studio info</button>`:''}</div>
      </div>${ed&&!href?`<p class="tip admin-only" style="font-size:12px;grid-column:1/-1">Add an email, Instagram handle or website in <b>Edit studio info</b> to show a “Request a commission” button to visitors.</p>`:''}
     </div>
    </div>
@@ -2304,6 +2304,9 @@ function landingHero(){
   </section>${port().themes.length?'<h3 class="galsub">Projects</h3>':''}`;
 }
 document.addEventListener('click',e=>{
+  if(e.target.closest('#ctaShare')){const url=location.origin+'/colortheory/#portfolio',S=studio();
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:S.name,text:S.tag,url}).catch(()=>{});return}
+    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Portfolio link copied')).catch(()=>{prompt('Copy this link:',url)});return}
   if(e.target.closest('#ctaArmoury')){go('armoury');window.scrollTo({top:0,behavior:'smooth'});return}
   if(e.target.closest('#editStudio')){const S=studio();$('#st_name').value=S.name;$('#st_tag').value=S.tag;$('#st_about').value=S.about;$('#st_contact').value=S.contact;$('#studioDialog').showModal()}
 });
@@ -2550,6 +2553,7 @@ $('#kitAll').addEventListener('click',async()=>{
 
 /* ---------- tabs & boot ---------- */
 var bootedTab=false;
+if(/^#(portfolio|gallery)$/i.test(location.hash))setTimeout(()=>go('gallery'),0);
 function go(tab){bootedTab=true;$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));if(tab==='wheel')drawWheel();if(tab==='schemes')renderSchemes();if(tab==='gallery')renderGallery();if(tab==='scan')loadCatalog();if(tab!=='scan'&&scanning)stopScan();window.scrollTo({top:0})}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
