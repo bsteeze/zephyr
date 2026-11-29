@@ -1190,6 +1190,9 @@ dialog.wide{max-width:860px;width:96vw}
 
 .top.navdock{display:contents}
 .top.navdock::before,.top.navdock::after{display:none!important;content:none!important}
+
+/* Home Screen app (iPhone): keep the header clear of the camera cutout / status bar */
+.top{padding-top:calc(10px + env(safe-area-inset-top))!important;padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important}
 </style>
 </head>
 <body>
