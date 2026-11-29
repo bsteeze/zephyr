@@ -8,9 +8,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Paint Forge">
 <link rel="manifest" href="/colortheory/manifest.webmanifest">
-<link rel="icon" href="/colortheory/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/colortheory/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/colortheory/icon-192.png">
 <title>Iron Yeti · Paint Forge</title>
-<meta name="theme-color" content="#141518">
+<meta name="theme-color" content="#0b0c0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -53,10 +54,11 @@ label.chk input{width:auto}
   border-bottom:3px solid #0a0b0d;background:linear-gradient(180deg,#e9e9e6 0%,#cfcfcb 100%);box-shadow:inset 0 -40px 60px -40px #0006}
 .top::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,transparent 0 30px,#00000014 30px 32px),repeating-linear-gradient(90deg,transparent 0 62px,#00000010 62px 64px);pointer-events:none;mix-blend-mode:multiply}
 .hero{display:flex;align-items:center;gap:4px;position:relative;z-index:1;min-width:0;flex:1 1 420px}
-.yeti{width:clamp(118px,30vw,210px);height:auto;flex:none;margin:-4px -6px -14px -10px}
-.wordWrap{flex:1;min-width:0;max-width:430px;position:relative}
+.heroArt{width:clamp(120px,26vw,200px);height:auto;flex:none;border:3px solid #0a0b0d;box-shadow:5px 5px 0 #0a0b0d;transform:rotate(-2deg)}
+.brandName{font-family:Bungee,Impact,sans-serif;font-size:clamp(30px,7.5vw,62px);line-height:.95;color:#f2f2f0;-webkit-text-stroke:2px #0a0b0d;text-shadow:4px 4px 0 #0a0b0d,6px 6px 0 #ff2fb4;letter-spacing:.02em}
+.wordWrap{flex:1;min-width:0;position:relative;padding-left:14px}
 .ironWord{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px #0007)}
-.tagline{font-family:"Permanent Marker",cursive;color:#0b0b0d;background:var(--lime);display:inline-block;padding:1px 10px 2px;transform:rotate(-3deg);font-size:clamp(14px,3.4vw,21px);letter-spacing:.06em;margin:2px 0 0 10px;box-shadow:3px 3px 0 #0a0b0d}
+.tagline{font-family:"Permanent Marker",cursive;color:#0b0b0d;background:var(--lime);display:inline-block;padding:1px 10px 2px;transform:rotate(-3deg);font-size:clamp(14px,3.4vw,21px);letter-spacing:.06em;margin:10px 0 0 4px;box-shadow:3px 3px 0 #0a0b0d}
 .heroSide{position:relative;z-index:1}
 .splats{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 /* character animation */
@@ -86,7 +88,6 @@ label.chk input{width:auto}
 @media(max-width:640px){
   .top{padding:12px 14px;gap:10px}
   .top>div:last-child{width:100%}
-  .yeti{width:118px;margin:-2px -8px -10px -12px}
   .stats{flex-wrap:nowrap}.stat{flex:1;min-width:0;padding:4px 6px}.stat b{font-size:16px}.stat span{font-size:9px}
 }
 
@@ -144,7 +145,7 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px}
 .qrow{display:flex;align-items:center;justify-content:space-between;font-size:13px}
 .qrow button{padding:2px 11px;border-radius:8px}
 .empty{text-align:center;padding:50px 20px;color:var(--muted)}
-.empty svg{width:170px;height:170px}
+.emptyArt{width:170px;height:170px;object-fit:cover;border:3px solid #0a0b0d;box-shadow:5px 5px 0 #0a0b0d;transform:rotate(-2deg)}
 .empty h2{color:var(--text);margin:10px 0}
 
 /* wheel */
@@ -229,6 +230,37 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 #toast.act span{flex:1;min-width:0;line-height:1.3}
 #toast.act button{flex:none}
 #toast button{padding:6px 12px;font-weight:700;background:#0d0e11}
+body[data-mode=public] .admin-only,body[data-mode=public] .qrow button,body[data-mode=public] .dfoot button:not(.x){display:none!important}
+body:not([data-mode=public]) .public-only{display:none!important}
+body[data-mode=public] .qrow{justify-content:center}
+/* gallery */
+.galtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.galtop h2{font-size:22px;color:var(--brass)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 8px 20px #0005}
+.tcard .cov{aspect-ratio:4/3;background:#0c0d10 center/cover no-repeat;position:relative;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.tcard .cov img,.fcard .cov img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.tcard .meta{padding:10px 12px}
+.tcard .meta b{font-family:Bungee,Impact,sans-serif;font-size:15px;display:block;letter-spacing:.02em}
+.tcard .meta small{color:var(--muted);display:block}
+.lock{position:absolute;top:8px;right:8px;background:#000b;border-radius:8px;padding:2px 7px;font-size:12px;z-index:1}
+.prog{height:6px;background:#0c0d10;border-radius:4px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--brass),var(--lime))}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}
+.fcard .cov{aspect-ratio:1;position:relative;background:#0c0d10;display:grid;place-items:center;color:var(--muted);font-size:12px}
+.fcard .meta{padding:8px 10px}.fcard .meta b{display:block;font-size:14px}.fcard .meta small{display:block;color:var(--muted);font-size:12px}
+.dots{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}.dots i{width:14px;height:14px;border-radius:50%;border:1px solid #0008}
+.stat-chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:#2a2d33;margin-top:4px}
+.st-Done{background:#183d22;color:#8fe39a}.st-Varnished{background:#16323d;color:#8fdcff}.st-Planned{background:#2a2d33;color:#aaa}
+.photos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;background:#0c0d10}
+.photos figure{margin:0;flex:0 0 100%;scroll-snap-align:center;position:relative}
+.photos img{width:100%;max-height:62dvh;object-fit:contain;display:block;background:#000}
+.photos .pbtn{position:absolute;top:8px;background:#000b;border:0;color:#fff;border-radius:8px;padding:6px 10px}
+.nophoto{padding:40px;text-align:center;color:var(--muted)}
+.thhead{margin-bottom:14px}.thhead h2{font-size:24px;color:var(--text)}.thhead .fac{color:var(--lime);font-weight:700}
+.thhead p{color:var(--muted);margin:6px 0}
+.pchips{display:flex;flex-direction:column;gap:2px}
+.admin-badge{display:inline-block;background:var(--cyan);color:#001018;font-weight:800;border-radius:8px;padding:1px 8px;font-size:11px;margin-left:6px}
 details.adjust summary{cursor:pointer;color:var(--muted);font-size:13px;text-transform:none;letter-spacing:0}
 details.card summary{cursor:pointer;font-family:Bungee,Impact,sans-serif;color:var(--brass);font-size:17px;padding:4px 0}
 .torch{display:none}
@@ -280,7 +312,6 @@ details.card summary{cursor:pointer;font-family:Bungee,Impact,sans-serif;color:v
   .sw{height:70px}
   .pinfo{padding:8px}
   .pinfo b{font-size:13px}
-  .yeti{width:104px}
   .tabs button{font-size:11px}
   .mixout .s{width:64px;height:64px}
 }
@@ -300,61 +331,77 @@ details.card summary{cursor:pointer;font-family:Bungee,Impact,sans-serif;color:v
   .wheelwrap{grid-template-columns:1fr;gap:calc(env(viewport-segment-top 0 1, 0px) - env(viewport-segment-bottom 0 0, 0px) + 12px)}
   .video{max-height:calc(env(viewport-segment-height 0 0, 50dvh) - 40px)}
 }
+
+/* ================= FROSTBITTEN IRON YETI THEME ================= */
+:root{--bg:#0b0c0e;--panel:#191b1f;--panel2:#22252a;--line:#353a42;--text:#eef2f6;--muted:#9aa3ad;
+  --brass:#ff2fb4;--brass2:#7a1957;--frost:#7fe3ff;--frost2:#2bb8ec;--steel1:#e9eef2;--steel2:#8d97a2;--steel3:#4b535c}
+body{background:
+  radial-gradient(ellipse at 50% 0%,#7fe3ff12 0%,transparent 55%),
+  radial-gradient(ellipse at 50% 50%,transparent 40%,#000c 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cg opacity='.16'%3E%3Ccircle cx='80' cy='140' r='46' fill='%23ff2fb4'/%3E%3Ccircle cx='140' cy='110' r='12' fill='%23ff2fb4'/%3E%3Crect x='70' y='170' width='9' height='90' rx='4' fill='%23ff2fb4'/%3E%3Ccircle cx='780' cy='300' r='38' fill='%23b6ff2e'/%3E%3Ccircle cx='830' cy='260' r='10' fill='%23b6ff2e'/%3E%3Crect x='772' y='320' width='8' height='70' rx='4' fill='%23b6ff2e'/%3E%3Ccircle cx='420' cy='720' r='34' fill='%2322c3ff'/%3E%3Ccircle cx='470' cy='690' r='9' fill='%2322c3ff'/%3E%3Ccircle cx='640' cy='820' r='26' fill='%23ff8a1f'/%3E%3Ccircle cx='250' cy='480' r='8' fill='%23ff8a1f'/%3E%3C/g%3E%3C/svg%3E") 0 0/900px 900px,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Crect width='160' height='80' fill='%230c0d0f'/%3E%3Cg fill='%23191a1d'%3E%3Crect x='2' y='2' width='76' height='36' rx='2'/%3E%3Crect x='82' y='2' width='76' height='36' rx='2' fill='%231c1a1b'/%3E%3Crect x='-38' y='42' width='76' height='36' rx='2'/%3E%3Crect x='42' y='42' width='76' height='36' rx='2' fill='%23201a1b'/%3E%3Crect x='122' y='42' width='76' height='36' rx='2'/%3E%3C/g%3E%3C/svg%3E") 0 0/160px 80px,
+  #0b0c0e;background-attachment:fixed,fixed,scroll,scroll,scroll,scroll}
+/* header */
+.top{background:radial-gradient(ellipse at 30% 50%,#7fe3ff1c 0%,transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Crect width='160' height='80' fill='%230c0d0f'/%3E%3Cg fill='%23191a1d'%3E%3Crect x='2' y='2' width='76' height='36' rx='2'/%3E%3Crect x='82' y='2' width='76' height='36' rx='2' fill='%231c1a1b'/%3E%3Crect x='-38' y='42' width='76' height='36' rx='2'/%3E%3Crect x='42' y='42' width='76' height='36' rx='2' fill='%23201a1b'/%3E%3Crect x='122' y='42' width='76' height='36' rx='2'/%3E%3C/g%3E%3C/svg%3E") 0 0/160px 80px,#0b0c0e;border-bottom:2px solid #000;box-shadow:0 2px 0 #7fe3ff33,0 12px 30px #000a;padding:14px 16px 16px}
+.top::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:normal;opacity:.9}
+.hero{flex:0 1 auto}
+.logoWrap{position:relative;display:inline-block}
+.heroArt{width:clamp(190px,34vw,300px);border:2px solid #000;border-radius:14px;box-shadow:0 0 0 1px #7fe3ff55,0 0 28px #7fe3ff33,0 14px 30px #000c;transform:none;display:block}
+.tagline{position:absolute;right:-10px;bottom:-12px;margin:0;background:#ff2fb4;color:#fff;font-size:clamp(14px,2.6vw,19px);box-shadow:3px 3px 0 #000;text-shadow:0 1px 0 #0007;transform:rotate(-4deg)}
+.heroSide{flex:1 1 280px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.sync{color:var(--frost);font-weight:600;text-shadow:0 0 8px #7fe3ff66}
+/* riveted steel plates */
+.stat,.card,.pcard,.slot,.tcard,.fcard,.saved,dialog{background:linear-gradient(180deg,#24272c 0%,#1a1c20 55%,#16181b 100%);border:1px solid #3a3f47}
+.stat{border-radius:10px;box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 1px #000,3px 4px 0 #000;position:relative;min-width:84px}
+.stat::before,.stat::after,.card::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9aa4ae 45%,#2c3238);top:6px;left:6px;box-shadow:inset 0 -1px 1px #0008}
+.stat::after,.card::after{left:auto;right:6px}
+.stat span{color:#c3ccd5}
+.card{position:relative;border-top:0;box-shadow:inset 0 1px 0 #ffffff14,0 10px 28px #000b}
+.card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:9px;border-radius:var(--r) var(--r) 0 0;
+  background:linear-gradient(180deg,#f4fdff 0%,#bdf0ff 45%,#7fe3ff00 100%);opacity:.85;
+  -webkit-mask:radial-gradient(circle 5px at 12px 9px,#0000 98%,#000) 0 0/26px 10px repeat-x;mask:radial-gradient(circle 5px at 12px 9px,#0000 98%,#000) 0 0/26px 10px repeat-x}
+.card h2,.galtop h2,.thhead h2,.empty h2{background:linear-gradient(180deg,#ffffff 0%,#c9d2db 45%,#7d8792 52%,#dfe5ea 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px #7fe3ff55) drop-shadow(0 2px 0 #000)}
+.group h3{color:#e9eef2;text-shadow:0 0 10px #7fe3ff44}
+.tip{border-left-color:var(--frost2)}
+/* tabs */
+.tabs{background:linear-gradient(180deg,#14161a,#0b0c0e);border-color:#000;box-shadow:0 -1px 0 #7fe3ff33}
+.tabs button.on{color:var(--frost);text-shadow:0 0 10px #7fe3ffaa}
+@media(min-width:700px){.tabs{box-shadow:0 1px 0 #7fe3ff33,0 8px 20px #0008}.tabs button.on{background:#7fe3ff14;box-shadow:inset 0 0 0 1px #7fe3ff55}}
+/* inputs: dark iron with frost focus */
+input,select,textarea{background:#0e0f12;border-color:#3a3f47}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--frost2);box-shadow:0 0 12px #7fe3ff44}
+button{background:linear-gradient(180deg,#2c3036,#1d2024);border-color:#454b54;box-shadow:inset 0 1px 0 #ffffff14}
+button:hover{border-color:var(--frost2)}
+button.primary{background:linear-gradient(180deg,#ff5cc6,#d4108f);border:2px solid #000;box-shadow:0 0 14px #ff2fb455,3px 3px 0 #000}
+.chips button.on{background:linear-gradient(180deg,#bdf0ff,#4fcff7);color:#04131a;border-color:#000;box-shadow:0 0 12px #7fe3ff77}
+/* swatch cards */
+.pcard:hover,.tcard:hover,.fcard:hover{border-color:var(--frost2);box-shadow:0 0 16px #7fe3ff33}
+.fill i,.prog i{background:linear-gradient(90deg,var(--frost2),#d6f7ff)}
+.ribbon{border-color:#000;box-shadow:0 0 0 1px #7fe3ff33,0 6px 18px #000a}
+#toast{background:#121418;border-color:var(--frost2);box-shadow:0 0 18px #7fe3ff44}
+.flag.air{background:#06283a;color:var(--frost)}
+.stepper b{color:var(--frost)}
+input[type=range]{accent-color:var(--frost2)}
+.dhead{border-bottom:1px solid #000}
+dialog{box-shadow:0 0 0 1px #7fe3ff33,0 20px 60px #000}
+.emptyArt{width:200px;height:200px;border:2px solid #000;border-radius:14px;box-shadow:0 0 0 1px #7fe3ff55,0 0 28px #7fe3ff33;transform:none}
+.tabs button[data-tab=scan] span{box-shadow:0 0 16px #ff2fb488,0 4px 14px #000a,0 0 0 4px #0b0c0e}
+@media(max-width:699px){
+  .top{justify-content:center;padding:12px 10px 14px}
+  .hero{flex:1 1 100%;justify-content:center}
+  .heroArt{width:min(62vw,250px)}
+  .heroSide{align-items:stretch;flex-basis:100%}
+  .sync{text-align:center!important}
+}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="hero">
-    <svg class="yeti" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" overflow="visible" role="img" aria-label="Iron Yeti, a cyborg yeti mascot"><defs>
-<radialGradient id="yFur" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#eef3f8"/><stop offset=".8" stop-color="#c3cfdc"/><stop offset="1" stop-color="#8796a8"/></radialGradient>
-<radialGradient id="ySkin" cx=".42" cy=".32" r=".8"><stop offset="0" stop-color="#dfe8f2"/><stop offset=".65" stop-color="#a8b8ca"/><stop offset="1" stop-color="#76889e"/></radialGradient>
-<linearGradient id="yChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fb"/><stop offset=".32" stop-color="#b9c2cc"/><stop offset=".5" stop-color="#58616b"/><stop offset=".68" stop-color="#9aa4ae"/><stop offset=".85" stop-color="#e3e8ed"/><stop offset="1" stop-color="#6c7580"/></linearGradient>
-<linearGradient id="yChromeH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5c6670"/><stop offset=".3" stop-color="#e9eef2"/><stop offset=".55" stop-color="#8d97a2"/><stop offset=".8" stop-color="#d6dce2"/><stop offset="1" stop-color="#4c555e"/></linearGradient>
-<radialGradient id="yRivet" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#a7b0b9"/><stop offset="1" stop-color="#3a4149"/></radialGradient>
-<radialGradient id="yLens"><stop offset="0" stop-color="#f0ffff"/><stop offset=".35" stop-color="#4af3ff"/><stop offset=".7" stop-color="#08a2c4"/><stop offset="1" stop-color="#05333f"/></radialGradient>
-<radialGradient id="yIris" cx=".45" cy=".4"><stop offset="0" stop-color="#dcfbff"/><stop offset=".45" stop-color="#55c6ff"/><stop offset=".85" stop-color="#0d5c9b"/><stop offset="1" stop-color="#071f36"/></radialGradient>
-<linearGradient id="yIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".35" stop-color="#c3f1ff"/><stop offset=".8" stop-color="#5ec8f2"/><stop offset="1" stop-color="#2a8fd0" stop-opacity=".75"/></linearGradient>
-<linearGradient id="yCan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e0743"/><stop offset=".33" stop-color="#ff3fb8"/><stop offset=".5" stop-color="#ffa6e4"/><stop offset=".7" stop-color="#e0189a"/><stop offset="1" stop-color="#5e053a"/></linearGradient>
-<linearGradient id="yCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464e"/><stop offset="1" stop-color="#0c0d10"/></linearGradient>
-<linearGradient id="yLeather" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a5442"/><stop offset="1" stop-color="#2a1f17"/></linearGradient>
-<radialGradient id="yMist"><stop offset="0" stop-color="#ff5cc6" stop-opacity=".9"/><stop offset="1" stop-color="#ff2fb4" stop-opacity="0"/></radialGradient>
-<filter id="yFluff" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter>
-<filter id="yGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="ySoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
-<filter id="yShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".5"/></filter>
-</defs><g id="yetiArt" filter="url(#yShadow)"><g class="yBreathe"><path filter="url(#yFluff)" d="M8 404 Q16 302 118 286 Q200 272 282 286 Q384 302 394 404Z" fill="url(#yFur)"/><path d="M60 340 Q90 326 116 336 M300 344 Q326 330 350 342" stroke="#b5c2d0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M86 306 L118 292 L322 404 L282 404Z" fill="url(#yLeather)" stroke="#1a120c" stroke-width="2"/><rect x="126" y="304" width="22" height="18" rx="4" fill="none" stroke="url(#yChrome)" stroke-width="4" transform="rotate(28 137 313)"/><g transform="rotate(28 170 330)"><rect x="160" y="316" width="20" height="26" rx="4" fill="#22c3ff" stroke="#111" stroke-width="1.5"/><rect x="160" y="316" width="7" height="26" rx="3" fill="#fff" opacity=".35"/><rect x="162" y="309" width="16" height="8" rx="2" fill="#1b1d22"/><rect x="160" y="334" width="20" height="5" fill="#0b6f9c" opacity=".7"/></g><g transform="rotate(28 205 350)"><rect x="195" y="336" width="20" height="26" rx="4" fill="#b6ff2e" stroke="#111" stroke-width="1.5"/><rect x="195" y="336" width="7" height="26" rx="3" fill="#fff" opacity=".35"/><rect x="197" y="329" width="16" height="8" rx="2" fill="#1b1d22"/><rect x="195" y="354" width="20" height="5" fill="#5f9a00" opacity=".7"/></g><g transform="rotate(28 240 370)"><rect x="230" y="356" width="20" height="26" rx="4" fill="#ff8a1f" stroke="#111" stroke-width="1.5"/><rect x="230" y="356" width="7" height="26" rx="3" fill="#fff" opacity=".35"/><rect x="232" y="349" width="16" height="8" rx="2" fill="#1b1d22"/><rect x="230" y="374" width="20" height="5" fill="#a44d00" opacity=".7"/></g><path filter="url(#yFluff)" d="M76 176 Q66 88 150 60 Q200 46 250 60 Q336 88 324 180 Q332 252 270 288 Q200 314 130 288 Q66 252 76 176Z" fill="url(#yFur)"/><path filter="url(#yFluff)" d="M70 190 Q48 205 62 236 Q80 226 92 208Z M330 196 Q352 210 338 240 Q320 230 310 212Z" fill="#e6ecf3"/><path d="M98 110 Q112 96 126 102 M286 104 Q300 112 306 128 M92 236 Q104 252 120 256" stroke="#b9c5d3" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".75"/><path filter="url(#yFluff)" d="M132 236 Q200 266 270 236 Q274 300 200 320 Q128 300 132 236Z" fill="url(#yFur)"/><path d="M126 172 Q128 126 200 122 Q274 126 276 174 Q278 238 200 248 Q124 238 126 172Z" fill="url(#ySkin)"/><path filter="url(#yFluff)" d="M124 156 Q160 126 198 146 Q192 160 160 156 Q138 158 124 166Z" fill="#f1f5f9"/><g class="yEye"><ellipse cx="164" cy="182" rx="22" ry="24" fill="#fbfdff" stroke="#6b7a8c" stroke-width="2"/><circle class="yIrisG" cx="168" cy="184" r="14" fill="url(#yIris)"/><circle cx="168" cy="184" r="6" fill="#04121c"/><circle cx="173" cy="178" r="4.5" fill="#fff"/><circle cx="163" cy="190" r="2" fill="#fff" opacity=".8"/><ellipse class="yLid" cx="164" cy="182" rx="23" ry="25" fill="url(#ySkin)"/></g><path d="M184 204 Q200 193 218 204 Q216 218 200 220 Q186 218 184 204Z" fill="#2b3340"/><ellipse cx="195" cy="203" rx="5" ry="2.5" fill="#fff" opacity=".5"/><path d="M154 222 Q200 252 252 220 Q246 254 202 260 Q162 256 154 222Z" fill="#1f1a26" stroke="#11151a" stroke-width="2"/><path d="M162 228 Q200 248 244 226 L242 235 Q200 254 164 237Z" fill="#f4f6f8"/><path d="M176 236 L178 244 M190 240 L191 249 M206 241 L206 250 M222 238 L221 247" stroke="#9aa6b3" stroke-width="1.2"/><path d="M228 232 L240 229 L236 244Z" fill="url(#yChrome)" stroke="#22272d" stroke-width="1"/><path d="M176 252 Q200 262 226 250 Q214 258 200 258 Q186 258 176 252Z" fill="#c2405f" opacity=".85"/><g class="yPlate"><path d="M196 140 Q244 120 298 140 L306 200 Q300 240 254 248 L212 242 Q200 196 196 140Z" fill="url(#yChrome)" stroke="#22272d" stroke-width="3"/><path d="M206 198 L302 194 M234 130 L240 244" stroke="#39414a" stroke-width="2" opacity=".7" fill="none"/><path d="M214 214 h22 M214 222 h22 M214 230 h22" stroke="#2a3037" stroke-width="2.4" stroke-linecap="round"/><circle cx="254" cy="178" r="25" fill="#14181d" stroke="#4b535c" stroke-width="3"/><circle cx="254" cy="178" r="25" fill="none" stroke="url(#yChromeH)" stroke-width="2" opacity=".7"/><circle class="yLens" cx="254" cy="178" r="15" fill="url(#yLens)" filter="url(#yGlow)"/><circle cx="249" cy="173" r="3.5" fill="#fff" opacity=".9"/><path d="M254 150 v6 M254 200 v6 M226 178 h6 M276 178 h6" stroke="#6ef6ff" stroke-width="1.6" opacity=".7"/><circle cx="210" cy="152" r="3.5" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><circle cx="288" cy="150" r="3.5" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><circle cx="298" cy="214" r="3.5" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><circle cx="224" cy="236" r="3.5" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><circle cx="272" cy="240" r="3.5" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><path d="M198 144 Q246 118 298 140 Q284 152 248 142 Q222 148 200 154Z" fill="#e2f7ff" opacity=".9"/><path d="M300 150 Q330 150 336 176" stroke="#2d333a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M300 150 Q330 150 336 176" stroke="#8b96a1" stroke-width="2" fill="none" stroke-linecap="round"/></g><g><path d="M96 130 Q102 50 200 42 Q300 50 306 128 Q262 106 200 104 Q140 106 96 130Z" fill="url(#yCap)" stroke="#07080a" stroke-width="3"/><path d="M200 42 L200 104 M150 54 Q140 90 142 108 M250 54 Q262 88 260 106" stroke="#000" stroke-width="1.6" opacity=".5" fill="none"/><circle cx="200" cy="45" r="5" fill="#2a2c31" stroke="#000"/><path d="M102 126 Q56 116 42 136 Q76 154 124 138Z" fill="#121317" stroke="#000" stroke-width="2"/><path d="M112 62 Q150 48 186 52" stroke="#fff" stroke-width="3" opacity=".25" fill="none" stroke-linecap="round"/><circle cx="150" cy="80" r="9" fill="#ff2fb4"/><circle cx="163" cy="70" r="4" fill="#ff2fb4"/><circle cx="138" cy="72" r="2.5" fill="#ff2fb4"/><rect x="147" y="84" width="5" height="22" rx="2.5" fill="#ff2fb4"/><circle cx="240" cy="70" r="6" fill="#b6ff2e"/><rect x="238" y="72" width="4" height="14" rx="2" fill="#b6ff2e"/><path d="M48 134 Q76 150 122 138 L120 142 Q76 156 46 138Z" fill="#dff6ff" opacity=".8"/></g><g class="yArm"><circle cx="318" cy="302" r="28" fill="url(#yChromeH)" stroke="#22272d" stroke-width="3"/><circle cx="306" cy="290" r="3" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><circle cx="330" cy="312" r="3" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><path d="M300 292 L340 284 L364 214 L330 206Z" fill="url(#yChromeH)" stroke="#22272d" stroke-width="3"/><path d="M318 282 L344 214" stroke="#30373e" stroke-width="5" stroke-linecap="round"/><path d="M320 278 L342 218" stroke="#c9d1d8" stroke-width="1.5"/><circle cx="348" cy="208" r="16" fill="url(#yChromeH)" stroke="#22272d" stroke-width="3"/><path d="M334 212 L362 204 L368 132 L338 132Z" fill="url(#yChromeH)" stroke="#22272d" stroke-width="3"/><rect class="yStrip" x="349" y="142" width="4" height="54" rx="2" fill="#4af3ff" filter="url(#yGlow)"/><g transform="rotate(-12 354 92)"><rect x="337" y="38" width="34" height="88" rx="7" fill="url(#yCan)" stroke="#3d0526" stroke-width="2"/><path d="M339 40 Q354 22 369 40Z" fill="#c9cfd5" stroke="#555" stroke-width="1.5"/><rect x="349" y="22" width="10" height="9" rx="2" fill="#1b1d22"/><rect x="337" y="70" width="34" height="16" fill="#fff" opacity=".85"/><text x="354" y="82" font-family="Bungee,Impact,sans-serif" font-size="9" text-anchor="middle" fill="#ff2fb4">YETI</text><rect x="342" y="44" width="6" height="74" rx="3" fill="#fff" opacity=".35"/></g><rect x="324" y="116" width="54" height="36" rx="13" fill="url(#yChrome)" stroke="#22272d" stroke-width="3"/><path d="M338 118 v32 M351 118 v32 M364 118 v32" stroke="#3a4148" stroke-width="1.6"/><g class="yMist"><circle cx="384" cy="20" r="18" fill="url(#yMist)"/><circle cx="404" cy="8" r="26" fill="url(#yMist)"/><circle cx="378" cy="6" r="10" fill="url(#yMist)"/></g></g><g class="yIceAll"><path class="ice " d="M144.3 300.0 Q147.2 311.0 150.0 320.0 Q152.8 311.0 155.7 300.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M147.7 302.0 L149.1 312.0" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M159.3 309.9 Q162.7 327.5 166.0 341.9 Q169.3 327.5 172.7 309.9Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M163.3 311.9 L164.9 329.1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M178.0 312.1 Q181.0 325.3 184.0 336.1 Q187.0 325.3 190.0 312.1Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M181.6 314.1 L183.0 326.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M192.8 314.0 Q196.4 334.9 200.0 352.0 Q203.6 334.9 207.2 314.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M197.1 316.0 L198.8 336.8" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M211.8 311.8 Q214.9 326.1 218.0 337.8 Q221.1 326.1 224.2 311.8Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M215.5 313.8 L217.0 327.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M229.5 309.7 Q232.8 326.2 236.0 339.7 Q239.2 326.2 242.5 309.7Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M233.4 311.7 L234.9 327.7" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M246.5 299.8 Q249.2 309.7 252.0 317.8 Q254.8 309.7 257.5 299.8Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M249.8 301.8 L251.1 310.6" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M222.5 242.0 Q224.2 250.8 226.0 258.0 Q227.8 250.8 229.5 242.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M224.6 244.0 L225.4 251.6" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M240.5 240.6 Q242.2 253.8 244.0 264.6 Q245.8 253.8 247.5 240.6Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M242.6 242.6 L243.4 255.0" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M258.5 239.1 Q260.2 249.0 262.0 257.1 Q263.8 249.0 265.5 239.1Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M260.6 241.1 L261.4 249.9" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M278.5 237.5 Q280.2 249.6 282.0 259.5 Q283.8 249.6 285.5 237.5Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M280.6 239.5 L281.4 250.7" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M328.5 150.0 Q330.2 157.7 332.0 164.0 Q333.8 157.7 335.5 150.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M330.6 152.0 L331.4 158.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M342.5 150.0 Q344.2 162.1 346.0 172.0 Q347.8 162.1 349.5 150.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M344.6 152.0 L345.4 163.2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M358.5 150.0 Q360.2 158.8 362.0 166.0 Q363.8 158.8 365.5 150.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M360.6 152.0 L361.4 159.6" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M370.5 150.0 Q372.2 156.6 374.0 162.0 Q375.8 156.6 377.5 150.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M372.6 152.0 L373.4 157.2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M300.5 327.0 Q302.2 334.7 304.0 341.0 Q305.8 334.7 307.5 327.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M302.6 329.0 L303.4 335.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M314.5 327.0 Q316.2 339.1 318.0 349.0 Q319.8 339.1 321.5 327.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M316.6 329.0 L317.4 340.2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M328.5 327.0 Q330.2 334.7 332.0 341.0 Q333.8 334.7 335.5 327.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M330.6 329.0 L331.4 335.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M57.0 142.0 Q58.5 148.6 60.0 154.0 Q61.5 148.6 63.0 142.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M58.8 144.0 L59.5 149.2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M77.0 142.0 Q78.5 151.9 80.0 160.0 Q81.5 151.9 83.0 142.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M78.8 144.0 L79.5 152.8" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M97.0 140.0 Q98.5 146.6 100.0 152.0 Q101.5 146.6 103.0 140.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M98.8 142.0 L99.5 147.2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/></g><g opacity=".75"><ellipse cx="96" cy="300" rx="34" ry="10" fill="#d9f4ff" filter="url(#ySoft)"/><ellipse cx="300" cy="200" rx="18" ry="8" fill="#e6f9ff" filter="url(#ySoft)"/></g><circle class="drop" cx="200" cy="352" r="2.2" fill="#bff0ff" style="animation-delay:0s"/><circle class="drop" cx="166" cy="342" r="2.2" fill="#bff0ff" style="animation-delay:1.1s"/><circle class="drop" cx="346" cy="176" r="2.2" fill="#bff0ff" style="animation-delay:0.6s"/><circle class="drop" cx="244" cy="272" r="2.2" fill="#bff0ff" style="animation-delay:1.7s"/><circle class="drop" cx="318" cy="354" r="2.2" fill="#bff0ff" style="animation-delay:2.2s"/></g></g></svg>
-    <div class="wordWrap">
-      <svg class="ironWord" viewBox="0 0 430 300" xmlns="http://www.w3.org/2000/svg" overflow="visible" aria-label="Iron Yeti">
-<defs>
-<linearGradient id="wIron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f4f7"/><stop offset=".3" stop-color="#b3bcc6"/><stop offset=".5" stop-color="#59626c"/><stop offset=".62" stop-color="#7d8792"/><stop offset=".85" stop-color="#c9d0d7"/><stop offset="1" stop-color="#4a525b"/></linearGradient>
-<pattern id="wBrush" width="6" height="3" patternUnits="userSpaceOnUse"><rect width="6" height="1" fill="#fff" opacity=".10"/><rect y="2" width="6" height=".6" fill="#000" opacity=".12"/></pattern>
-<pattern id="wRust" width="60" height="50" patternUnits="userSpaceOnUse"><circle cx="8" cy="12" r="3" fill="#8a3b12" opacity=".55"/><circle cx="34" cy="30" r="5" fill="#a24a14" opacity=".35"/><circle cx="50" cy="8" r="2" fill="#6b2a0c" opacity=".6"/><circle cx="20" cy="42" r="2.5" fill="#b8571b" opacity=".4"/></pattern>
-<linearGradient id="wFrost" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#d4f4ff"/><stop offset="1" stop-color="#8fdcff" stop-opacity=".2"/></linearGradient>
-<clipPath id="wClip"><use href="#wT1"/><use href="#wT2"/></clipPath>
-</defs>
-<g font-family="Bungee, 'Black Ops One', Impact, sans-serif" font-size="118">
- <g fill="#0f1114" stroke="#0f1114" stroke-width="14" stroke-linejoin="round"><use href="#wT1" transform="translate(8 9)"/><use href="#wT2" transform="translate(8 9)"/></g>
- <g fill="#272b31" stroke="#272b31" stroke-width="14" stroke-linejoin="round"><use href="#wT1" transform="translate(4 5)"/><use href="#wT2" transform="translate(4 5)"/></g>
- <g fill="#0a0b0d" stroke="#0a0b0d" stroke-width="13" stroke-linejoin="round"><use href="#wT1"/><use href="#wT2"/></g>
- <g fill="url(#wIron)">
-  <text id="wT1" x="12" y="122" textLength="406" lengthAdjust="spacingAndGlyphs">IRON</text>
-  <text id="wT2" x="12" y="250" textLength="406" lengthAdjust="spacingAndGlyphs">YETI</text>
- </g>
- <g fill="url(#wBrush)"><use href="#wT1"/><use href="#wT2"/></g>
- <g fill="url(#wRust)"><use href="#wT1"/><use href="#wT2"/></g>
- <g fill="none" stroke="#000" stroke-width="5.5" stroke-dasharray="0 17" stroke-linecap="round" opacity=".55" transform="translate(1 1.5)"><use href="#wT1"/><use href="#wT2"/></g>
- <g fill="none" stroke="#e7ecf0" stroke-width="4.2" stroke-dasharray="0 17" stroke-linecap="round"><use href="#wT1"/><use href="#wT2"/></g>
- <g fill="none" stroke="#fff" stroke-width="1.2" opacity=".5"><use href="#wT1"/><use href="#wT2"/></g>
-</g>
-<g clip-path="url(#wClip)">
- <path d="M0 28 H430 V46 Q400 56 372 46 Q340 58 310 47 Q280 56 250 46 Q220 58 190 47 Q160 56 130 46 Q100 58 70 47 Q40 56 0 46Z" fill="url(#wFrost)"/>
- <path d="M0 154 H430 V172 Q400 182 372 172 Q340 184 310 173 Q280 182 250 172 Q220 184 190 173 Q160 182 130 172 Q100 184 70 173 Q40 182 0 172Z" fill="url(#wFrost)"/>
-</g>
-<g id="wIcicles"></g>
-<path d="M18 284 Q140 262 300 270 Q370 274 418 266" stroke="#ff2fb4" stroke-width="13" fill="none" stroke-linecap="round"/>
-<path d="M60 278 v14 M170 270 v20 M330 272 v12" stroke="#ff2fb4" stroke-width="5" stroke-linecap="round"/>
-</svg>
+    <div class="logoWrap">
+      <img class="heroArt" src="/colortheory/iron-yeti.jpg" alt="Iron Yeti" width="900" height="900" onerror="this.src='iron-yeti.jpg'">
       <span class="tagline">PAINT FORGE</span>
     </div>
   </div>
@@ -366,9 +413,10 @@ details.card summary{cursor:pointer;font-family:Bungee,Impact,sans-serif;color:v
 
 <nav class="tabs" id="tabs">
   <button data-tab="armoury" class="on"><span>🛡️</span>Armoury</button>
-  <button data-tab="wheel"><span>🌀</span>Color Wheel</button>
+  <button data-tab="wheel"><span>🌀</span>Wheel</button>
+  <button data-tab="scan" class="admin-only"><span>📷</span>Scan</button>
   <button data-tab="schemes"><span>📜</span>Schemes</button>
-  <button data-tab="scan"><span>📷</span>Requisition</button>
+  <button data-tab="gallery"><span>🖼️</span>Gallery</button>
 </nav>
 
 <main>
@@ -391,10 +439,10 @@ details.card summary{cursor:pointer;font-family:Bungee,Impact,sans-serif;color:v
   </div>
   <div id="groups"></div>
   <div id="empty" class="empty hidden">
-    <svg viewBox="0 0 400 400" overflow="visible"><use href="#yetiArt"/></svg>
+    <img src="/colortheory/iron-yeti.jpg" alt="" class="emptyArt" onerror="this.src='iron-yeti.jpg'">
     <h2>The forge is cold…</h2>
-    <p>Scan a pot to stock the Armoury, or load a starter set to see how it works.</p>
-    <div class="row" style="justify-content:center">
+    <p class="admin-only">Scan a pot to stock the Armoury, or load a starter set to see how it works.</p><p class="public-only">The Armoury is being stocked. Check back soon.</p>
+    <div class="row admin-only" style="justify-content:center">
       <button class="primary" data-go="scan">📷 Scan a paint</button>
       <button id="loadSamples">Load starter set</button>
     </div>
@@ -422,7 +470,7 @@ details.card summary{cursor:pointer;font-family:Bungee,Impact,sans-serif;color:v
     <p class="tip" id="hTip"></p>
     <div id="pResult" class="presult"></div>
     <p class="tip" style="margin-top:0">Small circle = the ideal color theory says. Big swatch = the closest pot in your Armoury. Tap a slot to try the next-closest pot.</p>
-    <div class="row">
+    <div class="row admin-only">
       <label>Scheme name<input id="pName" placeholder="e.g., Ultramarines 2nd Co."></label>
       <label>Client / commission<input id="pClient" placeholder="optional"></label>
       <button class="primary" id="pSave">Save scheme</button>
@@ -440,6 +488,9 @@ details.card summary{cursor:pointer;font-family:Bungee,Impact,sans-serif;color:v
     <div class="mixout" id="mOut"></div>
   </div>
 </section>
+
+<!-- GALLERY -->
+<section id="tab-gallery" class="tab"><div id="galBody"></div></section>
 
 <!-- REQUISITION -->
 <section id="tab-scan" class="tab">
@@ -471,11 +522,8 @@ details.card summary{cursor:pointer;font-family:Bungee,Impact,sans-serif;color:v
   </div>
   <details class="card">
     <summary>Backups &amp; sync</summary>
-    <p class="tip">Everything saves on this device automatically. Download a backup now and then. To share one collection between your phone and computer, enter the forge PIN (set up on the server).</p>
-    <div class="row">
-      <label>Forge PIN (for sync)<input id="pinIn" type="password" autocomplete="off" placeholder="leave blank for this-device-only"></label>
-      <button id="pinSave">Save PIN</button>
-    </div>
+    <p class="tip" id="modeNote"></p>
+    <div class="row"><button id="lockBtn" class="hidden">🔒 Lock editing on this device</button></div>
     <div class="row">
       <button id="exportBtn">⬇️ Download backup</button>
       <button id="importBtn">⬆️ Restore backup</button>
@@ -484,6 +532,37 @@ details.card summary{cursor:pointer;font-family:Bungee,Impact,sans-serif;color:v
   </details>
 </section>
 </main>
+
+<!-- (gallery section is inside main) -->
+<!-- Figure dialog -->
+<dialog id="figDialog"><div id="figBody"></div></dialog>
+<!-- Theme dialog -->
+<dialog id="themeDialog">
+  <form method="dialog">
+    <div class="dhead" style="--c:#24272d"><div><h2 id="thTitle">New theme</h2><span>A project, army or commission</span></div><button value="cancel" class="x">✕</button></div>
+    <div class="dbody">
+      <label>Theme name<input id="th_name" placeholder="e.g., Ultramarines 2nd Company"></label>
+      <label>Faction / game<input id="th_faction" list="factionList" placeholder="Start typing — or write your own"></label>
+      <label>Description<textarea id="th_desc" rows="3" placeholder="Scheme, story, what makes this one special"></textarea></label>
+      <div class="admin-note"><label>Client (never shown publicly)<input id="th_client" placeholder="optional"></label>
+      <label class="chk"><input type="checkbox" id="th_private"> Private: hide this whole theme from the public gallery</label></div>
+    </div>
+    <div class="dfoot"><button type="button" class="danger" id="thDelete">Delete theme</button><button type="button" class="primary" id="thSave">Save theme</button></div>
+  </form>
+</dialog>
+<!-- Forge Master unlock -->
+<dialog id="pinDialog">
+  <form method="dialog">
+    <div class="dhead" style="--c:#0b3550"><div><h2>Forge Master</h2><span>Enter the PIN to unlock editing on this device</span></div><button value="cancel" class="x">✕</button></div>
+    <div class="dbody">
+      <label>PIN<input id="pinEntry" type="password" autocomplete="current-password" inputmode="text"></label>
+      <div id="pinMsg" class="tip"></div>
+    </div>
+    <div class="dfoot"><span></span><button type="button" class="primary" id="pinGo">Unlock</button></div>
+  </form>
+</dialog>
+<datalist id="factionList"></datalist>
+<input type="file" id="figPhotoInput" accept="image/*" multiple hidden>
 
 <!-- Paint editor -->
 <dialog id="paintDialog">
@@ -666,9 +745,9 @@ const spectrum=list=>[...list].sort((a,b)=>specKey(a)-specKey(b));
 
 /* ---------- state ---------- */
 let state=load();
-function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&Array.isArray(s.paints))return Object.assign({palettes:[],updatedAt:0},s)}catch(e){}return{paints:[],palettes:[],updatedAt:0}}
+function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(s&&Array.isArray(s.paints))return Object.assign({palettes:[],portfolio:{themes:[]},updatedAt:0},s)}catch(e){}return{paints:[],palettes:[],portfolio:{themes:[]},updatedAt:0}}
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
-function save(){state.updatedAt=Date.now();persist();queueSync();renderAll()}
+function save(){if(!editable()){toast('View only');renderAll();return}state.updatedAt=Date.now();persist();queueSync();renderAll()}
 const byId=id=>state.paints.find(p=>p.id===id);
 function onHand(p){const size=+p.size||12;return p.qty>0?(p.qty-1)*size+size*(p.fill??100)/100:0}
 const isOut=p=>!p.qty;
@@ -679,6 +758,7 @@ let tt;function toast(m){const t=$('#toast');t.classList.remove('act');t.textCon
 function toastAct(m,actions){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>`;actions.forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{t.classList.remove('on','act');fn()};t.appendChild(b)});t.classList.add('on','act');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on','act'),6000)}
 /* one-tap add: adds a new paint or +1 pot to one you own, with Undo */
 function quickAdd(d){
+  if(!guard())return null;
   const before=JSON.stringify(state.paints);
   let p=state.paints.find(x=>(d.upc&&x.upc&&normUpc(x.upc)===normUpc(d.upc))||(nrm(x.name)===nrm(d.name)&&(x.brand||'')===(d.brand||'')));
   let msg;
@@ -730,6 +810,7 @@ function renderArmoury(){
 $('#groups').addEventListener('click',e=>{
   const c=e.target.closest('.pcard');if(!c)return;const p=byId(c.dataset.id);if(!p)return;
   const act=e.target.closest('[data-act]')?.dataset.act;
+  if(act&&!guard())return;
   if(act==='inc'){if(!p.qty)p.fill=100;p.qty=(p.qty||0)+1;save();toast(`+1 pot of ${p.name}`);return}
   if(act==='dec'){if(!p.qty)return;p.qty--;if(p.qty)p.fill=100;save();toast(p.qty?`Finished a pot — ${p.qty} left`:`${p.name} is OUT — added to resupply`);return}
   openPaint(p);
@@ -769,6 +850,7 @@ function openPaint(p,found){
   const f=$('#dFound');
   if(found){f.innerHTML=`${found.image?`<img src="${esc(found.image)}" alt="" referrerpolicy="no-referrer">`:''}<div><b>Found:</b> ${esc(found.title)}<br><small style="color:var(--muted)">${found.guessed?'Color guessed from the name — check it with 📸 or the picker.':'No color match — set it with 📸 or the picker.'}</small></div>`;f.classList.remove('hidden')}
   else f.classList.add('hidden');
+  $$('#paintForm input, #paintForm select, #paintForm textarea').forEach(el=>el.disabled=!editable());$$('#paintForm [data-step], #photoPick').forEach(el=>el.disabled=!editable());
   updateEditorColor();updateStock();$('#paintDialog').showModal();
 }
 $('#f_color').addEventListener('input',e=>{$('#f_hex').value=e.target.value.toUpperCase();updateEditorColor()});
@@ -778,6 +860,7 @@ $('#f_hex').addEventListener('input',e=>{if(validHex(e.target.value))$('#f_color
 $$('[data-step]').forEach(b=>b.addEventListener('click',()=>{eQty=Math.max(0,eQty+(+b.dataset.step));updateStock()}));
 $('#dValues').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copy(b.dataset.copy)});
 $('#dSave').addEventListener('click',()=>{
+  if(!guard())return;
   const name=$('#f_name').value.trim();if(!name){toast('Give it a name first');$('#f_name').focus();return}
   if(!validHex($('#f_hex').value)){toast('Color should look like #9A1115');return}
   const data={name,brand:$('#f_brand').value.trim(),line:$('#f_line').value.trim(),type:$('#f_type').value,hex:normHex($('#f_hex').value),
@@ -868,8 +951,8 @@ $('#pSave').addEventListener('click',()=>{
 });
 function renderSaved(){
   const L=state.palettes;
-  $('#saved').innerHTML=L.length?L.map(pl=>`<div class="saved"><header><div><b>${esc(pl.name)}</b><br><small>${HARM[pl.mode]?.label||''}${pl.client?' · for '+esc(pl.client):''} · ${new Date(pl.created).toLocaleDateString()}</small></div>
-    <div style="display:flex;gap:6px"><button data-copyp="${pl.id}">📋</button><button class="danger" data-delp="${pl.id}">✕</button></div></header>
+  $('#saved').innerHTML=L.length?L.map(pl=>`<div class="saved"><header><div><b>${esc(pl.name)}</b><br><small>${HARM[pl.mode]?.label||''}${pl.client&&editable()?' · for '+esc(pl.client):''} · ${new Date(pl.created).toLocaleDateString()}</small></div>
+    <div style="display:flex;gap:6px"><button data-copyp="${pl.id}">📋</button><button class="danger admin-only" data-delp="${pl.id}">✕</button></div></header>
     <div class="strip">${pl.items.map(it=>`<i style="background:${it.hex}" title="${esc(it.name)}"></i>`).join('')}</div>
     <ol>${pl.items.map(it=>`<li>${esc(it.role)}: <b>${esc(it.name)}</b> ${it.brand?'<small>('+esc(it.brand)+')</small>':''}</li>`).join('')}</ol></div>`).join('')
     :'<p class="tip">No schemes yet. Forge one above and save it. They work as recipe cards for commissions.</p>';
@@ -1082,46 +1165,185 @@ $('#importInput').addEventListener('change',async e=>{const f=e.target.files[0];
 
 /* ---------- optional cloud sync (Vercel function /api/paints) ---------- */
 let pin='';try{pin=localStorage.getItem(PINKEY)||''}catch(e){}
-$('#pinIn').value=pin;
-function setSync(s){$('#syncState').textContent={off:'💾 Saved on this device',ok:'☁️ Synced',err:'⚠️ Sync problem — saved on this device',busy:'☁️ Syncing…',bad:'⚠️ Wrong forge PIN'}[s]||''}
-let st;function queueSync(){if(!pin)return;clearTimeout(st);st=setTimeout(pushSync,1200)}
+function setSync(s){$('#syncState').textContent={off:'💾 Saved on this device',ok:'☁️ Synced · Forge Master',err:'⚠️ Sync problem — saved on this device',busy:'☁️ Syncing…',bad:'⚠️ Wrong forge PIN',pub:''}[s]||''}
+let st;function queueSync(){if(MODE!=='admin'||!pin)return;clearTimeout(st);st=setTimeout(pushSync,1200)}
 async function pushSync(){if(!pin)return;setSync('busy');try{const r=await fetch('/api/paints',{method:'POST',headers:{'Content-Type':'application/json','x-forge-pin':pin},body:JSON.stringify(state)});setSync(r.ok?'ok':r.status===401?'bad':'err')}catch(e){setSync('err')}}
-async function pullSync(){
-  if(!pin){setSync('off');return}setSync('busy');
-  try{const r=await fetch('/api/paints',{headers:{'x-forge-pin':pin}});if(!r.ok){setSync(r.status===401?'bad':'err');return}
-    const d=await r.json();
-    if(d&&Array.isArray(d.paints)&&(d.updatedAt||0)>(state.updatedAt||0)){state=Object.assign({palettes:[]},d);persist();renderAll();toast('Armoury synced from the cloud')}
-    else if((state.updatedAt||0)>(d?.updatedAt||0))await pushSync();
-    setSync('ok')}catch(e){setSync('err')}
+const blank=()=>({paints:[],palettes:[],portfolio:{themes:[]},updatedAt:0});
+async function syncBoot(){
+  if(location.protocol==='file:'){setMode('local');setSync('off');return}
+  setSync('busy');let r;
+  try{r=await fetch('/api/paints',{headers:pin?{'x-forge-pin':pin}:{}})}catch(e){setMode('local');setSync('off');return}
+  if(r.status===501){setMode('local');setSync('off');return}
+  if(r.status===429){toast('Too many wrong PINs. Try later.')}
+  if(!r.ok){setMode(pin?'admin':'local');setSync('err');return}
+  const d=await r.json().catch(()=>null),admin=r.headers.get('x-forge-admin')==='1';
+  if(pin&&!admin){pin='';try{localStorage.removeItem(PINKEY)}catch(e){}toast('This device was locked (PIN changed)')}
+  if(admin){
+    state=load();
+    if(d&&Array.isArray(d.paints)&&(d.updatedAt||0)>(state.updatedAt||0)){state=Object.assign(blank(),d);persist()}
+    setMode('admin');
+    if((state.updatedAt||0)>(d?.updatedAt||0)||!d)await pushSync();
+    migrateLocalPhotos().then(()=>renderGallery());
+    setSync('ok');
+  }else{
+    state=Object.assign(blank(),d||{});  // public: show the cloud copy, read-only (not saved over this device's own copy)
+    setMode('public');setSync('pub');
+  }
 }
-$('#pinSave').addEventListener('click',()=>{pin=$('#pinIn').value.trim();try{localStorage.setItem(PINKEY,pin)}catch(e){}pullSync();toast(pin?'PIN saved — syncing':'Sync off — this device only')});
+
+/* ---------- public / Forge Master (admin) mode ---------- */
+let MODE=location.protocol==='file:'?'local':'public';   // local = no cloud set up; public = read-only; admin = unlocked
+const editable=()=>MODE!=='public';
+function setMode(m){MODE=m;document.body.dataset.mode=m;
+  if(m==='public'&&$('#tab-scan').classList.contains('on'))go('armoury');
+  $('#modeNote').innerHTML=m==='admin'?'🔓 <b>Forge Master mode is on</b> for this device. Changes sync to the cloud and show on the public site.':m==='local'?'Cloud sync isn’t set up yet, so everything saves on this device only. Download a backup now and then.':'';
+  $('#lockBtn').classList.toggle('hidden',m!=='admin');renderAll()}
+function guard(){if(editable())return true;toast('View only');return false}
+// Easter egg: tap the yeti's cyborg faceplate 5 times quickly
+let eggTaps=[];
+document.addEventListener('click',e=>{if(!e.target.closest('.top .heroArt'))return;
+  const now=Date.now();eggTaps=eggTaps.filter(t=>now-t<3500);eggTaps.push(now);
+  const art=document.querySelector('.top .heroArt');art&&art.animate([{transform:'rotate(-2deg) scale(1)'},{transform:'rotate(-2deg) scale(.96)'},{transform:'rotate(-2deg) scale(1)'}],{duration:180});
+  if(eggTaps.length>=5){eggTaps=[];
+    if(MODE==='admin')toastAct('Forge Master mode is already on',[['Lock',lockAdmin]]);
+    else if(MODE==='local')toast('Cloud sync isn’t set up yet, so this device can already edit');
+    else{$('#pinEntry').value='';$('#pinMsg').textContent='';$('#pinDialog').showModal();setTimeout(()=>$('#pinEntry').focus(),100)}}
+});
+$('#pinGo').addEventListener('click',async()=>{
+  const v=$('#pinEntry').value.trim();if(!v)return;$('#pinMsg').textContent='Checking…';
+  try{const r=await fetch('/api/paints?check=1',{method:'POST',headers:{'x-forge-pin':v,'Content-Type':'application/json'},body:'{}'});
+    if(r.ok){pin=v;try{localStorage.setItem(PINKEY,pin)}catch(e){}state=load();$('#pinDialog').close();await syncBoot();toast('🔓 Forge Master mode unlocked')}
+    else $('#pinMsg').textContent=r.status===429?'Too many tries. Wait 15 minutes.':'That’s not it.';
+  }catch(e){$('#pinMsg').textContent='Couldn’t reach the server.'}
+});
+$('#pinEntry').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#pinGo').click()}});
+function lockAdmin(){pin='';try{localStorage.removeItem(PINKEY)}catch(e){}syncBoot();toast('🔒 Locked. This device is view-only now.')}
+$('#lockBtn').addEventListener('click',lockAdmin);
+
+/* ---------- photos ---------- */
+const idb=(()=>{let dbp;const db=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('ironyeti-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+  return{put:async(k,v)=>{const d=await db();return new Promise((res,rej)=>{const t=d.transaction('p','readwrite');t.objectStore('p').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})},
+    get:async k=>{try{const d=await db();return await new Promise(res=>{const q=d.transaction('p').objectStore('p').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}},
+    keys:async()=>{try{const d=await db();return await new Promise(res=>{const q=d.transaction('p').objectStore('p').getAllKeys();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])})}catch(e){return[]}},
+    del:async k=>{try{const d=await db();d.transaction('p','readwrite').objectStore('p').delete(k)}catch(e){}}}})();
+function resizePhoto(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const sc=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',.82))};img.onerror=()=>rej(new Error('Not an image'));img.src=URL.createObjectURL(file)})}
+async function storePhoto(dataUrl){const id='ph'+uid();
+  if(MODE==='admin'){const r=await fetch('/api/photo',{method:'POST',headers:{'Content-Type':'application/json','x-forge-pin':pin},body:JSON.stringify({id,data:dataUrl})});if(!r.ok)throw new Error('Upload failed ('+r.status+')')}
+  else await idb.put(id,dataUrl);
+  photoCache[id]=dataUrl;return id}
+async function dropPhoto(id){delete photoCache[id];if(MODE==='admin')fetch('/api/photo?id='+encodeURIComponent(id),{method:'DELETE',headers:{'x-forge-pin':pin}}).catch(()=>{});else idb.del(id)}
+const photoCache={};
+const photoSrc=id=>photoCache[id]||(MODE==='local'?'':'/api/photo?id='+encodeURIComponent(id));
+async function hydrate(root){for(const img of root.querySelectorAll('img[data-ph]')){const id=img.dataset.ph;if(photoCache[id]){img.src=photoCache[id];continue}if(MODE==='local'){const v=await idb.get(id);if(v){photoCache[id]=v;img.src=v}}}}
+async function migrateLocalPhotos(){ // photos taken before cloud sync was set up → upload them
+  const keys=await idb.keys();for(const k of keys){const v=await idb.get(k);if(!v)continue;
+    try{const r=await fetch('/api/photo',{method:'POST',headers:{'Content-Type':'application/json','x-forge-pin':pin},body:JSON.stringify({id:k,data:v})});if(r.ok)idb.del(k)}catch(e){}}}
+
+/* ---------- gallery / portfolio ---------- */
+const FACTIONS=['Space Marines','Ultramarines','Blood Angels','Dark Angels','Space Wolves','Black Templars','Imperial Fists','Salamanders','Raven Guard','Iron Hands','White Scars','Deathwatch','Grey Knights','Adeptus Custodes','Adepta Sororitas','Adeptus Mechanicus','Astra Militarum','Imperial Knights','Imperial Agents','Chaos Space Marines','Death Guard','Thousand Sons','World Eaters',"Emperor's Children",'Night Lords','Iron Warriors','Word Bearers','Alpha Legion','Chaos Daemons','Chaos Knights','Aeldari','Drukhari','Harlequins','Ynnari','Necrons','Orks',"T'au Empire",'Tyranids','Genestealer Cults','Leagues of Votann',
+ 'Stormcast Eternals','Cities of Sigmar','Sylvaneth','Lumineth Realm-lords','Idoneth Deepkin','Daughters of Khaine','Fyreslayers','Kharadron Overlords','Seraphon','Slaves to Darkness','Blades of Khorne','Disciples of Tzeentch','Maggotkin of Nurgle','Hedonites of Slaanesh','Skaven','Nighthaunt','Ossiarch Bonereapers','Flesh-eater Courts','Soulblight Gravelords','Orruk Warclans','Gloomspite Gitz','Sons of Behemat','Ogor Mawtribes',
+ 'Horus Heresy','Kill Team','Necromunda','Blood Bowl','The Old World','Middle-earth','Warcry','Other / custom'];
+const STATUSES=['Planned','Assembled','Primed','Basecoat','Shading','Layering','Details','Varnished','Done'];
+let galTheme=null,figOpen=null;
+const port=()=>(state.portfolio=state.portfolio||{themes:[]});
+const themeById=id=>port().themes.find(t=>t.id===id);
+const coverOf=t=>t.cover||((t.figures||[]).flatMap(f=>f.photos||[])[0])||null;
+const pct=t=>{const f=t.figures||[];return f.length?Math.round(f.reduce((a,x)=>a+STATUSES.indexOf(x.status||'Planned'),0)/(f.length*(STATUSES.length-1))*100):0};
+function renderGallery(){
+  const el=$('#galBody');if(!el)return;const T=port().themes;
+  if(galTheme&&!themeById(galTheme))galTheme=null;
+  if(!galTheme){
+    el.innerHTML=`<div class="galtop"><h2>Portfolio</h2><button class="primary admin-only" id="newTheme">＋ New theme</button></div>`+
+      (T.length?`<div class="tgrid">${T.map(t=>{const c=coverOf(t),f=t.figures||[];return`<div class="tcard" data-theme="${t.id}"><div class="cov">${t.private?'<span class="lock">🔒 Private</span>':''}${c?`<img data-ph="${c}" src="${photoSrc(c)}" alt="${esc(t.name)}" loading="lazy">`:'No photos yet'}</div><div class="meta"><b>${esc(t.name)}</b><small>${esc(t.faction||'')}${t.faction?' · ':''}${f.length} figure${f.length==1?'':'s'} · ${f.filter(x=>x.status==='Done').length} done</small><div class="prog"><i style="width:${pct(t)}%"></i></div></div></div>`}).join('')}</div>`
+      :`<div class="empty"><img src="/colortheory/iron-yeti.jpg" alt="" class="emptyArt" onerror="this.src='iron-yeti.jpg'"><h2>${editable()?'Start the portfolio':'Portfolio coming soon'}</h2><p>${editable()?'Create a theme for a project, army or commission, then add figures and photos.':'Painted work will show up here.'}</p></div>`);
+  }else{
+    const t=themeById(galTheme),F=t.figures||[];
+    el.innerHTML=`<div class="galtop"><button id="galBack">← All themes</button><div class="admin-only" style="display:flex;gap:8px"><button id="editTheme">Edit theme</button><button class="primary" id="newFig">＋ Add figure</button></div></div>
+      <div class="thhead"><h2>${esc(t.name)}${t.private?' <span class="admin-badge">PRIVATE</span>':''}</h2><span class="fac">${esc(t.faction||'')}</span>${t.client&&editable()?` · <small style="color:var(--muted)">Client: ${esc(t.client)}</small>`:''}<p>${esc(t.description||'')}</p><div class="prog" style="max-width:320px"><i style="width:${pct(t)}%"></i></div></div>
+      ${F.length?`<div class="fgrid">${F.map(f=>{const ph=(f.photos||[])[0],ps=(f.paints||[]).map(byId).filter(Boolean);return`<div class="fcard" data-fig="${f.id}"><div class="cov">${f.private?'<span class="lock">🔒</span>':''}${ph?`<img data-ph="${ph}" src="${photoSrc(ph)}" alt="${esc(f.name)}" loading="lazy">`:'No photo yet'}</div><div class="meta"><b>${esc(f.name)}</b><small>${esc(f.unit||'')}</small><span class="stat-chip st-${f.status||'Planned'}">${f.status||'Planned'}</span>${ps.length?`<div class="dots">${ps.slice(0,8).map(p=>`<i style="background:${swBg(p.hex,p.shift)}" title="${esc(p.name)} — ${paintColor(p)}"></i>`).join('')}</div>`:''}</div></div>`}).join('')}</div>`
+      :`<p class="tip">${editable()?'No figures yet. Tap “＋ Add figure”.':'No figures in this theme yet.'}</p>`}`;
+  }
+  hydrate(el);
+}
+$('#galBody').addEventListener('click',e=>{
+  const tc=e.target.closest('[data-theme]');if(tc){galTheme=tc.dataset.theme;renderGallery();window.scrollTo({top:0});return}
+  const fc=e.target.closest('[data-fig]');if(fc){openFigure(fc.dataset.fig);return}
+  if(e.target.closest('#galBack')){galTheme=null;renderGallery();return}
+  if(e.target.closest('#newTheme'))openTheme(null);
+  if(e.target.closest('#editTheme'))openTheme(galTheme);
+  if(e.target.closest('#newFig')){if(!guard())return;const t=themeById(galTheme);const f={id:uid(),name:'New figure',unit:'',status:'Planned',photos:[],paints:[],notes:'',client:'',private:false,created:Date.now()};(t.figures=t.figures||[]).push(f);save();openFigure(f.id,true)}
+});
+/* theme editor */
+let thEditing=null;
+function openTheme(id){if(!guard())return;thEditing=id;const t=id?themeById(id):{};
+  $('#thTitle').textContent=id?'Edit theme':'New theme';$('#th_name').value=t.name||'';$('#th_faction').value=t.faction||'';$('#th_desc').value=t.description||'';$('#th_client').value=t.client||'';$('#th_private').checked=!!t.private;
+  $('#thDelete').classList.toggle('hidden',!id);$('#themeDialog').showModal()}
+$('#thSave').addEventListener('click',()=>{if(!guard())return;const name=$('#th_name').value.trim();if(!name){toast('Give the theme a name');return}
+  const d={name,faction:$('#th_faction').value.trim(),description:$('#th_desc').value.trim(),client:$('#th_client').value.trim(),private:$('#th_private').checked};
+  if(thEditing)Object.assign(themeById(thEditing),d);else{const t=Object.assign({id:uid(),created:Date.now(),figures:[]},d);port().themes.unshift(t);galTheme=t.id}
+  save();$('#themeDialog').close();toast('Theme saved')});
+$('#thDelete').addEventListener('click',()=>{const t=themeById(thEditing);if(!t||!confirm(`Delete “${t.name}” and its ${t.figures?.length||0} figures? Photos are deleted too.`))return;
+  (t.figures||[]).forEach(f=>(f.photos||[]).forEach(dropPhoto));port().themes=port().themes.filter(x=>x.id!==t.id);galTheme=null;save();$('#themeDialog').close();toast('Theme deleted')});
+/* figure view / editor */
+function findFig(id){for(const t of port().themes){const f=(t.figures||[]).find(x=>x.id===id);if(f)return{t,f}}return{}}
+function openFigure(id,editNow){figOpen=id;renderFigure(editNow);if(!$('#figDialog').open)$('#figDialog').showModal()}
+function renderFigure(editNow){
+  const{t,f}=findFig(figOpen);if(!f){$('#figDialog').close();return}
+  const ps=(f.paints||[]).map(byId).filter(Boolean),ed=editable();
+  const photos=(f.photos||[]).length?`<div class="photos">${f.photos.map(ph=>`<figure><img data-ph="${ph}" src="${photoSrc(ph)}" alt="${esc(f.name)}">${ed?`<button class="pbtn" style="right:8px" data-delph="${ph}">🗑</button><button class="pbtn" style="left:8px" data-coverph="${ph}">${t.cover===ph?'★ Cover':'☆ Make cover'}</button>`:''}</figure>`).join('')}</div>`:`<div class="nophoto">${ed?'No photos yet. Add some below.':'No photos yet.'}</div>`;
+  $('#figBody').innerHTML=`<div class="dhead" style="--c:#24272d"><div><h2>${esc(f.name)}</h2><span>${esc(t.name)} · ${f.status||'Planned'}${f.unit?' · '+esc(f.unit):''}</span></div><button class="x" id="figClose">✕</button></div>
+   ${photos}
+   <div class="dbody">
+    ${ed?`<button class="primary" id="figAddPh">📸 Add photos</button>`:''}
+    ${f.notes&&!ed?`<p>${esc(f.notes)}</p>`:''}
+    <div><span class="lbl">Paints used</span><div class="pchips">${ps.map(p=>`<div class="near"><div class="s" style="background:${swBg(p.hex,p.shift)}"></div><div style="flex:1"><b>${esc(p.name)}</b><small>${paintColor(p)} · ${esc(p.brand||'')}</small></div>${ed?`<button data-unpaint="${p.id}" aria-label="Remove">✕</button>`:''}</div>`).join('')||'<small style="color:var(--muted)">None listed</small>'}</div>
+     ${ed?`<div class="row"><label>Add a paint from the Armoury<input id="figPaintQ" list="armouryList" placeholder="Type a paint name"></label><button id="figPaintAdd">Add</button></div><datalist id="armouryList">${spectrum(state.paints).map(p=>`<option value="${esc(p.name)}${p.brand?' — '+esc(p.brand):''}">`).join('')}</datalist>`:''}</div>
+    ${ed?`<div class="grid2">
+      <label>Figure name<input id="fg_name" value="${esc(f.name)}"></label>
+      <label>Unit / model<input id="fg_unit" value="${esc(f.unit||'')}" placeholder="e.g., Intercessor Sergeant"></label>
+      <label>Status<select id="fg_status">${STATUSES.map(x=>`<option ${x===(f.status||'Planned')?'selected':''}>${x}</option>`).join('')}</select></label>
+      <label>Client (never public)<input id="fg_client" value="${esc(f.client||'')}"></label>
+     </div>
+     <label>Notes (shown publicly)<textarea id="fg_notes" rows="2">${esc(f.notes||'')}</textarea></label>
+     <label class="chk"><input type="checkbox" id="fg_private" ${f.private?'checked':''}> Private: hide this figure from the public gallery</label>`:''}
+   </div>
+   ${ed?`<div class="dfoot"><button class="danger" id="figDel">Delete figure</button><button class="primary" id="figSave">Save</button></div>`:''}`;
+  hydrate($('#figBody'));
+  if(editNow)setTimeout(()=>{const n=$('#fg_name');n&&(n.focus(),n.select())},150);
+}
+function figFields(f){if(!$('#fg_name'))return;f.name=$('#fg_name').value.trim()||f.name;f.unit=$('#fg_unit').value.trim();f.status=$('#fg_status').value;f.client=$('#fg_client').value.trim();f.notes=$('#fg_notes').value.trim();f.private=$('#fg_private').checked}
+$('#figBody').addEventListener('click',async e=>{
+  const{t,f}=findFig(figOpen);if(!f)return;
+  if(e.target.closest('#figClose')){$('#figDialog').close();return}
+  if(!editable())return;
+  if(e.target.closest('#figSave')){figFields(f);save();$('#figDialog').close();toast('Saved');return}
+  if(e.target.closest('#figDel')){if(!confirm(`Delete “${f.name}” and its photos?`))return;(f.photos||[]).forEach(dropPhoto);t.figures=t.figures.filter(x=>x.id!==f.id);if(t.cover&&!(t.figures.some(x=>(x.photos||[]).includes(t.cover))))t.cover=null;save();$('#figDialog').close();return}
+  if(e.target.closest('#figAddPh')){figFields(f);$('#figPhotoInput').click();return}
+  const dp=e.target.closest('[data-delph]');if(dp){if(!confirm('Delete this photo?'))return;figFields(f);const id=dp.dataset.delph;f.photos=f.photos.filter(x=>x!==id);if(t.cover===id)t.cover=null;dropPhoto(id);save();renderFigure();return}
+  const cp=e.target.closest('[data-coverph]');if(cp){figFields(f);t.cover=cp.dataset.coverph;save();renderFigure();toast('Theme cover set');return}
+  const up=e.target.closest('[data-unpaint]');if(up){figFields(f);f.paints=f.paints.filter(x=>x!==up.dataset.unpaint);save();renderFigure();return}
+  if(e.target.closest('#figPaintAdd')){const q=$('#figPaintQ').value.trim().toLowerCase();if(!q)return;
+    const p=state.paints.find(p=>(p.name+(p.brand?' — '+p.brand:'')).toLowerCase()===q)||state.paints.find(p=>p.name.toLowerCase().includes(q.split(' — ')[0]));
+    if(!p){toast('Not in the Armoury');return}figFields(f);f.paints=f.paints||[];if(!f.paints.includes(p.id))f.paints.push(p.id);save();renderFigure();return}
+});
+$('#figPhotoInput').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';const{f}=findFig(figOpen);if(!f||!files.length)return;figFields(f);
+  toast(`Uploading ${files.length} photo${files.length>1?'s':''}…`);let n=0;
+  for(const file of files){try{const data=await resizePhoto(file);const id=await storePhoto(data);(f.photos=f.photos||[]).push(id);n++}catch(err){toast(err.message||'Photo failed')}}
+  if(n){save();renderFigure();toast(`Added ${n} photo${n>1?'s':''} 📸`)}
+});
 
 /* ---------- tabs & boot ---------- */
-function go(tab){$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));if(tab==='wheel')drawWheel();if(tab==='schemes')renderSchemes();if(tab==='scan')loadCatalog();if(tab!=='scan'&&scanning)stopScan();window.scrollTo({top:0})}
+function go(tab){$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));if(tab==='wheel')drawWheel();if(tab==='schemes')renderSchemes();if(tab==='gallery')renderGallery();if(tab==='scan')loadCatalog();if(tab!=='scan'&&scanning)stopScan();window.scrollTo({top:0})}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
-function renderAll(){renderStats();renderArmoury();renderResupply();if($('#tab-schemes').classList.contains('on'))renderSchemes();drawWheel()}
+function renderAll(){renderStats();renderArmoury();renderResupply();renderGallery();if($('#tab-schemes').classList.contains('on'))renderSchemes();drawWheel()}
 fillTypes($('#fType'),true);fillTypes($('#f_type'));
 $('#brandList').innerHTML=BRANDS.map(b=>`<option value="${esc(b)}">`).join('');
-renderAll();pullSync();
+$('#factionList').innerHTML=FACTIONS.map(f=>`<option value="${esc(f)}">`).join('');
+document.body.dataset.mode=MODE;renderAll();syncBoot();
 
-/* ---------- iron lettering: hang icicles under each letter (after the font loads) ---------- */
-function hangIcicles(){
-  const g=document.getElementById('wIcicles');if(!g)return;g.innerHTML='';
-  let seed=11;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
-  [['wT1',122],['wT2',250]].forEach(([id,base])=>{
-    const t=document.getElementById(id);if(!t||!t.getNumberOfChars)return;
-    for(let i=0;i<t.getNumberOfChars();i++){
-      let e;try{e=t.getExtentOfChar(i)}catch(err){continue}
-      const n=1+Math.floor(rnd()*2);
-      for(let k=0;k<n;k++){
-        const x=e.x+e.width*(0.22+rnd()*0.56),h=10+rnd()*(base>200?16:22),w=6+rnd()*4,y=base+3;
-        g.insertAdjacentHTML('beforeend',`<path d="M${x-w/2} ${y} Q${x-w/4} ${y+h*.55} ${x} ${y+h} Q${x+w/4} ${y+h*.55} ${x+w/2} ${y}Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M${x-w/5} ${y+2} L${x-w/12} ${y+h*.6}" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>`);
-      }
-    }
-  });
-}
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(hangIcicles);
+
 
 </script>
 </body>
