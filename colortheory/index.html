@@ -1142,6 +1142,20 @@ dialog.wide{max-width:860px;width:96vw}
 .slot .buy button{grid-column:1/-1;align-self:end}
 .slot .buy{min-height:104px}
 .slot .meta>.badge{margin-bottom:8px}
+
+/* ===== wheel drawer: stays above the bottom menu, can be closed ===== */
+.wclose{display:none}
+@media(max-width:699px){
+  .tabs{bottom:var(--vvb,0px)!important}
+  .wheelinfo{bottom:calc(74px + env(safe-area-inset-bottom) + var(--vvb,0px))!important;transform:none!important;transition:max-height .28s cubic-bezier(.2,.9,.3,1)!important}
+  .wheelinfo:not(.open){max-height:76px!important;overflow:hidden!important;cursor:pointer}
+  .wheelinfo:not(.open) .wclose{display:none!important}
+  .wheelinfo.open{max-height:min(52vh,calc(100dvh - 260px))!important}
+  .wclose{display:grid;place-items:center;position:absolute;top:8px;right:10px;width:34px;height:34px;padding:0!important;min-height:0!important;border-radius:50%!important;z-index:2}
+  .wclose .ico{width:16px;height:16px}
+  .wheelinfo .whead{padding-right:40px}
+  #tab-wheel{padding-bottom:110px}
+}
 </style>
 </head>
 <body>
@@ -1222,7 +1236,7 @@ dialog.wide{max-width:860px;width:96vw}
   <div class="chips wheelchips" id="wheelChips"></div>
   <div class="wheelwrap">
     <div class="wheelstage"><canvas id="wheel" aria-label="Color wheel of your paints"></canvas></div>
-    <div class="card wheelinfo" id="wheelInfo"><button class="wgrip" id="wheelGrip" aria-label="Show or hide details"><i></i></button><div id="wheelSide"></div></div>
+    <div class="card wheelinfo" id="wheelInfo"><button class="wgrip" id="wheelGrip" aria-label="Show or hide details"><i></i></button><button class="wclose" id="wheelClose" aria-label="Close details"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="wheelSide"></div></div>
   </div>
 </section>
 
@@ -2061,7 +2075,7 @@ function drawWheel(){
   renderWheelChips();renderWheelSide();
 }
 function renderWheelChips(){if(harmony==='recipe')harmony='mono';$('#wheelChips').innerHTML=Object.entries(HARM).filter(([k])=>k!=='recipe').map(([k,v])=>`<button data-h="${k}" class="${k===harmony?'on':''}">${v.label}</button>`).join('')}
-function nearHtml(n){const[c,l]=matchBadge(n.d);return`<div class="near" data-id="${n.p.id}"><div class="s" style="background:${swBg(n.p.hex,n.p.shift)}"></div><div style="flex:1;min-width:0"><b>${esc(n.p.name)}</b><small>${paintColor(n.p)} · ${esc(n.p.brand||'')}</small></div><span class="badge ${c}">${l}</span></div>`}
+function nearHtml(n){const[c,l]=n.d>=26?['b-miss','Poor match']:matchBadge(n.d);return`<div class="near" data-id="${n.p.id}"><div class="s" style="background:${swBg(n.p.hex,n.p.shift)}"></div><div style="flex:1;min-width:0"><b>${esc(n.p.name)}</b><small>${paintColor(n.p)} · ${esc(n.p.brand||'')}</small></div><span class="badge ${c}">${l}</span></div>`}
 function renderWheelSide(){
   const el=$('#wheelSide'),sel=byId(wheelSel);
   if(sel){
@@ -2090,6 +2104,11 @@ $('#wheel').addEventListener('click',e=>{
 });
 $('#wheelChips').addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(h){harmony=h.dataset.h;resetSlots();drawWheel()}});
 $('#wheelGrip').addEventListener('click',()=>{wheelOpen=!wheelOpen;$('#wheelInfo').classList.toggle('open',wheelOpen)});
+$('#wheelClose').addEventListener('click',()=>{wheelOpen=false;$('#wheelInfo').classList.remove('open')});
+// collapsed peek: tapping it opens the drawer
+$('#wheelInfo').addEventListener('click',e=>{if(!wheelOpen&&!e.target.closest('#wheelGrip,#wheelClose')&&matchMedia('(max-width:699px)').matches){wheelOpen=true;$('#wheelInfo').classList.add('open')}},true);
+// keep fixed bottom bars above Safari's toolbar on iPhone
+(()=>{const vv=window.visualViewport;if(!vv)return;const f=()=>{const gap=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));document.documentElement.style.setProperty('--vvb',gap+'px')};vv.addEventListener('resize',f);vv.addEventListener('scroll',f);addEventListener('resize',f);f()})();
 $('#wheelSide').addEventListener('click',e=>{
   const n=e.target.closest('.near');if(n){wheelSel=n.dataset.id;wheelPick=null;drawWheel();return}
   const o=e.target.closest('[data-open]');if(o){openPaint(byId(o.dataset.open));return}
