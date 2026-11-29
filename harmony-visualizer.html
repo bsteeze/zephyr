@@ -3,19 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Live Music Visualizer &amp; Instrument Tuner | Zephyr Observatory</title>
-<meta name="description" content="Zephyr's free live harmony visualizer turns your microphone or browser audio into fire, air, water, and earth patterns—plus a chromatic, guitar, bass, ukulele, and violin tuner. Nothing is recorded.">
-<link rel="canonical" href="https://www.zephyr.guru/harmony-visualizer.html">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#050914">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Zephyr">
-<meta property="og:title" content="Live Music Visualizer &amp; Tuner | Zephyr">
-<meta property="og:description" content="Hear the room: live audio rendered as the four elements, with a built-in instrument tuner.">
-<meta property="og:url" content="https://www.zephyr.guru/harmony-visualizer.html">
-<meta property="og:image" content="https://www.zephyr.guru/zephyr-social-card.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/zephyr-logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<script src="/analytics.js"></script>
+<title>Zephyr — Live Harmony Visualizer</title>
 <style>
   :root{
     --void: #050914;
@@ -28,18 +16,17 @@
     --p-tertiary: #F2C879;
     --p-glow: rgba(78,234,208,0.45);
     --p-ambient: rgba(90,110,200,0.10);
-    --chinook-field: rgba(42,210,197,0.18);
   }
   *{box-sizing:border-box;}
   html,body{ margin:0; height:100%; overflow:hidden; background: var(--void); color: var(--ink); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
   #ambient{
     position:fixed; inset:0; z-index:0; pointer-events:none;
-    background: radial-gradient(ellipse 78% 70% at 50% 58%, var(--chinook-field), transparent 68%), linear-gradient(to top, var(--sky-color, rgba(5,9,20,0)) 0%, rgba(5,9,20,0) 60%), radial-gradient(ellipse 70% 55% at 50% 62%, var(--p-ambient), transparent 70%);
+    background: linear-gradient(to top, var(--sky-color, rgba(5,9,20,0)) 0%, rgba(5,9,20,0) 60%), radial-gradient(ellipse 70% 55% at 50% 62%, var(--p-ambient), transparent 70%);
     transition: background 1.4s ease;
   }
   #stars{ position:fixed; inset:0; z-index:0; opacity:0.5; pointer-events:none; }
   #stage{ position:fixed; inset:0; z-index:1; }
-  canvas#viz{ width:100%; height:100%; display:block; touch-action:none; }
+  canvas#viz{ width:100%; height:100%; display:block; }
 
   #ident{
     position:fixed; top:0; left:0; right:0; z-index:5;
@@ -49,10 +36,6 @@
   }
   #ident .sun{ color: var(--p-tertiary); font-size:14px; transition: color 0.6s ease; }
   #ident b{ color: var(--ink); font-weight:600; }
-  #ident .ident-home{ pointer-events:auto; color:inherit; text-decoration:none; display:inline-flex; align-items:center; gap:10px; }
-  #ident .ident-home:hover{ color: var(--ink); }
-  .overlay-home{ display:inline-block; margin-top:18px; color: var(--ink-dim); font-size:13px; text-decoration:none; letter-spacing:.04em; }
-  .overlay-home:hover{ color: var(--ink); }
 
   #dockWrap{
     position:fixed; left:50%; bottom:20px; transform:translateX(-50%);
@@ -183,7 +166,7 @@
 <canvas id="stars"></canvas>
 <div id="stage"><canvas id="viz"></canvas></div>
 
-<div id="ident"><a class="ident-home" href="/" title="Back to Zephyr"><span class="sun">☼</span> ZEPHYR</a> <b>— Harmony Visualizer</b></div>
+<div id="ident"><span class="sun">☼</span> ZEPHYR <b>— Harmony Visualizer</b></div>
 <div id="ambientBadge">Ambient patterns — no audio detected</div>
 
 <div id="tunerPanel">
@@ -208,7 +191,7 @@
 </div>
 
 <div id="startOverlay">
-  <div class="mark"><a href="/" style="color:inherit;text-decoration:none">☼ Zephyr Observatory</a></div>
+  <div class="mark">☼ Zephyr Observatory</div>
   <h1>Hear the room.</h1>
   <p>Zephyr listens through your microphone — or a browser tab's audio — and renders it live as one of four elements. Nothing is recorded or sent anywhere; it stays in this tab.</p>
   <div class="startBtns">
@@ -217,7 +200,6 @@
   </div>
   <button class="textBtn" id="useAmbient">Skip audio — just show ambient patterns</button>
   <div id="startErr"></div>
-  <a class="overlay-home" href="/">← Back to Zephyr Observatory</a>
 </div>
 
 <div id="dockWrap" class="hidden">
@@ -242,7 +224,7 @@
         <button data-mode="radial" role="menuitem">Radial</button>
         <button data-mode="scope" role="menuitem">Scope</button>
         <button data-mode="vu" role="menuitem">VU Meter</button>
-        <button data-mode="chinook" role="menuitem">Chinook Aft Panel</button>
+        <button data-mode="chinook" role="menuitem">Chinook Panel</button>
         <div class="style-group-label">Psychedelic</div>
         <button data-mode="kaleidoscope" role="menuitem">Kaleidoscope</button>
         <button data-mode="tunnel" role="menuitem">Tunnel</button>
@@ -250,7 +232,6 @@
         <button data-mode="spectro" role="menuitem">3D Grid</button>
         <button data-mode="wireframe" role="menuitem">Wireframe Peaks</button>
         <button data-mode="starfield" role="menuitem">Starfield Warp</button>
-        <button data-mode="astra" role="menuitem">Astra Bloom</button>
         <button data-mode="fractal" role="menuitem">Fractal</button>
         <button data-mode="lavalamp" role="menuitem">Lava Lamp</button>
         <div class="style-group-label">Elemental</div>
@@ -264,7 +245,8 @@
     <div class="dock-sep"></div>
     <div id="sensWrap">
       <span style="font-size:11px;color:var(--ink-dim)">Gain</span>
-      <input type="range" id="sens" min="0.4" max="3" step="0.05" value="1.2">
+      <input type="range" id="sens" min="0.4" max="8" step="0.1" value="1.8">
+      <span id="sensVal" style="font-size:11px;color:var(--ink-dim);min-width:28px;display:inline-block;text-align:right">1.8x</span>
     </div>
     <div class="dock-sep"></div>
     <div class="dock-sep"></div>
@@ -328,14 +310,14 @@
       stars.push({ x: Math.random()*starCanvas.width, y: Math.random()*starCanvas.height, r: Math.random()*1.4*devicePixelRatio + 0.2, p: Math.random()*Math.PI*2, s: 0.3 + Math.random()*0.9 });
     }
   }
-  var starOpacityMul = 1, starColor = '#eaf2ff';
+  var starOpacityMul = 1;
   function drawStars(t){
     sctx.clearRect(0,0,starCanvas.width, starCanvas.height);
     for (var i=0;i<stars.length;i++){
       var st = stars[i];
       var tw = 0.5 + 0.5*Math.sin(t*0.0006*st.s + st.p);
       sctx.globalAlpha = (0.15 + tw*0.55) * starOpacityMul;
-      sctx.fillStyle = starColor;
+      sctx.fillStyle = '#eaf2ff';
       sctx.beginPath();
       sctx.arc(st.x, st.y, st.r, 0, Math.PI*2);
       sctx.fill();
@@ -432,8 +414,6 @@
     started = true;
     document.getElementById('startOverlay').style.display = 'none';
     document.getElementById('dockWrap').classList.remove('hidden');
-    // Deep link: /harmony-visualizer.html#tuner opens the tuner once audio starts.
-    if (location.hash === '#tuner' && !usingAmbientFallback){ var tb=document.getElementById('tunerBtn'); if (tb && !tunerOpen) tb.click(); }
     requestAnimationFrame(loop);
   }
   function showErr(msg){ document.getElementById('startErr').textContent = msg; }
@@ -461,12 +441,17 @@
     usingAmbientFallback = true;
     startVisualizer();
   });
-  document.getElementById('sens').addEventListener('input', function(e){ if (gainNode) gainNode.gain.value = parseFloat(e.target.value); });
+  document.getElementById('sens').addEventListener('input', function(e){
+    var v = parseFloat(e.target.value);
+    if (gainNode) gainNode.gain.value = v;
+    var lbl = document.getElementById('sensVal');
+    if (lbl) lbl.textContent = v.toFixed(1) + 'x';
+  });
 
   // ---------------- Element + style state ----------------
   var MODE_LABELS = {
-    bars:'Bars', vbarmirror:'VBar Mirror', hbarmirror:'HBar Mirror', radial:'Radial', scope:'Scope', vu:'VU Meter', chinook:'Chinook Aft Panel',
-    kaleidoscope:'Kaleidoscope', tunnel:'Tunnel', plasma:'Plasma', spectro:'3D Grid', wireframe:'Wireframe Peaks', starfield:'Starfield Warp', astra:'Astra Bloom', fractal:'Fractal', lavalamp:'Lava Lamp',
+    bars:'Bars', vbarmirror:'VBar Mirror', hbarmirror:'HBar Mirror', radial:'Radial', scope:'Scope', vu:'VU Meter', chinook:'Chinook Panel',
+    kaleidoscope:'Kaleidoscope', tunnel:'Tunnel', plasma:'Plasma', spectro:'3D Grid', wireframe:'Wireframe Peaks', starfield:'Starfield Warp', fractal:'Fractal', lavalamp:'Lava Lamp',
     embers:'Embers', terrain:'Terrain', streams:'Streamlines', liquid:'Liquid', kelp:'Kelp Forest'
   };
   var state = { element: 'aurora', mode: 'bars' };
@@ -477,40 +462,15 @@
   var styleMenu = document.getElementById('styleMenu');
 
   function syncButtons(){
-    elementBtns.forEach(function(b){
-      var originalChinook = state.mode === 'chinook' && chinookTheme === 'original';
-      b.classList.toggle('active', !originalChinook && b.dataset.element === state.element);
-    });
+    elementBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.element === state.element); });
     styleMenuBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.mode === state.mode); });
     styleLabel.textContent = MODE_LABELS[state.mode] || state.mode;
   }
-  function setMode(m){
-    if (m === 'chinook' && state.mode !== 'chinook' && !chinookHasBeenShown){
-      chinookTheme = 'original';
-      chinookThemeSelected = false;
-      applyChinookEnvironment('original');
-      chinookHasBeenShown = true;
-    }
-    state.mode = m;
-    if (m === 'astra') applyAstraEnvironment(state.element);
-    syncButtons();
-  }
+  function setMode(m){ state.mode = m; syncButtons(); }
   function setElement(el){
     state.element = el;
     currentPalette = PALETTES[el];
     applyPaletteToCSS(currentPalette);
-    if (state.mode === 'chinook'){
-      chinookTheme = el;
-      chinookThemeSelected = true;
-      applyChinookEnvironment(el);
-      syncButtons();
-      return;
-    }
-    if (state.mode === 'astra'){
-      applyAstraEnvironment(el);
-      syncButtons();
-      return;
-    }
     setMode(ELEMENT_MODE[el]);
   }
   elementBtns.forEach(function(btn){ btn.addEventListener('click', function(){ setElement(btn.dataset.element); }); });
@@ -629,11 +589,6 @@
     return n ? sum/n : 0;
   }
   function overallEnergy(loBins, hiBins){ return bandEnergy(loBins, hiBins) / 255; }
-  function applyAstraEnvironment(el){
-    var p=PALETTES[el] || PALETTES.aurora;
-    document.documentElement.style.setProperty('--chinook-field',hexToRgba(p.primary,0.20));
-    starColor=p.tertiary;
-  }
 
   // ---- fractal value noise (for terrain) ----
   var NOISE_N = 64;
@@ -971,521 +926,405 @@
     }
   }
 
-
-var chinookState = {
-  level:[0,0,0], peak:[0,0,0], chL:0, chR:0
-};
-
-var CHINOOK_INK = 'rgba(27,28,29,0.92)';
-var chinookTheme = 'original';
-var chinookHasBeenShown = false;
-var chinookThemeSelected = false;
-var CHINOOK_THEMES = {
-  original:{ lume:'#42e6df', dim:'rgba(66,230,223,0.76)', field:'rgba(42,210,197,0.22)', star:'#a6f3ec', face0:'#12645f', face1:'#0a4542', face2:'#062d2d', face3:'#02191a' },
-  fire:    { lume:'#ffb05d', dim:'rgba(255,176,93,0.78)', field:'rgba(255,84,36,0.28)', star:'#ffc18a', face0:'#71331f', face1:'#4b2118', face2:'#2d1512', face3:'#160a09' },
-  earth:   { lume:'#b8d37a', dim:'rgba(184,211,122,0.78)', field:'rgba(112,142,66,0.25)', star:'#d4df9b', face0:'#4b6133', face1:'#344525', face2:'#202f1b', face3:'#10180e' },
-  air:     { lume:'#d6efff', dim:'rgba(214,239,255,0.78)', field:'rgba(142,195,242,0.23)', star:'#e2f4ff', face0:'#456b80', face1:'#2e5064', face2:'#1c3445', face3:'#0c1b27' },
-  water:   { lume:'#70ddec', dim:'rgba(112,221,236,0.78)', field:'rgba(25,128,180,0.28)', star:'#92eafa', face0:'#155c70', face1:'#0d4356', face2:'#082d3b', face3:'#031721' },
-  aurora:  { lume:'#a994ff', dim:'rgba(169,148,255,0.78)', field:'rgba(137,92,240,0.25)', star:'#d5c8ff', face0:'#4b3b74', face1:'#342b58', face2:'#211d3d', face3:'#100e20' }
-};
-function getChinookTheme(){
-  /* Derive from the same element state that colors the selected button and gain
-     control. This prevents UI and canvas themes from drifting apart. */
-  var key=chinookThemeSelected && state && state.element ? state.element : 'original';
-  return CHINOOK_THEMES[key] || CHINOOK_THEMES.original;
-}
-function applyChinookEnvironment(key){
-  var colors=CHINOOK_THEMES[key] || CHINOOK_THEMES.original;
-  document.documentElement.style.setProperty('--chinook-field',colors.field);
-  starColor=colors.star;
-}
-function formatGaugeTemp(v){
-  var n=Math.round(v);
-  return n<0?'-'+String(Math.abs(n)).padStart(2,'0'):String(n).padStart(3,'0');
-}
-
-/* Cached warm-gray painted aluminum texture used by the aft panel. */
-var chinookTexture = null;
-function ensureChinookTexture(){
-  if(chinookTexture) return chinookTexture;
-  var tw=900, th=1200;
-  var buf=document.createElement('canvas');
-  buf.width=tw; buf.height=th;
-  var bctx=buf.getContext('2d');
-  var base=bctx.createLinearGradient(0,0,tw,th);
-  base.addColorStop(0,'#d4cec1');
-  base.addColorStop(0.46,'#b8b1a4');
-  base.addColorStop(1,'#8e887e');
-  bctx.fillStyle=base; bctx.fillRect(0,0,tw,th);
-  var seed=918273;
-  function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
-  var i;
-  for(i=0;i<20;i++){
-    var px=rnd()*tw, py=rnd()*th, pr=70+rnd()*190;
-    var g=bctx.createRadialGradient(px,py,0,px,py,pr);
-    g.addColorStop(0,rnd()>0.5?'rgba(171,153,120,0.10)':'rgba(105,122,126,0.08)');
-    g.addColorStop(1,'rgba(0,0,0,0)');
-    bctx.fillStyle=g; bctx.beginPath(); bctx.arc(px,py,pr,0,Math.PI*2); bctx.fill();
-  }
-  for(i=0;i<48;i++){
-    var x=rnd()*tw, y=rnd()*th, a=rnd()*Math.PI*2, len=12+rnd()*55;
-    bctx.strokeStyle=rnd()>0.5?'rgba(255,255,255,0.055)':'rgba(25,25,22,0.075)';
-    bctx.lineWidth=0.8+rnd()*0.7;
-    bctx.beginPath(); bctx.moveTo(x,y); bctx.lineTo(x+Math.cos(a)*len,y+Math.sin(a)*len); bctx.stroke();
-  }
-  for(i=0;i<1800;i++){
-    bctx.fillStyle=rnd()>0.5?'rgba(255,255,255,0.035)':'rgba(0,0,0,0.04)';
-    bctx.fillRect(rnd()*tw,rnd()*th,1,1);
-  }
-  var vig=bctx.createRadialGradient(tw/2,th/2,th*0.15,tw/2,th/2,th*0.72);
-  vig.addColorStop(0,'rgba(0,0,0,0)'); vig.addColorStop(1,'rgba(0,0,0,0.14)');
-  bctx.fillStyle=vig; bctx.fillRect(0,0,tw,th);
-  chinookTexture=buf;
-  return buf;
-}
-
-function drawWeatheredPanel(x,y,w,h,radius){
-  var tex=ensureChinookTexture();
-  ctx.save();
-  roundRectAll(ctx,x,y,w,h,radius); ctx.clip();
-  ctx.drawImage(tex,0,0,tex.width,tex.height,x,y,w,h);
-  ctx.restore();
-}
-
-function drawChinookRivet(x,y,r){
-  ctx.save();
-  var g=ctx.createRadialGradient(x-r*0.35,y-r*0.38,r*0.04,x,y,r);
-  g.addColorStop(0,'#f0eee8');
-  g.addColorStop(0.34,'#bbb7ae');
-  g.addColorStop(0.75,'#79766f');
-  g.addColorStop(1,'#454440');
-  ctx.fillStyle=g;
-  ctx.shadowColor='rgba(0,0,0,0.42)';
-  ctx.shadowBlur=r*0.55;
-  ctx.shadowOffsetY=r*0.28;
-  ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
-  ctx.restore();
-}
-
-function drawChinookFrameRivets(x,y,w,h){
-  var r=Math.max(2.1*devicePixelRatio,w*0.0082);
-  var inset=Math.max(r*2.4,w*0.025);
-  var topCount=Math.max(7,Math.round(w/(r*8.5)));
-  /* The reference emphasizes the top/bottom seams; sides use only sparse fasteners. */
-  var sideCount=6;
-  var i;
-  for(i=0;i<=topCount;i++){
-    var rx=x+inset+(w-inset*2)*(i/topCount);
-    drawChinookRivet(rx,y+inset,r);
-    drawChinookRivet(rx,y+h-inset,r);
-  }
-  for(i=1;i<sideCount;i++){
-    var ry=y+inset+(h-inset*2)*(i/sideCount);
-    drawChinookRivet(x+inset,ry,r);
-    drawChinookRivet(x+w-inset,ry,r);
-  }
-}
-
-function drawChinookSection(x,y,w,text){
-  var cx=x+w/2;
-  var lw=Math.max(1.2*devicePixelRatio,w*0.0042);
-  var cap=Math.max(5*devicePixelRatio,w*0.018);
-  ctx.save();
-  ctx.font='700 '+Math.max(9*devicePixelRatio,w*0.029)+'px "Arial Narrow",Arial,sans-serif';
-  var gap=Math.min(w*0.25,ctx.measureText(text).width*0.62+w*0.025);
-  ctx.strokeStyle=CHINOOK_INK;
-  ctx.lineWidth=lw;
-  ctx.lineCap='square';
-  ctx.beginPath();
-  ctx.moveTo(x,y+cap); ctx.lineTo(x,y); ctx.lineTo(cx-gap,y);
-  ctx.moveTo(cx+gap,y); ctx.lineTo(x+w,y); ctx.lineTo(x+w,y+cap);
-  ctx.stroke();
-  ctx.fillStyle=CHINOOK_INK;
-  ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillText(text,cx,y);
-  ctx.restore();
-}
-
-function drawGaugeMountScrew(x,y,r,angle){
-  ctx.save();
-  var g=ctx.createRadialGradient(x-r*0.3,y-r*0.34,0,x,y,r);
-  g.addColorStop(0,'#777a79'); g.addColorStop(0.48,'#333638'); g.addColorStop(1,'#101214');
-  ctx.fillStyle=g;
-  ctx.shadowColor='rgba(0,0,0,0.58)'; ctx.shadowBlur=r*0.45; ctx.shadowOffsetY=r*0.25;
-  ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
-  ctx.shadowBlur=0;
-  ctx.translate(x,y); ctx.rotate(angle);
-  ctx.strokeStyle='#070809'; ctx.lineWidth=Math.max(1*devicePixelRatio,r*0.28);
-  ctx.beginPath(); ctx.moveTo(-r*0.5,0); ctx.lineTo(r*0.5,0); ctx.stroke();
-  ctx.restore();
-}
-
-function drawAircraftGauge(cx,cy,r,value01,opts){
-  var aMin=Math.PI*0.58, aMax=Math.PI*2.42;
-  var colors=getChinookTheme();
-  var teal=colors.lume;
-  var dim=colors.dim;
-  value01=Math.max(0,Math.min(1,value01));
-
-  /* panel recess and substantial cast-metal bezel */
-  ctx.save();
-  ctx.fillStyle='rgba(30,29,27,0.50)';
-  ctx.beginPath(); ctx.arc(cx+r*0.035,cy+r*0.055,r*1.16,0,Math.PI*2); ctx.fill();
-  var bezel=ctx.createRadialGradient(cx-r*0.34,cy-r*0.40,r*0.06,cx,cy,r*1.18);
-  bezel.addColorStop(0,'#a2a49f');
-  bezel.addColorStop(0.31,'#666b6a');
-  bezel.addColorStop(0.67,'#303536');
-  bezel.addColorStop(0.86,'#171b1c');
-  bezel.addColorStop(1,'#080b0c');
-  ctx.fillStyle=bezel;
-  ctx.beginPath(); ctx.arc(cx,cy,r*1.105,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle='rgba(225,226,218,0.27)'; ctx.lineWidth=r*0.025;
-  ctx.beginPath(); ctx.arc(cx-r*0.01,cy-r*0.015,r*1.06,Math.PI*0.9,Math.PI*1.9); ctx.stroke();
-  ctx.restore();
-
-  /* two diagonal mounting screws, as on the photographed instruments */
-  var sr=r*0.105, sd=r*1.12/Math.sqrt(2);
-  drawGaugeMountScrew(cx-sd,cy-sd,sr,Math.PI*0.23);
-  drawGaugeMountScrew(cx+sd,cy+sd,sr,-Math.PI*0.18);
-
-  /* deep green glass with turquoise electroluminescent wash */
-  ctx.save();
-  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.clip();
-  var face=ctx.createRadialGradient(cx-r*0.16,cy-r*0.25,r*0.02,cx,cy,r*1.08);
-  face.addColorStop(0,colors.face0);
-  face.addColorStop(0.34,colors.face1);
-  face.addColorStop(0.72,colors.face2);
-  face.addColorStop(1,colors.face3);
-  ctx.fillStyle=face; ctx.fillRect(cx-r,cy-r,r*2,r*2);
-  ctx.fillStyle='rgba(38,215,207,0.035)'; ctx.fillRect(cx-r,cy-r,r*2,r*2);
-  ctx.restore();
-
-  /* dense near-full-circle scale */
-  ctx.save();
-  ctx.strokeStyle=dim; ctx.fillStyle=dim;
-  ctx.textAlign='center'; ctx.textBaseline='middle';
-  var ticks=40;
-  for(var i=0;i<=ticks;i++){
-    var f=i/ticks, a=lerp(aMin,aMax,f), major=(i%10===0);
-    var ro=r*0.91, ri=r*(major?0.73:0.82);
-    ctx.lineWidth=(major?1.55:0.75)*devicePixelRatio;
-    ctx.beginPath();
-    ctx.moveTo(cx+Math.cos(a)*ri,cy+Math.sin(a)*ri);
-    ctx.lineTo(cx+Math.cos(a)*ro,cy+Math.sin(a)*ro);
-    ctx.stroke();
-    if(major){
-      ctx.font='600 '+(r*0.145)+'px "Arial Narrow",Arial,sans-serif';
-      var label=opts.scale==='temp' ? Math.round(-50+f*200) : Math.round(f*400);
-      ctx.fillText(label,cx+Math.cos(a)*r*0.59,cy+Math.sin(a)*r*0.59);
-    }
-  }
-  ctx.restore();
-
-  /* Powered three-digit window present on the six pressure/temperature gauges. */
-  if(opts.digital != null){
-    var lcdW=r*0.58, lcdH=r*0.22, lcdY=cy+r*0.02;
+  // ---- CHINOOK PANEL: aircraft instrument cluster ----
+  var chinookState = {
+    level: [0,0,0], peak: [0,0,0], peakHold: [30,30,30],
+    chL: 0, chR: 0
+  };
+  function drawAircraftGauge(cx, cy, r, value01, opts){
+    var aMin = Math.PI*0.58, aMax = Math.PI*2.42; // tighter gap, closer to the reference's near-full-circle sweep
+    // bezel
     ctx.save();
-    ctx.fillStyle='rgba(1,18,17,0.78)';
-    roundRectAll(ctx,cx-lcdW/2,lcdY,lcdW,lcdH,r*0.025); ctx.fill();
-    ctx.strokeStyle='rgba(0,0,0,0.52)'; ctx.lineWidth=Math.max(0.7*devicePixelRatio,r*0.012); ctx.stroke();
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.font='700 '+(lcdH*0.68)+'px Consolas,"Courier New",monospace';
-    ctx.fillStyle=hexToRgba(teal,0.075); ctx.fillText('888',cx,lcdY+lcdH*0.54);
-    ctx.fillStyle=teal; ctx.shadowColor=dim; ctx.shadowBlur=r*0.065;
-    ctx.fillText(opts.digital,cx,lcdY+lcdH*0.54);
+    var bezelG = ctx.createRadialGradient(cx-r*0.3,cy-r*0.3,r*0.2,cx,cy,r*1.12);
+    bezelG.addColorStop(0,'#3a3f46'); bezelG.addColorStop(1,'#15171b');
+    ctx.fillStyle = bezelG;
+    ctx.beginPath(); ctx.arc(cx,cy,r*1.1,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+    var scr = r*0.13;
+    var screwR = r*1.03, screwA1 = Math.PI*1.25, screwA2 = Math.PI*0.25;
+    drawScrew(cx+Math.cos(screwA1)*screwR, cy+Math.sin(screwA1)*screwR, scr*0.52);
+    drawScrew(cx+Math.cos(screwA2)*screwR, cy+Math.sin(screwA2)*screwR, scr*0.52);
+    // face
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.clip();
+    var faceG = ctx.createRadialGradient(cx,cy-r*0.15,r*0.04,cx,cy,r*1.1);
+    faceG.addColorStop(0,'#0c241b'); faceG.addColorStop(0.45,'#091d15'); faceG.addColorStop(1,'#03100b');
+    ctx.fillStyle = faceG; ctx.fillRect(cx-r,cy-r,r*2,r*2);
+    ctx.restore();
+    var AIRCRAFT_TEAL = '#45DFE6';
+    var glow = AIRCRAFT_TEAL, glowDim = hexToRgba(AIRCRAFT_TEAL,0.6);
+    // tick marks + numbers — real gauge has 4 minor ticks between each major, going
+    // almost all the way around; a sparse 8-tick sweep with a big gap read as generic
+    ctx.save();
+    ctx.strokeStyle = glowDim; ctx.fillStyle = glowDim; ctx.lineWidth = 1.2*devicePixelRatio;
+    ctx.font = '800 '+(r*0.20)+'px Arial, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    var nTicks = 32;
+    for (var i=0;i<=nTicks;i++){
+      var tf = i/nTicks;
+      var a = lerp(aMin,aMax,tf);
+      var major = (i%8===0);
+      var r0 = r*(major?0.78:0.88), r1 = r*0.96;
+      ctx.lineWidth = (major?1.7:0.9)*devicePixelRatio;
+      ctx.beginPath(); ctx.moveTo(cx+Math.cos(a)*r0, cy+Math.sin(a)*r0); ctx.lineTo(cx+Math.cos(a)*r1, cy+Math.sin(a)*r1); ctx.stroke();
+      if (major){
+        var lx=cx+Math.cos(a)*r*0.62, ly=cy+Math.sin(a)*r*0.62;
+        ctx.fillText(Math.round(tf*100), lx, ly);
+      }
+    }
+    // limit zone (red) at top end of sweep
+    ctx.strokeStyle = 'rgba(216,70,60,0.75)'; ctx.lineWidth = r*0.045;
+    ctx.beginPath(); ctx.arc(cx,cy,r*0.97, lerp(aMin,aMax,0.86), aMax); ctx.stroke();
+    ctx.restore();
+    // needle
+    var na = lerp(aMin,aMax,Math.max(0,Math.min(1,value01)));
+    ctx.save();
+    ctx.shadowColor='rgba(0,0,0,0.5)'; ctx.shadowBlur=3*devicePixelRatio; ctx.shadowOffsetX=1*devicePixelRatio; ctx.shadowOffsetY=1.5*devicePixelRatio;
+    ctx.strokeStyle = glow; ctx.lineWidth = r*0.045; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(na)*r*0.82, cy+Math.sin(na)*r*0.82); ctx.stroke();
+    ctx.restore();
+    ctx.save();
+    ctx.fillStyle='#111'; ctx.beginPath(); ctx.arc(cx,cy,r*0.09,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+    // digital LCD readout window
+    var lcdW=r*0.62, lcdH=r*0.30, lcdY=cy+r*0.12;
+    ctx.save();
+    ctx.fillStyle='#04140d'; roundRectAll(ctx,cx-lcdW/2,lcdY,lcdW,lcdH,2*devicePixelRatio); ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,0.6)'; ctx.lineWidth=1*devicePixelRatio; ctx.stroke();
+    // ghost unlit segments — real 7-segment readouts always show the dim outline of
+    // every segment, lit or not, which is what makes a number look like it's living
+    // inside a real digital display rather than just being text drawn on the gauge
+    ctx.font='800 '+(lcdH*0.68)+'px Consolas, monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillStyle = hexToRgba(AIRCRAFT_TEAL, 0.09);
+    ctx.fillText('888', cx, lcdY+lcdH*0.54);
+    ctx.fillStyle = glow;
+    ctx.shadowColor=hexToRgba(AIRCRAFT_TEAL,0.7); ctx.shadowBlur=4;
+    ctx.fillText(opts.digital, cx, lcdY+lcdH*0.54);
+    ctx.restore();
+    // labels
+    ctx.save();
+    ctx.fillStyle = hexToRgba(AIRCRAFT_TEAL,0.9); ctx.textAlign='center';
+    ctx.font='800 '+(r*0.185)+'px Arial, sans-serif';
+    ctx.fillText(opts.label, cx, cy-r*0.30);
+    ctx.font='700 '+(r*0.135)+'px Arial, sans-serif'; ctx.fillStyle=hexToRgba(AIRCRAFT_TEAL,0.6);
+    ctx.fillText(opts.unit, cx, lcdY+lcdH+r*0.36);
+    ctx.restore();
+    // warm specular highlight — real curved gauge glass catches overhead room light as
+    // a bright soft patch; without this the face reads as a flat painted circle
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.clip();
+    var spec = ctx.createRadialGradient(cx-r*0.32, cy-r*0.38, 0, cx-r*0.32, cy-r*0.38, r*0.85);
+    spec.addColorStop(0, 'rgba(255,248,230,0.20)');
+    spec.addColorStop(0.4, 'rgba(255,248,230,0.07)');
+    spec.addColorStop(1, 'rgba(255,248,230,0)');
+    ctx.fillStyle = spec;
+    ctx.fillRect(cx-r,cy-r,r*2,r*2);
+    ctx.restore();
+    // glass sweep highlight
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.clip();
+    var gh = ctx.createLinearGradient(cx-r,cy-r,cx-r*0.2,cy+r);
+    gh.addColorStop(0,'rgba(255,255,255,0)'); gh.addColorStop(0.4,'rgba(255,255,255,0.10)'); gh.addColorStop(0.55,'rgba(255,255,255,0.10)'); gh.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=gh; ctx.fillRect(cx-r,cy-r,r*2,r*2);
+    ctx.restore();
+    // grime on the glass itself — a perfectly smooth gradient is what makes a gauge
+    // read as an artificial glowing blob when viewed up close; real cover glass has
+    // smudges, fingerprints and a faint scratch breaking up the surface
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.clip();
+    var grime = ensureGaugeGrimeTexture();
+    ctx.globalAlpha = 0.8;
+    ctx.drawImage(grime, 0,0,grime.width,grime.height, cx-r,cy-r,r*2,r*2);
+    ctx.restore();
+  }
+  var gaugeGrimeTex = null;
+  function ensureGaugeGrimeTexture(){
+    if (gaugeGrimeTex) return gaugeGrimeTex;
+    var size = 300;
+    var buf = document.createElement('canvas');
+    buf.width = size; buf.height = size;
+    var bctx = buf.getContext('2d');
+    var seed = 55211;
+    function rnd(){ seed = (seed*9301+49297)%233280; return seed/233280; }
+    for (var i=0;i<7;i++){
+      var sx=rnd()*size, sy=rnd()*size, sr=18+rnd()*45;
+      var g = bctx.createRadialGradient(sx,sy,0,sx,sy,sr);
+      g.addColorStop(0, 'rgba(10,15,12,'+(0.06+rnd()*0.10)+')');
+      g.addColorStop(1, 'rgba(10,15,12,0)');
+      bctx.fillStyle = g;
+      bctx.beginPath(); bctx.arc(sx,sy,sr,0,Math.PI*2); bctx.fill();
+    }
+    // one visible faint scratch/crack, like the real gauge glass
+    bctx.strokeStyle = 'rgba(255,255,255,0.10)';
+    bctx.lineWidth = 1.2;
+    bctx.beginPath();
+    var startX = size*0.25, startY = size*0.2;
+    bctx.moveTo(startX, startY);
+    bctx.lineTo(startX+size*0.18, startY+size*0.12);
+    bctx.lineTo(startX+size*0.30, startY+size*0.10);
+    bctx.stroke();
+    // fingerprint-ish smudge near an edge
+    var fx=size*0.72, fy=size*0.68, fr=size*0.14;
+    var fg = bctx.createRadialGradient(fx,fy,0,fx,fy,fr);
+    fg.addColorStop(0,'rgba(20,25,20,0.10)'); fg.addColorStop(1,'rgba(20,25,20,0)');
+    bctx.fillStyle = fg;
+    bctx.beginPath(); bctx.arc(fx,fy,fr,0,Math.PI*2); bctx.fill();
+
+    gaugeGrimeTex = buf;
+    return buf;
+  }
+  function drawGaugeGroupLabel(x,y,w,text){
+    ctx.save();
+    ctx.strokeStyle='rgba(15,15,17,0.92)'; ctx.lineWidth=3*devicePixelRatio;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+w*0.36,y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x+w*0.64,y); ctx.lineTo(x+w,y); ctx.stroke();
+    ctx.fillStyle='rgba(15,15,17,0.95)'; ctx.font='700 '+(w*0.045)+'px Arial, sans-serif'; ctx.textAlign='center';
+    ctx.fillText(text, x+w/2, y+w*0.018);
     ctx.restore();
   }
 
-  /* authentic compact face nomenclature */
-  ctx.save();
-  ctx.fillStyle=teal; ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.font='700 '+(r*0.105)+'px "Arial Narrow",Arial,sans-serif';
-  ctx.fillText('LIMIT',cx+r*0.40,cy-r*0.49);
-  ctx.font='700 '+(r*0.16)+'px "Arial Narrow",Arial,sans-serif';
-  ctx.fillText(opts.label,cx+r*0.18,cy-r*0.31);
-  ctx.font='600 '+(r*0.135)+'px "Arial Narrow",Arial,sans-serif';
-  ctx.fillText(opts.unit,cx+r*0.17,cy+r*0.38);
-  ctx.restore();
+  // Weathered aluminum panel texture — a flat two-stop gradient can't sell "real metal"
+  // because real panels have uneven warm/cool blotches, grime, and faint scratches.
+  // Generated once into an offscreen canvas and reused every frame (never recomputed
+  // per-frame, which would either be wasteful or, if re-randomized, flicker like static).
+  var chinookTexture = null;
+  function ensureChinookTexture(){
+    if (chinookTexture) return chinookTexture;
+    var tw = 900, th = 700;
+    var buf = document.createElement('canvas');
+    buf.width = tw; buf.height = th;
+    var bctx = buf.getContext('2d');
 
-  /* restrained luminous needle */
-  var na=lerp(aMin,aMax,value01);
-  ctx.save();
-  ctx.translate(cx,cy); ctx.rotate(na);
-  ctx.shadowColor='rgba(65,238,230,0.35)'; ctx.shadowBlur=r*0.08;
-  ctx.fillStyle=teal;
-  ctx.beginPath();
-  ctx.moveTo(-r*0.12,-r*0.025); ctx.lineTo(r*0.79,0); ctx.lineTo(-r*0.12,r*0.025); ctx.closePath(); ctx.fill();
-  ctx.restore();
-  ctx.save();
-  var hub=ctx.createRadialGradient(cx-r*0.025,cy-r*0.03,0,cx,cy,r*0.095);
-  hub.addColorStop(0,'#4e5655'); hub.addColorStop(1,'#15191a');
-  ctx.fillStyle=hub; ctx.beginPath(); ctx.arc(cx,cy,r*0.09,0,Math.PI*2); ctx.fill();
-  ctx.restore();
+    var base = bctx.createLinearGradient(0,0,0,th);
+    base.addColorStop(0, '#D6CBBB');
+    base.addColorStop(0.45, '#AFA699');
+    base.addColorStop(1, '#857E74');
+    bctx.fillStyle = base;
+    bctx.fillRect(0,0,tw,th);
 
-  /* curved-glass glare: deliberately irregular and subtle */
-  ctx.save();
-  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.clip();
-  var glare=ctx.createLinearGradient(cx-r,cy-r,cx+r*0.55,cy+r);
-  glare.addColorStop(0,'rgba(255,255,245,0)');
-  glare.addColorStop(0.44,'rgba(255,255,245,0.13)');
-  glare.addColorStop(0.53,'rgba(255,255,245,0.025)');
-  glare.addColorStop(1,'rgba(255,255,245,0)');
-  ctx.fillStyle=glare; ctx.fillRect(cx-r,cy-r,r*2,r*2);
-  ctx.restore();
-}
+    // large soft warm/cool patches — uneven oxidation, not a clean gradient
+    var seed = 918273;
+    function rnd(){ seed = (seed*9301+49297)%233280; return seed/233280; }
+    for (var p=0;p<14;p++){
+      var px=rnd()*tw, py=rnd()*th, pr=80+rnd()*180;
+      var warm = rnd()>0.5;
+      var g = bctx.createRadialGradient(px,py,0,px,py,pr);
+      g.addColorStop(0, warm ? 'rgba(180,165,130,0.10)' : 'rgba(120,135,140,0.10)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      bctx.fillStyle = g;
+      bctx.beginPath(); bctx.arc(px,py,pr,0,Math.PI*2); bctx.fill();
+    }
+    // grime smudges — subtle, not dirty
+    for (var s=0;s<16;s++){
+      var sx=rnd()*tw, sy=rnd()*th, sr=15+rnd()*50;
+      var g2 = bctx.createRadialGradient(sx,sy,0,sx,sy,sr);
+      g2.addColorStop(0, 'rgba(30,30,26,'+(0.04+rnd()*0.06)+')');
+      g2.addColorStop(1, 'rgba(30,30,26,0)');
+      bctx.fillStyle = g2;
+      bctx.beginPath(); bctx.arc(sx,sy,sr,0,Math.PI*2); bctx.fill();
+    }
+    // faint scratches
+    bctx.lineWidth = 1;
+    for (var sc=0;sc<40;sc++){
+      var lx=rnd()*tw, ly=rnd()*th, ang=rnd()*Math.PI*2, len=10+rnd()*45;
+      bctx.strokeStyle = rnd()>0.5 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)';
+      bctx.beginPath();
+      bctx.moveTo(lx,ly);
+      bctx.lineTo(lx+Math.cos(ang)*len, ly+Math.sin(ang)*len);
+      bctx.stroke();
+    }
+    // fine grain speckle
+    for (var n=0;n<1400;n++){
+      var nx=rnd()*tw, ny=rnd()*th;
+      bctx.fillStyle = rnd()>0.5 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)';
+      bctx.fillRect(nx,ny,1,1);
+    }
+    // vignette
+    var vig = bctx.createRadialGradient(tw/2,th/2,th*0.25,tw/2,th/2,th*0.85);
+    vig.addColorStop(0,'rgba(0,0,0,0)'); vig.addColorStop(1,'rgba(0,0,0,0.13)');
+    bctx.fillStyle = vig; bctx.fillRect(0,0,tw,th);
 
-function drawReservoirGauge(cx,cy,r,value01,opts){
-  var colors=getChinookTheme(), lume=colors.lume, dim=colors.dim;
-  value01=Math.max(0,Math.min(1,value01));
-  ctx.save();
-  var bezel=ctx.createRadialGradient(cx-r*0.35,cy-r*0.4,r*0.04,cx,cy,r*1.17);
-  bezel.addColorStop(0,'#a0a29d'); bezel.addColorStop(0.35,'#5d6261'); bezel.addColorStop(0.75,'#252a2b'); bezel.addColorStop(1,'#090c0d');
-  ctx.fillStyle=bezel; ctx.beginPath(); ctx.arc(cx,cy,r*1.105,0,Math.PI*2); ctx.fill();
-  ctx.restore();
-  var sr=r*0.105, sd=r*1.12/Math.sqrt(2);
-  drawGaugeMountScrew(cx-sd,cy-sd,sr,Math.PI*0.23);
-  drawGaugeMountScrew(cx+sd,cy+sd,sr,-Math.PI*0.18);
-  ctx.save();
-  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.clip();
-  var face=ctx.createRadialGradient(cx-r*0.18,cy-r*0.25,0,cx,cy,r*1.08);
-  face.addColorStop(0,colors.face0); face.addColorStop(0.42,colors.face1); face.addColorStop(0.78,colors.face2); face.addColorStop(1,colors.face3);
-  ctx.fillStyle=face; ctx.fillRect(cx-r,cy-r,r*2,r*2);
-  ctx.restore();
-  ctx.save();
-  ctx.strokeStyle=dim; ctx.fillStyle=lume; ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.lineWidth=Math.max(0.8*devicePixelRatio,r*0.014);
-  var left=-Math.PI*0.92, sweep=Math.PI*0.86;
-  for(var i=0;i<12;i++){
-    var a=left+(i/11)*sweep;
-    var inner=r*(i%3===0?0.68:0.78);
-    ctx.beginPath(); ctx.moveTo(cx+Math.cos(a)*inner,cy+Math.sin(a)*inner); ctx.lineTo(cx+Math.cos(a)*r*0.90,cy+Math.sin(a)*r*0.90); ctx.stroke();
+    chinookTexture = buf;
+    return buf;
   }
-  ctx.font='700 '+(r*0.13)+'px "Arial Narrow",Arial,sans-serif';
-  ctx.textAlign='left';
-  ctx.fillText('FL',cx-r*0.76,cy-r*0.32);
-  ctx.fillText('AD',cx-r*0.76,cy+r*0.08);
-  ctx.textAlign='center';
-  ctx.font='700 '+(r*0.145)+'px "Arial Narrow",Arial,sans-serif';
-  ctx.fillText(opts.label,cx+r*0.14,cy-r*0.06);
-  ctx.font='600 '+(r*0.12)+'px "Arial Narrow",Arial,sans-serif';
-  ctx.fillText('EMPTY',cx+r*0.14,cy+r*0.63);
-  /* level pointer follows RMS but stays within the reservoir sector */
-  var na=left+value01*sweep;
-  ctx.strokeStyle=lume; ctx.shadowColor=dim; ctx.shadowBlur=r*0.06; ctx.lineWidth=r*0.035; ctx.lineCap='round';
-  ctx.beginPath(); ctx.moveTo(cx-r*0.03,cy); ctx.lineTo(cx+Math.cos(na)*r*0.64,cy+Math.sin(na)*r*0.64); ctx.stroke();
-  ctx.restore();
-  ctx.save();
-  ctx.fillStyle='#171b1c'; ctx.beginPath(); ctx.arc(cx,cy,r*0.085,0,Math.PI*2); ctx.fill();
-  ctx.restore();
-}
-
-function drawAviationToggle(cx,cy,size,on,topLabel,onLabel,offLabel){
-  var bushR=size*0.43, leverLen=size*1.18;
-  ctx.save();
-  ctx.fillStyle=CHINOOK_INK; ctx.textAlign='center';
-  ctx.font='600 '+(size*0.36)+'px "Arial Narrow",Arial,sans-serif';
-  ctx.fillText(topLabel,cx,cy-size*1.85);
-  ctx.font='600 '+(size*0.28)+'px "Arial Narrow",Arial,sans-serif';
-  ctx.fillText(onLabel,cx-size*0.95,cy-size*0.42);
-  ctx.fillText(offLabel,cx+size*0.95,cy-size*0.42);
-  ctx.restore();
-  ctx.save();
-  var bg=ctx.createRadialGradient(cx-bushR*0.25,cy-bushR*0.3,0,cx,cy,bushR);
-  bg.addColorStop(0,'#8b603f'); bg.addColorStop(0.26,'#c67c48'); bg.addColorStop(0.39,'#4a3428'); bg.addColorStop(1,'#171819');
-  ctx.fillStyle=bg; ctx.beginPath(); ctx.arc(cx,cy,bushR,0,Math.PI*2); ctx.fill();
-  var angle=on?-Math.PI*0.92:-Math.PI*0.08;
-  var tx=cx+Math.cos(angle)*leverLen, ty=cy+Math.sin(angle)*leverLen;
-  var lg=ctx.createLinearGradient(cx,cy,tx,ty);
-  lg.addColorStop(0,'#5f6261'); lg.addColorStop(0.58,'#deddd5'); lg.addColorStop(1,'#858984');
-  ctx.strokeStyle=lg; ctx.lineWidth=size*0.22; ctx.lineCap='round';
-  ctx.shadowColor='rgba(0,0,0,0.5)'; ctx.shadowBlur=size*0.15; ctx.shadowOffsetY=size*0.1;
-  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(tx,ty); ctx.stroke();
-  ctx.restore();
-}
-
-function drawAnnunciator(x,y,w,h,lit){
-  var colors=getChinookTheme();
-  ctx.save();
-  ctx.fillStyle='#141617';
-  ctx.shadowColor='rgba(0,0,0,0.56)'; ctx.shadowBlur=h*0.16; ctx.shadowOffsetY=h*0.08;
-  roundRectAll(ctx,x,y,w,h,h*0.08); ctx.fill();
-  ctx.shadowBlur=0;
-  var inset=h*0.11;
-  ctx.fillStyle=lit?colors.lume:'#252829';
-  if(lit){ ctx.shadowColor=colors.dim; ctx.shadowBlur=h*0.25; }
-  roundRectAll(ctx,x+inset,y+inset,w-inset*2,h-inset*2,h*0.045); ctx.fill();
-  ctx.restore();
-}
-
-function drawPowerAnnunciator(x,y,w,h,lit,green){
-  ctx.save();
-  ctx.fillStyle='#151718'; ctx.shadowColor='rgba(0,0,0,0.58)'; ctx.shadowBlur=h*0.16; ctx.shadowOffsetY=h*0.08;
-  roundRectAll(ctx,x,y,w,h,h*0.075); ctx.fill();
-  ctx.shadowBlur=0;
-  var inset=h*0.11;
-  ctx.fillStyle='#242728'; roundRectAll(ctx,x+inset,y+inset,w-inset*2,h-inset*2,h*0.035); ctx.fill();
-  if(lit){
-    var col=green?'#75ed79':'#ffe34f';
-    ctx.fillStyle=col; ctx.shadowColor=col; ctx.shadowBlur=h*0.18;
-    var cx=x+w/2, cy=y+h/2;
-    ctx.fillRect(cx-w*0.055,cy-h*0.23,w*0.11,h*0.46);
-    ctx.beginPath(); ctx.moveTo(cx-w*0.17,cy); ctx.lineTo(cx,cy-h*0.23); ctx.lineTo(cx+w*0.17,cy); ctx.lineTo(cx,cy+h*0.23); ctx.closePath(); ctx.fill();
-  }
-  ctx.restore();
-}
-
-function drawChinookCompanionPanel(x,y,w,h,bands){
-  ctx.save();
-  var companionColors=getChinookTheme();
-  ctx.shadowColor=chinookThemeSelected?companionColors.dim:'rgba(0,0,0,0.62)'; ctx.shadowBlur=w*0.045; ctx.shadowOffsetY=w*0.014;
-  drawWeatheredPanel(x,y,w,h,w*0.012);
-  ctx.shadowBlur=0;
-  ctx.strokeStyle='rgba(20,20,19,0.82)'; ctx.lineWidth=Math.max(1.5*devicePixelRatio,w*0.0035);
-  roundRectAll(ctx,x,y,w,h,w*0.012); ctx.stroke();
-  ctx.restore();
-  drawChinookFrameRivets(x,y,w,h);
-
-  ctx.save();
-  ctx.fillStyle=CHINOOK_INK; ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.font='700 '+(w*0.032)+'px "Arial Narrow",Arial,sans-serif';
-  ctx.fillText('POWER TRAIN',x+w*0.5,y+h*0.055);
-  ctx.restore();
-
-  var groups=[
-    {x:0.16,y:0.12,w:0.68,h:0.18,label:'FWD XMSN',cols:3,rows:2},
-    {x:0.07,y:0.35,w:0.27,h:0.19,label:'ENG 1 XMSN',cols:2,rows:2},
-    {x:0.365,y:0.35,w:0.27,h:0.19,label:'COMB XMSN',cols:2,rows:2},
-    {x:0.66,y:0.35,w:0.27,h:0.19,label:'ENG 2 XMSN',cols:2,rows:2},
-    {x:0.25,y:0.61,w:0.50,h:0.20,label:'AFT XMSN',cols:3,rows:2}
-  ];
-  var activity=[bands[0],bands[1],bands[2],(bands[0]+bands[1])*0.5,(bands[1]+bands[2])*0.5];
-  for(var gi=0;gi<groups.length;gi++){
-    var g=groups[gi], gx=x+w*g.x, gy=y+h*g.y, gw=w*g.w, gh=h*g.h;
+  function drawWeatheredPanel(x,y,w,h,radius){
+    var tex = ensureChinookTexture();
     ctx.save();
-    ctx.strokeStyle=CHINOOK_INK; ctx.lineWidth=Math.max(1*devicePixelRatio,w*0.003);
-    ctx.strokeRect(gx,gy,gw,gh);
-    ctx.fillStyle=CHINOOK_INK; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.font='600 '+(w*0.021)+'px "Arial Narrow",Arial,sans-serif';
-    ctx.fillText(g.label,gx+gw/2,gy-h*0.012);
+    roundRectAll(ctx,x,y,w,h,radius); ctx.clip();
+    ctx.drawImage(tex, 0,0,tex.width,tex.height, x,y,w,h);
     ctx.restore();
-    var padX=gw*0.12, padY=gh*0.20;
-    var gapX=gw*0.08, gapY=gh*0.12;
-    var bw=(gw-padX*2-gapX*(g.cols-1))/g.cols;
-    var bh=(gh-padY*2-gapY*(g.rows-1))/g.rows;
-    for(var rr=0;rr<g.rows;rr++) for(var cc=0;cc<g.cols;cc++){
-      var idx=(gi+rr*g.cols+cc)%activity.length;
-      drawPowerAnnunciator(gx+padX+cc*(bw+gapX),gy+padY+rr*(bh+gapY),bw,bh,activity[idx]>0.30,false);
+  }
+
+  function drawChinookPanel(w,h,t){
+    var binCount = FREQ_BIN_COUNT;
+    var bandLo = overallEnergy(0, Math.floor(binCount*0.10));
+    var bandMid = overallEnergy(Math.floor(binCount*0.10), Math.floor(binCount*0.35));
+    var bandHi = overallEnergy(Math.floor(binCount*0.35), Math.floor(binCount*0.75));
+    var bands = [bandLo, bandMid, bandHi];
+    for (var i=0;i<3;i++){
+      chinookState.level[i] = lerp(chinookState.level[i], bands[i], 0.12);
+      chinookState.peak[i] = Math.max(chinookState.peak[i]-0.006, bands[i]);
+    }
+    pullTimeFrame(t);
+    var sumSq=0; for (var s=0;s<timeData.length;s++){ var v=(timeData[s]-128)/128; sumSq+=v*v; }
+    var rms = Math.sqrt(sumSq/timeData.length);
+    chinookState.chL = lerp(chinookState.chL, Math.min(1, rms*3.2), 0.10);
+    chinookState.chR = lerp(chinookState.chR, Math.min(1, rms*3.0 + Math.sin(t*0.002)*0.02), 0.095);
+
+    // on a narrow phone this stays full-bleed (0.90) exactly as before; on a wide
+    // desktop window it narrows so there's genuine room for flanking side panels
+    // rather than one gauge cluster floating alone in empty space
+    var mainFrac = Math.min(0.90, Math.max(0.42, (h*1.35)/w));
+    var panelW = w*mainFrac, panelY = h*0.045, panelH = h*0.86;
+    var panelX = (w-panelW)/2;
+    ctx.save();
+    drawWeatheredPanel(panelX, panelY, panelW, panelH, 10*devicePixelRatio);
+    ctx.strokeStyle='rgba(0,0,0,0.35)'; ctx.lineWidth=2*devicePixelRatio;
+    roundRectAll(ctx,panelX,panelY,panelW,panelH,10*devicePixelRatio); ctx.stroke();
+    drawTopRivets(panelX, panelY, panelW, panelW);
+    ctx.restore();
+
+    ctx.save();
+    ctx.fillStyle='rgba(20,20,22,0.85)'; ctx.font='700 '+(panelW*0.026)+'px Arial, sans-serif'; ctx.textAlign='center';
+    ctx.fillText('AUDIO SYSTEMS', panelX+panelW/2, panelY+panelH*0.075);
+    ctx.font='600 '+(panelW*0.016)+'px Arial, sans-serif';
+    var colLabels = ['BASS','MID','TREBLE'];
+    var colX = [panelX+panelW*0.15, panelX+panelW*0.41, panelX+panelW*0.66];
+    for (var c=0;c<3;c++) ctx.fillText(colLabels[c], colX[c], panelY+panelH*0.135);
+    ctx.restore();
+
+    drawGaugeGroupLabel(panelX+panelW*0.05, panelY+panelH*0.17, panelW*0.77, 'LEVEL');
+    var gaugeR1 = Math.min(panelH*0.095, panelW*0.105), row1Y = panelY+panelH*0.30;
+    for (var g1=0;g1<3;g1++){
+      drawAircraftGauge(colX[g1], row1Y, gaugeR1, chinookState.level[g1], {
+        label: colLabels[g1]+' LVL', unit:'% X10', digital: String(Math.round(chinookState.level[g1]*100)).padStart(3,'0')
+      });
+    }
+
+    drawGaugeGroupLabel(panelX+panelW*0.05, panelY+panelH*0.44, panelW*0.77, 'PEAK');
+    var row2Y = panelY+panelH*0.57;
+    for (var g2=0;g2<3;g2++){
+      drawAircraftGauge(colX[g2], row2Y, gaugeR1, chinookState.peak[g2], {
+        label: colLabels[g2]+' PK', unit:'% X10', digital: String(Math.round(chinookState.peak[g2]*100)).padStart(3,'0')
+      });
+    }
+
+    drawGaugeGroupLabel(panelX+panelW*0.05, panelY+panelH*0.71, panelW*0.77, 'CHANNEL LEVEL');
+    var row3Y = panelY+panelH*0.85, gaugeR2 = Math.min(panelH*0.10, panelW*0.11);
+    var chX = [colX[0], colX[2]];
+    drawAircraftGauge(chX[0], row3Y, gaugeR2, chinookState.chL, { label:'L CHAN', unit:'RMS', digital: String(Math.round(chinookState.chL*100)).padStart(3,'0') });
+    drawAircraftGauge(chX[1], row3Y, gaugeR2, chinookState.chR, { label:'R CHAN', unit:'RMS', digital: String(Math.round(chinookState.chR*100)).padStart(3,'0') });
+
+    var btnStartX = panelX+panelW*0.58, btnY = panelY+panelH*0.905, btnGap = panelW*0.030, btnSize = panelW*0.026;
+    for (var bi=0;bi<6;bi++){
+      var bx = btnStartX + bi*btnGap;
+      var lit = bands[bi%3] > 0.4;
+      ctx.save();
+      ctx.fillStyle = lit ? hexToRgba('#45DFE6',0.85) : '#1c1e21';
+      if (lit){ ctx.shadowColor='rgba(69,223,230,0.7)'; ctx.shadowBlur=8; }
+      roundRectAll(ctx,bx,btnY,btnSize,btnSize,3*devicePixelRatio); ctx.fill();
+      ctx.strokeStyle='rgba(0,0,0,0.5)'; ctx.lineWidth=1*devicePixelRatio; ctx.stroke();
+      ctx.restore();
+    }
+
+    // right-edge switch column — this is what the real HYDRAULICS panel actually has
+    // running down its right side (PWR ASSR / LTG DAY / LEVEL CHECK / FAULT IND),
+    // not a toggle tucked in a bottom corner
+    var switchColX = panelX + panelW*0.885;
+    ctx.save();
+    ctx.strokeStyle='rgba(15,15,17,0.55)'; ctx.lineWidth=2*devicePixelRatio;
+    ctx.beginPath(); ctx.moveTo(panelX+panelW*0.79, panelY+panelH*0.10); ctx.lineTo(panelX+panelW*0.79, panelY+panelH*0.94); ctx.stroke();
+    ctx.restore();
+    var swSize = panelW*0.032;
+    drawAviationToggle(switchColX, panelY+panelH*0.20, swSize, bandLo>bandHi, 'GAIN', 'TEST', 'OFF');
+    drawAviationToggle(switchColX, panelY+panelH*0.42, swSize, !!skyCoords, 'SKY', 'ON', 'OFF');
+    drawAviationToggle(switchColX, panelY+panelH*0.64, swSize, usingAmbientFallback, 'AMB', 'ON', 'OFF');
+    drawAviationToggle(switchColX, panelY+panelH*0.86, swSize, bandHi>bandMid, 'TEST', 'RESET', 'TEST');
+
+    // flanking side panels — only when the main cluster left genuine spare width,
+    // so mobile (where panelX is tiny) is completely unaffected
+    var sideMargin = w*0.02;
+    var sideW = panelX - sideMargin*2;
+    if (sideW > w*0.055){
+      drawChinookSidePanel(sideMargin, panelY, sideW, panelH, 'POWER TRAIN', 'buttons', bands);
+      drawChinookSidePanel(w-sideMargin-sideW, panelY, sideW, panelH, 'SYSTEM', 'switches', bands);
+    }
+  }
+  function drawAviationToggle(cx, cy, size, on, topLabel, onLabel, offLabel){
+    var bushR = size*0.42, leverLen = size*1.15, leverW = size*0.22;
+    // top position label
+    ctx.save();
+    ctx.fillStyle='rgba(20,20,22,0.85)'; ctx.font='700 '+(size*0.34)+'px Arial, sans-serif'; ctx.textAlign='center';
+    ctx.fillText(topLabel, cx, cy-leverLen-size*0.55);
+    ctx.font='600 '+(size*0.26)+'px Arial, sans-serif'; ctx.fillStyle='rgba(20,20,22,0.65)';
+    ctx.fillText(onLabel, cx+size*0.55, cy-leverLen*0.35);
+    ctx.fillText(offLabel, cx+size*0.55, cy+leverLen*0.55);
+    ctx.restore();
+    // mounting bushing (dark recessed base)
+    ctx.save();
+    var bushG = ctx.createRadialGradient(cx-bushR*0.3,cy-bushR*0.3,0,cx,cy,bushR);
+    bushG.addColorStop(0,'#3a3d42'); bushG.addColorStop(1,'#101113');
+    ctx.fillStyle = bushG;
+    ctx.beginPath(); ctx.arc(cx,cy,bushR,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,0.6)'; ctx.lineWidth=1*devicePixelRatio; ctx.stroke();
+    ctx.restore();
+    // lever — angled toward whichever position is active
+    var angle = on ? -Math.PI*0.32 : -Math.PI*0.68;
+    var tipX = cx + Math.cos(angle)*leverLen, tipY = cy + Math.sin(angle)*leverLen;
+    ctx.save();
+    ctx.shadowColor='rgba(0,0,0,0.5)'; ctx.shadowBlur=2*devicePixelRatio; ctx.shadowOffsetX=1*devicePixelRatio; ctx.shadowOffsetY=1*devicePixelRatio;
+    var leverG = ctx.createLinearGradient(cx,cy,tipX,tipY);
+    leverG.addColorStop(0,'#9aa0a6'); leverG.addColorStop(0.5,'#e8ecef'); leverG.addColorStop(1,'#8a9096');
+    ctx.strokeStyle = leverG; ctx.lineWidth = leverW; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(tipX,tipY); ctx.stroke();
+    ctx.restore();
+    // lever tip cap
+    ctx.save();
+    ctx.fillStyle='#c9cdd1'; ctx.beginPath(); ctx.arc(tipX,tipY,leverW*0.55,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+    // bushing highlight
+    ctx.save();
+    ctx.fillStyle='rgba(255,255,255,0.15)';
+    ctx.beginPath(); ctx.arc(cx-bushR*0.25,cy-bushR*0.25,bushR*0.3,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+  function drawChinookSidePanel(x,y,w,h,title,kind,bands){
+    ctx.save();
+    drawWeatheredPanel(x, y, w, h, 10*devicePixelRatio);
+    ctx.strokeStyle='rgba(0,0,0,0.35)'; ctx.lineWidth=2*devicePixelRatio;
+    roundRectAll(ctx,x,y,w,h,10*devicePixelRatio); ctx.stroke();
+    drawTopRivets(x, y, w, w);
+    ctx.restore();
+
+    ctx.save();
+    ctx.fillStyle='rgba(20,20,22,0.85)'; ctx.font='700 '+(w*0.088)+'px Arial, sans-serif'; ctx.textAlign='center';
+    ctx.fillText(title, x+w/2, y+h*0.06);
+    ctx.restore();
+
+    if (kind==='buttons'){
+      var cols=3, rows=6, pad=w*0.12, cellW=(w-pad*2)/cols, cellH=h*0.075;
+      var startY=y+h*0.12;
+      for (var r=0;r<rows;r++){
+        for (var c=0;c<cols;c++){
+          var bx=x+pad+c*cellW+cellW*0.15, by=startY+r*(cellH*1.4);
+          var bw=cellW*0.7, bh=cellH;
+          var idx=(r*cols+c)%bands.length;
+          var lit = bands[idx] > (0.22+((r+c)%3)*0.07);
+          ctx.save();
+          ctx.fillStyle = lit? hexToRgba('#45DFE6',0.85) : '#1c1e21';
+          if (lit){ ctx.shadowColor='rgba(69,223,230,0.7)'; ctx.shadowBlur=6; }
+          roundRectAll(ctx,bx,by,bw,bh,3*devicePixelRatio); ctx.fill();
+          ctx.strokeStyle='rgba(0,0,0,0.5)'; ctx.lineWidth=1*devicePixelRatio; ctx.stroke();
+          ctx.restore();
+        }
+      }
+    } else if (kind==='switches'){
+      var swSize = w*0.11, swCx=x+w*0.5;
+      drawAviationToggle(swCx, y+h*0.26, swSize, bands[1]>0.3, 'GAIN', 'HI', 'LO');
+      drawAviationToggle(swCx, y+h*0.53, swSize, !!skyCoords, 'SKY', 'ON', 'OFF');
+      drawAviationToggle(swCx, y+h*0.80, swSize, usingAmbientFallback, 'AMB', 'ON', 'OFF');
     }
   }
 
-  ctx.save();
-  ctx.fillStyle=CHINOOK_INK; ctx.textAlign='center';
-  ctx.font='600 '+(w*0.019)+'px "Arial Narrow",Arial,sans-serif';
-  ctx.fillText('MAINTENANCE PANEL',x+w*0.5,y+h*0.94);
-  ctx.restore();
-  var miW=w*0.075, miH=h*0.035, miY=y+h*0.885;
-  drawPowerAnnunciator(x+w*0.405,miY,miW,miH,bands[0]>0.18,true);
-  drawPowerAnnunciator(x+w*0.52,miY,miW,miH,bands[1]>0.18,true);
-}
-
-function drawChinookPanel(w,h,t){
-  var bins=FREQ_BIN_COUNT;
-  var raw=[
-    overallEnergy(0,Math.floor(bins*0.10)),
-    overallEnergy(Math.floor(bins*0.10),Math.floor(bins*0.35)),
-    overallEnergy(Math.floor(bins*0.35),Math.floor(bins*0.75))
-  ];
-  var i;
-  for(i=0;i<3;i++){
-    chinookState.level[i]=lerp(chinookState.level[i],Math.min(1,raw[i]*2.5),0.11);
-    chinookState.peak[i]=Math.max(chinookState.peak[i]-0.0045,Math.min(1,raw[i]*2.7));
-  }
-  pullTimeFrame(t);
-  var sumSq=0;
-  for(i=0;i<timeData.length;i++){
-    var sv=(timeData[i]-128)/128; sumSq+=sv*sv;
-  }
-  var rms=Math.sqrt(sumSq/timeData.length);
-  chinookState.chL=lerp(chinookState.chL,Math.min(1,rms*3.3),0.095);
-  chinookState.chR=lerp(chinookState.chR,Math.min(1,rms*3.1+raw[2]*0.08),0.088);
-
-  /* Focused hydraulic module on phones/portrait tablets; full aft-panel composition
-     on landscape tablets and desktops. Breakpoint uses CSS pixels, not backing pixels. */
-  var cssW=w/devicePixelRatio;
-  var wide=(cssW>=900 && w/h>1.15);
-  var maxPanelW=w*(wide?0.49:0.92);
-  var maxPanelH=h*(wide?0.86:0.91);
-  var panelW=Math.min(maxPanelW,maxPanelH*0.755);
-  var panelH=panelW/0.755;
-  var companionW=wide?panelW*0.94:0;
-  var companionGap=wide?Math.max(3*devicePixelRatio,panelW*0.018):0;
-  var totalW=panelW+companionW+companionGap;
-  if(wide && totalW>w*0.94){
-    var scale=(w*0.94)/totalW;
-    panelW*=scale; panelH=panelW/0.755; companionW*=scale; companionGap*=scale; totalW=panelW+companionW+companionGap;
-  }
-  var panelX=wide?(w-totalW)/2+companionW+companionGap:(w-panelW)/2;
-  var panelY=Math.max(h*0.025,(h-panelH)/2-h*0.012);
-  var u=panelW;
-
-  if(wide) drawChinookCompanionPanel(panelX-companionGap-companionW,panelY,companionW,panelH,raw);
-
-  ctx.save();
-  var environmentColors=getChinookTheme();
-  ctx.shadowColor=chinookThemeSelected?environmentColors.dim:'rgba(0,0,0,0.62)'; ctx.shadowBlur=u*0.060; ctx.shadowOffsetY=u*0.018;
-  drawWeatheredPanel(panelX,panelY,panelW,panelH,u*0.015);
-  ctx.shadowBlur=0;
-  ctx.strokeStyle='rgba(20,20,19,0.82)'; ctx.lineWidth=Math.max(1.5*devicePixelRatio,u*0.004);
-  roundRectAll(ctx,panelX,panelY,panelW,panelH,u*0.015); ctx.stroke();
-  ctx.restore();
-  drawChinookFrameRivets(panelX,panelY,panelW,panelH);
-
-  var innerX=panelX+u*0.035, innerW=u*0.93;
-  ctx.save();
-  ctx.fillStyle=CHINOOK_INK; ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.font='700 '+(u*0.033)+'px "Arial Narrow",Arial,sans-serif';
-  ctx.fillText('HYDRAULICS',panelX+u*0.5,panelY+panelH*0.055);
-  ctx.font='500 '+(u*0.028)+'px "Arial Narrow",Arial,sans-serif';
-  var cols=[panelX+u*0.19,panelX+u*0.50,panelX+u*0.81];
-  var colLabels=['BASS','MID','TREBLE'];
-  for(i=0;i<3;i++) ctx.fillText(colLabels[i],cols[i],panelY+panelH*0.125);
-  ctx.restore();
-
-  drawChinookSection(innerX,panelY+panelH*0.17,innerW,'PRESSURE');
-  var r=Math.min(u*0.114,panelH*0.081);
-  var row1=panelY+panelH*0.275;
-  var row2=panelY+panelH*0.505;
-  for(i=0;i<3;i++){
-    drawAircraftGauge(cols[i],row1,r,chinookState.level[i],{
-      label:colLabels[i]+' LVL',unit:'PCT X10',scale:'pressure',
-      digital:String(Math.round(chinookState.level[i]*400)).padStart(3,'0')
-    });
-  }
-
-  drawChinookSection(innerX,panelY+panelH*0.395,innerW,'TEMPERATURE');
-  for(i=0;i<3;i++){
-    drawAircraftGauge(cols[i],row2,r,chinookState.peak[i],{
-      label:colLabels[i]+' PK',unit:'DEG C',scale:'temp',
-      digital:formatGaugeTemp(-50+chinookState.peak[i]*200)
-    });
-  }
-
-  drawChinookSection(innerX,panelY+panelH*0.625,innerW,'RESERVOIR LEVEL');
-  var row3=panelY+panelH*0.735;
-  var lowerR=r*0.92;
-  drawReservoirGauge(cols[1],row3,lowerR,chinookState.chL,{label:'L CHAN'});
-  drawReservoirGauge(cols[2],row3,lowerR,chinookState.chR,{label:'R CHAN'});
-
-  /* The photographed panel has one selector in the lower-left bay. */
-  drawAviationToggle(cols[0],row3,u*0.047,raw[0]>=raw[1],'FLIGHT CONT','1','2');
-
-  /* Authentic two-row annunciator bank. */
-  var bankX=panelX+u*0.115, bankY=panelY+panelH*0.865;
-  var bw=u*0.090, bh=panelH*0.043, gapX=u*0.047, gapY=panelH*0.025;
-  var activity=[raw[0],raw[1],raw[2],chinookState.chL,chinookState.chR,(raw[0]+raw[1]+raw[2])/3];
-  for(i=0;i<6;i++) drawAnnunciator(bankX+i*(bw+gapX),bankY,bw,bh,activity[i]>0.23);
-  for(i=0;i<4;i++) drawAnnunciator(bankX+(i+0.55)*(bw+gapX),bankY+bh+gapY,bw,bh,activity[(i+2)%6]>0.33);
-}
   function drawVU(w,h,t){
     pullTimeFrame(t);
     var sumSq=0;
@@ -2350,194 +2189,6 @@ function drawChinookPanel(w,h,t){
     ctx.restore();
   }
 
-  // ---- ASTRA BLOOM: music-driven galaxy with pointer gravity ----
-  var astraParticles=[];
-  var astraParticleCount=0;
-  var astraRotation=0;
-  var astraQuality=1;
-  var astraPerfFrames=0, astraPerfStart=0;
-  var astraPointer={x:0,y:0,active:false,down:false,lastX:0,lastY:0,moved:0};
-  var astraWake=[];
-  var astraWaves=[];
-  var astraSeed=71839;
-  function astraRnd(){ astraSeed=(astraSeed*1664525+1013904223)>>>0; return astraSeed/4294967296; }
-  function astraDesiredCount(w){
-    var cssW=w/devicePixelRatio;
-    var base=cssW<700?900:(cssW<1100?1700:3000);
-    return Math.max(600,Math.round(base*astraQuality/100)*100);
-  }
-  function ensureAstraParticles(count){
-    if(astraParticleCount===count) return;
-    astraParticles=[]; astraSeed=71839;
-    for(var i=0;i<count;i++){
-      var arm=i%5;
-      var radius=Math.pow(astraRnd(),0.58);
-      astraParticles.push({
-        arm:arm,
-        radius:radius,
-        phase:astraRnd()*Math.PI*2,
-        jitter:(astraRnd()-0.5)*(0.12+radius*0.18),
-        speed:0.72+astraRnd()*0.72,
-        size:0.45+Math.pow(astraRnd(),3)*2.8,
-        tone:astraRnd(),
-        twinkle:astraRnd()*Math.PI*2,
-        depth:0.48+astraRnd()*0.75
-      });
-    }
-    astraParticleCount=count;
-  }
-  function astraPointerPos(e){
-    var rect=canvas.getBoundingClientRect();
-    return {x:(e.clientX-rect.left)*devicePixelRatio,y:(e.clientY-rect.top)*devicePixelRatio};
-  }
-  canvas.addEventListener('pointerenter',function(e){
-    var p=astraPointerPos(e); astraPointer.x=p.x; astraPointer.y=p.y; astraPointer.active=true;
-  });
-  canvas.addEventListener('pointerleave',function(){ if(!astraPointer.down) astraPointer.active=false; });
-  canvas.addEventListener('pointerdown',function(e){
-    var p=astraPointerPos(e);
-    astraPointer.x=p.x; astraPointer.y=p.y; astraPointer.lastX=p.x; astraPointer.lastY=p.y;
-    astraPointer.active=true; astraPointer.down=true; astraPointer.moved=0;
-    try{ canvas.setPointerCapture(e.pointerId); }catch(ignore){}
-  });
-  canvas.addEventListener('pointermove',function(e){
-    var p=astraPointerPos(e), dx=p.x-astraPointer.x, dy=p.y-astraPointer.y;
-    astraPointer.lastX=astraPointer.x; astraPointer.lastY=astraPointer.y;
-    astraPointer.x=p.x; astraPointer.y=p.y; astraPointer.active=true;
-    var speed=Math.hypot(dx,dy);
-    astraPointer.moved+=speed;
-    if(astraPointer.down) astraRotation+=dx/Math.max(canvas.width,1)*2.4;
-    if(state.mode==='astra' && speed>2*devicePixelRatio){
-      astraWake.push({x:p.x,y:p.y,px:p.x-dx*2.5,py:p.y-dy*2.5,life:1,size:Math.min(1,speed/(35*devicePixelRatio))});
-      if(astraWake.length>38) astraWake.shift();
-    }
-  });
-  function releaseAstraPointer(e){
-    if(!astraPointer.down) return;
-    astraPointer.down=false;
-    if(state.mode==='astra') astraWaves.push({x:astraPointer.x,y:astraPointer.y,born:performance.now(),power:astraPointer.moved<18*devicePixelRatio?1:0.72});
-    if(e.pointerType!=='mouse') astraPointer.active=false;
-  }
-  canvas.addEventListener('pointerup',releaseAstraPointer);
-  canvas.addEventListener('pointercancel',releaseAstraPointer);
-
-  function drawAstraBloom(w,h,t){
-    var count=astraDesiredCount(w);
-    ensureAstraParticles(count);
-    var bins=FREQ_BIN_COUNT;
-    var bass=overallEnergy(0,Math.floor(bins*0.10));
-    var mid=overallEnergy(Math.floor(bins*0.10),Math.floor(bins*0.36));
-    var treble=overallEnergy(Math.floor(bins*0.36),Math.floor(bins*0.82));
-    var overall=(bass*0.44+mid*0.36+treble*0.20);
-    var cx=w*0.5, cy=h*0.49;
-    var maxR=Math.min(w,h)*0.47;
-    var flatten=0.72+mid*0.12;
-    var timeRot=t*0.000055*(0.65+mid*1.8)+astraRotation;
-    var influence=Math.min(w,h)*(astraPointer.down?0.34:0.24);
-
-    /* luminous pointer wake */
-    ctx.save();
-    ctx.lineCap='round';
-    for(var wi=astraWake.length-1;wi>=0;wi--){
-      var wk=astraWake[wi]; wk.life-=0.035;
-      if(wk.life<=0){ astraWake.splice(wi,1); continue; }
-      ctx.globalAlpha=wk.life*0.52;
-      ctx.strokeStyle=currentPalette.tertiary;
-      ctx.shadowColor=currentPalette.glow; ctx.shadowBlur=14*devicePixelRatio;
-      ctx.lineWidth=(1.2+wk.size*3.2)*devicePixelRatio*wk.life;
-      ctx.beginPath(); ctx.moveTo(wk.px,wk.py); ctx.lineTo(wk.x,wk.y); ctx.stroke();
-    }
-    ctx.restore();
-
-    /* click/tap shockwaves */
-    ctx.save();
-    for(var sw=astraWaves.length-1;sw>=0;sw--){
-      var wave=astraWaves[sw], age=(t-wave.born)/900;
-      if(age>=1){ astraWaves.splice(sw,1); continue; }
-      var wr=age*Math.min(w,h)*0.42;
-      ctx.globalAlpha=(1-age)*0.68;
-      ctx.strokeStyle=currentPalette.tertiary;
-      ctx.lineWidth=(1.2+wave.power*2.2)*devicePixelRatio*(1-age);
-      ctx.shadowColor=currentPalette.glow; ctx.shadowBlur=18*devicePixelRatio;
-      ctx.beginPath(); ctx.arc(wave.x,wave.y,wr,0,Math.PI*2); ctx.stroke();
-    }
-    ctx.restore();
-
-    var paths=[new Path2D(),new Path2D(),new Path2D()];
-    var brightPath=new Path2D();
-    for(var i=0;i<astraParticles.length;i++){
-      var p=astraParticles[i];
-      var armAngle=(p.arm/5)*Math.PI*2;
-      var spiral=armAngle+p.radius*(7.1+mid*1.6)+p.phase*0.16+timeRot*p.speed;
-      var breathe=1+Math.sin(t*0.0018+p.twinkle)*0.018+bass*0.22;
-      var radius=maxR*p.radius*breathe;
-      var dust=p.jitter*maxR*(0.55+treble*0.8);
-      var x=cx+Math.cos(spiral)*radius+Math.cos(p.phase+t*0.00016)*dust;
-      var y=cy+Math.sin(spiral)*radius*flatten+Math.sin(p.phase*1.7-t*0.00013)*dust*0.62;
-
-      /* Local gravity plus a tangential curl around the cursor/finger. */
-      if(astraPointer.active){
-        var dx=astraPointer.x-x, dy=astraPointer.y-y, dist=Math.hypot(dx,dy);
-        if(dist<influence && dist>1){
-          var force=Math.pow(1-dist/influence,2)*(astraPointer.down?0.34:0.18);
-          x+=dx*force;
-          y+=dy*force;
-          x+=(-dy/dist)*influence*force*(0.22+mid*0.5);
-          y+=( dx/dist)*influence*force*(0.22+mid*0.5);
-        }
-      }
-      for(var si=0;si<astraWaves.length;si++){
-        var aw=astraWaves[si], aa=(t-aw.born)/900;
-        var ddx=x-aw.x, ddy=y-aw.y, dd=Math.hypot(ddx,ddy)||1;
-        var front=aa*Math.min(w,h)*0.42;
-        var proximity=Math.max(0,1-Math.abs(dd-front)/(42*devicePixelRatio));
-        x+=(ddx/dd)*proximity*aw.power*20*devicePixelRatio*(1-aa);
-        y+=(ddy/dd)*proximity*aw.power*20*devicePixelRatio*(1-aa);
-      }
-      var twinkle=0.58+0.42*Math.sin(t*0.0032*p.depth+p.twinkle);
-      var size=Math.max(0.45,p.size*(0.7+treble*1.45)*twinkle)*devicePixelRatio;
-      var bucket=p.tone<0.56?0:(p.tone<0.83?1:2);
-      paths[bucket].moveTo(x+size,y);
-      paths[bucket].arc(x,y,size,0,Math.PI*2);
-      if(p.size>2.55 && twinkle>0.72){
-        brightPath.moveTo(x+size*1.7,y); brightPath.arc(x,y,size*1.7,0,Math.PI*2);
-      }
-    }
-    var colors=[currentPalette.primary,currentPalette.secondary,currentPalette.tertiary];
-    ctx.save();
-    for(var b=0;b<3;b++){
-      ctx.globalAlpha=b===2?0.92:0.78;
-      ctx.fillStyle=colors[b];
-      ctx.fill(paths[b]);
-    }
-    ctx.globalAlpha=0.72+overall*0.28;
-    ctx.fillStyle=currentPalette.tertiary;
-    ctx.shadowColor=currentPalette.glow; ctx.shadowBlur=(12+treble*24)*devicePixelRatio;
-    ctx.fill(brightPath);
-    ctx.restore();
-
-    /* breathing stellar core */
-    ctx.save();
-    var coreR=Math.min(w,h)*(0.025+bass*0.055);
-    var cg=ctx.createRadialGradient(cx,cy,0,cx,cy,coreR*4.5);
-    cg.addColorStop(0,'rgba(255,255,255,0.98)');
-    cg.addColorStop(0.16,hexToRgba(currentPalette.tertiary,0.88));
-    cg.addColorStop(0.48,hexToRgba(currentPalette.primary,0.26+overall*0.28));
-    cg.addColorStop(1,hexToRgba(currentPalette.primary,0));
-    ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(cx,cy,coreR*4.5,0,Math.PI*2); ctx.fill();
-    ctx.restore();
-
-    /* Coarse self-tuning: reduce density only after a sustained slow interval. */
-    if(!astraPerfStart) astraPerfStart=t;
-    astraPerfFrames++;
-    if(t-astraPerfStart>4000){
-      var fps=astraPerfFrames*1000/(t-astraPerfStart);
-      if(fps<42 && astraQuality>0.58) astraQuality=Math.max(0.58,astraQuality*0.82);
-      else if(fps>57 && astraQuality<1) astraQuality=Math.min(1,astraQuality+0.08);
-      astraPerfStart=t; astraPerfFrames=0;
-    }
-  }
-
   // ---- LAVA LAMP: rising/merging metaballs ----
   var lavaBuf=null, lavaCtx=null, lavaImageData=null, lavaBlobs=null, lavaFieldBuf=null, lavaPulse=0;
   function smoothstepFn(e0,e1,x){ var tt=Math.max(0,Math.min(1,(x-e0)/(e1-e0))); return tt*tt*(3-tt*2); }
@@ -2779,7 +2430,7 @@ function drawChinookPanel(w,h,t){
     var rms = 0;
     for (var i=0;i<SIZE;i++){ var v=buf[i]; rms += v*v; }
     rms = Math.sqrt(rms/SIZE);
-    if (rms < 0.012) return -1;
+    if (rms < 0.008) return -1;
 
     var r1=0, r2=SIZE-1, thres=0.2;
     for (var a=0;a<SIZE/2;a++){ if (Math.abs(buf[a])<thres){ r1=a; break; } }
@@ -2818,6 +2469,25 @@ function drawChinookPanel(w,h,t){
     }
     tunerStringsEl.innerHTML = html;
   }
+  // The tuner reads straight off the shared analyser, so a quiet acoustic
+  // instrument (or anyone who hasn't cranked the Gain slider) can sit below
+  // the autocorrelator's confidence floor. Independently of the global Gain
+  // control, normalize the buffer toward a healthy peak before analyzing —
+  // boost quiet-but-real signal, leave true silence/noise alone — and smooth
+  // the note reading across a few frames so single-frame octave slips don't
+  // make the needle jump around.
+  var tunerNoteHistory = [];
+  function normalizeForPitch(buf){
+    var peak = 0;
+    for (var i=0;i<buf.length;i++){ var a=Math.abs(buf[i]); if (a>peak) peak=a; }
+    if (peak > 0.0025 && peak < 0.35){
+      var boost = Math.min(14, 0.4/peak);
+      var out = new Float32Array(buf.length);
+      for (var j=0;j<buf.length;j++) out[j] = buf[j]*boost;
+      return out;
+    }
+    return buf;
+  }
   function updateTuner(){
     if (!analyser){
       tunerNoteEl.textContent='—'; tunerHzEl.textContent='No live audio source — mic or tab audio needed';
@@ -2826,22 +2496,39 @@ function drawChinookPanel(w,h,t){
     }
     if (!tunerPitchBuf) tunerPitchBuf = new Float32Array(TIME_LEN);
     analyser.getFloatTimeDomainData(tunerPitchBuf);
-    var freq = autoCorrelate(tunerPitchBuf, audioCtx.sampleRate);
+    var analyzeBuf = normalizeForPitch(tunerPitchBuf);
+    var freq = autoCorrelate(analyzeBuf, audioCtx.sampleRate);
     if (freq === -1 || freq < 27 || freq > 4200){
+      tunerNoteHistory.length = 0;
       tunerNoteEl.textContent='—'; tunerHzEl.textContent='Play a note…';
       tunerNeedleEl.style.left='50%'; tunerNeedleEl.style.background='var(--ink)';
       renderTunerStrings(null);
       return;
     }
     var midi = freqToMidi(freq);
-    var nearestMidi = Math.round(midi);
-    var cents = (midi-nearestMidi)*100;
+    // Reject a reading that jumps more than a tritone from the last locked
+    // note in a single frame — almost always an octave/harmonic misread
+    // rather than a real pitch change — unless it's held for 2 frames running.
+    if (tunerNoteHistory.length){
+      var lastMidi = tunerNoteHistory[tunerNoteHistory.length-1];
+      if (Math.abs(midi-lastMidi) > 6 && tunerNoteHistory.length < 3){
+        tunerNoteHistory.push(midi);
+        if (tunerNoteHistory.length > 5) tunerNoteHistory.shift();
+        return; // hold the previous display, wait for confirmation
+      }
+    }
+    tunerNoteHistory.push(midi);
+    if (tunerNoteHistory.length > 5) tunerNoteHistory.shift();
+    var sorted = tunerNoteHistory.slice().sort(function(a,b){return a-b;});
+    var smoothedMidi = sorted[Math.floor(sorted.length/2)]; // median, kills single-frame jitter
+    var nearestMidi = Math.round(smoothedMidi);
+    var cents = (smoothedMidi-nearestMidi)*100;
     tunerNoteEl.textContent = midiToName(nearestMidi);
     tunerHzEl.textContent = freq.toFixed(1) + ' Hz  ·  ' + (cents>=0?'+':'') + cents.toFixed(0) + '¢';
     var pct = 50 + Math.max(-50,Math.min(50,cents));
     tunerNeedleEl.style.left = pct+'%';
     tunerNeedleEl.style.background = Math.abs(cents)<5 ? '#5fbf6e' : (Math.abs(cents)<20 ? '#e8c95a' : '#e2554a');
-    renderTunerStrings(midi);
+    renderTunerStrings(smoothedMidi);
   }
 
   function initTunerUI(){
@@ -2895,7 +2582,6 @@ function drawChinookPanel(w,h,t){
     else if (state.mode === 'spectro') drawSpectro(w,h,t);
     else if (state.mode === 'wireframe') drawWireframePeaks(w,h,t);
     else if (state.mode === 'starfield') drawStarfield(w,h,t);
-    else if (state.mode === 'astra') drawAstraBloom(w,h,t);
     else if (state.mode === 'fractal') drawFractal(w,h,t);
     else if (state.mode === 'lavalamp') drawLavaLamp(w,h,t);
   }
