@@ -27,7 +27,7 @@ async function checkPin(req, { url, token, pin }) {
   return 'bad';
 }
 
-function publicCopy(d) {
+export function publicCopy(d) {
   if (!d) return null;
   const o = JSON.parse(JSON.stringify(d));
   delete o.trash;                                   // Recently Deleted is admin-only
