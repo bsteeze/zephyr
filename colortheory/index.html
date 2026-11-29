@@ -9,36 +9,39 @@
 <meta name="apple-mobile-web-app-title" content="Paint Forge">
 <link rel="manifest" href="/colortheory/manifest.webmanifest">
 <link rel="icon" href="/colortheory/icon.svg" type="image/svg+xml">
-<title>Iron Yeti Paint Forge · ColorTheory</title>
-<meta name="theme-color" content="#0f1013">
+<title>Iron Yeti · Paint Forge</title>
+<meta name="theme-color" content="#141518">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js" defer></script>
 <style>
 :root{
-  --bg:#0f1013;--panel:#17191e;--panel2:#1f2229;--line:#2e323b;--text:#ece8df;--muted:#9a978f;
-  --brass:#c9a24a;--brass2:#8a6a24;--ice:#8fd3ff;--blood:#b3261e;--ok:#5fbf6a;--warn:#e0a63a;
+  --bg:#141518;--panel:#1b1d21ee;--panel2:#24272d;--line:#363a42;--text:#ece8df;--muted:#9a978f;
+  --brass:#ff2fb4;--brass2:#8f1d66;--lime:#b6ff2e;--cyan:#22c3ff;--orange:#ff8a1f;--ice:#8fd3ff;--blood:#ff3b3b;--ok:#5fbf6a;--warn:#e0a63a;
   --r:14px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
 button,a,label,.pcard,.slot,.near,canvas{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{background:
-  radial-gradient(1200px 500px at 50% -200px,#1d2a36 0%,transparent 70%),
-  repeating-linear-gradient(45deg,#ffffff03 0 2px,transparent 2px 8px),var(--bg);
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cg opacity='.16'%3E%3Ccircle cx='80' cy='140' r='46' fill='%23ff2fb4'/%3E%3Ccircle cx='140' cy='110' r='12' fill='%23ff2fb4'/%3E%3Crect x='70' y='170' width='9' height='90' rx='4' fill='%23ff2fb4'/%3E%3Ccircle cx='780' cy='300' r='38' fill='%23b6ff2e'/%3E%3Ccircle cx='830' cy='260' r='10' fill='%23b6ff2e'/%3E%3Crect x='772' y='320' width='8' height='70' rx='4' fill='%23b6ff2e'/%3E%3Ccircle cx='420' cy='720' r='34' fill='%2322c3ff'/%3E%3Ccircle cx='470' cy='690' r='9' fill='%2322c3ff'/%3E%3Ccircle cx='640' cy='820' r='26' fill='%23ff8a1f'/%3E%3Ccircle cx='250' cy='480' r='8' fill='%23ff8a1f'/%3E%3C/g%3E%3C/svg%3E") 0 0/900px 900px,
+  repeating-linear-gradient(0deg,transparent 0 33px,#ffffff06 33px 35px),
+  radial-gradient(1200px 520px at 50% -180px,#2a2d33 0%,transparent 70%),var(--bg);
   min-height:100vh;min-height:100dvh;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:Cinzel,serif;letter-spacing:.04em;margin:0}
+h1,h2,h3{font-family:Bungee,Impact,sans-serif;letter-spacing:.04em;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 14px}
 button:hover{border-color:var(--brass2)}
-button.primary{background:linear-gradient(180deg,#d8b45a,#9c7a2c);color:#1a1405;border-color:#e2c271;font-weight:700}
+button.primary{background:linear-gradient(180deg,#ff5cc6,#d4108f);color:#fff;border:2px solid #0a0b0d;font-weight:700;box-shadow:3px 3px 0 #0a0b0d;text-shadow:0 1px 0 #0006}
+button.primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0a0b0d}
 button.danger{color:#ff8b82;border-color:#5a2420}
 button.big{padding:14px 20px;font-size:17px;width:100%}
 input,select,textarea{background:#0c0d10;border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--brass2);outline-offset:0}
 input[type=color]{padding:2px;height:40px;width:52px;flex:none}
-input[type=range]{padding:0;accent-color:var(--brass)}
+input[type=range]{padding:0;accent-color:var(--lime)}
 label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 label.chk{flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text)}
 label.chk input{width:auto}
@@ -46,22 +49,44 @@ label.chk input{width:auto}
 .mono{font-family:"JetBrains Mono",monospace}
 
 /* header */
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;flex-wrap:wrap;
-  border-bottom:1px solid var(--line);background:linear-gradient(180deg,#14171c,#101115)}
-.brand{display:flex;align-items:center;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 16px 12px;flex-wrap:wrap;position:relative;overflow:hidden;
+  border-bottom:3px solid #0a0b0d;background:linear-gradient(180deg,#e9e9e6 0%,#cfcfcb 100%);box-shadow:inset 0 -40px 60px -40px #0006}
+.top::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,transparent 0 30px,#00000014 30px 32px),repeating-linear-gradient(90deg,transparent 0 62px,#00000010 62px 64px);pointer-events:none;mix-blend-mode:multiply}
+.hero{display:flex;align-items:center;gap:4px;position:relative;z-index:1;min-width:0;flex:1 1 420px}
+.yeti{width:clamp(118px,30vw,210px);height:auto;flex:none;margin:-4px -6px -14px -10px}
+.wordWrap{flex:1;min-width:0;max-width:430px;position:relative}
+.ironWord{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px #0007)}
+.tagline{font-family:"Permanent Marker",cursive;color:#0b0b0d;background:var(--lime);display:inline-block;padding:1px 10px 2px;transform:rotate(-3deg);font-size:clamp(14px,3.4vw,21px);letter-spacing:.06em;margin:2px 0 0 10px;box-shadow:3px 3px 0 #0a0b0d}
+.heroSide{position:relative;z-index:1}
+.splats{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* character animation */
+.yBreathe{transform-box:fill-box;transform-origin:50% 100%;animation:yBreathe 3.6s ease-in-out infinite}
+@keyframes yBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015) translateY(-1px)}}
+.yLid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:yBlink 5.5s infinite}
+@keyframes yBlink{0%,93%,100%{transform:scaleY(0)}95.5%{transform:scaleY(1)}}
+.yLens{animation:yPulse 2.4s ease-in-out infinite}
+@keyframes yPulse{0%,100%{opacity:.8}50%{opacity:1}}
+.yStrip{animation:yPulse 1.6s ease-in-out infinite}
+.yMist{transform-box:fill-box;transform-origin:0 100%;animation:yMist 2.8s ease-out infinite}
+@keyframes yMist{0%{opacity:0;transform:scale(.5)}20%{opacity:1}100%{opacity:0;transform:scale(1.3) translate(6px,-4px)}}
+.drop{animation:yDrop 2.8s ease-in infinite;opacity:0}
+@keyframes yDrop{0%{opacity:0;transform:translateY(0)}15%{opacity:1}80%{opacity:.9}100%{opacity:0;transform:translateY(26px)}}
+@media(prefers-reduced-motion:reduce){.yBreathe,.yLid,.yLens,.yStrip,.yMist,.drop{animation:none}.drop{opacity:0}}
+
 .brand svg{width:58px;height:58px;flex:none;filter:drop-shadow(0 2px 6px #0008)}
 .brand h1{font-size:22px;font-weight:800;background:linear-gradient(180deg,#f3dc9a,#b8902f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand small{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .stats{display:flex;gap:8px;flex-wrap:wrap}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px;text-align:center;min-width:76px}
-.stat b{display:block;font-family:Cinzel,serif;font-size:19px;color:var(--brass)}
+.stat{background:#141518;border:2px solid #0a0b0d;border-radius:10px;padding:6px 12px;text-align:center;min-width:76px;box-shadow:3px 3px 0 #0a0b0d}
+.stat:nth-child(1) b{color:var(--brass)}.stat:nth-child(2) b{color:var(--lime)}.stat:nth-child(3) b{color:var(--cyan)}.stat:nth-child(4) b{color:var(--orange)}
+.stat b{display:block;font-family:Bungee,Impact,sans-serif;font-size:19px}
 .stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.stat.alert b{color:#ff8b82}
-.sync{font-size:12px;color:var(--muted)}
+.stat.alert b{color:#ff5a5a}
+.sync{font-size:12px;color:#333;font-weight:600}
 @media(max-width:640px){
   .top{padding:12px 14px;gap:10px}
   .top>div:last-child{width:100%}
-  .brand svg{width:44px;height:44px}.brand h1{font-size:18px}.brand small{font-size:10px}
+  .yeti{width:118px;margin:-2px -8px -10px -12px}
   .stats{flex-wrap:nowrap}.stat{flex:1;min-width:0;padding:4px 6px}.stat b{font-size:16px}.stat span{font-size:9px}
 }
 
@@ -70,9 +95,9 @@ label.chk input{width:auto}
   border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 .tabs button{flex:1;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px}
 .tabs button span{font-size:20px}
-.tabs button.on{color:var(--brass)}
+.tabs button.on{color:var(--lime)}
 @media(max-width:699px){
-  .tabs button[data-tab=scan] span{background:linear-gradient(180deg,#d8b45a,#9c7a2c);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;margin-top:-22px;box-shadow:0 4px 14px #000a,0 0 0 4px var(--bg)}
+  .tabs button[data-tab=scan] span{background:linear-gradient(180deg,#ff5cc6,#d4108f);border:2px solid #0a0b0d;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;margin-top:-22px;box-shadow:0 4px 14px #000a,0 0 0 4px var(--bg)}
   .tabs button{min-height:54px}
 }
 @media(min-width:700px){
@@ -84,7 +109,8 @@ label.chk input{width:auto}
 }
 main{max-width:1200px;margin:0 auto;padding:18px 16px}
 .tab{display:none}.tab.on{display:block}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--brass);border-radius:var(--r);padding:18px;margin-bottom:18px;box-shadow:0 8px 24px #0005}
+.tab .card:nth-of-type(4n+2){border-top-color:var(--lime)}.tab .card:nth-of-type(4n+3){border-top-color:var(--cyan)}.tab .card:nth-of-type(4n+4){border-top-color:var(--orange)}
 .card h2{font-size:18px;margin-bottom:12px;color:var(--brass)}
 .row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:12px 0}
 .row>label{flex:1;min-width:150px}
@@ -111,13 +137,14 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px}
 .flag.air{left:6px;right:auto;background:#0b3550;color:var(--ice)}
 .pinfo{padding:9px 10px 10px}
 .pinfo b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinfo small.cname{color:#d9dce2;font-weight:600}
 .pinfo small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fill{height:5px;background:#0c0d10;border-radius:4px;margin:8px 0 7px;overflow:hidden}
-.fill i{display:block;height:100%;background:linear-gradient(90deg,var(--brass2),var(--brass))}
+.fill i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--lime))}
 .qrow{display:flex;align-items:center;justify-content:space-between;font-size:13px}
 .qrow button{padding:2px 11px;border-radius:8px}
 .empty{text-align:center;padding:50px 20px;color:var(--muted)}
-.empty svg{width:120px;height:120px;opacity:.85}
+.empty svg{width:170px;height:170px}
 .empty h2{color:var(--text);margin:10px 0}
 
 /* wheel */
@@ -128,6 +155,7 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px}
 #wheel{border-radius:50%;cursor:crosshair;touch-action:manipulation;max-width:100%}
 .near{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;cursor:pointer}
 .near:hover{background:var(--panel2)}
+.near .own{font-size:11px;color:var(--lime);font-weight:700}
 .near .s{width:38px;height:38px;border-radius:8px;flex:none;border:1px solid #0006}
 .near small{color:var(--muted);display:block}
 .badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
@@ -136,7 +164,7 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px}
 /* schemes */
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{border-radius:20px;padding:7px 14px;font-size:14px}
-.chips button.on{background:var(--brass);color:#1a1405;border-color:var(--brass);font-weight:600}
+.chips button.on{background:var(--lime);color:#0b0b0d;border-color:#0a0b0d;font-weight:700}
 .presult{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
 .slot{background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}
 .slot .big{height:100px;background:var(--c);position:relative}
@@ -185,7 +213,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 .stock{display:grid;grid-template-columns:auto 1fr 120px;gap:14px;align-items:end;background:var(--panel2);padding:12px;border-radius:12px}
 @media(max-width:520px){.stock{grid-template-columns:1fr 1fr}}
 .stepper{display:flex;align-items:center;gap:10px}
-.stepper b{font-family:Cinzel,serif;font-size:22px;min-width:26px;text-align:center;color:var(--brass)}
+.stepper b{font-family:Bungee,Impact,sans-serif;font-size:22px;min-width:26px;text-align:center;color:var(--lime)}
 .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:5px}
 .onhand{grid-column:1/-1;font-size:13px;color:var(--muted)}
 .airbox{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:end;background:#0b1a24;border:1px solid #173548;padding:12px;border-radius:12px}
@@ -197,7 +225,12 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 .pickbar .s{width:48px;height:48px;border-radius:10px;border:1px solid #0006}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1c1f25;border:1px solid var(--brass2);padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:100;max-width:90vw}
 #toast.on{opacity:1;transform:translateX(-50%)}
-details.card summary{cursor:pointer;font-family:Cinzel,serif;color:var(--brass);font-size:17px;padding:4px 0}
+#toast.act{pointer-events:auto;display:flex;gap:8px;align-items:center;width:min(94vw,520px);max-width:none}
+#toast.act span{flex:1;min-width:0;line-height:1.3}
+#toast.act button{flex:none}
+#toast button{padding:6px 12px;font-weight:700;background:#0d0e11}
+details.adjust summary{cursor:pointer;color:var(--muted);font-size:13px;text-transform:none;letter-spacing:0}
+details.card summary{cursor:pointer;font-family:Bungee,Impact,sans-serif;color:var(--brass);font-size:17px;padding:4px 0}
 .torch{display:none}
 .video.on + .scanrow .torch.ok{display:inline-block}
 .scanrow{display:flex;gap:10px}
@@ -247,8 +280,7 @@ details.card summary{cursor:pointer;font-family:Cinzel,serif;color:var(--brass);
   .sw{height:70px}
   .pinfo{padding:8px}
   .pinfo b{font-size:13px}
-  .brand small{display:none}
-  .brand h1{font-size:17px}
+  .yeti{width:104px}
   .tabs button{font-size:11px}
   .mixout .s{width:64px;height:64px}
 }
@@ -272,35 +304,63 @@ details.card summary{cursor:pointer;font-family:Cinzel,serif;color:var(--brass);
 </head>
 <body>
 
-<!-- Iron Yeti badge (original artwork) -->
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dde2"/><stop offset=".5" stop-color="#8b939c"/><stop offset="1" stop-color="#4b5158"/></linearGradient>
-    <linearGradient id="brassG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc9a"/><stop offset="1" stop-color="#8a6a24"/></linearGradient>
-    <symbol id="yeti" viewBox="0 0 100 100">
-      <path d="M50 4 88 18v30c0 24-17 40-38 48C29 88 12 72 12 48V18Z" fill="#14171c" stroke="url(#brassG)" stroke-width="4"/>
-      <path d="M27 40c0-14 10-22 23-22s23 8 23 22v14c0 14-10 24-23 24S27 68 27 54Z" fill="#eef3f7"/>
-      <path d="M27 42c-5-2-9 1-9 6s4 8 9 6M73 42c5-2 9 1 9 6s-4 8-9 6" fill="#dfe7ee"/>
-      <path d="M30 34q20-14 40 0v8H30Z" fill="url(#iron)" stroke="#2b3036" stroke-width="1.2"/>
-      <path d="M50 22v20" stroke="#2b3036" stroke-width="2"/>
-      <circle cx="35" cy="38" r="1.6" fill="#2b3036"/><circle cx="65" cy="38" r="1.6" fill="#2b3036"/>
-      <path d="M35 49l8 2M65 49l-8 2" stroke="#1d2a36" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="40" cy="53" r="3" fill="#8fd3ff"/><circle cx="60" cy="53" r="3" fill="#8fd3ff"/>
-      <path d="M41 63q9 6 18 0v5q-9 5-18 0Z" fill="#2a3440"/>
-      <path d="M44 63v3M56 63v3" stroke="#fff" stroke-width="2"/>
-      <path d="M18 80c10 8 22 12 32 13 10-1 22-5 32-13" fill="none" stroke="url(#brassG)" stroke-width="3"/>
-    </symbol>
-  </defs>
-</svg>
-
 <header class="top">
-  <div class="brand">
-    <svg><use href="#yeti"/></svg>
-    <div><h1>Iron Yeti Paint Forge</h1><small>ColorTheory · Armoury of Pigments</small></div>
+  <div class="hero">
+    <svg class="yeti" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" overflow="visible" role="img" aria-label="Iron Yeti, a cyborg yeti mascot"><defs>
+<radialGradient id="yFur" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#eef3f8"/><stop offset=".8" stop-color="#c3cfdc"/><stop offset="1" stop-color="#8796a8"/></radialGradient>
+<radialGradient id="ySkin" cx=".42" cy=".32" r=".8"><stop offset="0" stop-color="#dfe8f2"/><stop offset=".65" stop-color="#a8b8ca"/><stop offset="1" stop-color="#76889e"/></radialGradient>
+<linearGradient id="yChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fb"/><stop offset=".32" stop-color="#b9c2cc"/><stop offset=".5" stop-color="#58616b"/><stop offset=".68" stop-color="#9aa4ae"/><stop offset=".85" stop-color="#e3e8ed"/><stop offset="1" stop-color="#6c7580"/></linearGradient>
+<linearGradient id="yChromeH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5c6670"/><stop offset=".3" stop-color="#e9eef2"/><stop offset=".55" stop-color="#8d97a2"/><stop offset=".8" stop-color="#d6dce2"/><stop offset="1" stop-color="#4c555e"/></linearGradient>
+<radialGradient id="yRivet" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#a7b0b9"/><stop offset="1" stop-color="#3a4149"/></radialGradient>
+<radialGradient id="yLens"><stop offset="0" stop-color="#f0ffff"/><stop offset=".35" stop-color="#4af3ff"/><stop offset=".7" stop-color="#08a2c4"/><stop offset="1" stop-color="#05333f"/></radialGradient>
+<radialGradient id="yIris" cx=".45" cy=".4"><stop offset="0" stop-color="#dcfbff"/><stop offset=".45" stop-color="#55c6ff"/><stop offset=".85" stop-color="#0d5c9b"/><stop offset="1" stop-color="#071f36"/></radialGradient>
+<linearGradient id="yIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".35" stop-color="#c3f1ff"/><stop offset=".8" stop-color="#5ec8f2"/><stop offset="1" stop-color="#2a8fd0" stop-opacity=".75"/></linearGradient>
+<linearGradient id="yCan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e0743"/><stop offset=".33" stop-color="#ff3fb8"/><stop offset=".5" stop-color="#ffa6e4"/><stop offset=".7" stop-color="#e0189a"/><stop offset="1" stop-color="#5e053a"/></linearGradient>
+<linearGradient id="yCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43464e"/><stop offset="1" stop-color="#0c0d10"/></linearGradient>
+<linearGradient id="yLeather" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a5442"/><stop offset="1" stop-color="#2a1f17"/></linearGradient>
+<radialGradient id="yMist"><stop offset="0" stop-color="#ff5cc6" stop-opacity=".9"/><stop offset="1" stop-color="#ff2fb4" stop-opacity="0"/></radialGradient>
+<filter id="yFluff" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="yGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="ySoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="yShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".5"/></filter>
+</defs><g id="yetiArt" filter="url(#yShadow)"><g class="yBreathe"><path filter="url(#yFluff)" d="M8 404 Q16 302 118 286 Q200 272 282 286 Q384 302 394 404Z" fill="url(#yFur)"/><path d="M60 340 Q90 326 116 336 M300 344 Q326 330 350 342" stroke="#b5c2d0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M86 306 L118 292 L322 404 L282 404Z" fill="url(#yLeather)" stroke="#1a120c" stroke-width="2"/><rect x="126" y="304" width="22" height="18" rx="4" fill="none" stroke="url(#yChrome)" stroke-width="4" transform="rotate(28 137 313)"/><g transform="rotate(28 170 330)"><rect x="160" y="316" width="20" height="26" rx="4" fill="#22c3ff" stroke="#111" stroke-width="1.5"/><rect x="160" y="316" width="7" height="26" rx="3" fill="#fff" opacity=".35"/><rect x="162" y="309" width="16" height="8" rx="2" fill="#1b1d22"/><rect x="160" y="334" width="20" height="5" fill="#0b6f9c" opacity=".7"/></g><g transform="rotate(28 205 350)"><rect x="195" y="336" width="20" height="26" rx="4" fill="#b6ff2e" stroke="#111" stroke-width="1.5"/><rect x="195" y="336" width="7" height="26" rx="3" fill="#fff" opacity=".35"/><rect x="197" y="329" width="16" height="8" rx="2" fill="#1b1d22"/><rect x="195" y="354" width="20" height="5" fill="#5f9a00" opacity=".7"/></g><g transform="rotate(28 240 370)"><rect x="230" y="356" width="20" height="26" rx="4" fill="#ff8a1f" stroke="#111" stroke-width="1.5"/><rect x="230" y="356" width="7" height="26" rx="3" fill="#fff" opacity=".35"/><rect x="232" y="349" width="16" height="8" rx="2" fill="#1b1d22"/><rect x="230" y="374" width="20" height="5" fill="#a44d00" opacity=".7"/></g><path filter="url(#yFluff)" d="M76 176 Q66 88 150 60 Q200 46 250 60 Q336 88 324 180 Q332 252 270 288 Q200 314 130 288 Q66 252 76 176Z" fill="url(#yFur)"/><path filter="url(#yFluff)" d="M70 190 Q48 205 62 236 Q80 226 92 208Z M330 196 Q352 210 338 240 Q320 230 310 212Z" fill="#e6ecf3"/><path d="M98 110 Q112 96 126 102 M286 104 Q300 112 306 128 M92 236 Q104 252 120 256" stroke="#b9c5d3" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".75"/><path filter="url(#yFluff)" d="M132 236 Q200 266 270 236 Q274 300 200 320 Q128 300 132 236Z" fill="url(#yFur)"/><path d="M126 172 Q128 126 200 122 Q274 126 276 174 Q278 238 200 248 Q124 238 126 172Z" fill="url(#ySkin)"/><path filter="url(#yFluff)" d="M124 156 Q160 126 198 146 Q192 160 160 156 Q138 158 124 166Z" fill="#f1f5f9"/><g class="yEye"><ellipse cx="164" cy="182" rx="22" ry="24" fill="#fbfdff" stroke="#6b7a8c" stroke-width="2"/><circle class="yIrisG" cx="168" cy="184" r="14" fill="url(#yIris)"/><circle cx="168" cy="184" r="6" fill="#04121c"/><circle cx="173" cy="178" r="4.5" fill="#fff"/><circle cx="163" cy="190" r="2" fill="#fff" opacity=".8"/><ellipse class="yLid" cx="164" cy="182" rx="23" ry="25" fill="url(#ySkin)"/></g><path d="M184 204 Q200 193 218 204 Q216 218 200 220 Q186 218 184 204Z" fill="#2b3340"/><ellipse cx="195" cy="203" rx="5" ry="2.5" fill="#fff" opacity=".5"/><path d="M154 222 Q200 252 252 220 Q246 254 202 260 Q162 256 154 222Z" fill="#1f1a26" stroke="#11151a" stroke-width="2"/><path d="M162 228 Q200 248 244 226 L242 235 Q200 254 164 237Z" fill="#f4f6f8"/><path d="M176 236 L178 244 M190 240 L191 249 M206 241 L206 250 M222 238 L221 247" stroke="#9aa6b3" stroke-width="1.2"/><path d="M228 232 L240 229 L236 244Z" fill="url(#yChrome)" stroke="#22272d" stroke-width="1"/><path d="M176 252 Q200 262 226 250 Q214 258 200 258 Q186 258 176 252Z" fill="#c2405f" opacity=".85"/><g class="yPlate"><path d="M196 140 Q244 120 298 140 L306 200 Q300 240 254 248 L212 242 Q200 196 196 140Z" fill="url(#yChrome)" stroke="#22272d" stroke-width="3"/><path d="M206 198 L302 194 M234 130 L240 244" stroke="#39414a" stroke-width="2" opacity=".7" fill="none"/><path d="M214 214 h22 M214 222 h22 M214 230 h22" stroke="#2a3037" stroke-width="2.4" stroke-linecap="round"/><circle cx="254" cy="178" r="25" fill="#14181d" stroke="#4b535c" stroke-width="3"/><circle cx="254" cy="178" r="25" fill="none" stroke="url(#yChromeH)" stroke-width="2" opacity=".7"/><circle class="yLens" cx="254" cy="178" r="15" fill="url(#yLens)" filter="url(#yGlow)"/><circle cx="249" cy="173" r="3.5" fill="#fff" opacity=".9"/><path d="M254 150 v6 M254 200 v6 M226 178 h6 M276 178 h6" stroke="#6ef6ff" stroke-width="1.6" opacity=".7"/><circle cx="210" cy="152" r="3.5" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><circle cx="288" cy="150" r="3.5" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><circle cx="298" cy="214" r="3.5" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><circle cx="224" cy="236" r="3.5" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><circle cx="272" cy="240" r="3.5" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><path d="M198 144 Q246 118 298 140 Q284 152 248 142 Q222 148 200 154Z" fill="#e2f7ff" opacity=".9"/><path d="M300 150 Q330 150 336 176" stroke="#2d333a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M300 150 Q330 150 336 176" stroke="#8b96a1" stroke-width="2" fill="none" stroke-linecap="round"/></g><g><path d="M96 130 Q102 50 200 42 Q300 50 306 128 Q262 106 200 104 Q140 106 96 130Z" fill="url(#yCap)" stroke="#07080a" stroke-width="3"/><path d="M200 42 L200 104 M150 54 Q140 90 142 108 M250 54 Q262 88 260 106" stroke="#000" stroke-width="1.6" opacity=".5" fill="none"/><circle cx="200" cy="45" r="5" fill="#2a2c31" stroke="#000"/><path d="M102 126 Q56 116 42 136 Q76 154 124 138Z" fill="#121317" stroke="#000" stroke-width="2"/><path d="M112 62 Q150 48 186 52" stroke="#fff" stroke-width="3" opacity=".25" fill="none" stroke-linecap="round"/><circle cx="150" cy="80" r="9" fill="#ff2fb4"/><circle cx="163" cy="70" r="4" fill="#ff2fb4"/><circle cx="138" cy="72" r="2.5" fill="#ff2fb4"/><rect x="147" y="84" width="5" height="22" rx="2.5" fill="#ff2fb4"/><circle cx="240" cy="70" r="6" fill="#b6ff2e"/><rect x="238" y="72" width="4" height="14" rx="2" fill="#b6ff2e"/><path d="M48 134 Q76 150 122 138 L120 142 Q76 156 46 138Z" fill="#dff6ff" opacity=".8"/></g><g class="yArm"><circle cx="318" cy="302" r="28" fill="url(#yChromeH)" stroke="#22272d" stroke-width="3"/><circle cx="306" cy="290" r="3" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><circle cx="330" cy="312" r="3" fill="url(#yRivet)" stroke="#1f242a" stroke-width=".8"/><path d="M300 292 L340 284 L364 214 L330 206Z" fill="url(#yChromeH)" stroke="#22272d" stroke-width="3"/><path d="M318 282 L344 214" stroke="#30373e" stroke-width="5" stroke-linecap="round"/><path d="M320 278 L342 218" stroke="#c9d1d8" stroke-width="1.5"/><circle cx="348" cy="208" r="16" fill="url(#yChromeH)" stroke="#22272d" stroke-width="3"/><path d="M334 212 L362 204 L368 132 L338 132Z" fill="url(#yChromeH)" stroke="#22272d" stroke-width="3"/><rect class="yStrip" x="349" y="142" width="4" height="54" rx="2" fill="#4af3ff" filter="url(#yGlow)"/><g transform="rotate(-12 354 92)"><rect x="337" y="38" width="34" height="88" rx="7" fill="url(#yCan)" stroke="#3d0526" stroke-width="2"/><path d="M339 40 Q354 22 369 40Z" fill="#c9cfd5" stroke="#555" stroke-width="1.5"/><rect x="349" y="22" width="10" height="9" rx="2" fill="#1b1d22"/><rect x="337" y="70" width="34" height="16" fill="#fff" opacity=".85"/><text x="354" y="82" font-family="Bungee,Impact,sans-serif" font-size="9" text-anchor="middle" fill="#ff2fb4">YETI</text><rect x="342" y="44" width="6" height="74" rx="3" fill="#fff" opacity=".35"/></g><rect x="324" y="116" width="54" height="36" rx="13" fill="url(#yChrome)" stroke="#22272d" stroke-width="3"/><path d="M338 118 v32 M351 118 v32 M364 118 v32" stroke="#3a4148" stroke-width="1.6"/><g class="yMist"><circle cx="384" cy="20" r="18" fill="url(#yMist)"/><circle cx="404" cy="8" r="26" fill="url(#yMist)"/><circle cx="378" cy="6" r="10" fill="url(#yMist)"/></g></g><g class="yIceAll"><path class="ice " d="M144.3 300.0 Q147.2 311.0 150.0 320.0 Q152.8 311.0 155.7 300.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M147.7 302.0 L149.1 312.0" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M159.3 309.9 Q162.7 327.5 166.0 341.9 Q169.3 327.5 172.7 309.9Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M163.3 311.9 L164.9 329.1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M178.0 312.1 Q181.0 325.3 184.0 336.1 Q187.0 325.3 190.0 312.1Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M181.6 314.1 L183.0 326.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M192.8 314.0 Q196.4 334.9 200.0 352.0 Q203.6 334.9 207.2 314.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M197.1 316.0 L198.8 336.8" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M211.8 311.8 Q214.9 326.1 218.0 337.8 Q221.1 326.1 224.2 311.8Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M215.5 313.8 L217.0 327.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M229.5 309.7 Q232.8 326.2 236.0 339.7 Q239.2 326.2 242.5 309.7Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M233.4 311.7 L234.9 327.7" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M246.5 299.8 Q249.2 309.7 252.0 317.8 Q254.8 309.7 257.5 299.8Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M249.8 301.8 L251.1 310.6" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M222.5 242.0 Q224.2 250.8 226.0 258.0 Q227.8 250.8 229.5 242.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M224.6 244.0 L225.4 251.6" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M240.5 240.6 Q242.2 253.8 244.0 264.6 Q245.8 253.8 247.5 240.6Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M242.6 242.6 L243.4 255.0" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M258.5 239.1 Q260.2 249.0 262.0 257.1 Q263.8 249.0 265.5 239.1Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M260.6 241.1 L261.4 249.9" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M278.5 237.5 Q280.2 249.6 282.0 259.5 Q283.8 249.6 285.5 237.5Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M280.6 239.5 L281.4 250.7" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M328.5 150.0 Q330.2 157.7 332.0 164.0 Q333.8 157.7 335.5 150.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M330.6 152.0 L331.4 158.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M342.5 150.0 Q344.2 162.1 346.0 172.0 Q347.8 162.1 349.5 150.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M344.6 152.0 L345.4 163.2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M358.5 150.0 Q360.2 158.8 362.0 166.0 Q363.8 158.8 365.5 150.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M360.6 152.0 L361.4 159.6" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M370.5 150.0 Q372.2 156.6 374.0 162.0 Q375.8 156.6 377.5 150.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M372.6 152.0 L373.4 157.2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M300.5 327.0 Q302.2 334.7 304.0 341.0 Q305.8 334.7 307.5 327.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M302.6 329.0 L303.4 335.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M314.5 327.0 Q316.2 339.1 318.0 349.0 Q319.8 339.1 321.5 327.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M316.6 329.0 L317.4 340.2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M328.5 327.0 Q330.2 334.7 332.0 341.0 Q333.8 334.7 335.5 327.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M330.6 329.0 L331.4 335.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M57.0 142.0 Q58.5 148.6 60.0 154.0 Q61.5 148.6 63.0 142.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M58.8 144.0 L59.5 149.2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M77.0 142.0 Q78.5 151.9 80.0 160.0 Q81.5 151.9 83.0 142.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M78.8 144.0 L79.5 152.8" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path class="ice " d="M97.0 140.0 Q98.5 146.6 100.0 152.0 Q101.5 146.6 103.0 140.0Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M98.8 142.0 L99.5 147.2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/></g><g opacity=".75"><ellipse cx="96" cy="300" rx="34" ry="10" fill="#d9f4ff" filter="url(#ySoft)"/><ellipse cx="300" cy="200" rx="18" ry="8" fill="#e6f9ff" filter="url(#ySoft)"/></g><circle class="drop" cx="200" cy="352" r="2.2" fill="#bff0ff" style="animation-delay:0s"/><circle class="drop" cx="166" cy="342" r="2.2" fill="#bff0ff" style="animation-delay:1.1s"/><circle class="drop" cx="346" cy="176" r="2.2" fill="#bff0ff" style="animation-delay:0.6s"/><circle class="drop" cx="244" cy="272" r="2.2" fill="#bff0ff" style="animation-delay:1.7s"/><circle class="drop" cx="318" cy="354" r="2.2" fill="#bff0ff" style="animation-delay:2.2s"/></g></g></svg>
+    <div class="wordWrap">
+      <svg class="ironWord" viewBox="0 0 430 300" xmlns="http://www.w3.org/2000/svg" overflow="visible" aria-label="Iron Yeti">
+<defs>
+<linearGradient id="wIron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f4f7"/><stop offset=".3" stop-color="#b3bcc6"/><stop offset=".5" stop-color="#59626c"/><stop offset=".62" stop-color="#7d8792"/><stop offset=".85" stop-color="#c9d0d7"/><stop offset="1" stop-color="#4a525b"/></linearGradient>
+<pattern id="wBrush" width="6" height="3" patternUnits="userSpaceOnUse"><rect width="6" height="1" fill="#fff" opacity=".10"/><rect y="2" width="6" height=".6" fill="#000" opacity=".12"/></pattern>
+<pattern id="wRust" width="60" height="50" patternUnits="userSpaceOnUse"><circle cx="8" cy="12" r="3" fill="#8a3b12" opacity=".55"/><circle cx="34" cy="30" r="5" fill="#a24a14" opacity=".35"/><circle cx="50" cy="8" r="2" fill="#6b2a0c" opacity=".6"/><circle cx="20" cy="42" r="2.5" fill="#b8571b" opacity=".4"/></pattern>
+<linearGradient id="wFrost" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#d4f4ff"/><stop offset="1" stop-color="#8fdcff" stop-opacity=".2"/></linearGradient>
+<clipPath id="wClip"><use href="#wT1"/><use href="#wT2"/></clipPath>
+</defs>
+<g font-family="Bungee, 'Black Ops One', Impact, sans-serif" font-size="118">
+ <g fill="#0f1114" stroke="#0f1114" stroke-width="14" stroke-linejoin="round"><use href="#wT1" transform="translate(8 9)"/><use href="#wT2" transform="translate(8 9)"/></g>
+ <g fill="#272b31" stroke="#272b31" stroke-width="14" stroke-linejoin="round"><use href="#wT1" transform="translate(4 5)"/><use href="#wT2" transform="translate(4 5)"/></g>
+ <g fill="#0a0b0d" stroke="#0a0b0d" stroke-width="13" stroke-linejoin="round"><use href="#wT1"/><use href="#wT2"/></g>
+ <g fill="url(#wIron)">
+  <text id="wT1" x="12" y="122" textLength="406" lengthAdjust="spacingAndGlyphs">IRON</text>
+  <text id="wT2" x="12" y="250" textLength="406" lengthAdjust="spacingAndGlyphs">YETI</text>
+ </g>
+ <g fill="url(#wBrush)"><use href="#wT1"/><use href="#wT2"/></g>
+ <g fill="url(#wRust)"><use href="#wT1"/><use href="#wT2"/></g>
+ <g fill="none" stroke="#000" stroke-width="5.5" stroke-dasharray="0 17" stroke-linecap="round" opacity=".55" transform="translate(1 1.5)"><use href="#wT1"/><use href="#wT2"/></g>
+ <g fill="none" stroke="#e7ecf0" stroke-width="4.2" stroke-dasharray="0 17" stroke-linecap="round"><use href="#wT1"/><use href="#wT2"/></g>
+ <g fill="none" stroke="#fff" stroke-width="1.2" opacity=".5"><use href="#wT1"/><use href="#wT2"/></g>
+</g>
+<g clip-path="url(#wClip)">
+ <path d="M0 28 H430 V46 Q400 56 372 46 Q340 58 310 47 Q280 56 250 46 Q220 58 190 47 Q160 56 130 46 Q100 58 70 47 Q40 56 0 46Z" fill="url(#wFrost)"/>
+ <path d="M0 154 H430 V172 Q400 182 372 172 Q340 184 310 173 Q280 182 250 172 Q220 184 190 173 Q160 182 130 172 Q100 184 70 173 Q40 182 0 172Z" fill="url(#wFrost)"/>
+</g>
+<g id="wIcicles"></g>
+<path d="M18 284 Q140 262 300 270 Q370 274 418 266" stroke="#ff2fb4" stroke-width="13" fill="none" stroke-linecap="round"/>
+<path d="M60 278 v14 M170 270 v20 M330 272 v12" stroke="#ff2fb4" stroke-width="5" stroke-linecap="round"/>
+</svg>
+      <span class="tagline">PAINT FORGE</span>
+    </div>
   </div>
-  <div>
+  <div class="heroSide">
     <div class="stats" id="stats"></div>
-    <div class="sync" id="syncState" style="text-align:right;margin-top:4px"></div>
+    <div class="sync" id="syncState" style="text-align:right;margin-top:6px"></div>
   </div>
 </header>
 
@@ -331,7 +391,7 @@ details.card summary{cursor:pointer;font-family:Cinzel,serif;color:var(--brass);
   </div>
   <div id="groups"></div>
   <div id="empty" class="empty hidden">
-    <svg><use href="#yeti"/></svg>
+    <svg viewBox="0 0 400 400" overflow="visible"><use href="#yetiArt"/></svg>
     <h2>The forge is cold…</h2>
     <p>Scan a pot to stock the Armoury, or load a starter set to see how it works.</p>
     <div class="row" style="justify-content:center">
@@ -392,7 +452,17 @@ details.card summary{cursor:pointer;font-family:Cinzel,serif;color:var(--brass);
       <button id="upcGo">Look up</button>
     </div>
     <div id="scanStatus" class="status"></div>
-    <button id="addManual">➕ Add a paint by hand</button>
+    <button id="addManual" style="font-size:13px">Not in the catalog? Add by hand</button>
+  </div>
+  <div class="card">
+    <h2>Add from the catalog</h2>
+    <p class="tip">Search about 8,400 hobby paints from 25 brands. <b>One tap adds it</b>, color included. Tap again for another pot.</p>
+    <div class="row">
+      <label>Search<input id="catQ" type="search" placeholder="e.g., Mephiston, 70.950, gold, Laserface"></label>
+      <label style="flex:0 1 220px">Brand<select id="catBrand"><option value="">All brands</option></select></label>
+    </div>
+    <div id="catResults"></div>
+    <p class="tip" style="font-size:12px">Catalog colors from the open miniature-paints project (MIT License). Colors are approximate.</p>
   </div>
   <div class="card">
     <h2>Resupply list</h2>
@@ -430,15 +500,19 @@ details.card summary{cursor:pointer;font-family:Cinzel,serif;color:var(--brass);
         <label>Brand<input id="f_brand" list="brandList"></label>
         <label>Range / line<input id="f_line" placeholder="Base, Layer, Model Air…"></label>
         <label>Type<select id="f_type"></select></label>
-        <label>Color
-          <div class="colorrow">
-            <input type="color" id="f_color">
-            <input id="f_hex" class="mono" maxlength="7">
-            <button type="button" id="photoPick" title="Pick the color from a photo">📸</button>
-          </div>
-        </label>
         <label>UPC / EAN<input id="f_upc" inputmode="numeric"></label>
-        <label style="grid-column:1/-1">Colorshift / extra colors <span style="text-transform:none;letter-spacing:0">(optional, e.g. #8A7A1E, #2F6B2E — the colors it flips to)</span><input id="f_shift" class="mono" placeholder="leave blank for a normal paint"></label>
+        <details class="adjust" style="grid-column:1/-1"><summary>Adjust color (optional — the catalog color is usually right)</summary>
+          <div class="grid2" style="margin-top:10px">
+            <label>Color
+              <div class="colorrow">
+                <input type="color" id="f_color">
+                <input id="f_hex" class="mono" maxlength="7">
+                <button type="button" id="photoPick" title="Read the color from a photo">📸</button>
+              </div>
+            </label>
+            <label>Colorshift / extra colors<input id="f_shift" class="mono" placeholder="e.g. #8A7A1E, #2F6B2E"></label>
+          </div>
+        </details>
       </div>
       <div class="stock">
         <div><span class="lbl">Pots</span>
@@ -485,7 +559,7 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const STORE='ironyeti.forge.v1', PINKEY='ironyeti.forge.pin';
 
 const TYPES=['Base','Layer','Shade / Wash','Contrast','Air','Metallic','Colorshift','Dry','Technical','Primer','Ink','Acrylic','Enamel','Lacquer','Other'];
-const BRANDS=['Turbo Dork','Citadel','Vallejo','The Army Painter','Tamiya','Reaper','AK Interactive','Scale75','Pro Acryl','Monument Hobbies','Two Thin Coats','Green Stuff World','Kimera','Ammo by Mig','Mr. Hobby','Createx','Golden','Liquitex','Testors','Humbrol','Revell'];
+const BRANDS=['Turbo Dork','Pro Acryl','Monument','Citadel','Vallejo','The Army Painter','Tamiya','Reaper','AK Interactive','Scale75','Pro Acryl','Monument Hobbies','Two Thin Coats','Green Stuff World','Kimera','Ammo by Mig','Mr. Hobby','Createx','Golden','Liquitex','Testors','Humbrol','Revell'];
 
 /* Starter library: approximate hex values for name matching (tweak with the 📸 picker) */
 const SEED=[
@@ -557,6 +631,20 @@ function dE(a,b){const A=lab(a),B=lab(b);return Math.hypot(A[0]-B[0],A[1]-B[1],A
 function luminance(hex){const[r,g,b]=hexToRgb(hex).map(lin);return .2126*r+.7152*g+.0722*b}
 const ink=hex=>luminance(hex)>.32?'#14110a':'#ffffff';
 function mix(a,b,t){const A=hexToRgb(a).map(lin),B=hexToRgb(b).map(lin);return rgbToHex(A.map((v,i)=>delin(Math.exp(t*Math.log(Math.max(v,.02))+(1-t)*Math.log(Math.max(B[i],.02))))))}
+function colorName(hex){
+  const[h,s,l]=rgbToHsl(hexToRgb(hex));
+  if(l<9)return'Black';if(l>94&&s<40)return'White';
+  if(s<10)return l<25?'Charcoal grey':l<45?'Dark grey':l<70?'Mid grey':'Light grey';
+  let hue=h<10||h>=345?'red':h<20?'red-orange':h<40?'orange':h<52?'amber':h<66?'yellow':h<80?'yellow-green':h<150?'green':h<175?'teal':h<195?'cyan':h<220?'sky blue':h<250?'blue':h<275?'indigo':h<295?'purple':h<325?'magenta':'pink';
+  if(h>=10&&h<52&&(l<42||s<45))hue=l>62?'tan':'brown';
+  if(hue==='red'&&l>70)hue='pink';
+  if((hue==='pink'||hue==='magenta')&&l<38)hue='wine red';
+  if(h>=40&&h<66&&s<40&&l>55)hue='bone';
+  const light=l<20?'Very dark ':l<35?'Dark ':l>80?'Pale ':l>65?'Light ':'';
+  const sat=s<28?'greyish ':s<50?'muted ':s>85&&l>35&&l<70?'bright ':'';
+  const out=(light+sat+hue).trim();return out.charAt(0).toUpperCase()+out.slice(1);
+}
+const paintColor=p=>p.shift&&p.shift.length?'Shifts '+[p.hex,...p.shift].map(h=>colorName(h).toLowerCase()).join(' → '):colorName(p.hex);
 const validHex=h=>/^#?[0-9a-f]{6}$/i.test(String(h).trim());
 const normHex=h=>('#'+String(h).trim().replace('#','')).toUpperCase();
 
@@ -587,7 +675,19 @@ const isOut=p=>!p.qty;
 const isLow=p=>!p.qty||(p.qty===1&&(p.fill??100)<=25);
 
 /* ---------- toast / copy ---------- */
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+let tt;function toast(m){const t=$('#toast');t.classList.remove('act');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function toastAct(m,actions){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>`;actions.forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{t.classList.remove('on','act');fn()};t.appendChild(b)});t.classList.add('on','act');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on','act'),6000)}
+/* one-tap add: adds a new paint or +1 pot to one you own, with Undo */
+function quickAdd(d){
+  const before=JSON.stringify(state.paints);
+  let p=state.paints.find(x=>(d.upc&&x.upc&&normUpc(x.upc)===normUpc(d.upc))||(nrm(x.name)===nrm(d.name)&&(x.brand||'')===(d.brand||'')));
+  let msg;
+  if(p){if(!p.qty)p.fill=100;p.qty=(p.qty||0)+1;if(d.upc&&!p.upc)p.upc=d.upc;msg=`+1 pot: ${p.name} (${p.qty} now)`}
+  else{p=Object.assign({id:uid(),added:Date.now(),line:'',type:'Acrylic',upc:'',qty:1,fill:100,size:12,notes:'',air:false,thin:''},d);if(!TYPES.includes(p.type))p.type='Other';p.air=p.air||p.type==='Air';state.paints.push(p);msg=`Added ${p.name} — ${paintColor(p).toLowerCase()}`}
+  navigator.vibrate?.([30,40,30]);save();
+  const id=p.id;toastAct(msg,[['Undo',()=>{state.paints=JSON.parse(before);save();toast('Undone')}],['Edit',()=>openPaint(byId(id))]]);
+  return p;
+}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copied '+txt.slice(0,40))}catch(e){toast(txt)}}
 
 const swBg=(hex,shift)=>shift&&shift.length?`linear-gradient(135deg,${[hex,...shift].join(',')})`:hex;
@@ -604,7 +704,7 @@ function card(p){
   const flag=isOut(p)?'<span class="flag">OUT</span>':isLow(p)?'<span class="flag">LOW</span>':'';
   return`<div class="pcard ${isOut(p)?'out':''}" data-id="${p.id}">
    <div class="sw ${t}" style="--c:${p.hex};${p.shift&&p.shift.length?'background:'+swBg(p.hex,p.shift):''}">${p.shift&&p.shift.length?'<span class="flag air" style="background:#2a1030;color:#f0c8ff">SHIFT</span>':''}${p.air?'<span class="flag air">AIR</span>':''}${flag}<span class="hx">${p.hex}</span></div>
-   <div class="pinfo"><b>${esc(p.name)}</b><small>${esc(p.brand||'—')}${p.line?' · '+esc(p.line):''}</small>
+   <div class="pinfo"><b>${esc(p.name)}</b><small class="cname">${paintColor(p)}</small><small>${esc(p.brand||'—')}${p.line?' · '+esc(p.line):''}</small>
     <div class="fill"><i style="width:${p.qty?(p.fill??100):0}%"></i></div>
     <div class="qrow"><button data-act="dec" aria-label="Used up a pot">−</button><span>${p.qty||0} pot${p.qty==1?'':'s'}</span><button data-act="inc" aria-label="Add a pot">+</button></div>
    </div></div>`;
@@ -642,7 +742,7 @@ let editing=null,eQty=1;
 function fillTypes(sel,withAll){sel.innerHTML=(withAll?'<option value="">All types</option>':'')+TYPES.map(t=>`<option>${t}</option>`).join('')}
 function valuesHtml(hex){
   const rgb=hexToRgb(hex),[h,s,l]=rgbToHsl(rgb),[hh,ss,vv]=rgbToHsv(rgb),cm=rgbToCmyk(rgb),L=rgbToLab(rgb),r=Math.round;
-  const v=[['HEX',hex],['RGB',`rgb(${rgb.join(', ')})`],['HSL',`hsl(${r(h)}, ${r(s)}%, ${r(l)}%)`],['HSV',`${r(hh)}°, ${r(ss)}%, ${r(vv)}%`],['CMYK',cm.map(r).join(', ')],['CIELAB',L.map(x=>x.toFixed(1)).join(', ')],['Color family',family(hex)],['Complement',rgbToHex(hslToRgb((h+180)%360,s,l))]];
+  const v=[['Color name',colorName(hex)],['HEX',hex],['RGB',`rgb(${rgb.join(', ')})`],['HSL',`hsl(${r(h)}, ${r(s)}%, ${r(l)}%)`],['HSV',`${r(hh)}°, ${r(ss)}%, ${r(vv)}%`],['CMYK',cm.map(r).join(', ')],['CIELAB',L.map(x=>x.toFixed(1)).join(', ')],['Color family',family(hex)],['Complement',rgbToHex(hslToRgb((h+180)%360,s,l))]];
   return v.map(([k,x])=>`<button type="button" data-copy="${esc(x)}"><small>${k}</small><span>${esc(x)}</span></button>`).join('');
 }
 function updateEditorColor(){
@@ -651,7 +751,7 @@ function updateEditorColor(){
   head.classList.toggle('metal',$('#f_type').value==='Metallic');
   $('#dValues').innerHTML=valuesHtml(hex);
   $('#dTitle').textContent=$('#f_name').value||'New paint';
-  $('#dSub').textContent=[$('#f_brand').value,$('#f_line').value].filter(Boolean).join(' · ');
+  $('#dSub').textContent=[colorName(hex),$('#f_brand').value,$('#f_line').value].filter(Boolean).join(' · ');
 }
 function updateStock(){
   $('#f_qty').textContent=eQty;$('#fillLbl').textContent=$('#f_fill').value+'%';
@@ -745,7 +845,7 @@ function renderSchemes(){
   else $('#pResult').innerHTML=buildSlots().map((sl,i)=>{
     const p=sl.paint,[cls,lbl]=matchBadge(sl.d);
     return`<div class="slot" data-i="${i}" title="Tap for the next-closest pot"><div class="big" style="--c:${p?p.hex:sl.target}"><span class="role">${sl.role}</span><span class="ideal" style="--t:${sl.target}" title="Ideal ${sl.target}"></span></div>
-      <div class="meta"><b>${p?esc(p.name):'—'}</b><small>${p?esc(p.brand||''):''} · ideal ${sl.target}</small><span class="badge ${cls}">${lbl}</span></div></div>`}).join('');
+      <div class="meta"><b>${p?esc(p.name):'—'}</b><small>${p?colorName(p.hex):''} · ideal: ${colorName(sl.target).toLowerCase()}</small><span class="badge ${cls}">${lbl}</span></div></div>`}).join('');
   renderSaved();renderMixer();
 }
 $('#pBase').addEventListener('change',()=>{resetSlots();renderSchemes()});
@@ -789,7 +889,7 @@ function renderMixer(){
   if(!A||!B){$('#mOut').innerHTML='<span class="tip">Add at least two paints to mix.</span>';return}
   const m=mix(A.hex,B.hex,r/100),n=nearest(m)[0];
   $('#mOut').innerHTML=`<div class="s" style="background:${A.hex}"></div>+<div class="s" style="background:${B.hex}"></div>=<div class="s" style="background:${m}"></div>
-   <div><b class="mono">${m}</b><br><small style="color:var(--muted)">Closest pot you own: ${n?esc(n.p.name):'—'}</small></div>`;
+   <div><b>${colorName(m)}</b> <span class="mono" style="color:var(--muted)">${m}</span><br><small style="color:var(--muted)">Closest pot you own: ${n?esc(n.p.name):'—'}</small></div>`;
 }
 ['#mA','#mB','#mR'].forEach(s=>$(s).addEventListener('input',renderMixer));
 
@@ -822,7 +922,7 @@ function drawWheel(){
   if(wheelPick){const[x,y]=pos(wheelPick);ctx.beginPath();ctx.arc(x,y,9*dpr,0,7);ctx.lineWidth=3*dpr;ctx.strokeStyle='#000';ctx.stroke();ctx.lineWidth=1.5*dpr;ctx.strokeStyle='#fff';ctx.stroke()}
   renderWheelSide();
 }
-function nearHtml(n){const[c,l]=matchBadge(n.d);return`<div class="near" data-id="${n.p.id}"><div class="s" style="background:${n.p.hex}"></div><div style="flex:1"><b>${esc(n.p.name)}</b><small>${esc(n.p.brand||'')} · ${n.p.hex}</small></div><span class="badge ${c}">${l}</span></div>`}
+function nearHtml(n){const[c,l]=matchBadge(n.d);return`<div class="near" data-id="${n.p.id}"><div class="s" style="background:${n.p.hex}"></div><div style="flex:1"><b>${esc(n.p.name)}</b><small>${colorName(n.p.hex)} · ${esc(n.p.brand||'')}</small></div><span class="badge ${c}">${l}</span></div>`}
 function renderWheelSide(){
   const el=$('#wheelSide'),sel=byId(wheelSel);
   const chips=`<div class="chips" style="margin:10px 0">${Object.entries(HARM).map(([k,v])=>`<button data-h="${k}" class="${k===harmony?'on':''}">${v.label}</button>`).join('')}</div>`;
@@ -830,7 +930,7 @@ function renderWheelSide(){
     const used=[sel.id],list=targets(sel.hex,harmony).filter(t=>t!==sel.hex).map(t=>{const n=nearest(t,used)[0];if(n)used.push(n.p.id);return n}).filter(Boolean);
     el.innerHTML=`<h2>${esc(sel.name)}</h2><div class="values" style="margin:10px 0">${valuesHtml(sel.hex)}</div>${chips}<p class="tip">${HARM[harmony].tip}</p>${list.map(nearHtml).join('')}<div class="row"><button data-open="${sel.id}">Open paint</button><button data-scheme="${sel.id}">📜 Full scheme</button></div>`;
   }else if(wheelPick){
-    el.innerHTML=`<h2>Closest to ${wheelPick}</h2><div style="height:60px;border-radius:10px;background:${wheelPick};margin:10px 0"></div>${nearest(wheelPick).slice(0,4).map(nearHtml).join('')||'<p class="tip">No paints yet.</p>'}`;
+    el.innerHTML=`<h2>Closest to ${colorName(wheelPick).toLowerCase()}</h2><div style="height:60px;border-radius:10px;background:${wheelPick};margin:10px 0"></div>${nearest(wheelPick).slice(0,4).map(nearHtml).join('')||'<p class="tip">No paints yet.</p>'}`;
   }else{
     el.innerHTML=`<h2>The Color Wheel</h2><p class="tip">Every dot is a paint you own. Hue goes around the circle; strong, punchy colors sit near the rim and dull or grey ones drift toward the middle.</p><p>👆 <b>Tap a dot</b> to see that paint and the colors that harmonize with it.<br>🎯 <b>Tap anywhere else</b> to find the pot in your Armoury that's closest to that color.</p>${chips}`;
   }
@@ -879,40 +979,86 @@ $('#upcIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(
 function onCode(code){
   navigator.vibrate?.(60);
   const have=state.paints.find(p=>p.upc&&normUpc(p.upc)===normUpc(code));
-  if(have){
-    $('#scanStatus').innerHTML=`<div class="hit"><div class="s" style="background:${have.hex}"></div><div style="flex:1"><b>Already in the Armoury:</b> ${esc(have.name)}<br><small>${have.qty||0} pot(s) · ${code}</small></div><button class="primary" id="hitAdd">+1 pot</button><button id="hitOpen">Open</button></div>`;
-    $('#hitAdd').onclick=()=>{if(!have.qty)have.fill=100;have.qty=(have.qty||0)+1;save();toast(`+1 pot of ${have.name}`);$('#scanStatus').textContent=''};
-    $('#hitOpen').onclick=()=>openPaint(have);return;
-  }
+  if(have){quickAdd({upc:code,name:have.name,brand:have.brand});$('#scanStatus').innerHTML=`<div class="hit"><div class="s" style="background:${swBg(have.hex,have.shift)}"></div><div style="flex:1"><b>${esc(have.name)}</b> · ${paintColor(have)}<br><small>Now ${have.qty} pots. Scan the next one!</small></div></div>`;return}
   lookup(code);
 }
 function parseTitle(title,brandHint){
   const t=String(title||''),low=t.toLowerCase(),norm=low.replace(/[^a-z0-9]/g,'');
   let brand=BRANDS.find(b=>low.includes(b.toLowerCase()))||(/games workshop|warhammer/.test(low)?'Citadel':/army painter/.test(low)?'The Army Painter':'')||brandHint||'';
+  const cat=catalogMatch(t,brand||brandHint);
   let seed=null;SEED.forEach(s=>{const k=s[2].toLowerCase().replace(/[^a-z0-9]/g,'');if(k.length>3&&norm.includes(k)&&(!seed||k.length>seed[2].length))seed=s});
   let type=seed?.[4]||(seed&&TYPES.includes(seed[1])?seed[1]:null);
   if(!type){const m=[['turboshift','Colorshift'],['zenishift','Colorshift'],['colorshift','Colorshift'],['color shift','Colorshift'],['chameleon','Colorshift'],['contrast','Contrast'],['shade','Shade / Wash'],['wash','Shade / Wash'],['metal','Metallic'],['model air','Air'],['air','Air'],['dry','Dry'],['technical','Technical'],['primer','Primer'],['ink','Ink'],['layer','Layer'],['base','Base']].find(([k])=>low.includes(k));type=m?m[1]:'Acrylic'}
   const size=(t.match(/(\d+(?:\.\d+)?)\s?ml/i)||[])[1];
   let name=seed?seed[2]:t.replace(new RegExp(brand.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),'').replace(/\(.*?\)|\d+(\.\d+)?\s?ml|paint|citadel|games workshop|warhammer|acrylic/ig,'').replace(/[:\-–|]+/g,' ').replace(/\s+/g,' ').trim();
+  if(cat&&(!seed||cat.key.length>=nrm(seed[2]).length)){return{name:cat.name,brand:cat.brand,line:cat.line,type:catType(cat.line,cat.brand),size:size?+size:12,hex:cat.hex,guessed:true,sure:true}}
   let hex=seed?.[3],guessed=!!seed;
   if(!hex){const w=Object.keys(KEYWORDS).find(k=>new RegExp('\\b'+k+'\\b','i').test(t));if(w){hex=KEYWORDS[w];guessed=true}}
-  return{name:name||t,brand:brand||seed?.[0]||'',line:seed?.[1]||'',type,size:size?+size:12,hex:hex||'#808080',guessed};
+  return{name:name||t,brand:brand||seed?.[0]||'',line:seed?.[1]||'',type,size:size?+size:12,hex:hex||'#808080',guessed,sure:!!seed};
+}
+function showAdded(p){$('#scanStatus').innerHTML=`<div class="hit"><div class="s" style="background:${swBg(p.hex,p.shift)}"></div><div style="flex:1"><b>${esc(p.name)}</b> · ${paintColor(p)}<br><small>${esc(p.brand||'')} · ${p.qty} pot${p.qty==1?'':'s'}. Scan the next one!</small></div></div>`}
+let pendingUpc=null;
+function askWhich(code,guess){
+  pendingUpc=code;
+  $('#scanStatus').innerHTML=`<div class="hit" style="display:block"><b>Which paint is this?</b><br><small>Type part of the name on the bottle and tap the match. I'll remember barcode ${code} for next time.</small></div>`;
+  const q=$('#catQ');q.value=(guess||'').replace(/\b(paint|acrylic|bottle|dropper|ml|oz)\b/ig,'').trim().split(/\s+/).slice(-2).join(' ');
+  q.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>q.focus(),350);renderCatalog();
 }
 async function lookup(code){
   const known=KNOWN_UPC[code]||KNOWN_UPC[code.replace(/^0+/,'')];
-  if(known){$('#scanStatus').textContent='';openPaint(Object.assign({upc:code,qty:1,fill:100},known),{title:`${known.brand} ${known.line} – ${known.name} (from the built-in library)`,guessed:true});return}
+  if(known){const p=quickAdd(Object.assign({upc:code},known));showAdded(p);return}
   $('#scanStatus').textContent=`Looking up ${code}…`;
-  let j=null;
+  let j=null;await loadCatalog();
   try{const r=await fetch('/api/upc?code='+encodeURIComponent(code));if(r.ok)j=await r.json()}catch(e){}
   if(j&&j.found){
-    const g=parseTitle(j.title,j.brand);$('#scanStatus').textContent='';
-    openPaint({name:g.name,brand:g.brand,line:g.line,type:g.type,size:g.size,hex:g.hex,upc:code,qty:1,fill:100,air:g.type==='Air'},{title:j.title,image:j.image,guessed:g.guessed});
-  }else{
-    $('#scanStatus').textContent=j?`No online listing for ${code}. Fill it in once and it's remembered forever.`:'Lookup service not reachable. Add it by hand.';
-    openPaint({upc:code,qty:1,fill:100});
-  }
+    const g=parseTitle(j.title,j.brand);
+    if(g.sure){const p=quickAdd({name:g.name,brand:g.brand,line:g.line,type:g.type,size:g.size,hex:g.hex,upc:code,air:g.type==='Air'});showAdded(p);return}
+    askWhich(code,g.name);
+  }else askWhich(code,'');
 }
 $('#addManual').addEventListener('click',()=>openPaint(null));
+
+/* ---------- paint catalog ---------- */
+let CATALOG=null,catLoading=null;
+const nrm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function catType(set,brand){const s=(set||'').toLowerCase();
+  if(/turboshift|zenishift|colou?r ?shift|chameleon/.test(s))return'Colorshift';
+  if(/metal|gold|silver|brass/.test(s))return'Metallic';if(/shade|wash/.test(s))return'Shade / Wash';if(/contrast|speedpaint|xpress/.test(s))return'Contrast';
+  if(/\bair\b|model air|game air|airbrush/.test(s))return'Air';if(/dry/.test(s))return'Dry';if(/technical|texture/.test(s))return'Technical';if(/primer|spray/.test(s))return'Primer';
+  if(/\bink\b/.test(s))return'Ink';if(/layer/.test(s))return'Layer';if(/base|foundation/.test(s))return'Base';if(/enamel/.test(s))return'Enamel';if(/lacquer|real colou?rs|mr\. ?colou?r|mr\. ?paint/.test(s+' '+(brand||'').toLowerCase()))return'Lacquer';return'Acrylic'}
+function loadCatalog(){
+  if(CATALOG)return Promise.resolve(CATALOG);if(catLoading)return catLoading;
+  const urls=location.protocol==='file:'?['catalog.json']:['/colortheory/catalog.json','catalog.json'];
+  catLoading=(async()=>{for(const u of urls){try{const r=await fetch(u);if(r.ok){const j=await r.json();
+    CATALOG=j.paints.map(r=>({brand:j.brands[r[0]],name:r[1],line:r[2],hex:r[3],code:r[4]||'',key:nrm(r[1])}));
+    $('#catBrand').innerHTML='<option value="">All brands</option>'+j.brands.slice().sort().map(b=>`<option>${esc(b)}</option>`).join('');return CATALOG}}catch(e){}}return null})();
+  return catLoading;
+}
+function catalogMatch(title,brand){
+  if(!CATALOG)return null;const t=nrm(title),b=(brand||'').toLowerCase();let best=null,score=0;
+  for(const c of CATALOG){if(c.key.length<4)continue;
+    const hitName=t.includes(c.key),hitCode=c.code&&c.code.length>=4&&t.includes(nrm(c.code));if(!hitName&&!hitCode)continue;
+    let sc=(hitName?c.key.length:0)+(hitCode?20:0)+(b&&c.brand.toLowerCase().includes(b.split(' ')[0])?15:0)+(c.line&&t.includes(nrm(c.line))?5:0);
+    if(sc>score){score=sc;best=c}}
+  return best;
+}
+function renderCatalog(){
+  const q=$('#catQ').value.trim().toLowerCase(),b=$('#catBrand').value,el=$('#catResults');
+  if(!CATALOG){el.innerHTML='<p class="tip">Loading catalog…</p>';loadCatalog().then(renderCatalog);return}
+  if(q.length<2&&!b){el.innerHTML='';return}
+  const words=q.split(/\s+/).filter(Boolean);
+  const list=CATALOG.filter(c=>(!b||c.brand===b)&&words.every(w=>(c.name+' '+c.line+' '+c.code+' '+c.brand).toLowerCase().includes(w))).slice(0,40);
+  el.innerHTML=list.length?list.map((c,i)=>{const own=state.paints.some(p=>nrm(p.name)===c.key&&(p.brand||'')===c.brand);
+    return`<div class="near" data-cat="${CATALOG.indexOf(c)}"><div class="s" style="background:${c.hex}"></div><div style="flex:1;min-width:0"><b>${esc(c.name)}</b><small><b style="display:inline;color:#d9dce2;font-size:12px">${colorName(c.hex)}</b> · ${esc(c.brand)}${c.line?' · '+esc(c.line):''}${c.code?' · '+esc(c.code):''}</small></div>${own?'<span class="own">OWNED</span>':'<span style="font-size:20px">＋</span>'}</div>`}).join('')
+    :'<p class="tip">No catalog match. Try fewer words, or add it by hand.</p>';
+}
+$('#catQ').addEventListener('input',()=>{clearTimeout(window._ct);window._ct=setTimeout(renderCatalog,150)});
+$('#catQ').addEventListener('focus',()=>loadCatalog());
+$('#catBrand').addEventListener('change',renderCatalog);
+$('#catResults').addEventListener('click',e=>{const n=e.target.closest('[data-cat]');if(!n)return;const c=CATALOG[+n.dataset.cat],type=catType(c.line,c.brand);
+  const p=quickAdd({name:c.name,brand:c.brand,line:c.line,type,hex:c.hex,upc:pendingUpc||'',size:c.brand==='Turbo Dork'?22:/Vallejo|Army Painter|Pro Acryl/.test(c.brand)?18:12,notes:c.code?'Code '+c.code:''});
+  if(pendingUpc){pendingUpc=null;showAdded(p);$('#scanStatus').scrollIntoView({behavior:'smooth',block:'center'})}
+  renderCatalog();});
 
 /* ---------- resupply ---------- */
 function renderResupply(){
@@ -951,13 +1097,32 @@ async function pullSync(){
 $('#pinSave').addEventListener('click',()=>{pin=$('#pinIn').value.trim();try{localStorage.setItem(PINKEY,pin)}catch(e){}pullSync();toast(pin?'PIN saved — syncing':'Sync off — this device only')});
 
 /* ---------- tabs & boot ---------- */
-function go(tab){$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));if(tab==='wheel')drawWheel();if(tab==='schemes')renderSchemes();if(tab!=='scan'&&scanning)stopScan();window.scrollTo({top:0})}
+function go(tab){$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));if(tab==='wheel')drawWheel();if(tab==='schemes')renderSchemes();if(tab==='scan')loadCatalog();if(tab!=='scan'&&scanning)stopScan();window.scrollTo({top:0})}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 function renderAll(){renderStats();renderArmoury();renderResupply();if($('#tab-schemes').classList.contains('on'))renderSchemes();drawWheel()}
 fillTypes($('#fType'),true);fillTypes($('#f_type'));
 $('#brandList').innerHTML=BRANDS.map(b=>`<option value="${esc(b)}">`).join('');
 renderAll();pullSync();
+
+/* ---------- iron lettering: hang icicles under each letter (after the font loads) ---------- */
+function hangIcicles(){
+  const g=document.getElementById('wIcicles');if(!g)return;g.innerHTML='';
+  let seed=11;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  [['wT1',122],['wT2',250]].forEach(([id,base])=>{
+    const t=document.getElementById(id);if(!t||!t.getNumberOfChars)return;
+    for(let i=0;i<t.getNumberOfChars();i++){
+      let e;try{e=t.getExtentOfChar(i)}catch(err){continue}
+      const n=1+Math.floor(rnd()*2);
+      for(let k=0;k<n;k++){
+        const x=e.x+e.width*(0.22+rnd()*0.56),h=10+rnd()*(base>200?16:22),w=6+rnd()*4,y=base+3;
+        g.insertAdjacentHTML('beforeend',`<path d="M${x-w/2} ${y} Q${x-w/4} ${y+h*.55} ${x} ${y+h} Q${x+w/4} ${y+h*.55} ${x+w/2} ${y}Z" fill="url(#yIce)" stroke="#eafcff" stroke-width=".8"/><path d="M${x-w/5} ${y+2} L${x-w/12} ${y+h*.6}" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>`);
+      }
+    }
+  });
+}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(hangIcicles);
+
 </script>
 </body>
 </html>
