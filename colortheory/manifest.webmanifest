@@ -1,0 +1,15 @@
+{
+  "name": "Iron Yeti Paint Forge",
+  "short_name": "Paint Forge",
+  "description": "Paint inventory, color wheel and scheme builder for miniature painters.",
+  "start_url": "/colortheory/",
+  "scope": "/colortheory/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f1013",
+  "theme_color": "#0f1013",
+  "icons": [
+    { "src": "/colortheory/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/colortheory/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

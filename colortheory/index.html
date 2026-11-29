@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Paint Forge">
+<link rel="manifest" href="/colortheory/manifest.webmanifest">
+<link rel="icon" href="/colortheory/icon.svg" type="image/svg+xml">
 <title>Iron Yeti Paint Forge · ColorTheory</title>
 <meta name="theme-color" content="#0f1013">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,11 +22,12 @@
   --r:14px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+button,a,label,.pcard,.slot,.near,canvas{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{background:
   radial-gradient(1200px 500px at 50% -200px,#1d2a36 0%,transparent 70%),
   repeating-linear-gradient(45deg,#ffffff03 0 2px,transparent 2px 8px),var(--bg);
-  min-height:100vh;padding-bottom:84px}
+  min-height:100vh;min-height:100dvh;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:Cinzel,serif;letter-spacing:.04em;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 14px}
@@ -64,7 +71,11 @@ label.chk input{width:auto}
 .tabs button{flex:1;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px}
 .tabs button span{font-size:20px}
 .tabs button.on{color:var(--brass)}
-@media(min-width:860px){
+@media(max-width:699px){
+  .tabs button[data-tab=scan] span{background:linear-gradient(180deg,#d8b45a,#9c7a2c);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;margin-top:-22px;box-shadow:0 4px 14px #000a,0 0 0 4px var(--bg)}
+  .tabs button{min-height:54px}
+}
+@media(min-width:700px){
   body{padding-bottom:20px}
   .tabs{position:sticky;top:0;bottom:auto;justify-content:center;gap:6px;border-top:0;border-bottom:1px solid var(--line)}
   .tabs button{flex:none;flex-direction:row;font-size:15px;padding:10px 18px;gap:8px}
@@ -111,7 +122,8 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px}
 
 /* wheel */
 .wheelwrap{display:grid;grid-template-columns:minmax(0,540px) 1fr;gap:20px;align-items:start}
-@media(max-width:860px){.wheelwrap{grid-template-columns:1fr}}
+@media(max-width:699px){.wheelwrap{grid-template-columns:1fr}}
+@media(min-width:700px) and (max-width:1000px){.wheelwrap{grid-template-columns:minmax(0,1.1fr) 1fr;gap:14px}}
 .wheelbox{display:flex;justify-content:center}
 #wheel{border-radius:50%;cursor:crosshair;touch-action:manipulation;max-width:100%}
 .near{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;cursor:pointer}
@@ -185,7 +197,77 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 .pickbar .s{width:48px;height:48px;border-radius:10px;border:1px solid #0006}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1c1f25;border:1px solid var(--brass2);padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:100;max-width:90vw}
 #toast.on{opacity:1;transform:translateX(-50%)}
-details.card summary{cursor:pointer;font-family:Cinzel,serif;color:var(--brass);font-size:17px}
+details.card summary{cursor:pointer;font-family:Cinzel,serif;color:var(--brass);font-size:17px;padding:4px 0}
+.torch{display:none}
+.video.on + .scanrow .torch.ok{display:inline-block}
+.scanrow{display:flex;gap:10px}
+.scanrow .big{flex:1}
+
+/* ===== Touch & phone (Galaxy Z Fold cover screen ≈ 340–420px) ===== */
+@media(pointer:coarse){
+  .qrow button{min-width:44px;min-height:38px;font-size:18px;padding:0}
+  .stepper button{width:46px;height:46px;font-size:20px;padding:0}
+  .chips button{min-height:42px}
+  input,select,textarea{font-size:16px;min-height:44px}
+  input[type=checkbox]{width:22px;height:22px;min-height:0}
+  input[type=range]{min-height:36px}
+  .ribbon{height:40px}
+  .pcard:hover{transform:none}
+}
+@media(max-width:699px){
+  main{padding:12px 10px}
+  .card{padding:14px;border-radius:12px;margin-bottom:12px}
+  .toolbar{grid-template-columns:1fr 1fr;gap:8px}
+  .toolbar input[type=search]{grid-column:1/-1}
+  .toolbar>div{grid-column:1/-1;justify-content:space-around}
+  .group h3{margin:16px 0 8px}
+  .row{gap:8px}
+  .row>label{min-width:100%}
+  .row>button{flex:1}
+  .presult{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+  .slot .big{height:84px}
+  /* dialogs become full-screen sheets */
+  dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}
+  .dhead{padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+  .dbody{padding:14px 14px 20px}
+  .dfoot{padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+  .dfoot>div{flex:1}.dfoot>div button{flex:1}
+  .values{grid-template-columns:1fr 1fr;gap:6px}
+  .values button span{font-size:12px;word-break:break-all}
+  .stock{grid-template-columns:1fr 1fr}
+  .stock>div:first-child{grid-column:1/-1}
+  .airbox{grid-template-columns:1fr}
+  #pickCanvas{max-height:calc(100dvh - 190px);width:auto;max-width:100%;margin:0 auto}
+  .video{aspect-ratio:3/4;max-height:58dvh}
+  .video .frame{inset:34% 8%}
+  #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .sw{height:70px}
+  .pinfo{padding:8px}
+  .pinfo b{font-size:13px}
+  .brand small{display:none}
+  .brand h1{font-size:17px}
+  .tabs button{font-size:11px}
+  .mixout .s{width:64px;height:64px}
+}
+@media(max-width:360px){.values{grid-template-columns:1fr}}
+
+/* ===== Fold inner screen (near-square, ≈ 700–900px) ===== */
+@media(min-width:700px) and (max-width:1000px){
+  main{padding:14px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .toolbar{grid-template-columns:1fr auto auto;gap:8px}
+  .toolbar>div{grid-column:1/-1}
+  dialog{width:min(720px,94vw)}
+}
+
+/* ===== Flex Mode: phone half-folded like a laptop ===== */
+@media(vertical-viewport-segments:2){
+  .wheelwrap{grid-template-columns:1fr;gap:calc(env(viewport-segment-top 0 1, 0px) - env(viewport-segment-bottom 0 0, 0px) + 12px)}
+  .video{max-height:calc(env(viewport-segment-height 0 0, 50dvh) - 40px)}
+}
 </style>
 </head>
 <body>
@@ -304,7 +386,7 @@ details.card summary{cursor:pointer;font-family:Cinzel,serif;color:var(--brass);
   <div class="card">
     <h2>Requisition a paint</h2>
     <div class="video" id="videoBox"><video id="video" playsinline muted></video><div class="frame"></div><div class="laser"></div></div>
-    <button class="primary big" id="scanBtn">📷 Scan a barcode</button>
+    <div class="scanrow"><button class="primary big" id="scanBtn">📷 Scan a barcode</button><button class="torch" id="torchBtn" title="Flashlight">🔦</button></div>
     <div class="row">
       <label>…or type the UPC / EAN<input id="upcIn" inputmode="numeric" placeholder="e.g., 5011921026111"></label>
       <button id="upcGo">Look up</button>
@@ -715,7 +797,11 @@ function renderMixer(){
 let wheelImg=null,wheelW=0,dots=[],wheelSel=null,wheelPick=null;
 function drawWheel(){
   const cv=$('#wheel');if(!$('#tab-wheel').classList.contains('on'))return;
-  const css=Math.min(cv.parentElement.clientWidth-36,520);if(css<=0)return;
+  let avail=cv.parentElement.clientWidth-(innerWidth<700?28:36);
+  const segs=window.viewport&&window.viewport.segments;
+  let maxH=innerWidth>=700?innerHeight-200:innerHeight*0.62;
+  if(segs&&segs.length===2&&segs[0].width===segs[1].width)maxH=segs[0].height-150; // Flex Mode: keep wheel above the hinge
+  const css=Math.floor(Math.min(avail,560,Math.max(260,maxH)));if(css<=0)return;
   const dpr=Math.min(window.devicePixelRatio||1,2),W=Math.round(css*dpr);
   cv.style.width=css+'px';cv.style.height=css+'px';
   if(wheelW!==W){cv.width=W;cv.height=W;wheelW=W;wheelImg=null}
@@ -751,7 +837,7 @@ function renderWheelSide(){
 }
 $('#wheel').addEventListener('click',e=>{
   const cv=e.currentTarget,r=cv.getBoundingClientRect(),k=cv.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;
-  let best=null,bd=16*k;dots.forEach(d=>{const dd=Math.hypot(d.x-x,d.y-y);if(dd<bd){bd=dd;best=d}});
+  let best=null,bd=(matchMedia('(pointer:coarse)').matches?24:16)*k;dots.forEach(d=>{const dd=Math.hypot(d.x-x,d.y-y);if(dd<bd){bd=dd;best=d}});
   if(best){wheelSel=best.id;wheelPick=null}
   else{const R=cv.width/2-10*Math.min(window.devicePixelRatio||1,2),dx=x-cv.width/2,dy=y-cv.height/2,rr=Math.hypot(dx,dy);if(rr>R)return;let h=Math.atan2(dy,dx)*180/Math.PI;if(h<0)h+=360;wheelPick=rgbToHex(hslToRgb(h,rr/R*100,50));wheelSel=null}
   drawWheel();
@@ -762,7 +848,10 @@ $('#wheelSide').addEventListener('click',e=>{
   const o=e.target.closest('[data-open]');if(o){openPaint(byId(o.dataset.open));return}
   const s=e.target.closest('[data-scheme]');if(s){go('schemes');$('#pBase').value=s.dataset.scheme;resetSlots();renderSchemes()}
 });
-window.addEventListener('resize',()=>{clearTimeout(window._rw);window._rw=setTimeout(drawWheel,150)});
+const redraw=()=>{clearTimeout(window._rw);window._rw=setTimeout(drawWheel,150)};
+window.addEventListener('resize',redraw);
+screen.orientation&&screen.orientation.addEventListener('change',redraw);
+if(window.ResizeObserver)new ResizeObserver(redraw).observe($('#tab-wheel'));
 
 /* ---------- scanning & lookup ---------- */
 let reader=null,scanning=false;
@@ -773,11 +862,17 @@ async function startScan(){
   if(!navigator.mediaDevices?.getUserMedia){toast('Camera needs the https:// site on a phone browser');return}
   const hints=new Map();hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E,ZXing.BarcodeFormat.EAN_8]);
   reader=new ZXing.BrowserMultiFormatReader(hints);scanning=true;
-  $('#videoBox').classList.add('on');$('#scanBtn').textContent='■ Stop scanning';$('#scanStatus').textContent='Point the camera at the barcode on the pot…';
+  $('#videoBox').classList.add('on');$('#scanBtn').textContent='■ Stop';$('#scanStatus').textContent='Point the camera at the barcode on the pot…';
+  $('#videoBox').scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(setupTorch,900);
   try{await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}}},$('#video'),res=>{if(res&&scanning){const code=res.getText();stopScan();onCode(code)}})}
   catch(err){stopScan();$('#scanStatus').textContent='Couldn’t open the camera. Allow camera access for this site, or type the code below.'}
 }
-function stopScan(){scanning=false;try{reader&&reader.reset()}catch(e){}$('#videoBox').classList.remove('on');$('#scanBtn').textContent='📷 Scan a barcode'}
+let torchOn=false;
+function camTrack(){const s=$('#video').srcObject;return s&&s.getVideoTracks?s.getVideoTracks()[0]:null}
+function setupTorch(){const t=camTrack(),b=$('#torchBtn');torchOn=false;b.classList.remove('ok');try{if(t&&t.getCapabilities&&t.getCapabilities().torch){b.classList.add('ok');b.style.display='inline-block'}}catch(e){}}
+$('#torchBtn').addEventListener('click',async()=>{const t=camTrack();if(!t)return;try{torchOn=!torchOn;await t.applyConstraints({advanced:[{torch:torchOn}]});$('#torchBtn').textContent=torchOn?'💡':'🔦'}catch(e){toast('Flashlight not available')}});
+function stopScan(){$('#torchBtn').style.display='none';$('#torchBtn').textContent='🔦';scanning=false;try{reader&&reader.reset()}catch(e){}$('#videoBox').classList.remove('on');$('#scanBtn').textContent='📷 Scan a barcode'}
 $('#scanBtn').addEventListener('click',startScan);
 $('#upcGo').addEventListener('click',()=>{const c=$('#upcIn').value.replace(/\D/g,'');if(c.length<6){toast('That code looks too short');return}onCode(c)});
 $('#upcIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#upcGo').click()}});
