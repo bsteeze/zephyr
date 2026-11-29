@@ -879,6 +879,17 @@ details.codes[open] summary{margin-bottom:8px}
 @media(max-width:370px){.stat.gauge.rect svg{width:92px!important}}
 .boot .stat.gauge svg rect[filter]{animation:gLight .9s ease-out}
 @keyframes gLight{from{opacity:.15}}
+
+.stat.gauge{cursor:pointer;transition:transform .15s,filter .15s}
+.stat.gauge:hover svg,.stat.gauge:focus-visible svg{filter:drop-shadow(0 6px 12px #000c) drop-shadow(0 0 18px #3fa9ff77)}
+.stat.gauge.resup:hover svg,.stat.gauge.resup:focus-visible svg{filter:drop-shadow(0 6px 12px #000c) drop-shadow(0 0 18px #ff2a2a88)}
+.stat.gauge:active{transform:scale(.98)}
+.stat.gauge:focus-visible{outline:none}
+
+@media(max-width:699px){
+  .toolbar input[type=search]{order:1}.toolbar #fType{order:2}.toolbar #sortBy{order:3}.toolbar>div:not(.viewsw){order:4}.toolbar .viewsw{order:5}
+  .toolbar:has(#sortBy.hidden) #fType{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -1334,7 +1345,8 @@ function gauge(v,max,label,cls,redFrom){
   for(let k=0;k<N;k++){const on=k<lit,hot=redFrom&&k>=N*redFrom,col=hot?'#ff3b3b':PH;bar+=`<rect x="${(bx+k*(sg+2)).toFixed(2)}" y="86" width="${sg.toFixed(2)}" height="6" rx="1" fill="${on?col:(hot?'#ff3b3b22':PHd)}"${on?' filter="url(#gGlow)"':''}/>`}
   const screw=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><circle r="2.6" fill="url(#gHub)" stroke="#0b0d10" stroke-width=".5"/><path d="M-1.6 0H1.6" stroke="#0b0d10" stroke-width=".75"/></g>`;
   let ice='';[[28,13],[42,21],[56,11],[72,25],[88,16],[104,22],[120,12],[134,24],[150,15],[166,21],[182,12],[198,18]].forEach(([x,h],i)=>{const w=4+(i%3);ice+=`<path d="M${x-w/2} 108Q${x-w/4} ${108+h*.55} ${x} ${108+h}Q${x+w/4} ${108+h*.55} ${x+w/2} 108Z" fill="url(#gIcicle)" stroke="#eafcff" stroke-width=".5"/>`});
-  return`<div class="stat gauge rect ${cls}"><svg viewBox="0 0 ${W} 134" role="img" aria-label="${label}: ${v}">
+  const go=cls.includes('resup')?'resupply':cls.includes('g2')?'pots':'paints';
+  return`<div class="stat gauge rect ${cls}" role="button" tabindex="0" data-gauge="${go}" aria-label="Show ${label}"><svg viewBox="0 0 ${W} 134" role="img" aria-label="${label}: ${v}">
    <rect x="1" y="1" width="${W-2}" height="110" rx="12" fill="url(#gIce)" filter="url(#gLumpy)" opacity=".95"/>
    <rect x="4" y="4" width="${W-8}" height="104" rx="10" fill="url(#gSilver)" stroke="#05070a" stroke-width="1"/>
    <rect x="4" y="4" width="${W-8}" height="104" rx="10" fill="none" stroke="url(#gChrome)" stroke-width="1.4" opacity=".8"/>
@@ -2114,6 +2126,19 @@ $('#xlsIn').addEventListener('change',async e=>{
   if(!added&&!updated){toast('No paint rows found (needs a "Name" column)');return}
   save();toastAct(`Imported: ${added} new, ${updated} updated${skipped?`, ${skipped} skipped`:''}`,[['Undo',()=>{state.paints=JSON.parse(before);save();toast('Import undone')}]]);
 });
+/* ---------- tap a gauge ---------- */
+function gaugeGo(k){
+  go('armoury');$('#q').value='';$('#fType').value='';$('#fAir').checked=false;
+  $('#fLow').checked=(k==='resupply');
+  if(k==='pots'){view='table';tSort={k:'qty',d:-1}}else if(view==='table'&&k!=='resupply'){tSort={k:'spectrum',d:1}}
+  syncView();renderArmoury();
+  const n=state.paints.filter(isLow).length;
+  if(k==='resupply')toast(n?`${n} to resupply`:'Nothing to resupply, all stocked');
+  setTimeout(()=>{const t=$('.toolbar');if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-12,behavior:'smooth'})},60);
+}
+$('#stats').addEventListener('click',e=>{const g=e.target.closest('[data-gauge]');if(g)gaugeGo(g.dataset.gauge)});
+$('#stats').addEventListener('keydown',e=>{const g=e.target.closest('[data-gauge]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();gaugeGo(g.dataset.gauge)}});
+
 /* ---------- tabs & boot ---------- */
 function go(tab){$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));if(tab==='wheel')drawWheel();if(tab==='schemes')renderSchemes();if(tab==='gallery')renderGallery();if(tab==='scan')loadCatalog();if(tab!=='scan'&&scanning)stopScan();window.scrollTo({top:0})}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
