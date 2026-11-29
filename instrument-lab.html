@@ -234,6 +234,7 @@
     <label>Capo<select id="sdCapo"><option value="0">None</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
   </div>
   <label>Chord sheet<textarea id="sdChords" spellcheck="false" placeholder="Paste a chord sheet with the chords on the line above the words, or just list chords:&#10;&#10;Verse: G D Em C&#10;Chorus: C G D Em"></textarea></label>
+  <div style="margin:-2px 0 8px"><button type="button" class="btn-ghost" id="sdFix">Fix a paste that ran together</button></div>
   <p class="small">Chords are recognised in lines that contain only chords (G, Am, C7, Dsus4, F#m, Bb, G/B). Everything else is shown as words. Add <b>*2</b> after a chord to hold it for two chords' worth of time. Songs are saved only on this device.</p>
   <p class="err" id="sdErr"></p>
   <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn-gold" id="sdSave">Save song</button><button type="button" class="btn-ghost" id="sdCancel">Cancel</button></div>
@@ -740,7 +741,7 @@ const CHORD_SUFFIX={'':'maj','m':'min','min':'min','-':'min','7':'dom7','maj7':'
 const SHARPN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'], FLATN=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const NOTEPC=l=>({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[l.toUpperCase()]);
 function parseChord(tok,trans=0){
-  const m=/^([A-Ga-g])([#b♯♭]?)(.*)$/.exec(tok); if(!m) return null;
+  const m=/^([A-G])([#b♯♭]?)(.*)$/.exec(tok); if(!m) return null;
   const acc=(m[2]==='#'||m[2]==='♯')?1:(m[2]==='b'||m[2]==='♭')?-1:0;
   const parts=m[3].split('/'), suf=parts[0];
   if(!(suf in CHORD_SUFFIX)) return null;
@@ -775,6 +776,57 @@ function parseSheet(text,trans=0){
   });
   return {lines,flat,bad};
 }
+
+/* ---------- rebuilding a paste that lost its line breaks ---------- */
+// Copying from a PDF (or some phones) squashes a chord sheet into one long line:
+// the chords run straight into the first word of the lyric under them. The original spacing
+// survives, so chord runs can be found again: a chord followed by wide gaps, or a chord glued to a word.
+const CH_SUF=['maj7','min7','maj','min','m7','sus2','sus4','sus','dim','aug','add9','m','7','5','+','-',''];
+const GLUE_LOWER=new Set(['and','when','with','something','that','but','for','you','the','then','there','your','our','what','where','they','she','not','now']);
+function peelChord(tok){
+  const m=/^([A-G][#b♯♭]?)/.exec(tok); if(!m) return null;
+  for(const suf of CH_SUF){ const c=m[1]+suf; if(tok.startsWith(c)) return {chord:c,rest:tok.slice(c.length)}; }
+  return null;
+}
+function gluedChord(tok){
+  const p=peelChord(tok); if(!p||!p.rest||!parseChord(p.chord)) return null;
+  const r=p.rest;
+  if(/^[A-Z]/.test(r)||r==='a') return p;
+  const w=(/^[a-z]+/.exec(r)||[''])[0];
+  return GLUE_LOWER.has(w)?p:null;
+}
+function looksFlat(text){
+  const lines=String(text).split('\n'), longest=Math.max(...lines.map(l=>l.length));
+  const chordish=(String(text).match(/(^|\s)[A-G][#b]?m?(?=\s|$)/g)||[]).length;
+  return text.length>160 && longest>140 && chordish>=4;
+}
+function repairFlat(text){
+  text=String(text).replace(/ /g,' ').replace(/\r/g,'').replace(/\n+/g,' ')
+    .split(/\*\s*Alternates\s*:/i)[0].replace(/\bPage\s+\d+\s*\/\s*\d+\b/g,' ');
+  const toks=[], re=/(\s*)(\S+)/g; let mt;
+  while((mt=re.exec(text))) toks.push({gap:mt[1].length,tok:mt[2]});
+  const out=[]; let mode='L', cur='';
+  const pushLyric=()=>{ if(cur.trim()) out.push(cur.replace(/\s+$/,'')); cur=''; };
+  toks.forEach((t,k)=>{
+    const gap=t.gap, tok=t.tok;
+    if(mode==='L'){
+      const next=toks[k+1];
+      const pure=parseChord(tok) && (tok!=='A' || gap>=2 || (next && next.gap>=2));
+      const g=(gap>=3)?gluedChord(tok):null;
+      if(pure){ pushLyric(); mode='C'; cur=' '.repeat(gap>=3?gap:0)+tok; }
+      else if(g){ pushLyric(); out.push(' '.repeat(gap)+g.chord); cur=g.rest; }
+      else { cur += (cur===''? ' '.repeat(Math.min(gap,8)) : ' ') + tok; }
+    } else {
+      if(parseChord(tok)){ cur+=' '.repeat(Math.max(gap,1))+tok; }
+      else { const g=gluedChord(tok);
+        if(g){ cur+=' '.repeat(Math.max(gap,1))+g.chord; out.push(cur); cur=g.rest; mode='L'; }
+        else { out.push(cur); mode='L'; cur=' '.repeat(Math.min(gap,8))+tok; } }
+    }
+  });
+  if(mode==='C') out.push(cur); else pushLyric();
+  return out.join('\n');
+}
+
 function syncSongChord(){
   const f=parseSheet(curSong().chart,songTrans).flat; if(!f.length) return;
   songIdx=((songIdx%f.length)+f.length)%f.length;
@@ -858,8 +910,12 @@ function openSongDlg(song,asCopy){
 function sdErr(t){ $('sdErr').textContent=t; }
 $('addSong').addEventListener('click',()=>openSongDlg(null));
 $('sdCancel').addEventListener('click',()=>$('songDlg').close());
+function tidyChords(force){ const v=$('sdChords').value; if(force||looksFlat(v)){ $('sdChords').value=repairFlat(v); sdErr('I rebuilt the line breaks. Look over the sheet to be sure each chord sits above the right words, and fix anything that’s off.'); return true; } return false; }
+$('sdFix').addEventListener('click',()=>{ if(!tidyChords(true)) sdErr('Nothing to fix.'); });
+$('sdChords').addEventListener('paste',()=>setTimeout(()=>tidyChords(false),0));
 $('songForm').addEventListener('submit',e=>{ e.preventDefault(); });
 $('sdSave').addEventListener('click',()=>{
+  if(looksFlat($('sdChords').value)) tidyChords(true);
   const title=$('sdTitle').value.trim(), chart=$('sdChords').value, p=parseSheet(chart);
   if(!title){ sdErr('Give the song a title.'); return; }
   if(!p.flat.length){ sdErr('I couldn’t find any chords. Put chords on their own line, like  G  C  D  or  Verse: G D Em C'); return; }
