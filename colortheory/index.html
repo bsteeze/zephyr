@@ -1013,6 +1013,17 @@ header.top{background:
 .sitefoot .admin-only{margin-top:18px!important}
 #kitOpen2{background:linear-gradient(180deg,#3a2e18,#1c160b)!important;border-color:var(--gold2)!important;color:var(--gold3)!important;box-shadow:0 0 14px #d4a64a33,inset 0 1px 0 #f3d58a33!important;padding:11px 22px!important}
 #kitOpen2:hover{border-color:var(--gold)!important;box-shadow:0 0 18px #d4a64a66!important}
+
+/* ===== smart schemes ===== */
+#baseRow.dim{opacity:.45}
+.slot .meta small.idl{color:#7d8a97;font-size:11px}
+.buy{display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px 8px;border:1px dashed #5e4520;border-radius:10px;background:#1a150c}
+.buy i{width:18px;height:18px;border-radius:5px;flex:none;border:1px solid #0008}
+.buy span{flex:1;min-width:0;font-size:12px;color:#e8dcc0;line-height:1.25}
+.buy em{display:block;font-style:normal;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold3)}
+.buy{flex-wrap:wrap}.buy span{flex:1 1 0!important;width:auto!important;display:block!important;white-space:normal}
+.buy button{width:100%;padding:6px 10px!important;min-height:0!important;font-size:11px;font-weight:700;color:var(--gold3)!important;border-color:var(--gold2)!important}
+.presult{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
 </style>
 </head>
 <body>
@@ -1100,7 +1111,8 @@ header.top{background:
 <section id="tab-schemes" class="tab">
   <div class="card">
     <h2>Forge a color scheme</h2>
-    <div class="row">
+    <div class="row hidden" id="recipeRow"><label>Starter recipe<select id="pRecipe"></select></label></div>
+    <div class="row" id="baseRow">
       <label>Start from a paint you own<select id="pBase"></select></label>
       <label style="flex:none">…or any color<input type="color" id="pCustom" value="#0d407f"></label>
       <button id="surprise"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="8.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="15.5" cy="8.5" r=".9" fill="currentColor"/><circle cx="8.5" cy="15.5" r=".9" fill="currentColor"/></svg>Roll the dice</button>
@@ -1674,53 +1686,124 @@ $('#pickUse').addEventListener('click',()=>{if(!pickHex){toast('Tap the color in
 $('#pickClose').addEventListener('click',()=>$('#pickDialog').close());
 
 /* ---------- harmonies / schemes ---------- */
-const HARM={
- mono:{label:'Shade → Highlight',roles:['Deep shade','Shade','Base','Layer','Edge highlight'],tip:'One hue, dark to light. Your classic Warhammer layering ladder: dark in the recesses, base on the panels, light on the edges. Great as an airbrush zenithal sequence too.'},
- complementary:{label:'Complementary',offs:[0,180],roles:['Main','Spot color'],tip:'Opposites on the wheel. Maximum contrast. Use the opposite for small spot colors: lenses, gems, eyes and power weapons.'},
- analogous:{label:'Analogous',offs:[-30,0,30],roles:['Cool side','Main','Warm side'],tip:'Neighbors on the wheel. Calm and natural. Great for armor panels, robes and terrain that look like they belong together.'},
- split:{label:'Split-complementary',offs:[0,150,210],roles:['Main','Accent','Accent'],tip:'Your color plus the two next to its opposite. Lots of contrast without clashing. A safe bet for commission heroes.'},
- triadic:{label:'Triadic',offs:[0,120,240],roles:['Main','Secondary','Spot'],tip:'Three evenly spaced colors. Bold. Let one dominate (≈60%), one support (≈30%), and use the last as a spot color (≈10%).'},
- tetradic:{label:'Tetradic',offs:[0,90,180,270],roles:['Main','Secondary','Accent','Spot'],tip:'Four colors in a square. Very loud, so let one color carry the model or it gets busy fast.'}
+/* ---------- smart scheme builder ---------- */
+const WASHY=['Shade / Wash','Ink','Contrast'];
+const R=(name,prefer,avoid=[],hint='')=>({name,prefer,avoid,hint});
+const ROLE={
+  wash:R('Wash / recess',WASHY,[],'wash · ink · contrast'),
+  shade:R('Shade',['Base','Air','Shade / Wash'],[],'dark base'),
+  base:R('Base',['Base','Air','Contrast'],['Ink'],'base coat'),
+  layer:R('Layer',['Layer','Base','Air'],WASHY,'layer'),
+  edge:R('Edge highlight',['Layer','Dry','Air'],WASHY,'layer · dry'),
+  main:R('Main',['Base','Layer','Air','Contrast'],['Ink'],'base · layer'),
+  second:R('Secondary',['Base','Layer','Air'],['Ink'],'base · layer'),
+  accent:R('Accent',[],['Ink'],'any'),
+  spot:R('Spot color',[],[],'any'),
+  metal:R('Metallic trim',['Metallic'],WASHY,'metallic')
 };
-let harmony='mono',slotOffsets={};
+const HARM={
+ mono:{label:'Shade → Highlight',roles:['wash','shade','base','layer','edge'],tip:'A painter’s layering ladder with hue shifting: shadows lean cool (toward blue/purple), highlights lean warm (toward yellow/bone). Washes go in the recesses, never on the edges.'},
+ complementary:{label:'Complementary',offs:[0,180],roles:['main','spot'],tip:'Opposites on the wheel. Maximum contrast. Use the opposite for small spot colors: lenses, gems, eyes and power weapons.'},
+ analogous:{label:'Analogous',offs:[-30,0,30],roles:['second','main','accent'],tip:'Neighbors on the wheel. Calm and natural. Great for armor panels, robes and terrain that belong together.'},
+ split:{label:'Split-complementary',offs:[0,150,210],roles:['main','accent','accent'],tip:'Your color plus the two beside its opposite. Contrast without clashing. A safe bet for commission heroes.'},
+ triadic:{label:'Triadic',offs:[0,120,240],roles:['main','second','spot'],tip:'Three evenly spaced colors. Let one dominate (~60%), one support (~30%), and the last be a spot color (~10%).'},
+ tetradic:{label:'Tetradic',offs:[0,90,180,270],roles:['main','second','accent','spot'],tip:'Four colors in a square. Loud. Let one color carry the model.'},
+ recipe:{label:'Starter recipes',roles:[],tip:'Proven armor and skin ladders to start from. Pick one and the forge matches each step to paints you own.'}
+};
+const LADDER=['wash','shade','base','layer','edge'];
+const RECIPES=[
+ {id:'blue',name:'Blue power armor',note:'Classic loyal-chapter blue.',lad:['#0A1530','#142C5C','#1D4F94','#3B78C4','#9CC8F2'],acc:[['metal','#B8892E'],['spot','#C4121B']]},
+ {id:'red',name:'Blood-red armor',note:'Deep crimson with warm highlights.',lad:['#2A0507','#5A0C10','#9A1A1A','#C8352A','#F08A6A'],acc:[['metal','#B8892E'],['accent','#1A1A1A']]},
+ {id:'green',name:'Dark green armor',note:'Forest green, bone and red details.',lad:['#06150D','#0E2A1A','#1E4A2C','#3A7A4A','#9BD0A0'],acc:[['accent','#D9CAA0'],['spot','#B3261E']]},
+ {id:'black',name:'Black armor',note:'Black with cool blue-grey edges.',lad:['#050608','#0F1216','#1D2228','#3A4652','#8A9CAE'],acc:[['metal','#B8BEC4'],['spot','#C4121B']]},
+ {id:'bone',name:'Bone & parchment',note:'Skulls, scrolls, tabards.',lad:['#2E2414','#6B5636','#B7A27A','#DCCBA0','#F6EED8'],acc:[['spot','#8E1414'],['accent','#5A3A20']]},
+ {id:'gold',name:'Gold armor',note:'Burnished gold, red cloth.',lad:['#2A1806','#5C3A10','#9A6C24','#C99A3E','#F3DC9A'],acc:[['spot','#9E1B1B'],['accent','#151515']]},
+ {id:'steel',name:'Gunmetal & steel',note:'Vehicles, weapons, war machines.',lad:['#121416','#2A2F34','#5A6168','#8C949B','#D6DBE0'],acc:[['metal','#A8792A'],['spot','#E0B320']]},
+ {id:'frost',name:'Iron Yeti frost',note:'Ice blue with a red cyborg eye.',lad:['#081626','#14324F','#3A6F9A','#8FC6EA','#F2FBFF'],acc:[['spot','#FF2A2A'],['metal','#9AA4AE']]},
+ {id:'orkskin',name:'Green-skin brute',note:'Muscular green skin, rusty metal.',lad:['#0F1A08','#2A3F12','#4D6B24','#7FA23E','#C8E08A'],acc:[['accent','#8B3A1E'],['spot','#E8C21E']]},
+ {id:'bio',name:'Bio-horror purple',note:'Alien flesh and chitin.',lad:['#12081A','#2C1440','#54287A','#8A52B4','#D6B0EE'],acc:[['accent','#D9CAA0'],['spot','#8FD400']]},
+ {id:'rust',name:'Rusted grimdark iron',note:'Weathered, battle-worn metal.',lad:['#140C08','#3A1E10','#6E3A1E','#A85A2A','#E0A060'],acc:[['accent','#3FA58C'],['metal','#8C949B']]},
+ {id:'glow',name:'Cold metal & green glow',note:'Living-metal robots with energy glow.',lad:['#101214','#2B2F33','#5A6168','#9AA2A8','#E0E4E8'],acc:[['spot','#39FF7A'],['accent','#C8FFD8']]}
+];
+let harmony='mono',slotOffsets={},recipeId='blue';
+const hueToward=(h,t,amt)=>{let d=((t-h+540)%360)-180;return(h+Math.sign(d)*Math.min(Math.abs(d),amt)+360)%360};
 function targets(hex,mode){
   const[h,s,l]=rgbToHsl(hexToRgb(hex));
-  if(mode==='mono')return[-32,-16,0,14,28].map(d=>d===0?hex:rgbToHex(hslToRgb(h,s,clamp(l+d,5,95))));
+  if(mode==='mono'){
+    return[-34,-17,0,15,30].map(d=>{if(d===0)return hex;
+      const f=Math.abs(d)/34,hh=d<0?hueToward(h,250,22*f):hueToward(h,55,16*f),ss=clamp(d<0?s+8*f:s-14*f,0,100);
+      return rgbToHex(hslToRgb(hh,ss,clamp(l+d,4,96)))});
+  }
+  if(mode==='recipe'){const r=RECIPES.find(x=>x.id===recipeId)||RECIPES[0];return[...r.lad,...r.acc.map(a=>a[1])]}
   return HARM[mode].offs.map(o=>o===0?hex:rgbToHex(hslToRgb((h+o+360)%360,s,l)));
 }
-function nearest(hex,exclude=[]){return state.paints.filter(p=>!exclude.includes(p.id)).map(p=>({p,d:dE(hex,p.hex)})).sort((a,b)=>a.d-b.d)}
+function slotRoles(){if(harmony==='recipe'){const r=RECIPES.find(x=>x.id===recipeId)||RECIPES[0];return[...LADDER,...r.acc.map(a=>a[0])]}return HARM[harmony].roles}
+function fitPenalty(p,role,baseP){
+  const t=p.type||'',rr=ROLE[role]||ROLE.accent;let pen=0;
+  if(SUPPLY_TYPES.includes(t))return 999;
+  if(p.colorUnknown)pen+=40;
+  if(rr.avoid.includes(t))pen+=30;
+  if(rr.prefer.length&&!rr.prefer.includes(t))pen+=6;
+  const metalP=t==='Metallic'||attrs(p).finish==='Metallic',baseMetal=baseP&&(baseP.type==='Metallic');
+  if(role==='metal'&&!metalP)pen+=18;
+  if(role!=='metal'&&metalP&&!baseMetal)pen+=22;
+  if((t==='Colorshift'||(p.shift&&p.shift.length))&&!(baseP&&baseP.id===p.id))pen+=14;
+  return pen;
+}
+function nearest(hex,exclude=[]){return state.paints.filter(p=>!exclude.includes(p.id)&&!SUPPLY_TYPES.includes(p.type)).map(p=>({p,d:dE(hex,p.hex)})).sort((a,b)=>a.d-b.d)}
+function rankFor(hex,role,exclude,baseP){return state.paints.filter(p=>!exclude.includes(p.id)).map(p=>{const d=dE(hex,p.hex);return{p,d,score:d+fitPenalty(p,role,baseP)}}).filter(x=>x.score<900).sort((a,b)=>a.score-b.score)}
 function matchBadge(d){return d<6?['b-great','Spot on']:d<14?['b-close','Close']:d<26?['b-kinda','Kinda']:['b-miss','Need to buy']}
 function baseHex(){const p=byId($('#pBase').value);return p?p.hex:normHex($('#pCustom').value)}
+function buyFor(hex,role){
+  if(!CATALOG)return null;const rr=ROLE[role]||ROLE.accent;let best=null,bs=1e9;
+  for(const c of CATALOG){const t=catType(c.line,c.brand);if(SUPPLY_TYPES.includes(t))continue;if(/thinner|medium|varnish|primer|cleaner|retarder|flow|glaze medium|matt|gloss|satin|lahmian|technical|texture|clear/i.test(c.name+' '+(c.line||'')))continue;
+    let sc=dE(hex,c.hex);if(rr.avoid.includes(t))sc+=30;if(rr.prefer.length&&!rr.prefer.includes(t))sc+=5;if(role==='metal'&&t!=='Metallic')sc+=18;if(role!=='metal'&&t==='Metallic')sc+=22;
+    if(state.paints.some(p=>nrm(p.name)===c.key&&p.brand===c.brand))continue;
+    if(sc<bs){bs=sc;best=c}}
+  return best;
+}
 function buildSlots(){
-  const base=byId($('#pBase').value),T=targets(baseHex(),harmony),used=[],roles=HARM[harmony].roles;
+  const baseP=harmony==='recipe'?null:byId($('#pBase').value),T=targets(baseHex(),harmony),roles=slotRoles(),used=[];
   return T.map((t,i)=>{
-    let pick=null,d=999;
-    if(base&&t===base.hex){pick=base;d=0}
-    else{const n=nearest(t,used);const k=n.length?(slotOffsets[i]||0)%n.length:0;if(n[k]){pick=n[k].p;d=n[k].d}}
+    const role=roles[i]||'accent';let pick=null,d=999;
+    if(baseP&&t===baseP.hex){pick=baseP;d=0}
+    else{const n=rankFor(t,role,used,baseP);const k=n.length?(slotOffsets[i]||0)%n.length:0;if(n[k]){pick=n[k].p;d=n[k].d}}
     if(pick)used.push(pick.id);
-    return{target:t,paint:pick,d,role:roles[i]||''};
+    const buy=(d>=14||!pick)?buyFor(t,role):null;
+    return{target:t,paint:pick,d,role:(ROLE[role]||ROLE.accent).name,roleKey:role,buy};
   });
 }
 function resetSlots(){slotOffsets={}}
 function paintOptions(sel,val,blank){const opts=spectrum(state.paints).map(p=>`<option value="${p.id}">${esc(p.name)}${p.brand?' — '+esc(p.brand):''}</option>`).join('');sel.innerHTML=(blank?`<option value="">${blank}</option>`:'')+opts;if(val!==undefined&&[...sel.options].some(o=>o.value===val))sel.value=val}
 function renderSchemes(){
   const bv=$('#pBase').value;paintOptions($('#pBase'),bv,'— custom color —');
+  if(!CATALOG)loadCatalog().then(()=>{if($('#tab-schemes').classList.contains('on'))renderSchemes()});
   $('#hChips').innerHTML=Object.entries(HARM).map(([k,v])=>`<button data-h="${k}" class="${k===harmony?'on':''}">${v.label}</button>`).join('');
-  const[,s]=rgbToHsl(hexToRgb(baseHex()));
-  $('#hTip').textContent=HARM[harmony].tip+(s<12&&harmony!=='mono'?' (Heads up: greys and blacks have almost no hue, so wheel harmonies get weird. Try a colored base.)':'');
+  const rec=harmony==='recipe';$('#recipeRow').classList.toggle('hidden',!rec);$('#baseRow').classList.toggle('dim',rec);
+  if(rec&&!$('#pRecipe').options.length)$('#pRecipe').innerHTML=RECIPES.map(r=>`<option value="${r.id}">${r.name}</option>`).join('');
+  if(rec)$('#pRecipe').value=recipeId;
+  const[,s]=rgbToHsl(hexToRgb(baseHex()));const R0=RECIPES.find(x=>x.id===recipeId);
+  $('#hTip').textContent=(rec&&R0?R0.name+': '+R0.note+' ':'')+HARM[harmony].tip+(s<12&&!['mono','recipe'].includes(harmony)?' (Heads up: greys and blacks have almost no hue, so wheel harmonies get weird. Try a colored base.)':'');
   if(!state.paints.length){$('#pResult').innerHTML='<p class="empty">Add some paints to the Armoury and they\'ll show up here.</p>';}
   else $('#pResult').innerHTML=buildSlots().map((sl,i)=>{
     const p=sl.paint,[cls,lbl]=matchBadge(sl.d);
-    return`<div class="slot" data-i="${i}" title="Tap for the next-closest pot"><div class="big" style="--c:${p?p.hex:sl.target}"><span class="role">${sl.role}</span><span class="ideal" style="--t:${sl.target}" title="Ideal ${sl.target}"></span></div>
-      <div class="meta"><b>${p?esc(p.name):'—'}</b><small>${p?colorName(p.hex):''} · ideal: ${colorName(sl.target).toLowerCase()}</small><span class="badge ${cls}">${lbl}</span></div></div>`}).join('');
+    const pc=p?swBg(p.hex,p.shift):sl.target,b=sl.buy;
+    return`<div class="slot" data-i="${i}" title="Tap for the next-best pot"><div class="big" style="--c:${p?p.hex:sl.target};${p&&p.shift&&p.shift.length?'background:'+pc:''}"><span class="role">${sl.role}</span><span class="ideal" style="--t:${sl.target}" title="Ideal ${sl.target}"></span></div>
+      <div class="meta"><b>${p?esc(p.name):'Nothing close yet'}</b><small>${p?esc(p.type||'')+' · '+colorName(p.hex):''}</small><small class="idl">ideal: ${colorName(sl.target).toLowerCase()} · ${(ROLE[sl.roleKey]||ROLE.accent).hint}</small><span class="badge ${cls}">${lbl}</span>
+      ${b?`<div class="buy"><i style="background:${b.hex}"></i><span><em>Buy to finish</em>${esc(b.brand)} ${esc(b.name)}</span>${editable()?`<button data-buy="${i}" aria-label="Add to shopping list">+ List</button>`:''}</div>`:''}</div></div>`}).join('');
   renderSaved();renderMixer();
 }
 $('#pBase').addEventListener('change',()=>{resetSlots();renderSchemes()});
 $('#pCustom').addEventListener('input',()=>{$('#pBase').value='';resetSlots();renderSchemes()});
 $('#hChips').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;harmony=b.dataset.h;resetSlots();renderSchemes();drawWheel()});
-$('#pResult').addEventListener('click',e=>{const s=e.target.closest('.slot');if(!s)return;const i=+s.dataset.i;slotOffsets[i]=(slotOffsets[i]||0)+1;renderSchemes()});
+$('#pRecipe').addEventListener('change',()=>{recipeId=$('#pRecipe').value;resetSlots();renderSchemes()});
+$('#pResult').addEventListener('click',e=>{
+  const bb=e.target.closest('[data-buy]');if(bb){const sl=buildSlots()[+bb.dataset.buy],c=sl&&sl.buy;if(!c||!guard())return;
+    const t=catType(c.line,c.brand);state.paints.push({id:uid(),added:Date.now(),name:c.name,brand:c.brand,line:c.line,type:t,hex:c.hex,upc:'',qty:0,fill:100,size:12,unit:'ml',notes:'Shopping list · for a scheme'+(c.code?' · Code '+c.code:''),air:t==='Air',thin:''});
+    save();toast(`${c.name} added to your Resupply list`);return}
+  const s=e.target.closest('.slot');if(!s)return;const i=+s.dataset.i;slotOffsets[i]=(slotOffsets[i]||0)+1;renderSchemes()});
 $('#surprise').addEventListener('click',()=>{
-  const keys=Object.keys(HARM);harmony=keys[Math.floor(Math.random()*keys.length)];resetSlots();
+  const keys=Object.keys(HARM);harmony=keys[Math.floor(Math.random()*keys.length)];resetSlots();if(harmony==='recipe')recipeId=RECIPES[Math.floor(Math.random()*RECIPES.length)].id;
   const colored=state.paints.filter(p=>rgbToHsl(hexToRgb(p.hex))[1]>25);
   if(colored.length){$('#pBase').value=colored[Math.floor(Math.random()*colored.length)].id}
   else{$('#pBase').value='';$('#pCustom').value=rgbToHex(hslToRgb(Math.random()*360,65,45)).toLowerCase()}
@@ -1728,7 +1811,7 @@ $('#surprise').addEventListener('click',()=>{
 });
 $('#pSave').addEventListener('click',()=>{
   if(!state.paints.length)return;
-  const base=byId($('#pBase').value),name=$('#pName').value.trim()||((base?base.name:baseHex())+' · '+HARM[harmony].label);
+  const base=byId($('#pBase').value),R1=RECIPES.find(x=>x.id===recipeId),name=$('#pName').value.trim()||(harmony==='recipe'&&R1?R1.name:((base?base.name:baseHex())+' · '+HARM[harmony].label));
   state.palettes.unshift({id:uid(),name,client:$('#pClient').value.trim(),mode:harmony,created:Date.now(),
     items:buildSlots().map(s=>({role:s.role,target:s.target,paintId:s.paint?.id||null,hex:s.paint?.hex||s.target,name:s.paint?.name||'(need to buy)',brand:s.paint?.brand||''}))});
   $('#pName').value='';$('#pClient').value='';save();toast('Scheme saved');
@@ -1823,7 +1906,7 @@ function drawWheel(){
   if(wheelPick){const[x,y]=pos(wheelPick);ctx.beginPath();ctx.arc(x,y,11*dpr,0,7);ctx.lineWidth=3*dpr;ctx.strokeStyle='#000';ctx.stroke();ctx.lineWidth=2*dpr;ctx.strokeStyle='#fff';ctx.stroke();ctx.beginPath();ctx.arc(x,y,5*dpr,0,7);ctx.fillStyle=wheelPick;ctx.fill()}
   renderWheelChips();renderWheelSide();
 }
-function renderWheelChips(){$('#wheelChips').innerHTML=Object.entries(HARM).map(([k,v])=>`<button data-h="${k}" class="${k===harmony?'on':''}">${v.label}</button>`).join('')}
+function renderWheelChips(){if(harmony==='recipe')harmony='mono';$('#wheelChips').innerHTML=Object.entries(HARM).filter(([k])=>k!=='recipe').map(([k,v])=>`<button data-h="${k}" class="${k===harmony?'on':''}">${v.label}</button>`).join('')}
 function nearHtml(n){const[c,l]=matchBadge(n.d);return`<div class="near" data-id="${n.p.id}"><div class="s" style="background:${swBg(n.p.hex,n.p.shift)}"></div><div style="flex:1;min-width:0"><b>${esc(n.p.name)}</b><small>${paintColor(n.p)} · ${esc(n.p.brand||'')}</small></div><span class="badge ${c}">${l}</span></div>`}
 function renderWheelSide(){
   const el=$('#wheelSide'),sel=byId(wheelSel);
