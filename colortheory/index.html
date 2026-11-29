@@ -1024,6 +1024,40 @@ header.top{background:
 .buy{flex-wrap:wrap}.buy span{flex:1 1 0!important;width:auto!important;display:block!important;white-space:normal}
 .buy button{width:100%;padding:6px 10px!important;min-height:0!important;font-size:11px;font-weight:700;color:var(--gold3)!important;border-color:var(--gold2)!important}
 .presult{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
+
+.lowcfg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}
+@media(max-width:520px){.lowcfg{grid-template-columns:1fr}}
+
+/* ===== portfolio landing ===== */
+body[data-mode=public] .tabs button[data-tab=gallery]{order:-1}
+.landing{position:relative;border:1px solid #2a3440;border-radius:18px;padding:18px;margin:0 0 18px;background:radial-gradient(120% 90% at 0% 0%,#14273a 0%,#0c1117 55%,#0a0d11 100%);box-shadow:inset 0 1px 0 #ffffff12,0 10px 30px #0008;overflow:hidden}
+.landing:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--gold2),var(--gold3),var(--gold2))}
+.lkick{font:700 10px/1 'Share Tech Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--ice2)}
+.landing h1{font-family:Bungee,Inter,sans-serif;font-size:clamp(26px,5vw,44px);line-height:1.02;margin:6px 0 6px;background:linear-gradient(180deg,#f6fbff,#9fb4c6 55%,#5d6f80);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.01em}
+.ltag{margin:0;color:var(--gold3);font-weight:600}
+.labout{margin:8px 0 0;color:#c7d2dc;max-width:62ch;line-height:1.45}
+.lstats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+.lstats span{display:flex;align-items:baseline;gap:6px;padding:7px 12px;border-radius:10px;background:#0a0f14;border:1px solid #243140;color:#9fb0c0;font-size:12px}
+.lstats b{font:400 22px/1 'Share Tech Mono',monospace;color:var(--ice2);text-shadow:0 0 10px #3fa9ff66}
+.lcta{display:flex;flex-wrap:wrap;gap:8px}
+.lcta a.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:700}
+.lshots{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:8px;margin-top:16px}
+.lshot{position:relative;padding:0!important;border:1px solid #2a3440!important;border-radius:12px!important;overflow:hidden;background:#06090c!important;min-height:0!important;cursor:pointer}
+.lshot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.lshot:hover img{transform:scale(1.04)}
+.lshot span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:12px;font-weight:700;color:#fff;text-align:left;background:linear-gradient(transparent,#000c)}
+.lshot.big{grid-column:span 2;grid-row:span 2}
+@media(max-width:700px){.landing{padding:14px;border-radius:14px}.lshots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;grid-auto-rows:auto;margin:14px -14px 0;padding:0 14px 4px}
+ .lshot{flex:0 0 62%;height:260px;scroll-snap-align:start}.lshot.big{flex-basis:82%}}
+
+.galtop.root .crumbs{display:none}
+body[data-mode=public] .galtop.root{display:none}
+.ltext{display:grid;grid-template-columns:1fr;gap:4px 28px;align-items:end}
+@media(min-width:900px){.ltext{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.lright .lstats{margin-top:0;justify-content:flex-end}.lright .lcta{justify-content:flex-end}}
+.lbtn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;color:#fff;background:linear-gradient(180deg,#ff4a43,#c4121b);border:1px solid #000;box-shadow:0 0 0 1px #ff2a2a55,0 0 16px #ff2a2a55,0 3px 0 #000;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.lbtn:active{transform:translateY(2px)}
+.lbtn .ico{width:16px;height:16px}
+@media(min-width:701px){.lshot:nth-child(n+6){display:none}}
 </style>
 </head>
 <body>
@@ -1168,6 +1202,11 @@ header.top{background:
   </div>
   <div class="card">
     <h2>Resupply list</h2>
+    <div class="lowcfg admin-only">
+      <label>Flag low when the last pot is under<select id="lowFill"><option value="10">10%</option><option value="25">25%</option><option value="40">40%</option><option value="50">50%</option><option value="75">75%</option></select></label>
+      <label>Keep at least this many pots of every paint<select id="lowKeep"><option value="1">1 pot</option><option value="2">2 pots</option><option value="3">3 pots</option></select></label>
+    </div>
+    <p class="tip admin-only" style="font-size:12px">Staples like black and white can keep more: set <b>Keep on hand</b> on the paint itself.</p>
     <div id="resupply"></div>
     <div class="row"><button id="copyList"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy shopping list</button></div>
   </div>
@@ -1209,6 +1248,16 @@ header.top{background:
   </form>
 </dialog>
 <!-- Move dialog -->
+<dialog id="studioDialog"><form method="dialog">
+  <div class="dhead steel"><div><h2>Studio info</h2><span>Shown at the top of the public portfolio</span></div><button value="cancel" class="x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dbody">
+    <label>Studio name<input id="st_name" maxlength="60"></label>
+    <label>Tagline<input id="st_tag" maxlength="120" placeholder="Commissioned miniature painting · tabletop to competition"></label>
+    <label>About (optional)<textarea id="st_about" rows="3" maxlength="400" placeholder="A line or two about you, your style and what you paint"></textarea></label>
+    <label>Commission contact<input id="st_contact" maxlength="120" placeholder="email, @instagram or website"></label>
+  </div>
+  <div class="dfoot"><span></span><button type="button" class="primary" id="st_save">Save</button></div>
+</form></dialog>
 <dialog id="moveDialog"><form method="dialog">
   <div class="dhead steel"><div><h2 id="mvTitle">Move</h2><span>Pick where it should live</span></div><button value="cancel" class="x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dbody"><label>Move into<select id="mvTarget"></select></label></div>
@@ -1273,6 +1322,7 @@ header.top{background:
         </div>
         <label>Open pot fill <b id="fillLbl" style="color:var(--text)">100%</b><input type="range" id="f_fill" min="0" max="100" step="5"></label>
         <label>Size<div class="sizerow"><input type="number" id="f_size" min="0.1" step="any" inputmode="decimal"><select id="f_unit"><option value="ml">ml</option><option value="fl oz">fl oz</option><option value="oz">oz (wt)</option><option value="g">g</option></select></div></label>
+        <label>Keep on hand<select id="f_keep"><option value="0">Studio default</option><option value="1">1 pot</option><option value="2">2 pots</option><option value="3">3 pots</option><option value="4">4 pots</option><option value="5">5 pots</option></select></label>
         <div class="onhand" id="onhand"></div>
       </div>
       <div class="secplate"><span>Use &amp; Finish</span></div>
@@ -1387,7 +1437,18 @@ const KNOWN_UPC={
 };
 const TURBO_DORK=[["5014","TDK015014","3D Glasses","T"],["5069","TDK015069","4D Glasses","T"],["5083","TDK015083","Afterburner","T"],["5137","TDK015137","Blue Raspberry","T"],["5175","TDK015175","Bubblegum Crisis","Z"],["5199","TDK015199","Cloud Nine","T"],["5205","TDK015205","Cold Open","T"],["5229","TDK015229","Crystal Cavern","T"],["5243","TDK015243","Cyberia","T"],["5267","TDK015267","Dark Net","T"],["5274","TDK015274","Dark Ritual","T"],["5304","TDK015304","Dream On","T"],["5311","TDK015311","Electrum","T"],["5328","TDK015328","Fae Wylds","Z"],["5342","TDK015342","Forrest Flux","T"],["5359","TDK015359","Galaxia","T"],["5380","TDK015380","Grave Robber","T"],["5397","TDK015397","Ground Is Lava","T"],["5403","TDK015403","Hemogoblin","Z"],["5427","TDK015427","Ice to Never","T"],["5434","TDK015434","LaserFace","T"],["5441","TDK015441","Let Them Eat Cake","T"],["5458","TDK015458","Leviathan","T"],["5472","TDK015472","Lunar Eclipse","T"],["5502","TDK015502","Miami Sunset","T"],["5519","TDK015519","Midnight City","Z"],["5526","TDK015526","Molten Mantle","T"],["5533","TDK015533","Mother Lode","T"],["5564","TDK015564","Peacock","T"],["5595","TDK015595","Prism Power","Z"],["5625","TDK015625","Radium","T"],["5632","TDK015632","Rainbow Roll","T"],["5663","TDK015663","Romeo/Juliet","Z"],["5687","TDK015687","Scarab","T"],["5694","TDK015694","Shell Shocked","T"],["5700","TDK015700","Shifting Sands","T"],["5731","TDK015731","Skyrat","T"],["5762","TDK015762","Sugar Rush","T"],["5823","TDK015823","Twin Sons","Z"],["5847","TDK015847","Wavelength","T"],["5076","TDK025076","Absinthe","M"],["5090","TDK025090","All That Glitters","M"],["5106","TDK025106","Apple Seed","M"],["5113","TDK025113","Bees Knees","M"],["5120","TDK025120","Black ICE","M"],["5144","TDK025144","Cartridge Family","M"],["5151","TDK025151","Blue Steel","M"],["5168","TDK025168","Box Wine","M"],["5182","TDK025182","Bullion","M"],["5212","TDK025212","Cool Ranch","M"],["5236","TDK025236","Curacao","M"],["5250","TDK025250","Da Ba Dee","M"],["5281","TDK025281","Death By","M"],["5298","TDK025298","Dork","M"],["5335","TDK025335","Fahrenheit","M"],["5366","TDK025366","Gold Rush","M"],["5373","TDK025373","Gordian Knot","M"],["5410","TDK025410","Hotline","M"],["5465","TDK025465","Life On Mars","M"],["5489","TDK025489","Maguro","M"],["5496","TDK025496","Malum Malus","M"],["5540","TDK025540","Multi Pass","M"],["5557","TDK025557","Orange You Glad","M"],["5571","TDK025571","Pearly Gates","M"],["5588","TDK025588","People Eater","M"],["5601","TDK025601","Pucker","M"],["5618","TDK025618","Purl Grey","M"],["5649","TDK025649","Red Queen","M"],["5656","TDK025656","Redrum","M"],["5670","TDK025670","Sakura","M"],["5717","TDK025717","Silver Fox","M"],["5724","TDK025724","Six Shooter","M"],["5748","TDK025748","Sparkle Motion","M"],["5755","TDK025755","Spicy Meatball","M"],["5779","TDK025779","Summoning Sickness","M"],["5786","TDK025786","Syringa","M"],["5793","TDK025793","Taro","M"],["5809","TDK025809","Tin Star","M"],["5816","TDK025816","Turbo","M"],["5830","TDK025830","Two Cents","M"]];
 /* Turbo Dork barcodes = 85005288 + last 4 digits of the SKU */
-const TD_SHIFTS={'LaserFace':['#5A0F2A','#8A7A1E','#2F6B2E'],'Shell Shocked':['#8E4FC9','#C9E68F']};
+// face color first, then the colors it shifts toward (from Turbo Dork's own descriptions; approximate)
+const TD_SHIFTS={'LaserFace':['#5A0F2A','#8A7A1E','#2F6B2E'],'Laserface':['#5A0F2A','#8A7A1E','#2F6B2E'],'Shell Shocked':['#8E4FC9','#C9E68F'],
+ '3D Glasses':['#1E8FD0','#B02A9E'],'4D Glasses':['#2FA35A','#2A5FD0','#C02AA0'],'Afterburner':['#C9A23A','#B0602A','#9AD08A'],'Blue Raspberry':['#2A4FD0','#6A2AB0'],
+ 'Bubblegum Crisis':['#E06AA8','#C9A040'],'Cloud Nine':['#E0A8C8','#D8E08A'],'Cold Open':['#1E4FB0','#156A6E'],'Crystal Cavern':['#A8D0F0','#C08AD0'],
+ 'Cyberia':['#2A2A9A','#8A5AD8'],'Dark Net':['#1E5A2A','#4A3220'],'Dark Ritual':['#3A1A5A','#B8C03A'],'Dream On':['#1E2A6A','#B02A8A','#F0C0B0'],
+ 'Electrum':['#6A8A3A','#C9A23A'],'Fae Wylds':['#C07AC8','#8AB09A'],'Forrest Flux':['#2A7A3A','#2A5AA0','#6A3A9A'],'Galaxia':['#6A3AB0','#1E0E2A'],
+ 'Grave Robber':['#1E4A22','#5A4630','#2A4A6A'],'Ground Is Lava':['#C02020','#D8A830','#E06A1E'],'Hemogoblin':['#E0701E','#6A6A22'],'Ice to Never':['#4A8AD8','#E08AB8','#7A3AB0'],
+ 'Let Them Eat Cake':['#3A3A9A','#6A2A6A','#E0906A'],'Leviathan':['#0E4A50','#3AA0A0'],'Lunar Eclipse':['#6A1A3A','#C0603A'],'Miami Sunset':['#C02A4A','#7A2A9A','#E0802A'],
+ 'Midnight City':['#3A5A9A','#8A5AC8'],'Molten Mantle':['#4A1A6A','#B02A2A','#E0701E'],'Mother Lode':['#E0D8A0','#E0A8C0','#A8C8E8','#A8D8B0'],'Peacock':['#0E6A7A','#2A5AC0'],
+ 'Prism Power':['#E06AB0','#3A7AE0'],'Radium':['#E0D83A','#C9A23A','#4AB04A'],'Rainbow Roll':['#C02A2A','#2AA04A','#2A5AD0','#E0801E','#E0D02A'],'Scarab':['#1E7A4A','#14204A'],
+ 'Shifting Sands':['#C9A848','#7A5A2A'],'Skyrat':['#3A1A5A','#B02A8A','#2A4AA0'],'Sugar Rush':['#C0A0D8','#E0903A'],'Wavelength':['#1E2A8A','#5A2AA0','#D07AB0']};
+function upgradeTD(){for(const p of state.paints){if(p.brand!=='Turbo Dork'||!p.colorUnknown)continue;const sh=TD_SHIFTS[p.name];if(!sh)continue;p.hex=sh[0];p.shift=sh.slice(1);delete p.colorUnknown}}
 function turboDorkByUpc(code){
   const c=String(code).replace(/\D/g,'');if(!/^85005288\d{4}$/.test(c))return null;
   const r=TURBO_DORK.find(x=>x[0]===c.slice(-4));if(!r)return null;
@@ -1464,7 +1525,9 @@ function save(){if(!editable()){toast('View only');renderAll();return}state.upda
 const byId=id=>state.paints.find(p=>p.id===id);
 function onHand(p){const size=+p.size||12;return p.qty>0?(p.qty-1)*size+size*(p.fill??100)/100:0}
 const isOut=p=>!p.qty;
-const isLow=p=>!p.qty||(p.qty===1&&(p.fill??100)<=25);
+const lowCfg=()=>Object.assign({fill:25,keep:1},state.settings||{});
+const keepOf=p=>p.keep||lowCfg().keep;
+const isLow=p=>{const k=keepOf(p);return !p.qty||p.qty<k||(p.qty===k&&(p.fill??100)<=lowCfg().fill)};
 
 /* ---------- toast / copy ---------- */
 let tt;function toast(m){const t=$('#toast');t.classList.remove('act');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
@@ -1632,13 +1695,13 @@ function updateStock(){
   {const f=+$('#f_fill').value/100,pf=$('#potFill');if(pf){const h=eQty?38*f:0;pf.setAttribute('y',(56-h).toFixed(1));pf.setAttribute('height',h.toFixed(1))}}
   $('#f_qty').textContent=eQty;$('#fillLbl').textContent=$('#f_fill').value+'%';
   const ml=onHand({qty:eQty,fill:+$('#f_fill').value,size:+$('#f_size').value||12}),u=$('#f_unit').value||'ml';
-  $('#onhand').textContent=eQty?`≈ ${+ml.toFixed(u==='ml'||u==='g'?1:2)} ${u} on hand${eQty===1&&+$('#f_fill').value<=25?' — running low, time to resupply':''}`:'Out of stock — on the resupply list';
+  $('#onhand').textContent=eQty?`≈ ${+ml.toFixed(u==='ml'||u==='g'?1:2)} ${u} on hand${isLow({qty:eQty,fill:+$('#f_fill').value,keep:+$('#f_keep').value||0})?' — running low, time to resupply':''}`:'Out of stock — on the resupply list';
 }
 function openPaint(p,found){
   editing=p&&p.id&&byId(p.id)?p.id:null;
   const d=Object.assign({name:'',brand:'',line:'',type:'Base',hex:'#808080',upc:'',qty:1,fill:100,size:12,notes:'',air:false,thin:''},p||{});
   $('#f_name').value=d.name;$('#f_brand').value=d.brand;$('#f_line').value=d.line;$('#f_type').value=TYPES.includes(d.type)?d.type:'Other';
-  $('#f_hex').value=d.hex;$('#f_color').value=d.hex;$('#f_upc').value=d.upc||'';$('#f_fill').value=d.fill??100;$('#f_size').value=d.size||12;$('#f_unit').value=d.unit||'ml';
+  $('#f_hex').value=d.hex;$('#f_color').value=d.hex;$('#f_upc').value=d.upc||'';$('#f_fill').value=d.fill??100;$('#f_keep').value=String(d.keep||0);$('#f_size').value=d.size||12;$('#f_unit').value=d.unit||'ml';
   $('#f_notes').value=d.notes||'';$('#f_shift').value=(d.shift||[]).join(', ');{const A=attrs(d);setApp(A.app);$('#f_finish').value=A.finish;$('#f_chem').value=A.chem}$('#f_thin').value=d.thin||'';$('#f_psi').value=d.psi||'';$('#f_needle').value=d.needle||'';eQty=d.qty??1;
   $('#dDelete').classList.toggle('hidden',!editing);$('#dScheme').classList.toggle('hidden',!editing);
   $('#dSave').textContent=editing?'Save changes':'Add to Armoury';
@@ -1659,7 +1722,7 @@ $('#dSave').addEventListener('click',()=>{
   const name=$('#f_name').value.trim();if(!name){toast('Give it a name first');$('#f_name').focus();return}
   if(!validHex($('#f_hex').value)){toast('Color should look like #9A1115');return}
   const data={name,brand:$('#f_brand').value.trim(),line:$('#f_line').value.trim(),type:$('#f_type').value,hex:normHex($('#f_hex').value),
-    upc:$('#f_upc').value.replace(/\D/g,''),qty:eQty,fill:+$('#f_fill').value,size:+$('#f_size').value||12,unit:$('#f_unit').value||'ml',notes:$('#f_notes').value.trim(),app:curApp,air:curApp!=='Brush',finish:$('#f_finish').value,chem:$('#f_chem').value,psi:$('#f_psi').value.trim(),needle:$('#f_needle').value.trim(),thin:$('#f_thin').value.trim(),shift:parseShift($('#f_shift').value)};
+    upc:$('#f_upc').value.replace(/\D/g,''),qty:eQty,fill:+$('#f_fill').value,keep:+$('#f_keep').value||0,size:+$('#f_size').value||12,unit:$('#f_unit').value||'ml',notes:$('#f_notes').value.trim(),app:curApp,air:curApp!=='Brush',finish:$('#f_finish').value,chem:$('#f_chem').value,psi:$('#f_psi').value.trim(),needle:$('#f_needle').value.trim(),thin:$('#f_thin').value.trim(),shift:parseShift($('#f_shift').value)};
   {const old=editing?byId(editing):null;data.colorUnknown=!!(old&&old.colorUnknown&&old.hex===data.hex&&JSON.stringify(old.shift||[])===JSON.stringify(data.shift))}
   if(data.shift.length&&data.type!=='Colorshift'&&!['Metallic'].includes(data.type))data.type='Colorshift';
   if(editing)Object.assign(byId(editing),data);else state.paints.push(Object.assign({id:uid(),added:Date.now()},data));
@@ -2121,6 +2184,7 @@ async function syncBoot(){
   }else{
     state=Object.assign(blank(),d||{});  // public: show the cloud copy, read-only (not saved over this device's own copy)
     setMode('public');setSync('pub');
+    if(!bootedTab){go('gallery')}
   }
 }
 
@@ -2215,6 +2279,35 @@ function groupCard(n,i,sib){const c=coverOf(n),F=allFigs(n);return`<div class="t
   ${organize?orgBar('node',n.id,i,sib):''}</div>`}
 function figCard(f,i,sib){const ph=(f.photos||[])[0],ps=(f.paints||[]).map(byId).filter(Boolean);return`<div class="fcard" data-fig="${f.id}"><div class="cov">${f.private?`<span class="lock">${ICO.lock}</span>`:''}${ph?`<img data-ph="${ph}" src="${photoSrc(ph)}" alt="${esc(f.name)}" loading="lazy">`:'No photo yet'}</div><div class="meta"><b>${esc(f.name)}</b><small>${esc(f.unit||'')}</small><span class="stat-chip st-${f.status||'Planned'}">${f.status||'Planned'}</span>${ps.length?`<div class="dots">${ps.slice(0,8).map(p=>`<i style="background:${swBg(p.hex,p.shift)}" title="${esc(p.name)}"></i>`).join('')}</div>`:''}</div>${organize?orgBar('fig',f.id,i,sib):''}</div>`}
 const orgBar=(k,id,i,n)=>`<div class="orgbar"><button data-mv="${k}:${id}:-1" ${i===0?'disabled':''} aria-label="Move earlier">${ICO.left}</button><button data-mvto="${k}:${id}" aria-label="Move to another group">${ICO.move}</button><button data-mv="${k}:${id}:1" ${i===n-1?'disabled':''} aria-label="Move later">${ICO.right}</button></div>`;
+/* ---------- portfolio landing hero ---------- */
+const studio=()=>Object.assign({name:'Iron Yeti Studio',tag:'Commissioned miniature painting · tabletop to competition',about:'',contact:''},(state.settings||{}).studio||{});
+function heroShots(){
+  const all=[];eachNode(n=>{if(n.private)return;(n.figures||[]).forEach(f=>{if(!f.private&&(f.photos||[]).length)all.push(f)})});
+  const feat=all.filter(f=>f.featured),done=all.filter(f=>!f.featured&&f.status==='Done').reverse(),rest=all.filter(f=>!f.featured&&f.status!=='Done').reverse();
+  return[...feat,...done,...rest].slice(0,7);
+}
+function contactHref(c){c=(c||'').trim();if(!c)return'';if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c))return'mailto:'+c+'?subject='+encodeURIComponent('Commission request · '+studio().name);if(/^@[\w.]+$/.test(c))return'https://instagram.com/'+c.slice(1);if(/^https?:\/\//i.test(c))return c;if(/^[\w-]+\.[\w.-]+/.test(c))return'https://'+c;return''}
+function landingHero(){
+  const S=studio(),shots=heroShots();let figs=0,done=0;eachNode(n=>{if(n.private)return;(n.figures||[]).forEach(f=>{if(f.private)return;figs++;if(f.status==='Done')done++})});
+  const armies=port().themes.filter(n=>!n.private).length,href=contactHref(S.contact),ed=editable();
+  if(!ed&&!shots.length&&!figs)return'';
+  return`<section class="landing">
+   <div class="lhead">
+    <div class="lleft"><span class="lkick">Commission portfolio</span><h1>${esc(S.name)}</h1><p class="ltag">${esc(S.tag)}</p>${S.about?`<p class="labout">${esc(S.about)}</p>`:''}</div>
+     <div class="lright"><div class="lstats"><span><b>${done}</b>models finished</span><span><b>${armies}</b>${armies===1?'project':'projects'}</span><span><b>${state.paints.filter(p=>!SUPPLY_TYPES.includes(p.type)).length}</b>paints in the armoury</span></div>
+     <div class="lcta">${href?`<a class="lbtn" id="ctaCommission" href="${esc(href)}" target="_blank" rel="noopener">${ICO.edit}Request a commission</a>`:''}<button id="ctaArmoury">See the paint armoury</button>${ed?`<button class="admin-only" id="editStudio">${ICO.edit}Edit studio info</button>`:''}</div>
+     </div>${ed&&!href?`<p class="tip admin-only" style="font-size:12px;grid-column:1/-1">Add an email, Instagram handle or website in <b>Edit studio info</b> to show a “Request a commission” button to visitors.</p>`:''}
+    </div>
+   </div>
+   ${shots.length?`<div class="lshots">${shots.map((f,i)=>`<button class="lshot${i===0?' big':''}" data-fig="${f.id}"><img data-ph="${f.photos[0]}" src="${photoSrc(f.photos[0])}" alt="${esc(f.name)}" loading="${i<2?'eager':'lazy'}"><span>${esc(f.name)}</span></button>`).join('')}</div>`
+    :ed?`<p class="tip admin-only">Add photos to finished figures (or tick <b>Feature on the portfolio landing page</b>) and they show up here as a showcase.</p>`:''}
+  </section>${port().themes.length?'<h3 class="galsub">Projects</h3>':''}`;
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#ctaArmoury')){go('armoury');window.scrollTo({top:0,behavior:'smooth'});return}
+  if(e.target.closest('#editStudio')){const S=studio();$('#st_name').value=S.name;$('#st_tag').value=S.tag;$('#st_about').value=S.about;$('#st_contact').value=S.contact;$('#studioDialog').showModal()}
+});
+$('#st_save').addEventListener('click',()=>{if(!guard())return;state.settings=Object.assign({},state.settings||{},{studio:{name:$('#st_name').value.trim()||'Iron Yeti Studio',tag:$('#st_tag').value.trim(),about:$('#st_about').value.trim(),contact:$('#st_contact').value.trim()}});$('#studioDialog').close();save();toast('Studio info saved')});
 function renderGallery(){
   const el=$('#galBody');if(!el)return;
   eachNode(()=>{});                       // upgrade older groups (no subgroups yet) in place
@@ -2224,13 +2317,14 @@ function renderGallery(){
   const node=galAt?findNode(galAt).n:null,groups=node?node.children:port().themes,figs=node?node.figures:[];
   const crumbs=[`<button class="crumb" data-crumb="">Portfolio</button>`,...(node?pathTo(node.id).map(n=>`<button class="crumb" data-crumb="${n.id}">${esc(n.name)}</button>`):[])].join(`<span class="sep">${ICO.right}</span>`);
   const tn=trash().length;
-  el.innerHTML=`<div class="galtop"><nav class="crumbs">${crumbs}</nav>
+  el.innerHTML=`<div class="galtop${node?'':' root'}"><nav class="crumbs">${crumbs}</nav>
     <div class="admin-only galacts">
       <button id="newGroup">${ICO.folder}${node?'New subgroup':'New group'}</button>
       ${node?`<button class="primary" id="newFig">${ICO.plus}Add figure</button><button id="editGroup">${ICO.edit}Edit</button>`:''}
       <button id="orgToggle" class="${organize?'on':''}">${ICO.sort}${organize?'Done organizing':'Organize'}</button>
       <button id="openTrash">${ICO.bin}Recently deleted${tn?` (${tn})`:''}</button>
     </div></div>
+    ${!node?landingHero():''}
     ${node?`<div class="thhead"><h2>${esc(node.name)}${node.private?' <span class="admin-badge">PRIVATE</span>':''}</h2><span class="fac">${esc(node.faction||'')}</span>${node.client&&editable()?` · <small style="color:var(--muted)">Client: ${esc(node.client)}</small>`:''}<p>${esc(node.description||'')}</p><div class="prog" style="max-width:320px"><i style="width:${pct(node)}%"></i></div></div>`:''}
     ${groups.length?`${node?'<h3 class="galsub">Groups</h3>':''}<div class="tgrid">${groups.map((n,i)=>groupCard(n,i,groups.length)).join('')}</div>`:''}
     ${figs.length?`<h3 class="galsub">Figures</h3><div class="fgrid">${figs.map((f,i)=>figCard(f,i,figs.length)).join('')}</div>`:''}
@@ -2316,13 +2410,14 @@ function renderFigure(editNow){
       <label>Client (never public)<input id="fg_client" value="${esc(f.client||'')}"></label>
      </div>
      <label>Notes (shown publicly)<textarea id="fg_notes" rows="2">${esc(f.notes||'')}</textarea></label>
+     <label class="chk"><input type="checkbox" id="fg_featured" ${f.featured?'checked':''}> Feature on the portfolio landing page</label>
      <label class="chk"><input type="checkbox" id="fg_private" ${f.private?'checked':''}> Private: hide this figure from the public gallery</label>`:''}
    </div>
    ${ed?`<div class="dfoot"><button class="danger" id="figDel">${ICO.bin}Delete</button><div style="display:flex;gap:8px"><button id="figMove">${ICO.move}Move</button><button class="primary" id="figSave">Save</button></div></div>`:''}`;
   hydrate($('#figBody'));
   if(editNow)setTimeout(()=>{const n=$('#fg_name');n&&(n.focus(),n.select())},150);
 }
-function figFields(f){if(!$('#fg_name'))return;f.name=$('#fg_name').value.trim()||f.name;f.unit=$('#fg_unit').value.trim();f.status=$('#fg_status').value;f.client=$('#fg_client').value.trim();f.notes=$('#fg_notes').value.trim();f.private=$('#fg_private').checked}
+function figFields(f){if(!$('#fg_name'))return;f.name=$('#fg_name').value.trim()||f.name;f.unit=$('#fg_unit').value.trim();f.status=$('#fg_status').value;f.client=$('#fg_client').value.trim();f.notes=$('#fg_notes').value.trim();f.private=$('#fg_private').checked;f.featured=$('#fg_featured').checked}
 $('#figBody').addEventListener('click',async e=>{
   const{t,f}=findFig(figOpen);if(!f)return;
   if(e.target.closest('#figClose')){$('#figDialog').close();return}
@@ -2454,10 +2549,13 @@ $('#kitAll').addEventListener('click',async()=>{
 });
 
 /* ---------- tabs & boot ---------- */
-function go(tab){$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));if(tab==='wheel')drawWheel();if(tab==='schemes')renderSchemes();if(tab==='gallery')renderGallery();if(tab==='scan')loadCatalog();if(tab!=='scan'&&scanning)stopScan();window.scrollTo({top:0})}
+var bootedTab=false;
+function go(tab){bootedTab=true;$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));if(tab==='wheel')drawWheel();if(tab==='schemes')renderSchemes();if(tab==='gallery')renderGallery();if(tab==='scan')loadCatalog();if(tab!=='scan'&&scanning)stopScan();window.scrollTo({top:0})}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
-function renderAll(){renderStats();renderArmoury();renderResupply();renderGallery();if($('#tab-schemes').classList.contains('on'))renderSchemes();drawWheel()}
+function renderLowCfg(){const c=lowCfg();if($('#lowFill'))$('#lowFill').value=String(c.fill);if($('#lowKeep'))$('#lowKeep').value=String(c.keep)}
+['lowFill','lowKeep'].forEach(id=>$('#'+id).addEventListener('change',()=>{if(!guard()){renderLowCfg();return}state.settings=Object.assign({},state.settings||{},{fill:+$('#lowFill').value,keep:+$('#lowKeep').value});save();toast('Low-stock alert updated')}));
+function renderAll(){upgradeTD();renderLowCfg();renderStats();renderArmoury();renderResupply();renderGallery();if($('#tab-schemes').classList.contains('on'))renderSchemes();drawWheel()}
 fillTypes($('#fType'),true);fillTypes($('#f_type'));$('#f_finish').innerHTML=FINISHES.map(f=>`<option>${f}</option>`).join('');$('#f_chem').innerHTML=CHEMS.map(f=>`<option>${f}</option>`).join('');
 $('#brandList').innerHTML=BRANDS.map(b=>`<option value="${esc(b)}">`).join('');
 $('#factionList').innerHTML=FACTIONS.map(f=>`<option value="${esc(f)}">`).join('');
