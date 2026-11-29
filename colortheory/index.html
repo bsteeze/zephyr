@@ -1023,7 +1023,7 @@ header.top{background:
 .buy em{display:block;font-style:normal;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold3)}
 .buy{flex-wrap:wrap}.buy span{flex:1 1 0!important;width:auto!important;display:block!important;white-space:normal}
 .buy button{width:100%;padding:6px 10px!important;min-height:0!important;font-size:11px;font-weight:700;color:var(--gold3)!important;border-color:var(--gold2)!important}
-.presult{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
+.presult{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
 
 .lowcfg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}
 @media(max-width:520px){.lowcfg{grid-template-columns:1fr}}
@@ -1130,6 +1130,18 @@ dialog.wide{max-width:860px;width:96vw}
 .studioSeg .sm{display:none}
 @media(max-width:560px){.studioSeg .lg{display:none}.studioSeg .sm{display:inline}
  .propFoot{flex-direction:column-reverse;align-items:stretch}.propFoot>div{display:grid!important;grid-template-columns:1fr 1fr}.propFoot #propView{grid-column:1/-1}.propFoot>.danger{align-self:flex-start}}
+
+/* align Buy-to-finish boxes and + List buttons across cards */
+.presult{align-items:stretch}
+.slot{display:flex!important;flex-direction:column}
+.slot .meta{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.slot .meta .badge{margin-top:4px}
+.slot .buy{margin-top:auto!important;align-self:stretch;display:grid!important;grid-template-columns:18px 1fr;grid-template-rows:1fr auto;gap:6px 8px;align-items:start}
+.slot .meta .badge+.buy,.slot .meta .badge~.buy{margin-top:auto!important}
+.slot .buy i{margin-top:2px}
+.slot .buy button{grid-column:1/-1;align-self:end}
+.slot .buy{min-height:104px}
+.slot .meta>.badge{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -1909,7 +1921,7 @@ function buildSlots(){
   return T.map((t,i)=>{
     const role=roles[i]||'accent';let pick=null,d=999;
     if(baseP&&t===baseP.hex){pick=baseP;d=0}
-    else{const n=rankFor(t,role,used,baseP);const k=n.length?(slotOffsets[i]||0)%n.length:0;if(n[k]){pick=n[k].p;d=n[k].d}}
+    else{const tapped=slotOffsets[i]||0,n=rankFor(t,role,used,baseP).filter(x=>tapped||(x.d<30&&x.score<38));const k=n.length?tapped%n.length:0;if(n[k]){pick=n[k].p;d=n[k].d}}
     if(pick)used.push(pick.id);
     const buy=(d>=14||!pick)?buyFor(t,role):null;
     return{target:t,paint:pick,d,role:(ROLE[role]||ROLE.accent).name,roleKey:role,buy};
@@ -1928,7 +1940,7 @@ function renderSchemes(){
   $('#hTip').textContent=(rec&&R0?R0.name+': '+R0.note+' ':'')+HARM[harmony].tip+(s<12&&!['mono','recipe'].includes(harmony)?' (Heads up: greys and blacks have almost no hue, so wheel harmonies get weird. Try a colored base.)':'');
   if(!state.paints.length){$('#pResult').innerHTML='<p class="empty">Add some paints to the Armoury and they\'ll show up here.</p>';}
   else $('#pResult').innerHTML=buildSlots().map((sl,i)=>{
-    const p=sl.paint,[cls,lbl]=matchBadge(sl.d);
+    const p=sl.paint,[cls,lbl]=p&&sl.d>=26?['b-miss','Poor match']:matchBadge(sl.d);
     const pc=p?swBg(p.hex,p.shift):sl.target,b=sl.buy;
     return`<div class="slot" data-i="${i}" title="Tap for the next-best pot"><div class="big" style="--c:${p?p.hex:sl.target};${p&&p.shift&&p.shift.length?'background:'+pc:''}"><span class="role">${sl.role}</span><span class="ideal" style="--t:${sl.target}" title="Ideal ${sl.target}"></span></div>
       <div class="meta"><b>${p?esc(p.name):'Nothing close yet'}</b><small>${p?esc(p.type||'')+' · '+colorName(p.hex):''}</small><small class="idl">ideal: ${colorName(sl.target).toLowerCase()} · ${(ROLE[sl.roleKey]||ROLE.accent).hint}</small><span class="badge ${cls}">${lbl}</span>
