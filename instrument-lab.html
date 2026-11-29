@@ -46,7 +46,24 @@
   .seg button.on{background:rgba(89,216,242,.14);color:var(--cyan)}
   .toggle{display:flex!important;align-items:center;gap:8px!important;text-transform:none!important;letter-spacing:0!important;font-size:.9rem!important;font-weight:600!important;color:var(--ink)!important;cursor:pointer;min-width:0!important;flex:0 0 auto!important;padding-bottom:9px}
   .toggle input{width:18px;height:18px;accent-color:#e6b85d}
-  .info.songs{grid-template-columns:1fr}
+  .info.songs{--songH:clamp(340px,64vh,720px);grid-template-columns:minmax(0,1fr) 148px;gap:12px 16px;align-items:start}
+  .songhead{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+  .songhead h2{margin:2px 0 0}
+  .songhead .row2{margin:0}
+  .songhead p{margin:4px 0 0;font-size:.9rem}
+  .songside{display:flex;flex-direction:column;gap:8px;max-height:var(--songH);overflow:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+  .songside .songcard{width:100%}
+  .songside .songcard.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(239,196,102,.45);background:rgba(239,196,102,.12)}
+  .songside .kick{padding:0 0 2px;text-align:center}
+  .songmain .sheet{max-height:var(--songH)}
+  @media(max-width:820px){
+    .info.songs{grid-template-columns:1fr}
+    .songside{order:2;flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;padding-bottom:6px}
+    .songside .songcard{width:auto;flex:0 0 auto}
+    .songside .kick{display:none}
+    .songmain{order:3}
+    .songmain .sheet{max-height:52vh}
+  }
   .songcard{display:grid;place-items:center;gap:2px;padding:8px 8px 6px;border-radius:12px;border:1px solid var(--line);background:rgba(5,9,20,.6);color:var(--ink);font:inherit;cursor:pointer;min-width:84px}
   .songcard svg{width:66px;height:auto}
   .songcard b{font-size:1rem}
@@ -855,17 +872,15 @@ function renderSongs(){
   songIdx=Math.min(songIdx,f.length-1);
   const cur=f[songIdx], nxt=f[(songIdx+1)%f.length], sh=shapeFor(cur.root,cur.type);
   const seen=new Set(), uniq=f.filter(c=>{ const k=c.name; if(seen.has(k)) return false; seen.add(k); return true; });
-  const cards=uniq.map(c=>{ const s2=shapeFor(c.root,c.type); return `<button class="songcard" data-root="${c.root}" data-type="${c.type}">${s2?shapeDiagram(s2,c.root):''}<b>${esc(c.name)}</b></button>`; }).join('');
-  el.innerHTML=`<div><p class="kick">${esc(song.artist||'My song')} · ${song.beats||4}/4 · ${song.bpm} BPM${capo?' · Capo '+capo:''}</p><h2>${esc(song.title)}</h2>
-      ${song.url?`<p><a href="${esc(song.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800">Open the song ↗</a></p>`:''}
-      <div class="row2"><span class="kick" style="margin:0">Transpose</span><button class="btn-ghost" id="trDown" aria-label="Down a half step">− ½</button><b style="min-width:3ch;text-align:center">${songTrans>0?'+':''}${songTrans}</b><button class="btn-ghost" id="trUp" aria-label="Up a half step">+ ½</button>${songTrans?'<button class="btn-ghost" id="trReset">Original key</button>':''}</div>
-      ${capo?`<p>Capo on fret ${capo}. The shapes below are what your fingers play with the capo on; the song sounds ${capo} half steps higher.</p>`:''}
-      ${song.note?`<p>${esc(song.note)}</p>`:''}
-      <div class="row2">${song.user?'<button class="btn-ghost" id="songEdit">Edit</button><button class="btn-ghost" id="songDel">Delete</button>':'<button class="btn-ghost" id="songCopy">Copy &amp; edit</button>'}</div></div>
-    <div><p class="kick">Chords you need · tap to hear</p><div class="chips">${cards}</div></div>
-    <div><div class="nowrow"><div><p class="kick">Now · chord ${songIdx+1} of ${f.length}</p><div class="nowchord">${esc(cur.name)}</div><p>Next up: <b>${esc(nxt.name)}</b></p></div>${sh?`<div class="diagram">${shapeDiagram(sh,cur.root)}</div>`:''}
-      <div class="row2"><button class="btn-ghost" id="songPrev">◀ Back</button><button class="btn-gold" id="songNext">Next chord ▶</button></div></div>
-      <p class="kick" style="margin-top:16px">Chord sheet · tap a chord to jump to it</p>${sheetHtml(parsed)}</div>`;
+  const cards2=uniq.map(c=>{ const s2=shapeFor(c.root,c.type); return `<button class="songcard${c.name===cur.name?' on':''}" data-root="${c.root}" data-type="${c.type}">${s2?shapeDiagram(s2,c.root):''}<b>${esc(c.name)}</b></button>`; }).join('');
+  el.innerHTML=`<div class="songhead"><div><p class="kick">${esc(song.artist||'My song')} · ${song.beats||4}/4 · ${song.bpm} BPM${capo?' · Capo '+capo:''}</p><h2>${esc(song.title)}</h2>
+      ${capo?`<p>Capo on fret ${capo} — shapes shown are what your fingers play.</p>`:''}${song.note?`<p>${esc(song.note)}</p>`:''}</div>
+      <div class="row2"><button class="btn-ghost" id="trDown" aria-label="Down a half step">− ½</button><b style="min-width:3ch;text-align:center">${songTrans>0?'+':''}${songTrans}</b><button class="btn-ghost" id="trUp" aria-label="Up a half step">+ ½</button>${songTrans?'<button class="btn-ghost" id="trReset">Original key</button>':''}
+        <button class="btn-ghost" id="songPrev">◀</button><button class="btn-gold" id="songNext">${esc(cur.name)} → ${esc(nxt.name)} ▶</button>
+        ${song.url?`<a href="${esc(song.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:800">Song link ↗</a>`:''}
+        ${song.user?'<button class="btn-ghost" id="songEdit">Edit</button><button class="btn-ghost" id="songDel">Delete</button>':'<button class="btn-ghost" id="songCopy">Copy &amp; edit</button>'}</div></div>
+    <div class="songmain">${sheetHtml(parsed)}</div>
+    <aside class="songside"><p class="kick">Chords</p>${cards2}</aside>`;
   const sheet=document.getElementById('sheet'); if(sheet){ sheet.scrollTop=oldScroll; if(songPlay){ const on=sheet.querySelector('.cs.on'); if(on){ const r=on.getBoundingClientRect(), sr=sheet.getBoundingClientRect(); if(r.top<sr.top||r.bottom>sr.bottom) sheet.scrollTop+= r.top-sr.top-sr.height/3; } } }
 }
 $('info').addEventListener('click',e=>{
