@@ -46,8 +46,6 @@
   .seg button.on{background:rgba(89,216,242,.14);color:var(--cyan)}
   .toggle{display:flex!important;align-items:center;gap:8px!important;text-transform:none!important;letter-spacing:0!important;font-size:.9rem!important;font-weight:600!important;color:var(--ink)!important;cursor:pointer;min-width:0!important;flex:0 0 auto!important;padding-bottom:9px}
   .toggle input{width:18px;height:18px;accent-color:#e6b85d}
-  .btn-ghost{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;white-space:nowrap}
-  .btn-ghost:hover{border-color:rgba(239,196,102,.55)}
   .btn-gold{font:inherit;font-weight:800;border:0;border-radius:12px;padding:11px 20px;background:linear-gradient(135deg,#ffe8a3,#e6b85d 45%,#b47a2c);color:#1b1206;cursor:pointer;white-space:nowrap}
   .btn-quiet{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:12px;padding:10px 16px;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
   .btn-quiet:hover{border-color:rgba(239,196,102,.45)}
@@ -141,7 +139,6 @@
       <div class="modectl ctl on" data-for="scales" style="flex:2">
         <label>Key<select id="sRoot"></select></label>
         <label style="flex:2">Scale<select id="sType"></select></label>
-        <label style="flex:2">Position<select id="sPos"></select></label>
       </div>
       <div class="modectl ctl" data-for="chords" style="flex:2">
         <label>Root<select id="cRoot"></select></label>
@@ -158,12 +155,6 @@
       <label class="toggle"><input type="checkbox" id="flipV"> Vertical view</label>
       <label class="toggle" id="natWrap"><input type="checkbox" id="naturals"> Natural notes only (no sharps/flats)</label>
       <span class="spacer" style="flex:1"></span>
-      <span id="stepBar" style="display:none;gap:8px;align-items:center">
-        <button class="btn-ghost" id="posPrev" title="Previous position" aria-label="Previous position">◀ Pos</button>
-        <button class="btn-ghost" id="posNext" title="Next position" aria-label="Next position">Pos ▶</button>
-        <button class="btn-ghost" id="stepBack" title="Previous note" aria-label="Previous note">◀</button>
-        <button class="btn-ghost" id="stepFwd" title="Next note in the pattern" aria-label="Next note">Step ▶</button>
-      </span>
       <button class="btn-gold" id="playBtn">▶ Play scale</button>
     </div>
   </section>
@@ -265,7 +256,7 @@ const SHAPES = {
 const ROOT_KEY = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 
 /* ---------- state ---------- */
-const S = Object.assign({inst:'guitar',tun:0,mode:'explore',sRoot:9,sType:'pmin',cRoot:0,cType:'maj',labels:'note',lefty:false,vertical:null,naturals:false,game:'find',pRange:5,shape:true,sPos:'all'},
+const S = Object.assign({inst:'guitar',tun:0,mode:'explore',sRoot:9,sType:'pmin',cRoot:0,cType:'maj',labels:'note',lefty:false,vertical:null,naturals:false,game:'find',pRange:5,shape:true},
   (()=>{try{return JSON.parse(localStorage.getItem('zephyr.lab')||'{}')}catch(e){return{}}})());
 const save = () => {try{localStorage.setItem('zephyr.lab',JSON.stringify(S))}catch(e){}};
 let tapped = null;   // pitch class tapped in explore mode
@@ -336,54 +327,6 @@ function currentShape(){
   return {name:nm, frets:sh};
 }
 
-/* ---------- scale positions ---------- */
-// A "position" is a box of frets anchored on one scale degree played on the lowest string:
-// Position 1 starts on the root, the next starts on the 2nd note of the scale, and so on.
-// Value = which scale degree sits on the lowest string, so the shape follows you when you change key.
-function scalePositions(){
-  const tun=tuning(), F=inst().frets, ivs=SCALES[S.sType][1], w=ivs.length>=7?5:4, t0=tun[0], out=[];
-  ivs.forEach((iv,k)=>{ const a=(((S.sRoot+iv-t0)%12)+12)%12; if(a+2<=F) out.push({k,a,b:Math.min(a+w-1,F)}); });
-  // number from the root position (root on the lowest string) and climb the neck from there
-  const a0=(((S.sRoot-t0)%12)+12)%12, rel=p=>(((p.a-a0)%12)+12)%12;
-  out.sort((x,y)=>rel(x)-rel(y));
-  out.forEach((p,i)=>p.n=i+1);
-  return out;
-}
-function activePosition(){
-  if(S.mode!=='scales'||S.sPos==='all') return null;
-  return scalePositions().find(p=>String(p.k)===String(S.sPos))||null;
-}
-function buildPositions(){
-  const ps=scalePositions();
-  if(S.sPos!=='all' && !ps.some(p=>String(p.k)===String(S.sPos))) S.sPos='all';
-  $('sPos').innerHTML='<option value="all">Whole neck</option>'+ps.map(p=>`<option value="${p.k}">Position ${p.n} · ${p.a===0?'open':'frets '+p.a}–${p.b}${p.k===0?' (root on low string)':''}</option>`).join('');
-  $('sPos').value=S.sPos;
-}
-
-/* ---------- stepping through the pattern ---------- */
-let stepM=null;   // pitch of the note currently being stepped on
-function patternPitches(){
-  const tun=tuning(), ivs=SCALES[S.sType][1], pos=activePosition(), F=inst().frets, a=pos?pos.a:0, b=pos?pos.b:F, set=new Set();
-  tun.forEach(t=>{ for(let f=a;f<=b;f++){ const m=t+f; if(ivs.includes(((m-S.sRoot)%12+12)%12)) set.add(m); } });
-  return [...set].sort((x,y)=>x-y);
-}
-function stepNote(dir){
-  if(S.mode!=='scales') return;
-  const ps=patternPitches(); if(!ps.length) return;
-  let i = stepM===null ? (dir>0?-1:ps.length) : ps.indexOf(stepM);
-  if(i<0) i = dir>0 ? -1 : ps.length;
-  i=(i+dir+ps.length)%ps.length;
-  stepM=ps[i]; playNote(stepM,0,.7); draw(); ping(stepM);
-  const iv=((stepM-S.sRoot)%12+12)%12;
-  $('boardHint').textContent=`Note ${i+1} of ${ps.length}: ${noteName(stepM%12)} (${DEG[iv]}). Press Step again for the next one.`;
-}
-function stepPosition(dir){
-  const ps=scalePositions(); if(!ps.length) return;
-  let i = S.sPos==='all' ? (dir>0?-1:ps.length) : ps.findIndex(p=>String(p.k)===String(S.sPos));
-  i=(i+dir+ps.length)%ps.length;
-  S.sPos=String(ps[i].k); refresh();
-}
-
 /* ---------- fretboard drawing ---------- */
 const pcColor = pc => `hsl(${(pc*30+200)%360} 70% 62%)`;
 function draw(){
@@ -408,8 +351,7 @@ function draw(){
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   svg.setAttribute('width',W); svg.setAttribute('height',H);
   if(!vert) svg.style.minWidth = W+'px'; else svg.style.minWidth='';
-  const set=activeSet(), shape=currentShape(), pos=activePosition(), parts=[];
-  const inPos=f=>!pos||(f>=pos.a&&f<=pos.b);
+  const set=activeSet(), shape=currentShape(), parts=[];
   // wood
   const x0=X(head,0), x1=X(head+F*fw,0);
   parts.push(vert
@@ -436,12 +378,6 @@ function draw(){
     const c=across(s), thick=1+(n-1-s)*.35*(S.inst==='bass'?1.6:1);
     parts.push(`<line x1="${X(head,c)}" y1="${Y(head,c)}" x2="${X(head+F*fw,c)}" y2="${Y(head+F*fw,c)}" stroke="#d9c7a0" stroke-width="${thick.toFixed(2)}" opacity=".85"/>`);
   }
-  // highlighted scale position (the box you are playing from)
-  if(pos){
-    const aS = pos.a===0 ? head-42 : fretLine(pos.a-1), aE = fretLine(pos.b), c0=pad-16, c1=pad+(n-1)*gap+16;
-    const bx=[X(aS,c0),X(aE,c1)], by=[Y(aS,c0),Y(aE,c1)];
-    parts.push(`<rect x="${Math.min(...bx)}" y="${Math.min(...by)}" width="${Math.abs(bx[1]-bx[0])}" height="${Math.abs(by[1]-by[0])}" rx="9" fill="#efc466" fill-opacity=".12" stroke="#efc466" stroke-opacity=".8" stroke-width="2" stroke-dasharray="7 5"/>`);
-  }
   // note cells
   const sIv=SCALES[S.sType][1], minorish = (S.mode==='scales' && sIv.includes(3) && !sIv.includes(4)) || (S.mode==='chords' && CHORDS[S.cType][2].includes(3));
   const root = S.mode==='scales'?S.sRoot:S.mode==='chords'?S.cRoot:0;
@@ -457,8 +393,7 @@ function draw(){
       const iv=((pc-set.root)%12+12)%12, inSet=set.ivs.includes(iv);
       if(shape){
         const sf=shape.frets[s]; show = sf===f; if(show){ isRoot = iv===0 } else if(inSet){ show=true; op=.16; rad=9 }
-      } else { show=inSet; isRoot=iv===0; if(show && pos && (f<pos.a||f>pos.b)){ op=.14; rad=9; } }
-      if(show && S.mode==='scales' && stepM!==null && m===stepM && inPos(f)){ op=1; rad=17; strokeCol='#ffffff'; }
+      } else { show=inSet; isRoot=iv===0; }
       if(show){ label = S.labels==='deg' ? DEG[iv] : noteName(pc); if(isRoot){ fill='#efc466'; strokeCol='#fff7dc' } }
     } else if(S.mode==='practice'){
       show=true; op=.12; rad=10; fill='#59d8f2'; label='';
@@ -477,8 +412,8 @@ function draw(){
   svg.innerHTML=parts.join('');
   $('legend').innerHTML = S.mode==='explore'
     ? '<span><i style="background:'+pcColor(9)+'"></i>Each note has its own color</span>'
-    : S.mode==='practice' ? '' : '<span><i style="background:#efc466"></i>Root (home note)</span><span><i style="background:'+pcColor(4)+'"></i>Other notes</span>'+(pos?'<span><i style="background:transparent;border:2px dashed #efc466;border-radius:4px"></i>Your position</span>':'');
-  $('boardHint').textContent = {explore:'Tap any spot to hear it. Every place that note lives lights up.',scales:pos?'The dashed box is your position. Stay inside it and play every bright note. Faded notes belong to the neighboring positions.':'Tap any note to hear it. Gold dots are the root: start and end there.',chords: shape?'Big dots show where your fingers go. ✕ means don’t play that string. Tap Strum to hear it.':'These are the notes in the chord. Tap Strum to hear them together.',practice:S.game==='find'?'Tap the fretboard to answer.':'Name the glowing note using the buttons below.'}[S.mode];
+    : S.mode==='practice' ? '' : '<span><i style="background:#efc466"></i>Root (home note)</span><span><i style="background:'+pcColor(4)+'"></i>Other notes</span>';
+  $('boardHint').textContent = {explore:'Tap any spot to hear it. Every place that note lives lights up.',scales:'Tap any note to hear it. Gold dots are the root: start and end there.',chords: shape?'Big dots show where your fingers go. ✕ means don’t play that string. Tap Strum to hear it.':'These are the notes in the chord. Tap Strum to hear them together.',practice:S.game==='find'?'Tap the fretboard to answer.':'Name the glowing note using the buttons below.'}[S.mode];
 }
 
 /* ---------- info panel ---------- */
@@ -511,7 +446,7 @@ function renderInfo(){
   } else if(S.mode==='scales'){
     const [nm,ivs,desc]=SCALES[S.sType];
     el.innerHTML=`<div><p class="kick">${tunName}</p><h2>${noteName(S.sRoot)} ${nm}</h2><p>${desc}</p><div class="chips">${chipsFor(S.sRoot,ivs)}</div></div>
-      <div><p class="kick">How to practice</p><p>Start on a gold root, play every lit note up to the next root, then come back down. Use the metronome below and keep it slow and even.</p>${activePosition()?`<p><b>Position ${activePosition().n}:</b> ${activePosition().a===0?'open strings':'frets '+activePosition().a}–${activePosition().b}. Keep your hand in the box and learn it until you can play it up and down without looking. Then step to the next position up the neck.</p>`:''}<p>Switch <b>Labels → Degrees</b> to see the pattern as numbers. The pattern stays the same in any key, so learn it once and slide it anywhere.</p></div>`;
+      <div><p class="kick">How to practice</p><p>Start on a gold root, play every lit note up to the next root, then come back down. Use the metronome below and keep it slow and even.</p><p>Switch <b>Labels → Degrees</b> to see the pattern as numbers. The pattern stays the same in any key, so learn it once and slide it anywhere.</p></div>`;
   } else if(S.mode==='chords'){
     const [nm,suf,ivs,desc]=CHORDS[S.cType], sh=currentShape(), lib=SHAPES[S.inst];
     const avail = lib ? Object.keys(lib) : [];
@@ -600,9 +535,7 @@ $('playBtn').addEventListener('click',()=>{
   if(S.mode!=='scales') return;
   if(playing){ playing.forEach(clearTimeout); playing=null; $('playBtn').textContent='▶ Play scale'; return; }
   const tun=tuning(), ivs=SCALES[S.sType][1]; let base=Math.min(...tun); while(base%12!==S.sRoot) base++;
-  let seq=[...ivs.map(i=>base+i), base+12, ...ivs.slice().reverse().map(i=>base+i)];
-  const ap=activePosition();
-  if(ap){ const up=[...new Set(tun.flatMap(t=>{ const o=[]; for(let f=ap.a;f<=ap.b;f++){ const m=t+f; if(ivs.includes(((m-S.sRoot)%12+12)%12)) o.push(m); } return o; }))].sort((x,y)=>x-y); seq=[...up,...up.slice(0,-1).reverse()]; }
+  const seq=[...ivs.map(i=>base+i), base+12, ...ivs.slice().reverse().map(i=>base+i)];
   const step=60/(+$('bpm').value)/ (S.sType==='chrom'?2:1);
   playing=seq.map((m,i)=>setTimeout(()=>{ playNote(m,0,.55); ping(m); const pc=m%12; document.querySelectorAll('#info .chip').forEach(c=>c.classList.toggle('ping',+c.dataset.pc===pc)); if(i===seq.length-1){ setTimeout(()=>{ document.querySelectorAll('#info .chip.ping').forEach(c=>c.classList.remove('ping')); $('playBtn').textContent='▶ Play scale'; playing=null; },400); } }, i*step*1000));
   $('playBtn').textContent='■ Stop';
@@ -622,7 +555,7 @@ function refresh(){
   $('playBtn').style.display = (S.mode==='scales'||S.mode==='chords')?'':'none';
   $('playBtn').textContent = S.mode==='chords' ? '▶ Strum' : (playing?'■ Stop':'▶ Play scale');
   $('natWrap').style.display = (S.mode==='explore'||S.mode==='practice')?'':'none';
-  stepM=null; buildPositions(); $('stepBar').style.display = S.mode==='scales' ? 'flex' : 'none'; draw(); renderInfo(); save();
+  draw(); renderInfo(); save();
 }
 $('instGrid').innerHTML=Object.entries(INST).map(([k,v])=>`<button class="inst" data-inst="${k}">${ICON[k]}<b>${v.name}</b><small>${v.sub}</small></button>`).join('');
 $('instGrid').addEventListener('click',e=>{ const b=e.target.closest('.inst'); if(!b) return; S.inst=b.dataset.inst; S.tun=0; tapped=null; practice.target=null; buildTunings(); refresh(); const t=tuning(); playNote(t[0]); });
@@ -632,11 +565,6 @@ $('sRoot').innerHTML=$('cRoot').innerHTML=ROOTNAME.map((n,i)=>`<option value="${
 $('sType').innerHTML=Object.entries(SCALES).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
 $('cType').innerHTML=Object.entries(CHORDS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
 $('tuning').addEventListener('change',()=>{ S.tun=+$('tuning').value; practice.target=null; refresh(); });
-$('posPrev').addEventListener('click',()=>stepPosition(-1));
-$('posNext').addEventListener('click',()=>stepPosition(1));
-$('stepFwd').addEventListener('click',()=>stepNote(1));
-$('stepBack').addEventListener('click',()=>stepNote(-1));
-$('sPos').addEventListener('change',()=>{ S.sPos=$('sPos').value; refresh(); });
 $('sRoot').addEventListener('change',()=>{ S.sRoot=+$('sRoot').value; refresh(); });
 $('sType').addEventListener('change',()=>{ S.sType=$('sType').value; refresh(); });
 $('cRoot').addEventListener('change',()=>{ S.cRoot=+$('cRoot').value; refresh(); });
