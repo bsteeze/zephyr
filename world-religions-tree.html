@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050914">
 <title>World Religions Tree: How Every Faith Branched | Zephyr</title>
 <script src="/analytics.js"></script>
 <meta name="description" content="An interactive tree of 400+ world religions, sects and movements, from prehistory to today. Tap any branch to see when it began, where, and why it split.">
@@ -18,22 +19,22 @@
    COLOUR white paper (night: deep ink), ten family inks drawn from each tradition's own colours
    TYPE Literata 600 for names and titles + Inter for labels
    LAYOUT laptop: bar on top, tree left, detail panel right; phone: bar, chips, tree, sheet slides up */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11151b);--ink:light-dark(#141821,#e8ebf0);--mut:light-dark(#5c6573,#9aa4b2);--line:light-dark(#e4e7ec,#252c36);--panel:light-dark(#f6f7f9,#171c24);--grid:light-dark(#eef0f3,#1b212a);
+:root{color-scheme:dark;--bg:#050914;--ink:#f7f8ff;--mut:#aeb9cf;--line:rgba(159,184,229,.16);--panel:#0b1530;--grid:rgba(159,184,229,.07);--gold:#efc466;
 --f-ind:light-dark(#9a6b3c,#d1a273);--f-eas:light-dark(#0f8b8d,#43c6c7);--f-pag:light-dark(#66727f,#9fabb8);--f-irn:light-dark(#c2457a,#e984ad);--f-hin:light-dark(#dd5f12,#f6a15c);--f-dha:light-dark(#b08600,#e8c03a);--f-jud:light-dark(#2563c9,#79a5f2);--f-chr:light-dark(#c62d42,#f07686);--f-isl:light-dark(#168a4f,#55c88c);--f-eso:light-dark(#7b52ab,#b394e6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(239,196,102,.08),transparent 60%),radial-gradient(900px 500px at 0% 100%,rgba(79,110,200,.12),transparent 60%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
 button{font:inherit;color:inherit}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px max(2vw,16px) 8px;border-bottom:1px solid var(--line)}
 .ttl{flex:1 1 300px}
-.home{display:inline-block;font-size:13px;color:var(--mut);text-decoration:none;margin-bottom:2px}.home:hover{color:var(--ink)}
-h1{font:600 clamp(24px,3vw,32px)/1.05 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
+.home{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-decoration:none;margin-bottom:2px}.home:hover{color:var(--ink)}
+h1{font:500 clamp(26px,3.2vw,36px)/1.05 Georgia,serif;letter-spacing:-.02em;margin:0;color:#f7f8ff}
 .sub{margin:4px 0 0;color:var(--mut);font-size:14px}
 .tools{display:flex;gap:8px;align-items:center;flex:1 1 320px;justify-content:flex-end}
 .find{position:relative;flex:1 1 220px;max-width:380px}
 #q{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:16px;padding:0 12px}
-#q:focus,button:focus-visible{outline:2px solid var(--f-jud);outline-offset:2px}
+#q:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #res{position:absolute;left:0;right:0;top:48px;z-index:20;list-style:none;margin:0;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgb(0 0 0/.15);display:none;max-height:60vh;overflow:auto}
 #res.show{display:block}
 #res button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:6px 10px;border:0;background:none;text-align:left;border-radius:6px;cursor:pointer}
@@ -42,7 +43,7 @@ h1{font:600 clamp(24px,3vw,32px)/1.05 Literata,Georgia,serif;letter-spacing:-.02
 .zb{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:20px;cursor:pointer;flex:none}
 .zb:hover{border-color:var(--mut)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:8px max(2vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none}
-.chip{flex:none;display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--bg);cursor:pointer;font-size:14px;white-space:nowrap}
+.chip{flex:none;display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);cursor:pointer;font-size:14px;white-space:nowrap}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .chip.on{background:var(--c);border-color:var(--c);color:#fff}
 .chip.on i{background:#fff}
@@ -50,30 +51,30 @@ h1{font:600 clamp(24px,3vw,32px)/1.05 Literata,Georgia,serif;letter-spacing:-.02
 .chip.on b{color:#fff;opacity:.85}
 main{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:0}
 #stage{overflow:auto;position:relative;overscroll-behavior:contain}
-.axis{position:sticky;top:0;z-index:5;height:30px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.axis{position:sticky;top:0;z-index:5;height:30px;background:rgba(5,9,20,.88);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
 .axis svg{display:block;height:30px}
 .axis text{font-size:12px;fill:var(--mut)}
 #tree{display:block}
 #tree text{font-size:12.5px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
-#tree .mj text{font:600 14px Literata,Georgia,serif}
+#tree .mj text{font:600 14px Georgia,serif}
 #tree .x text{fill:var(--mut)}
 .nd{cursor:pointer}
 .nd:hover text{text-decoration:underline}
 .lk{fill:none;stroke-linecap:round}
 .dot{stroke:var(--bg);stroke-width:1.5}
 .x .dot{fill:var(--bg)!important;stroke-width:1.8}
-.ring{fill:none;stroke:var(--ink);stroke-width:2}
+.ring{fill:none;stroke:var(--gold);stroke-width:2}
 #tree.focus .nd:not(.on),#tree.focus .lk:not(.on){opacity:.18}
 #tree .nd,#tree .lk{transition:opacity .25s}
-#panel{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:20px 22px 28px}
-#panel h2{font:600 28px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:6px 0 10px;text-wrap:balance}
+#panel{border-left:1px solid var(--line);background:linear-gradient(180deg,#0f1d3b,#08101f);overflow:auto;padding:20px 22px 28px}
+#panel h2{font:500 28px/1.1 Georgia,serif;letter-spacing:-.02em;margin:6px 0 10px;text-wrap:balance}
 #panel p{margin:0 0 14px}
 .fam{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--c)}
 .fam i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 16px;font-size:14px}
 dt{color:var(--mut)}dd{margin:0;font-weight:600}
 .gone{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;border:1px solid var(--line);color:var(--mut);margin-bottom:10px}
-h3{font-size:13px;color:var(--mut);font-weight:600;margin:18px 0 8px}
+h3{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px}
 .lin{display:flex;flex-wrap:wrap;gap:2px 4px;font-size:14px;align-items:center}
 .lin span{color:var(--mut)}
 .lnk{border:0;background:none;padding:6px 2px;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
@@ -567,7 +568,7 @@ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
 
 // draw tree
 let g='';
-N.forEach(n=>{g+=`<rect x="0" y="${n.y-ROW/2}" width="${W}" height="${ROW}" fill="${col(n.fam)}" fill-opacity=".06"/>`});
+N.forEach(n=>{g+=`<rect x="0" y="${n.y-ROW/2}" width="${W}" height="${ROW}" fill="${col(n.fam)}" fill-opacity=".07"/>`});
 TICKS.forEach(([y])=>{g+=`<line x1="${X(y)}" x2="${X(y)}" y1="0" y2="${H}" stroke="var(--grid)" stroke-width="1"/>`});
 N.forEach(c=>{if(!c.p)return;const p=c.p,r=Math.min(8,c.x-p.x,c.y-p.y),w=Math.min(1.3+Math.log2(c.lv)*0.95,7);
   g+=`<path class="lk" data-c="${c.i}" d="M${p.x},${p.y} V${c.y-r} Q${p.x},${c.y} ${p.x+r},${c.y} H${c.x}" stroke="${col(c.fam)}" stroke-width="${w.toFixed(2)}"${c.ext?' stroke-dasharray="1 0"':''}/>`});
