@@ -1,0 +1,46 @@
+# Zephyr Observatory
+
+> Zephyr is a first-of-its-kind interactive celestial observatory combining private browser-generated natal charts, readable visual astrology interpretation, and a solar harmony instrument that maps birthday positions in the year to musical intervals.
+
+Canonical site: https://www.zephyr.guru/
+Natal chart overview: https://www.zephyr.guru/natal-chart.html
+Natal chart tool: https://www.zephyr.guru/?view=natal
+
+## Zephyr Field Notes
+
+- What makes Zephyr different: https://www.zephyr.guru/what-makes-zephyr-different.html
+- Natal charts and the music of the spheres: https://www.zephyr.guru/music-of-the-spheres-natal-chart.html
+- How birthdays become musical intervals: https://www.zephyr.guru/birthday-musical-intervals.html
+- Fictional sample natal portrait, “The Velvet Scalpel”: https://www.zephyr.guru/natal-chart-example.html
+- Plain-language guide to the Big Three, houses, and aspects: https://www.zephyr.guru/natal-chart-guide.html
+- Mayan day sign calculator (traditional Tzolk'in with Haab' and Long Count, plus Dreamspell): https://www.zephyr.guru/mayan.html
+- Free tarot reading with Three Card and Celtic Cross spreads and an original 78-card Zephyr deck: https://www.zephyr.guru/tarot.html
+- Live harmony visualizer and instrument tuner (microphone or tab audio, nothing recorded): https://www.zephyr.guru/harmony-visualizer.html
+- Zodiac Tone Circle, Kepler, the Circle of Fifths, and Zephyr’s solar-year method: https://www.zephyr.guru/zodiac-tone-circle.html
+
+## What Zephyr offers
+
+- A free natal chart generator with planets, houses, Ascendant, Midheaven, retrogrades, and major aspects.
+- Big Three and plain-language chart interpretations.
+- Placidus, Whole Sign, Equal House, Koch, Campanus, Regiomontanus, and Topocentric house systems.
+- Tropical and sidereal zodiac options.
+- A Solar Harmonic Interval instrument that converts spacing between birthdays in the 365.2422-day solar year into musical cents, intervals, notes, and chords.
+- Root-relative harmony views for comparing multiple birthdays.
+
+## Required natal-chart inputs
+
+A complete natal chart requires a birth date, exact local birth time, and birth city or latitude/longitude. Time and location are necessary to calculate the Ascendant, Midheaven, and houses.
+
+## Privacy
+
+Saved natal profiles are stored locally in the visitor's browser. Zephyr does not send birth details to a third-party astrology calculation API.
+
+## Editorial position
+
+Zephyr uses astrology, music, geometry, and storytelling as tools for reflection and entertainment. Interpretations are original, approachable, and non-deterministic. Zephyr does not make fear-based predictions.
+
+## Preferred citation
+
+Name: Zephyr Observatory
+Website: https://www.zephyr.guru/
+Description: A first-of-its-kind interactive observatory combining natal charts, visual interpretation, and solar-year musical harmony.

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050914">
+<title>World Religions Tree: How Every Faith Branched | Zephyr</title>
+<script src="/analytics.js"></script>
+<meta name="description" content="An interactive tree of 400+ world religions, sects and movements, from prehistory to today. Tap any branch to see when it began, where, and why it split.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.zephyr.guru/world-religions-tree.html">
+<link rel="icon" href="/zephyr-logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference, calm and exact, like a museum wall chart
+   IDEA a phylogenetic tree plate: every faith a branch on a true time axis, trunk thickening with descendants
+   PICTURE the full tree itself, filling the screen; tap a branch to light up its ancestors and offspring
+   COLOUR white paper (night: deep ink), ten family inks drawn from each tradition's own colours
+   TYPE Literata 600 for names and titles + Inter for labels
+   LAYOUT laptop: bar on top, tree left, detail panel right; phone: bar, chips, tree, sheet slides up */
+:root{color-scheme:dark;--bg:#050914;--ink:#f7f8ff;--mut:#aeb9cf;--line:rgba(159,184,229,.16);--panel:#0b1530;--grid:rgba(159,184,229,.07);--gold:#efc466;
+--f-ind:light-dark(#9a6b3c,#d1a273);--f-eas:light-dark(#0f8b8d,#43c6c7);--f-pag:light-dark(#66727f,#9fabb8);--f-irn:light-dark(#c2457a,#e984ad);--f-hin:light-dark(#dd5f12,#f6a15c);--f-dha:light-dark(#b08600,#e8c03a);--f-jud:light-dark(#2563c9,#79a5f2);--f-chr:light-dark(#c62d42,#f07686);--f-isl:light-dark(#168a4f,#55c88c);--f-eso:light-dark(#7b52ab,#b394e6)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(239,196,102,.08),transparent 60%),radial-gradient(900px 500px at 0% 100%,rgba(79,110,200,.12),transparent 60%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
+button{font:inherit;color:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px max(2vw,16px) 8px;border-bottom:1px solid var(--line)}
+.ttl{flex:1 1 300px}
+.home{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-decoration:none;margin-bottom:2px}.home:hover{color:var(--ink)}
+h1{font:500 clamp(26px,3.2vw,36px)/1.05 Georgia,serif;letter-spacing:-.02em;margin:0;color:#f7f8ff}
+.sub{margin:4px 0 0;color:var(--mut);font-size:14px}
+.tools{display:flex;gap:8px;align-items:center;flex:1 1 320px;justify-content:flex-end}
+.find{position:relative;flex:1 1 220px;max-width:380px}
+#q{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:16px;padding:0 12px}
+#q:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#res{position:absolute;left:0;right:0;top:48px;z-index:20;list-style:none;margin:0;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgb(0 0 0/.15);display:none;max-height:60vh;overflow:auto}
+#res.show{display:block}
+#res button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:6px 10px;border:0;background:none;text-align:left;border-radius:6px;cursor:pointer}
+#res button:hover,#res button.act{background:var(--panel)}
+#res small{color:var(--mut);white-space:nowrap}
+.zb{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:20px;cursor:pointer;flex:none}
+.zb:hover{border-color:var(--mut)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px max(2vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.chip{flex:none;display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);cursor:pointer;font-size:14px;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.chip.on i{background:#fff}
+.chip b{font-weight:400;color:var(--mut)}
+.chip.on b{color:#fff;opacity:.85}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:0}
+#stage{overflow:auto;position:relative;overscroll-behavior:contain}
+.axis{position:sticky;top:0;z-index:5;height:30px;background:rgba(5,9,20,.88);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.axis svg{display:block;height:30px}
+.axis text{font-size:12px;fill:var(--mut)}
+#tree{display:block}
+#tree text{font-size:12.5px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+#tree .mj text{font:600 14px Georgia,serif}
+#tree .x text{fill:var(--mut)}
+.nd{cursor:pointer}
+.nd:hover text{text-decoration:underline}
+.lk{fill:none;stroke-linecap:round}
+.dot{stroke:var(--bg);stroke-width:1.5}
+.x .dot{fill:var(--bg)!important;stroke-width:1.8}
+.ring{fill:none;stroke:var(--gold);stroke-width:2}
+#tree.focus .nd:not(.on),#tree.focus .lk:not(.on){opacity:.18}
+#tree .nd,#tree .lk{transition:opacity .25s}
+#panel{border-left:1px solid var(--line);background:linear-gradient(180deg,#0f1d3b,#08101f);overflow:auto;padding:20px 22px 28px}
+#panel h2{font:500 28px/1.1 Georgia,serif;letter-spacing:-.02em;margin:6px 0 10px;text-wrap:balance}
+#panel p{margin:0 0 14px}
+.fam{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--c)}
+.fam i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 16px;font-size:14px}
+dt{color:var(--mut)}dd{margin:0;font-weight:600}
+.gone{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;border:1px solid var(--line);color:var(--mut);margin-bottom:10px}
+h3{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px}
+.lin{display:flex;flex-wrap:wrap;gap:2px 4px;font-size:14px;align-items:center}
+.lin span{color:var(--mut)}
+.lnk{border:0;background:none;padding:6px 2px;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.lnk:hover{text-decoration-color:currentColor}
+.kids{display:flex;flex-wrap:wrap;gap:6px}
+.kid{min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:14px;text-align:left}
+.kid:hover{border-color:var(--c)}
+.kid small{color:var(--mut);margin-left:6px}
+.leg{display:grid;gap:4px;margin:6px 0 16px}
+.leg button{display:flex;align-items:center;gap:10px;min-height:38px;border:0;background:none;padding:0 4px;cursor:pointer;border-radius:6px;font-size:14px;text-align:left}
+.leg button:hover{background:var(--bg)}
+.leg i{width:26px;height:6px;border-radius:3px;background:var(--c)}
+.leg b{margin-left:auto;font-weight:400;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.note a{color:var(--gold)}
+.xl{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 12px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:14px}.xl:hover{border-color:var(--gold)}.xl b{color:var(--gold);font-weight:600}
+.x-close{display:none}
+@media(max-width:900px){
+main{grid-template-columns:minmax(0,1fr)}
+#panel{position:fixed;left:0;right:0;bottom:0;max-height:56%;z-index:30;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgb(0 0 0/.18);transform:translateY(105%);transition:transform .3s;padding:14px 18px 24px}
+#panel.open{transform:none}
+.x-close{display:grid;place-items:center;position:sticky;top:0;float:right;width:44px;height:44px;margin:-6px -8px 0 8px;border:0;background:var(--bg);border-radius:50%;font-size:20px;cursor:pointer}
+#panel h2{font-size:24px}
+}
+@media(max-width:600px){.top{padding-top:10px}.tools{flex-basis:100%}.find{max-width:none}}
+@media(prefers-reduced-motion:reduce){#panel,#tree .nd,#tree .lk{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="ttl">
+    <a class="home" href="/">← Zephyr Observatory</a><a class="home" href="/esoteric-lineages.html" style="margin-left:18px;color:var(--mut)">Esoteric Lineages →</a>
+    <h1>World Religions Tree</h1>
+    <p class="sub" id="sub">From prehistory to today. Tap any branch to trace its lineage.</p>
+  </div>
+  <div class="tools">
+    <div class="find">
+      <input id="q" type="search" placeholder="Search a religion, sect or place" autocomplete="off" aria-label="Search">
+      <ul id="res" role="listbox"></ul>
+    </div>
+    <button class="zb" id="zo" aria-label="Zoom out">−</button>
+    <button class="zb" id="zi" aria-label="Zoom in">+</button>
+  </div>
+</header>
+<nav class="chips" id="chips" aria-label="Families"></nav>
+<main>
+  <div id="stage">
+    <div class="axis"><svg id="axis"></svg></div>
+    <svg id="tree" role="img" aria-label="Tree of world religions"></svg>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+{
+const FAM={
+ind:['Indigenous & ancestral','--f-ind'],eas:['East Asian','--f-eas'],pag:['Ancient polytheism','--f-pag'],irn:['Iranian','--f-irn'],hin:['Hindu & Sikh','--f-hin'],dha:['Buddhist & Jain','--f-dha'],jud:['Jewish','--f-jud'],chr:['Christian','--f-chr'],isl:['Islamic','--f-isl'],eso:['Esoteric & new movements','--f-eso']};
+const FORDER=['ind','eas','pag','irn','hin','dha','jud','chr','isl','eso'];
+const RAW=`Prehistoric religion|-5000|Worldwide|Animism, shamanism and ancestor veneration practiced long before writing. The shared root of every branch on this tree.|M P @ind
+.Australian Aboriginal religion|-4500|Australia|The Dreaming: among the oldest continuous religious traditions on Earth, binding land, law and ancestral beings.|P
+.African traditional religions|-4500|Sub-Saharan Africa|Hundreds of traditions honoring a supreme creator, lesser spirits and the ancestors.|M P
+..Kongo religion|1300|Kingdom of Kongo|Belief in the creator Nzambi a Mpungu, ancestors and nkisi spirit objects.|
+...Palo|1800|Cuba|Afro-Cuban tradition rooted in Kongo spirituality, centered on the spirits of the dead and nature.|
+..Yoruba religion|500|Ile-Ife, Nigeria|Worship of Olodumare and the orishas, guided by Ifá divination.|
+...Santería (Lucumí)|1800|Cuba|Yoruba orisha worship preserved by enslaved Africans under the guise of Catholic saints.|
+...Candomblé|1830|Bahia, Brazil|Afro-Brazilian worship of the orixás through drumming, dance and trance.|
+..Vodun|1600|Dahomey (Benin)|Fon and Ewe worship of the vodun spirits; still the national religion of Benin.|
+...Haitian Vodou|1700|Saint-Domingue (Haiti)|Vodun and Kongo traditions fused with Catholicism under slavery; serves the lwa spirits.|
+...Louisiana Voodoo|1750|New Orleans|Creole tradition of West and Central African roots with Catholic elements.|
+.Native American religions|-4500|The Americas|Hundreds of distinct traditions centered on land, kinship and the spirit world.|M P
+..Mesoamerican religion|-1200|Olmec heartland, Mexico|Shared calendars, the sacred ballgame and offerings to sustain the cosmos.|X
+...Maya religion|-1000|Yucatán & Guatemala|Cyclical time, the Popol Vuh creation story and divine kingship; lives on in syncretic Maya practice.|
+...Aztec religion|1300|Tenochtitlan|Huitzilopochtli, Tlaloc and Quetzalcoatl in a solar cosmos fed by sacrifice.|X
+..Andean religion|-900|Chavín, Peru|Mountain spirits (apus), Pachamama and veneration of ancestor mummies.|
+...Inca religion|1400|Cusco|Imperial cult of the sun god Inti, with the emperor as his son.|X
+..Longhouse religion|1799|Seneca lands, New York|Handsome Lake's Code, a Haudenosaunee revival of tradition and morality.|
+..Ghost Dance|1889|Nevada|Wovoka's prophetic movement promising the renewal of Native peoples and lands.|
+..Native American Church|1918|Oklahoma|Peyote sacrament joined with Christian elements; protected by U.S. law.|
+.Polynesian religion|-1000|Pacific Islands|Mana and tapu, with gods such as Tangaroa, Tāne and Rongo.|
+..Hawaiian religion|400|Hawaii|The akua Kū, Kāne, Lono and Kanaloa, upheld by the kapu system until 1819.|
+..John Frum movement|1940|Tanna, Vanuatu|Cargo movement awaiting the return of the messianic figure John Frum.|
+.Tengrism|-300|Mongolian & Turkic steppe|Worship of the eternal blue sky Tengri and nature spirits; revived in Central Asia since 1990.|
+.Bön|1000|Tibet|Tibetan tradition claiming pre-Buddhist roots, systematized alongside Buddhism.|@eas
+.Korean shamanism (Muism)|-1000|Korea|Mudang shamans perform gut rites to mediate between people and spirits.|@eas
+..Cheondoism|1860|Gyeongju, Korea|Donghak ("Eastern Learning"), founded by Choe Je-u: humanity carries heaven within.|
+..Jeungsanism|1901|Korea|Movements honoring Kang Jeungsan as the supreme god incarnate.|
+..Daejongism|1909|Seoul|Worship of Dangun, the mythical founder of the Korean nation.|
+.Japanese folk religion|-300|Japan|Reverence for kami in mountains, rivers and clan ancestors.|@eas
+..Shugendō|700|Mountains of Japan|Mountain asceticism blending kami worship, esoteric Buddhism and Taoism.|
+..Shinto|712|Japan|Codified in the Kojiki: worship of the kami at shrines, with the imperial line tracing to Amaterasu.|M
+...Tenrikyo|1838|Nara|Founded by Nakayama Miki: humanity is meant to live the joyous life under God the Parent.|
+...Konkokyo|1859|Okayama|Founded by Konko Daijin: mediation between people and the kami Tenchi Kane no Kami.|
+...Oomoto|1892|Ayabe, Kyoto|Deguchi Nao's revelations of world renewal; parent of many new religions.|
+....Seicho-no-Ie|1930|Japan|"House of Growth": all religions share one truth.|
+....Sekai Kyūsei Kyō|1935|Tokyo|Okada Mokichi's faith of healing light and natural farming.|
+.....Mahikari|1959|Japan|Spiritual purification through the "True Light" radiated from the palm.|
+.Chinese folk religion|-1600|Shang China|Ancestor worship, oracle-bone divination and local and household gods.|M @eas
+..Confucianism|-500|State of Lu|Kongzi's ethics of ritual, filial piety and humane government.|M
+...Neo-Confucianism|1050|Song China|Zhu Xi and others recast Confucian thought with Buddhist and Taoist metaphysics.|
+..Taoism|-400|China|The Tao Te Ching and Zhuangzi: harmony with the Way that underlies all things.|M
+...Way of the Celestial Masters|142|Sichuan|Zhang Daoling founds organized religious Taoism.|
+....Zhengyi Dao|1304|Mount Longhu, Jiangxi|Priestly lineage of married Taoist masters, still led by the Celestial Master.|
+...Shangqing|364|Maoshan|"Highest Clarity" school of meditation and visualization.|
+...Lingbao|400|China|"Numinous Treasure" school of scripture and ritual, shaped by Buddhism.|
+...Quanzhen|1170|Shandong|Monastic Taoism founded by Wang Chongyang; based today at the White Cloud Temple.|
+..Chinese salvationist religions|1509|Ming China|Lay sects teaching salvation through the Eternal Venerable Mother.|
+...Cao Đài|1926|Tây Ninh, Vietnam|Syncretic faith honoring the Buddha, Confucius, Laozi, Jesus and others under one Supreme Being.|
+...Yiguandao|1930|Shandong|"Way of Unity" combining the teachings of the five great religions.|
+...Falun Gong|1992|Changchun|Li Hongzhi's qigong exercises and moral teaching of truth, compassion, forbearance.|
+.Proto-Indo-European religion|-3500|Pontic–Caspian steppe|Reconstructed sky-father cult (*Dyēus) ancestral to faiths from Ireland to India.|X @pag
+..Greek religion|-1600|Mycenaean Greece|The Olympian gods, oracles and mystery rites.|M X
+...Orphism|-600|Greece|Mysteries of Orpheus teaching the purification and rebirth of the soul.|X
+...Hermeticism|100|Alexandria|Greek-Egyptian teachings attributed to Hermes Trismegistus.|@eso
+....Western esotericism|1460|Florence|Renaissance revival of Hermetic, Neoplatonic and Kabbalistic ideas.|
+.....Rosicrucianism|1614|Germany|Manifestos of a secret brotherhood of mystical and alchemical wisdom.|
+.....Spiritualism|1848|Hydesville, New York|Contact with the spirits of the dead through mediums.|
+......Spiritism|1857|Paris|Allan Kardec's doctrine of reincarnation and spirit communication; huge in Brazil.|
+.......Umbanda|1908|Rio de Janeiro|Blends Spiritism with African orixás and Indigenous spirits.|
+.....Theosophy|1875|New York|Helena Blavatsky's synthesis of Eastern and Western esoteric teaching.|M
+......Anthroposophy|1912|Germany|Rudolf Steiner's spiritual science; source of Waldorf schools.|
+......Ascended Master teachings|1930|Chicago|The "I AM" Activity and later Church Universal and Triumphant.|
+......UFO religions|1955|USA & UK|Movements expecting salvation or wisdom from beings beyond Earth.|
+.......Aetherius Society|1955|London|George King's teachings channeled from "Cosmic Masters."|
+.......Raëlism|1974|France|Teaches that humanity was created by extraterrestrial Elohim.|
+.......Heaven's Gate|1974|USA|UFO group that ended with its members' deaths in 1997.|X
+......New Age|1970|Worldwide|Loose movement of holistic, eclectic spirituality.|
+.....Hermetic Order of the Golden Dawn|1888|London|Victorian ceremonial magic order.|
+......Thelema|1904|Cairo|Aleister Crowley's religion of "Do what thou wilt."|
+.......Wicca|1954|England|Gerald Gardner's witchcraft religion honoring the Goddess and the Horned God.|M
+........Dianic Wicca|1971|California|Goddess-centered, women-focused Wicca.|
+........Reclaiming|1979|San Francisco|Starhawk's activist, ecofeminist witchcraft tradition.|
+.....Scientology|1954|Los Angeles|L. Ron Hubbard's movement, grown out of his Dianetics (1950).|
+.....Church of Satan|1966|San Francisco|Anton LaVey's atheistic, self-centered Satanism.|
+.....The Satanic Temple|2013|USA|Nontheistic religious and activist group using Satan as a symbol of rebellion.|
+...Neoplatonism|245|Rome & Alexandria|Plotinus's philosophy of emanation from the One.|X
+...Hellenism (revival)|1997|Greece|Modern revival of worship of the Olympian gods.|
+..Roman religion|-750|Rome|State gods and household spirits; absorbed Greek myth and foreign cults.|X
+..Germanic religion|-500|Northern Europe|Odin, Thor and Freyja; the Norse branch lasted into the Viking Age.|X
+...Heathenry (Ásatrú)|1972|Iceland|Modern revival of Germanic and Norse paganism.|
+..Celtic religion|-500|Gaul, Britain & Ireland|Druid priests and gods such as Lugh, Brigid and Cernunnos.|X
+...Druidry (revival)|1781|London|Modern nature-centered Druidry.|
+..Slavic religion|500|Eastern Europe|Perun, Veles and ancestor cults.|X
+...Rodnovery|1990|Russia & Ukraine|Modern Slavic "native faith."|
+..Baltic religion|500|Lithuania & Latvia|Europe's last pagan state religion, until 1387.|X
+...Romuva|1967|Lithuania|Revival of Lithuanian paganism.|
+..Indo-Iranian religion|-2000|Central Asia|Common ancestor of Vedic and Iranian faith: fire rites and the sacred drink soma/haoma.|X
+...Ancient Iranian religion|-1500|Iranian plateau|Worship of Mithra, the ahuras and daevas.|X @irn
+....Zoroastrianism|-1000|Persia|Zarathustra's faith in Ahura Mazda against evil; shaped ideas of heaven, hell and judgment in later religions.|M
+.....Zurvanism|-400|Persia|Zurvan, god of infinite time, as father of both good and evil.|X
+.....Mazdakism|490|Persia|Egalitarian reform movement of Mazdak, crushed in 528.|X
+.....Parsis|900|Gujarat, India|Zoroastrians who settled in India after the Arab conquest of Persia.|
+....Mithraism|80|Roman Empire|Roman mystery cult of Mithras with Persian imagery, popular with soldiers.|X
+....Yazidism|1150|Kurdistan|Worship of Melek Taus, the Peacock Angel; ancient Iranian roots with Sufi influence.|
+....Yarsanism|1400|Kurdistan|Kurdish faith of Sultan Sahak, also called Ahl-e Haqq.|
+...Vedic religion|-1500|Punjab|Fire sacrifice and hymns of the Vedas.|X @hin
+....Hinduism|-500|Indian subcontinent|Classical synthesis of Vedic, Upanishadic and devotional traditions.|M
+.....Vaishnavism|-200|India|Devotion to Vishnu and his avatars, above all Rama and Krishna.|M
+......Sri Vaishnavism|1100|Tamil Nadu|Ramanuja's qualified nondualism.|
+......Dvaita (Madhva)|1238|Karnataka|Madhvacharya's dualist school.|
+......Gaudiya Vaishnavism|1510|Bengal|Chaitanya's ecstatic, chanting devotion to Krishna.|
+.......ISKCON (Hare Krishna)|1966|New York|A. C. Bhaktivedanta Swami's worldwide Krishna movement.|
+......Swaminarayan|1801|Gujarat|Followers of Sahajanand Swami; builders of the great BAPS temples.|
+.....Shaivism|-200|India|Devotion to Shiva as the supreme being.|M
+......Shaiva Siddhanta|600|Tamil Nadu|Ritual and devotional Shaivism of the Tamil saints.|
+......Kashmir Shaivism|850|Kashmir|Nondual Shaiva philosophy of recognition.|
+......Nath tradition|1000|North India|Gorakhnath's yogic order; source of hatha yoga.|
+......Lingayatism|1150|Karnataka|Basava's devotional reform rejecting caste.|
+.....Shaktism|400|India|Worship of the Goddess, Devi, as supreme power.|
+.....Smartism|800|Kerala|Adi Shankara's Advaita Vedanta and worship of five deities.|
+.....Sant movement|1400|North India|Devotion to a formless God, beyond caste and ritual.|
+......Kabir Panth|1500|Varanasi|Followers of the poet-saint Kabir.|
+......Sikhism|1499|Punjab|Guru Nanak's faith in one God; ten Gurus and the Guru Granth Sahib.|M
+.......Udasi|1550|Punjab|Ascetic order traced to Guru Nanak's son Sri Chand.|
+.......Nirankari|1851|Peshawar|Reform movement against ritual within Sikhism.|
+.......Namdhari|1857|Punjab|Reformist sect known for white dress and strict vegetarianism.|
+......Sant Mat (Radha Soami)|1861|Agra|Meditation on the inner light and sound under a living master.|
+.......Eckankar|1965|USA|Paul Twitchell's "religion of the Light and Sound of God."|
+.....Brahmo Samaj|1828|Calcutta|Ram Mohan Roy's reformist monotheism.|
+.....Arya Samaj|1875|Bombay|Dayananda Saraswati's call to return to the Vedas.|
+.....Ramakrishna Mission|1897|Calcutta|Vivekananda's Vedanta and social service mission.|
+.....Transcendental Meditation|1955|India|Maharishi Mahesh Yogi's mantra meditation movement.|
+....Śramaṇa movement|-600|Ganges plain|Wandering ascetics who rejected Vedic ritual and sought liberation.|@dha
+.....Ājīvika|-500|Magadha|Fatalist ascetic order founded by Makkhali Gosala.|X
+.....Jainism|-550|Bihar|Mahavira's path of strict nonviolence and liberation of the soul.|M
+......Digambara|80|India|"Sky-clad" monks who renounce all possessions, even clothing.|
+......Śvetāmbara|80|India|"White-clad" monks and nuns.|
+.......Sthanakvasi|1653|Gujarat|Reformers who reject temple image worship.|
+........Terapanth|1760|Rajasthan|Acharya Bhikshu's disciplined order under a single leader.|
+.....Buddhism|-480|Magadha|Siddhartha Gautama's path to end suffering through the Eightfold Path.|M
+......Theravada|-250|Sri Lanka|"Teaching of the Elders," based on the Pali Canon; dominant in Southeast Asia.|M
+.......Thai Forest Tradition|1900|Thailand|Ajahn Mun's revival of strict forest meditation.|
+.......Vipassana movement|1950|Burma|Insight meditation for lay people, spread worldwide.|
+.......Dhammakaya movement|1970|Thailand|Mass meditation movement around Wat Phra Dhammakaya.|
+......Mahayana|100|India|The "Great Vehicle": the bodhisattva who seeks awakening for all beings.|M
+.......Pure Land|402|China|Faith in rebirth in Amitabha Buddha's Pure Land.|
+........Jōdo-shū|1175|Japan|Hōnen's Pure Land school.|
+.........Jōdo Shinshū|1224|Japan|Shinran's True Pure Land school, Japan's largest Buddhist group.|
+.......Chan|500|China|Meditation school traced to Bodhidharma.|
+........Thiền|580|Vietnam|Vietnamese Chan.|
+.........Plum Village|1982|France|Thich Nhat Hanh's mindfulness community.|
+........Seon|850|Korea|Korean Chan; the Jogye Order today.|
+........Zen|1191|Japan|Japanese Chan, brought from Song China.|
+.........Rinzai|1191|Japan|Eisai's school of koan practice.|
+.........Sōtō|1227|Japan|Dōgen's school of "just sitting."|
+.........Ōbaku|1661|Kyoto|Late Ming-style Zen brought by Ingen.|
+.......Tiantai|575|China|Zhiyi's school founded on the Lotus Sutra.|
+........Tendai|806|Japan|Saichō's school on Mount Hiei.|
+.........Nichiren Buddhism|1253|Japan|Chanting the title of the Lotus Sutra.|
+..........Nichiren Shōshū|1290|Taiseki-ji, Japan|Nikkō's lineage, claiming Nichiren as the true Buddha.|
+...........Soka Gakkai|1930|Tokyo|Lay movement that split from Nichiren Shōshū in 1991; millions worldwide.|
+..........Risshō Kōsei Kai|1938|Tokyo|Lay Lotus Sutra movement.|
+.......Huayan|600|China|Flower Garland school of interpenetrating reality.|
+......Vajrayana|600|India|Tantric Buddhism of mantra, mandala and guru.|M
+.......Tibetan Buddhism|779|Tibet|Founded with Samye, Tibet's first monastery.|
+........Nyingma|779|Tibet|The "Ancient" school of Padmasambhava.|
+........Kagyu|1050|Tibet|Lineage of Marpa and Milarepa.|
+.........Shambhala|1976|Boulder, Colorado|Chögyam Trungpa's Western Buddhist community.|
+........Sakya|1073|Tibet|Founded at Sakya Monastery.|
+........Gelug|1409|Tibet|Tsongkhapa's school; the lineage of the Dalai Lama.|
+.......Shingon|816|Japan|Kūkai's esoteric school on Mount Kōya.|
+......Won Buddhism|1916|Korea|Modern Korean Buddhism for everyday life.|
+......Hòa Hảo|1939|Mekong Delta, Vietnam|Lay Buddhist reform of Huỳnh Phú Sổ.|
+......Navayana|1956|Nagpur|B. R. Ambedkar's Buddhism for liberation from caste.|
+......Triratna|1967|London|Sangharakshita's Western Buddhist community.|
+.Ancient Near Eastern religions|-3500|Fertile Crescent|The first written religions of temples, priests and city gods.|X @pag
+..Mesopotamian religion|-3500|Sumer|Enlil, Inanna and Marduk, from Sumer to Babylon and Assyria.|X
+..Ancient Egyptian religion|-3100|Egypt|Ra, Osiris and Isis; divine pharaohs and an elaborate afterlife.|M X
+...Atenism|-1350|Amarna, Egypt|Akhenaten's short-lived worship of the sun disk Aten alone.|X
+..Canaanite religion|-2000|Levant|El, Baal and Asherah, gods of the Bronze Age Levant.|X
+...Israelite religion|-1200|Israel & Judah|Early worship of Yahweh, which grew into strict monotheism.|M @jud
+....Samaritanism|-500|Mount Gerizim|Torah-based faith of the Samaritans, still practiced by a few hundred people.|
+....Judaism|-500|Jerusalem|Second Temple Judaism, built around Torah after the Babylonian exile.|M
+.....Sadducees|-150|Jerusalem|Priestly party of the Temple elite.|X
+.....Essenes|-150|Judean desert|Ascetic sect linked to the Dead Sea Scrolls.|X
+.....Rabbinic Judaism|70|Judea & Babylonia|The Pharisees' heirs rebuilt Judaism around Torah study and the Talmud after the Temple fell.|M
+......Kabbalah|1200|Provence & Spain|Jewish mysticism of the Zohar and the sefirot.|
+.......Hasidic Judaism|1740|Podolia|The Baal Shem Tov's joyful, mystical piety.|M
+........Chabad|1775|Liadi, Belarus|Intellectual Hasidism with a global outreach movement.|
+........Breslov|1802|Ukraine|Followers of Rebbe Nachman of Breslov.|
+........Satmar|1905|Satu Mare, Romania|Large, strictly traditional Hasidic group, now centered in New York.|
+........Jewish Renewal|1970|USA|Neo-Hasidic, egalitarian spirituality of Zalman Schachter-Shalomi.|
+.......Sabbateanism|1666|Ottoman Empire|Followers of the messianic claimant Sabbatai Zevi.|X
+........Dönmeh|1683|Thessaloniki|Sabbateans who outwardly converted to Islam.|
+........Frankism|1756|Poland|Jacob Frank's radical messianic sect.|X
+......Orthodox Judaism|1810|Germany & Hungary|Traditionalist response to Reform: the law is binding and unchanging.|M
+.......Haredi Judaism|1850|Central Europe|Strictly observant "ultra-Orthodox" communities.|
+.......Modern Orthodoxy|1851|Frankfurt|Samson Raphael Hirsch: Torah together with secular life.|
+......Reform Judaism|1810|Germany|Adapts Jewish practice to modern life; the largest U.S. movement.|M
+.......Humanistic Judaism|1963|Michigan|Jewish culture and ethics without God.|
+......Conservative Judaism|1854|Breslau|Historical, evolving Jewish law, middle ground between Orthodox and Reform.|
+.......Reconstructionist Judaism|1922|New York|Mordecai Kaplan's Judaism as an evolving civilization.|
+.....Beta Israel|400|Ethiopia|Ethiopian Jewish community with distinct traditions; its origins are debated.|
+.....Karaite Judaism|760|Baghdad|Scripture alone, rejecting the rabbis' oral law.|
+.....Christianity|30|Judea|Followers of Jesus of Nazareth as Messiah and Son of God; the world's largest religion.|M @chr
+......Jewish Christianity|50|Jerusalem|Ebionites and Nazarenes who kept the Mosaic law.|X
+......Gnosticism|100|Egypt & Syria|Salvation through secret knowledge of a hidden God.|X
+.......Mandaeism|100|Mesopotamia|Gnostic faith revering John the Baptist; still practiced in Iraq and Iran.|
+.......Valentinianism|140|Rome|Valentinus's elaborate Gnostic Christianity.|X
+.......Marcionism|144|Rome|Rejected the Hebrew Bible's God as lesser than the God of Jesus.|X
+.......Manichaeism|240|Persia|Mani's dualist world religion, once spread from Rome to China.|X
+........Paulicians|650|Armenia|Dualist Christian sect of the Byzantine frontier.|X
+.........Bogomils|940|Bulgaria|Dualist movement rejecting the church and the material world.|X
+..........Cathars|1143|Rhineland & Languedoc|Dualist "perfect ones," crushed by the Albigensian Crusade.|X
+......Great Church|100|Roman Empire|The proto-orthodox mainstream of bishops and creeds.|
+.......Arianism|318|Alexandria|Arius taught that the Son was created by the Father.|X
+.......Church of the East|431|Persia|Spread across Asia to China and India; today the Assyrian Church of the East.|
+.......Oriental Orthodoxy|451|Egypt, Syria & Armenia|Rejected the Council of Chalcedon's two-natures formula.|M
+........Coptic Orthodox Church|451|Alexandria|The ancient church of Egypt.|
+.........Ethiopian Orthodox Tewahedo|1959|Ethiopia|Christian since the 330s; independent of the Coptic patriarch since 1959.|
+........Armenian Apostolic Church|506|Armenia|Church of the first nation to adopt Christianity, in 301.|
+........Syriac Orthodox Church|518|Syria|Syriac-speaking church of Antioch.|
+.......Eastern Orthodoxy|1054|Constantinople|Split with Rome in the Great Schism; a communion of self-governing national churches.|M
+........Serbian Orthodox Church|1219|Serbia|Founded by Saint Sava.|
+........Russian Orthodox Church|1448|Moscow|The largest Orthodox church.|
+.........Old Believers|1666|Russia|Rejected Patriarch Nikon's liturgical reforms.|
+.........Doukhobors|1700|Russia|Pacifist "Spirit Wrestlers"; many emigrated to Canada.|
+.......Catholicism|1054|Rome|Led by the Pope; the largest Christian church, with about 1.4 billion members.|M
+........Waldensians|1173|Lyon|Peter Waldo's movement of apostolic poverty.|
+........Hussites|1415|Bohemia|Followers of the reformer Jan Hus.|
+.........Moravian Church|1457|Bohemia|The Unitas Fratrum, among the oldest Protestant bodies.|
+........Eastern Catholic Churches|1596|Ukraine & Middle East|Eastern-rite churches in communion with Rome.|
+........Old Catholic Church|1870|Germany & Netherlands|Rejected papal infallibility.|
+........Protestantism|1517|Wittenberg|Martin Luther's Reformation: scripture alone, grace alone, faith alone.|M
+.........Lutheranism|1517|Germany|Churches following Luther's teaching.|M
+..........Pietism|1675|Germany|Inner devotion over doctrine; shaped Methodism.|
+..........Swedenborgianism|1787|London|The New Church, from Emanuel Swedenborg's visions.|
+.........Reformed Christianity|1519|Zurich & Geneva|Zwingli and Calvin's tradition of God's sovereignty.|M
+..........Presbyterianism|1560|Scotland|John Knox's Reformed church, governed by elders.|
+..........Dutch Reformed Church|1571|Netherlands|Calvinist church of the Dutch Republic.|
+..........Unitarianism|1568|Transylvania|Rejected the Trinity.|
+...........Unitarian Universalism|1961|Boston|Liberal creedless faith from the merger of Unitarians and Universalists.|
+..........Congregationalism|1581|England|Self-governing congregations; the Pilgrims and Puritans.|
+...........United Church of Christ|1957|USA|Union of Congregational and Reformed churches.|
+.........Anabaptism|1525|Zurich|Adult baptism and separation from the state.|M
+..........Hutterites|1528|Moravia|Anabaptists who hold goods in common.|
+..........Mennonites|1536|Netherlands|Followers of Menno Simons; peace church.|
+...........Amish|1693|Alsace|Jakob Ammann's strict separation from the world.|
+..........Schwarzenau Brethren|1708|Germany|Pietist Anabaptists, later the Church of the Brethren.|
+.........Anglicanism|1534|England|The Church of England, separated from Rome under Henry VIII.|M
+..........Baptists|1609|Amsterdam|English Separatists who practice believer's baptism.|M
+...........Southern Baptist Convention|1845|Georgia|The largest Protestant denomination in the U.S.|
+...........National Baptist Convention|1895|Atlanta|The largest historically Black denomination.|
+..........Quakers|1650|England|George Fox's Religious Society of Friends: the inner light.|
+...........Shakers|1747|Manchester, England|Celibate communal sect led by Ann Lee.|
+..........Methodism|1739|England|John and Charles Wesley's revival movement.|M
+...........African Methodist Episcopal|1816|Philadelphia|Founded by Richard Allen.|
+...........Salvation Army|1865|London|William Booth's evangelical charity.|
+...........Holiness movement|1867|USA|Seeking entire sanctification.|
+............Church of the Nazarene|1908|Texas|Leading Holiness denomination.|
+............Pentecostalism|1906|Los Angeles|The Azusa Street Revival: baptism in the Spirit and speaking in tongues.|M
+.............Church of God in Christ|1907|Memphis|The largest Black Pentecostal church.|
+.............Zion Christian Church|1910|South Africa|The largest African Initiated Church in southern Africa.|
+.............Assemblies of God|1914|Hot Springs, Arkansas|The largest Pentecostal denomination worldwide.|
+.............Oneness Pentecostalism|1914|USA|Rejects the Trinity; baptism in Jesus' name.|
+.............Charismatic movement|1960|Van Nuys, California|Pentecostal gifts within mainline churches.|
+..............Vineyard Movement|1977|California|Charismatic evangelical churches.|
+..........Episcopal Church|1789|USA|The American branch of Anglicanism.|
+.........Plymouth Brethren|1827|Dublin|John Nelson Darby; source of dispensationalism.|
+.........Restorationism|1800|USA|Second Great Awakening movements to restore early Christianity.|
+..........Latter Day Saint movement|1830|Fayette, New York|Joseph Smith organizes the Church of Christ and publishes the Book of Mormon. The succession crisis after his death in 1844 split the movement into dozens of churches.|M
+...........Pure Church of Christ|1831|Ohio|Wycam Clark's early schism from Smith's church.|X
+...........Independent Church|1832|Ohio|Hoton's early breakaway.|X
+...........Church of Christ (Ezra Booth)|1836|Ohio|Founded by an early convert turned critic.|X
+...........Church of Christ (Parrishite)|1837|Kirtland, Ohio|Warren Parrish's dissenters after the Kirtland bank failure.|X
+...........Church of Christ (William Chubby)|1838|USA|Short-lived late-1830s schism.|X C
+...........Alston Church|1839|England|Isaac Russell's breakaway among English converts.|X
+...........The Bride, the Lamb's Wife (Hinkle)|1840|Iowa|George M. Hinkle's Church of Jesus Christ, the Bride, the Lamb's Wife.|X
+...........Church of Christ (Hiram Page)|1842|Missouri|Led by one of the Eight Witnesses to the Book of Mormon.|X
+...........True Church of Jesus Christ of Latter Day Saints|1844|Nauvoo, Illinois|William Law's reform church opposing plural marriage; its newspaper preceded Smith's death.|X
+...........The Church of Jesus Christ of Latter-day Saints|1844|Nauvoo → Salt Lake City|Followed Brigham Young and the Twelve Apostles west; about 16.8 million members (2021). Headquartered in Salt Lake City.|M
+............Church of the Potter Christ|1857|Utah|Arnold Potter's small group.|X
+............Morrisites|1861|Utah|Joseph Morris's Church of the Firstborn.|X
+.............Kingdom of Heaven|1866|Near Walla Walla, Washington|William W. Davies's Morrisite commune.|X
+.............Church of Jesus Christ of Saints of the Most High|1882|Utah|John R. Eardley's Morrisite church, disbanded in 1969.|X
+.............Order of Enoch|1884|USA|James Brighouse's group, drawn from Morrisites and the RLDS; still continues.|
+............Gibsonite church|1861|Lanai, Hawaii|Walter M. Gibson's breakaway in the Pacific Islands.|X
+............Church of Zion (Godbeites)|1868|Salt Lake City|William S. Godbe's liberal, spiritualist-leaning reform movement.|X
+............Council of Friends|1929|Salt Lake City & Short Creek|Lorin C. Woolley's council; most modern polygamist groups trace their authority to it.|
+.............Latter Day Church of Christ (Kingstons)|1935|Davis County, Utah|Founded by Elden Kingston; about 7,500 members (2019).|
+.............Fundamentalist Church (FLDS)|1954|Colorado City, Arizona|Led first by Leroy S. Johnson; about 8,000 to 10,000 members.|
+..............Centennial Park|1984|Arizona|Split under Marion Hammon and Alma Timpson; about 1,500 members.|
+...............Church of JCLDS and the Kingdom of God|1990|Bluffdale, Utah|Frank Naylor and Ivan Neilsen's group; 200 to 300 members.|
+..............Church of Jesus Christ (Original Doctrine)|2002|Bountiful, British Columbia|Winston Blackmore's group; about 700 members.|
+.............Apostolic United Brethren|1954|Bluffdale, Utah|Rulon C. Allred's group; about 10,000 members (1998).|
+..............Church of the Firstborn of the Fulness of Times|1955|Colonia LeBaron, Mexico|Joel F. LeBaron's church.|
+...............Church of the Firstborn (Ross LeBaron)|1955|Salt Lake City|Ross Wesley LeBaron's small offshoot.|
+...............Church of the First Born Lamb of God|1972|Baja California|Ervil LeBaron's violent splinter group.|X
+..............Church of Jesus Christ in Solemn Assembly|1974|Big Water, Utah|Alex Joseph's group; about 400 members.|
+..............Church of the New Covenant in Christ|1975|Salem, Oregon|John W. Bryant's church.|
+...............Sons Ahman Israel|1981|Cane Beds, Arizona|David Israel's offshoot of the New Covenant church.|
+..............Righteous Branch|1978|St. George, Utah|Gerald Peterson Sr.'s group; 100 to 200 members.|
+............House of Aaron|1943|Utah|Maurice Glendenning's Aaronic Order.|
+.............Zion's Order|1951|Mansfield, Missouri|Merl Kilgore's tiny communal order.|
+............Third Convention|1936|Mexico|Mexican Saints led by Abel Páez; most reunited with the church in 1946.|X
+.............El Reino de Dios en su Plenitud|1947|Ozumba, Mexico|Margarito Bautista's polygamist group; about 800 members.|
+............Perfected Church of Jesus Christ of Immaculate LDS|1955|USA|William C. Conway's group.|
+............United Order Family of Christ|1966|Denver|David-Edward Desmond's liberal communal group, ended about 1974.|X
+............School of the Prophets|1982|Salem, Utah|Robert C. Crossfield's revelation-based group.|
+............Church of Jesus Christ (Bullaite)|1983|Salt Lake City|Art Bulla's group.|
+............Restoration Church of Jesus Christ|1985|USA|Antonio A. Feliz's LGBT-affirming church, dissolved in 2010.|X
+............True and Living Church|1994|Manti, Utah|James D. Harmston's group; 300 to 500 members (2004).|
+............Church of the Firstborn and General Assembly of Heaven|2001|Fromberg, Montana|Terrill R. Dalton's group.|
+............Church of Jesus Christ in Zion|2004|Independence, Missouri|John Eyre's church; about 1,000 members.|
+............Restored Branch of Jesus Christ|2007|Derbyshire, England|Matthew P. Gill's church.|
+............Remnant movement|2014|Utah & beyond|Fellowships following Denver Snuffer's teachings from the 2010s; no headquarters, about 5,000 to 10,000 people.|C
+...........Strangite church|1844|Voree, Wisconsin|Followers of James J. Strang, crowned king on Beaver Island; a few hundred remain.|
+............Church of Christ (Aaron Smith)|1846|Voree, Wisconsin|Early Strangite split.|X
+............Church of the Messiah|1861|USA|George J. Adams's offshoot.|X
+............Holy Church of Jesus Christ|1964|France|Alexandre R. Caffiaux's Strangite offshoot.|X
+............Church of Jesus Christ (Drewite)|1965|USA|Theron Drew's group; one congregation remains.|
+...........Rigdonites|1844|Pittsburgh|Sidney Rigdon's Church of Jesus Christ of the Children of Zion, dissolved by 1847.|X
+............Church of Jesus Christ (Bickertonite)|1862|Monongahela, Pennsylvania|William Bickerton's church; about 19,000 members (2012).|
+.............Reorganized Church of Jesus Christ (Bickertonite)|1907|Pennsylvania|Quorum split; later merged back.|X
+.............Primitive Church of Jesus Christ|1914|Pennsylvania|James Caldwell's split; later merged back.|X
+...........Church of Christ (Wightite)|1844|Texas frontier|Lyman Wight's colony, which lasted until about 1858.|X
+...........Church of Christ (Whitmerite)|1847|Missouri|David Whitmer's church; members later joined the Temple Lot church.|X
+...........Church of Christ (Brewsterite)|1848|USA|James C. Brewster's visionary group.|X
+...........The Bride, the Lamb's Wife (Syfritt)|1848|USA|Jacob Syfritt's group.|X
+...........Congregation of Jehovah's Presbytery of Zion|1848|Iowa|Charles B. Thompson's communal church.|X
+...........Gladdenites|1851|USA|Gladden Bishop's church, dissolved in 1865.|X
+...........Church of Jesus Christ (Cutlerite)|1853|Independence, Missouri|Alpheus Cutler's church; about five members (2024).|
+............True Church of Jesus Christ (Cutlerite)|1953|Clitherall, Minnesota|Clyde Fletcher's split; folded in 1969 and the schism healed.|X
+............Restored Church of Jesus Christ (Walton)|1980|Independence, Missouri|Eugene O. Walton's group; about 25 members.|
+...........Community of Christ|1860|Independence, Missouri|Formerly the RLDS Church, led at first by Joseph Smith III; more than 250,000 members.|M
+............Church of the Christian Brotherhood|1918|USA|R. C. Evans's split from the RLDS Church.|X
+............Church of Jesus Christ Restored (King)|1965|Ontario, Canada|Stanley King's group; about 40 members.|C
+............Restoration Branches|1984|Independence, Missouri|Independent RLDS congregations that rejected 1980s reforms; about 10,000 people (2011).|C
+.............Remnant Church of Jesus Christ of Latter Day Saints|2000|Independence, Missouri|Frederick N. Larsen's church; 1,000 to 2,000 members.|
+............Church of Jesus Christ (Toneyite)|1980|Independence, Missouri|Forrest Toney's group.|
+............Church of Christ (David B. Clark)|1985|Oak Grove, Missouri|Small RLDS offshoot.|
+............Church of Jesus Christ Restored 1830|1985|Tarkio, Missouri|Nolan W. Glauner's group.|C
+............Church of Jesus Christ (Zion's Branch)|1986|Independence, Missouri|John and Robert Cato's group; about 40 members.|
+............Lundgren Group|1988|Kirtland, Ohio|Jeffrey Lundgren's cult.|X
+............Restoration Church of Jesus Christ of Latter Day Saints|1991|Independence, Missouri|Formed by several RLDS dissident groups.|
+...........Church of Christ (Temple Lot)|1863|Independence, Missouri|Granville Hedrick's church, owner of the Temple Lot; about 5,000 members.|
+............Church of Christ (Fettingite)|1929|Missouri|Otto Fetting's revelations; later divided into factions.|
+.............Church of Christ (Restored)|1937|Louisiana, Mississippi & Missouri|A. C. DeWolf's group; about 450 members.|
+.............Church of Christ with the Elijah Message|1943|Independence, Missouri|Otto Fetting and William Draves; about 12,500 members (1987).|
+..............Church of Christ (Leighton-Floyd/Burt)|1965|Holden, Missouri|About 35 members.|
+..............True Church of Jesus Christ Restored|1974|Independence, Missouri|David Roberts's church, drawing on Elijah Message and Strangite lines.|
+..............The Assured Way of the Lord|2004|Independence, Missouri|Leonard Draves's Church of Christ with the Elijah Message, The Assured Way of the Lord.|
+............Church of Christ at Halley's Bluff|1932|Schell City, Missouri|Fewer than 100 members.|
+.............Church of Israel|1972|Missouri|Dan Gayman's group.|
+............Church of Christ (Hancock)|1946|Independence, Missouri|Pauline Hancock's church, dissolved in 1984.|X
+...........Independent congregations in Nigeria|1953|Uyo, Nigeria|Anie D. Obot's self-organized Saints, active until about 1978; no priesthood line from other churches.|X C
+...........Independent congregations in Ghana|1964|Ghana|Joseph W. B. Johnson's congregations, active until about 1978.|X
+............Apostolic Divine Church of Ghana|1976|Cape Coast, Ghana|Lasted a few months.|X
+...........Pentecostal Church of Jesus Christ of Latter-day Saints|1994|USA|Mike Bethel's group.|
+...........The Fellowship of Christ|2015|USA|David Ferriman's Church of Jesus Christ in Christian Fellowship, separated from the LDS Church.|
+..........Stone–Campbell movement|1832|Kentucky|Churches of Christ and the Disciples of Christ.|
+..........Millerites|1831|New York|Expected Christ's return in 1844.|
+...........Seventh-day Adventist Church|1863|Michigan|Saturday Sabbath and health reform.|
+............Davidians|1930|Los Angeles|Victor Houteff's Adventist reform.|
+.............Branch Davidians|1955|Waco, Texas|Splinter group of the Davidians.|
+...........Bible Student movement|1870|Pittsburgh|Charles Taze Russell's Bible study groups.|
+............Jehovah's Witnesses|1931|USA|Door-to-door preaching of God's Kingdom.|
+..........Christadelphians|1848|USA & Britain|Non-Trinitarian Bible-based fellowship.|
+.........Christian Science|1879|Boston|Mary Baker Eddy's spiritual healing.|
+.........New Thought|1880|New England|Mind, health and divine abundance.|
+..........Unity Church|1889|Kansas City|Charles and Myrtle Fillmore's practical Christianity.|
+..........Religious Science|1927|Los Angeles|Ernest Holmes's Science of Mind.|
+.........Iglesia ni Cristo|1914|Philippines|Felix Manalo's restorationist church.|
+.........Kimbanguism|1921|Belgian Congo|Simon Kimbangu's African church.|
+.........Rastafari|1930|Jamaica|Reveres Haile Selassie I; rooted in Ethiopianism.|
+.........Unification Church|1954|Seoul|Sun Myung Moon's movement.|
+....Islam|610|Mecca|Revelation of the Quran to Muhammad; traces its faith to Abraham and draws on Jewish and Christian scripture.|M @isl
+.....Sunni Islam|632|Medina|The majority, about 85 to 90 percent of Muslims, following the Prophet's example (sunna).|M
+......Hanafi school|750|Kufa|The most widespread school of law.|
+.......Deobandi|1867|Deoband, India|Revivalist seminary movement.|
+.......Ahmadiyya|1889|Qadian, India|Mirza Ghulam Ahmad's movement.|
+.......Barelvi|1904|Bareilly, India|Devotional South Asian Sunni movement.|
+......Maliki school|795|Medina|Dominant in North and West Africa.|
+......Shafi'i school|820|Egypt|Common in East Africa and Southeast Asia.|
+......Hanbali school|855|Baghdad|The most literalist of the four schools.|
+.......Wahhabism|1744|Najd, Arabia|Muhammad ibn Abd al-Wahhab's strict reform.|
+......Salafism|1880|Egypt|Return to the ways of the earliest Muslims.|
+.....Sufism|800|Iraq|Islamic mysticism and the path of divine love.|M
+......Chishti Order|930|Chisht, Afghanistan|Known for qawwali music in South Asia.|
+......Qadiriyya|1166|Baghdad|One of the oldest and most widespread orders.|
+......Mevlevi Order|1273|Konya|Rumi's "whirling dervishes."|
+......Naqshbandi|1380|Bukhara|Silent remembrance of God.|
+......Mouride Brotherhood|1883|Senegal|Amadou Bamba's order of work and devotion.|
+.....Kharijites|657|Iraq|Broke away from Ali after the arbitration at Siffin.|X
+......Ibadi Islam|700|Basra & Oman|The majority faith of Oman.|
+.....Shia Islam|661|Kufa|Followers of Ali and the imams of the Prophet's family.|M
+......Zaydi Islam|740|Kufa|Prevalent in northern Yemen.|
+......Ismaili Islam|765|Iraq & Arabia|Followers of Ismail, son of Ja'far al-Sadiq.|
+.......Qarmatians|899|Bahrain|Radical Ismaili state.|X
+.......Druze|1017|Cairo|Closed esoteric faith of Lebanon, Syria and Israel.|
+.......Nizari Ismailism|1094|Persia|Led today by the Aga Khan.|
+.......Musta'li Ismailism|1094|Egypt & Yemen|Including the Dawoodi Bohras.|
+......Alawites|859|Syria|Esoteric followers of Ibn Nusayr.|
+......Twelver Shi'ism|874|Iraq & Persia|Awaits the hidden twelfth imam; state religion of Iran.|M
+.......Shaykhism|1800|Persia|Shaykh Ahmad's messianic school.|
+........Bábism|1844|Shiraz|The Báb proclaimed a new prophetic era.|
+.........Bahá'í Faith|1863|Baghdad|Bahá'u'lláh's faith in the unity of God, religion and humanity; an independent world religion.|M
+.........Azali Bábism|1866|Edirne|Followers of Subh-i-Azal.|X
+......Alevism|1300|Anatolia|Turkish Alevi tradition blending Shia and Sufi devotion.|
+.....Moorish Science Temple|1913|Newark|Noble Drew Ali's African-American Islam.|
+......Nation of Islam|1930|Detroit|Wallace Fard Muhammad and Elijah Muhammad.|
+.......Five-Percent Nation|1964|Harlem|Clarence 13X's offshoot.|`;
+
+const WHY={"Australian Aboriginal religion": "Developed in isolation on the Australian continent for tens of thousands of years, rooted in each people's own country.", "African traditional religions": "Grew up separately among Africa's many peoples, each shaped by its own ancestors, land and kingship.", "Kongo religion": "The Kongo kingdom's own cosmology of the living and the dead, which absorbed some Catholic elements after 1491.", "Palo": "Enslaved Kongo people in Cuba kept their spirit practices alive, reshaping them under slavery and Catholic rule.", "Yoruba religion": "The Yoruba city-states built a shared pantheon of orishas around Ile-Ife, their sacred center.", "Santería (Lucumí)": "Forced conversion to Catholicism in Cuba: enslaved Yoruba matched each orisha to a saint so worship could continue.", "Candomblé": "Same pressure in Brazil: Yoruba, Fon and Bantu peoples merged their traditions into temple houses led by priestesses.", "Vodun": "The Fon and Ewe kingdoms developed their own spirit pantheon, distinct from but related to Yoruba worship.", "Haitian Vodou": "Enslaved people from many African nations fused their spirits with Catholic saints; it also fueled the Haitian Revolution.", "Louisiana Voodoo": "Brought to New Orleans by enslaved and free Haitians and Africans, it blended with local Catholic and Creole culture.", "Native American religions": "Developed independently across the Americas after people arrived from Asia more than 15,000 years ago.", "Mesoamerican religion": "Settled farming and city life in Mexico produced shared calendars, temples and gods of maize and rain.", "Maya religion": "The Maya city-states built their own version of the Mesoamerican system around kingship and cyclical time.", "Aztec religion": "The Mexica gave their patron war god Huitzilopochtli supremacy as their empire rose.", "Andean religion": "High mountain life in Peru produced worship of peaks, earth and ancestors, separate from Mesoamerica.", "Inca religion": "The Inca turned sun worship into a state religion to unite their conquered peoples.", "Longhouse religion": "Handsome Lake's visions answered Seneca despair after land loss and alcohol, blending tradition with Quaker-influenced ethics.", "Ghost Dance": "Wovoka's vision promised that dancing would restore the dead and the land after conquest and the loss of the buffalo.", "Native American Church": "Peyote ceremony spread from Mexico and joined Christian ideas; it organized legally to protect its sacrament.", "Polynesian religion": "Voyagers carried a shared set of gods and tapu across the Pacific, which then diverged island by island.", "Hawaiian religion": "Isolation in Hawaii shaped its own priesthood and kapu law, until the chiefs abolished the kapu in 1819.", "John Frum movement": "Contact with Western goods and wartime American troops led islanders to reject missions and await a savior bringing cargo.", "Tengrism": "Steppe nomads looked to the eternal sky as supreme god; it was revived after Soviet rule as a symbol of national identity.", "Bön": "Claims descent from Tibet's pre-Buddhist religion, but reorganized itself in the 11th century in response to Buddhism.", "Korean shamanism (Muism)": "Korea's native spirit religion, which absorbed Buddhist and Taoist elements over centuries.", "Cheondoism": "Choe Je-u answered Western Christianity and social chaos with \"Eastern Learning,\" teaching that every person carries heaven within.", "Jeungsanism": "Kang Jeungsan's followers came to believe he was the supreme god incarnate who would renew the world.", "Daejongism": "Arose during Japanese domination as a nationalist revival of worship of Dangun, the founder of Korea.", "Japanese folk religion": "Native Japanese reverence for kami, separate from Chinese religion until Buddhism arrived in the 500s.", "Shugendō": "Mountain hermits blended kami worship with esoteric Buddhism, seeking power through ascetic training on sacred peaks.", "Shinto": "Japan codified its native kami worship to distinguish it from Buddhism and to support the imperial line.", "Tenrikyo": "Nakayama Miki believed God the Parent had taken over her body to reveal the path to the joyous life.", "Konkokyo": "Konko Daijin reinterpreted a feared curse-god as a loving parent deity who mediates for people.", "Oomoto": "Deguchi Nao's revelations predicted the destruction and rebuilding of a corrupt world, challenging state Shinto.", "Seicho-no-Ie": "Taniguchi Masaharu left Oomoto to teach that all religions express one truth and that illness is illusion.", "Sekai Kyūsei Kyō": "Okada Mokichi left Oomoto to focus on healing by divine light and on natural farming.", "Mahikari": "Okada Kotama left Sekai Kyūsei Kyō after a revelation and taught purification by light radiated from the palm.", "Chinese folk religion": "Shang China's own worship of ancestors and gods, from which later Chinese traditions grew.", "Confucianism": "Confucius sought order in a time of warring states, through ritual, family duty and virtuous rulers rather than spirits.", "Neo-Confucianism": "Confucian scholars answered the spiritual pull of Buddhism and Taoism by giving Confucianism its own metaphysics.", "Taoism": "A reaction against Confucian formality: harmony with the natural Way instead of social ritual and striving.", "Way of the Celestial Masters": "Zhang Daoling claimed a revelation from the deified Laozi, turning Taoist philosophy into an organized church with priests.", "Zhengyi Dao": "The Celestial Master lineage was recognized as head of several southern Taoist schools, keeping married priests serving communities.", "Shangqing": "New revealed scriptures from celestial beings shifted Taoism toward private meditation and visualization.", "Lingbao": "Absorbed Buddhist ideas of universal salvation and grand ritual into Taoist scripture.", "Quanzhen": "Wang Chongyang founded a celibate, monastic Taoism blending Buddhist and Confucian ideas.", "Chinese salvationist religions": "Lay teachers like Luo Qing offered salvation outside the official clergy, through the Eternal Venerable Mother.", "Cao Đài": "Spirit messages in French Vietnam called for one faith uniting East and West, with a hierarchy modeled on the Catholic Church.", "Yiguandao": "Zhang Tianran claimed the final age had begun and taught that all five religions share one source.", "Falun Gong": "Li Hongzhi left the qigong boom to found a moral and spiritual practice; China banned it in 1999.", "Proto-Indo-European religion": "Reconstructed from shared words and myths across Indo-European languages, before its speakers spread across Eurasia.", "Greek religion": "Indo-European gods blended with Aegean and Near Eastern cults as Greek civilization formed.", "Orphism": "Rejected the Homeric idea of a bleak afterlife, teaching the soul's purification and rebirth.", "Hermeticism": "Greek philosophy met Egyptian religion in Alexandria, producing teachings on divine knowledge and spiritual ascent.", "Western esotericism": "Renaissance scholars translated Hermetic and Neoplatonic texts and tried to fit their hidden wisdom with Christianity.", "Rosicrucianism": "Anonymous manifestos promised a secret brotherhood that would reform knowledge and religion.", "Spiritualism": "The Fox sisters' reported spirit rappings convinced many that the dead could be contacted directly.", "Spiritism": "Kardec organized spirit messages into a doctrine of reincarnation and moral progress, more systematic than American Spiritualism.", "Umbanda": "Brazilians blended Spiritism with African and Indigenous spirits that the white-led Spiritist centers had excluded.", "Theosophy": "Blavatsky claimed ancient masters held a hidden wisdom behind all religions, drawing heavily on Hinduism and Buddhism.", "Anthroposophy": "Steiner left Theosophy when it centered on the Indian boy Krishnamurti, and refocused on a Christian-centered spiritual science.", "Ascended Master teachings": "Guy Ballard claimed messages from Saint Germain, simplifying Theosophy's masters into a devotional movement.", "UFO religions": "After World War II, Theosophical ideas about masters were relocated to beings from other planets.", "Aetherius Society": "George King claimed he was chosen as the voice of an Interplanetary Parliament.", "Raëlism": "Claude Vorilhon said aliens revealed that they, not God, created life on Earth.", "Heaven's Gate": "Its leaders taught that leaving the body would take members to a higher level beyond human life.", "New Age": "Theosophy, Eastern religion and 1960s counterculture merged into an eclectic search for personal spiritual growth.", "Hermetic Order of the Golden Dawn": "Victorian occultists organized Hermetic and Kabbalistic magic into a structured order of grades.", "Thelema": "Crowley left the Golden Dawn after receiving The Book of the Law, which proclaimed a new age governed by True Will.", "Wicca": "Gardner claimed to revive a surviving witch cult, combining folklore, Crowley's ritual and nature worship.", "Dianic Wicca": "Feminists rejected the male God and male participation to center Wicca on the Goddess and on women.", "Reclaiming": "Starhawk joined witchcraft to political activism and ecofeminism.", "Scientology": "Hubbard turned Dianetics, his self-help therapy, into a religion teaching that humans are immortal spiritual beings.", "Church of Satan": "LaVey used Satan as a symbol of self-assertion against Christian morality, without believing in a literal devil.", "The Satanic Temple": "Formed separately from LaVey's church to use Satan as a symbol for church-state separation and activism.", "Neoplatonism": "Plotinus reworked Plato into a mystical system of emanation from the One, as a pagan answer to Christianity.", "Hellenism (revival)": "Modern Greeks sought to restore worship of the Olympian gods as a native alternative to Orthodoxy.", "Roman religion": "Romans built their own state cult from Italic and Etruscan roots, later merging their gods with the Greek ones.", "Germanic religion": "The northern branch of Indo-European belief, developing separately from the Mediterranean world.", "Heathenry (Ásatrú)": "Icelanders and others revived Norse gods as an expression of heritage and nature worship.", "Celtic religion": "The western branch of Indo-European belief, led by a druid priesthood.", "Druidry (revival)": "Romantic-era antiquarians recreated druids as nature mystics, building fraternal orders and later a spiritual path.", "Slavic religion": "The eastern European branch of Indo-European belief.", "Rodnovery": "Post-Soviet Slavs sought a native faith as an alternative to Orthodoxy and as a source of national identity.", "Baltic religion": "The Baltic branch, which kept its old gods until Lithuania became Christian in 1387.", "Romuva": "Lithuanian folklorists revived the pre-Christian faith as part of the national movement.", "Indo-Iranian religion": "The eastern Indo-European branch, ancestor of both Vedic India and ancient Iran.", "Ancient Iranian religion": "The Iranian branch of Indo-Iranian belief, before Zarathustra's reform.", "Zoroastrianism": "Zarathustra rejected the warlike daevas and taught one wise God, Ahura Mazda, locked in a moral struggle against evil.", "Zurvanism": "Theologians tried to solve the problem of dualism by placing Time, Zurvan, as father of both good and evil spirits.", "Mazdakism": "Mazdak preached sharing property and wealth to end greed, a social reform that the Persian state suppressed.", "Parsis": "Zoroastrians fleeing Muslim rule after the fall of Persia settled in India and kept the faith there.", "Mithraism": "The Romans borrowed the Persian god Mithras for a secret, men-only mystery cult of their own design.", "Yazidism": "Sheikh Adi's Sufi community in Kurdistan merged with older Iranian beliefs into a distinct religion.", "Yarsanism": "Sultan Sahak's followers developed a separate Kurdish faith of divine incarnations, outside Islamic law.", "Vedic religion": "Indo-Aryans entering India developed fire sacrifice and the Vedas, separating from their Iranian cousins.", "Hinduism": "Vedic ritual gave way to the Upanishads' inward philosophy and to devotion to personal gods like Vishnu and Shiva.", "Vaishnavism": "Devotees made Vishnu and his avatars the supreme God, as opposed to Shiva or the Goddess.", "Sri Vaishnavism": "Ramanuja argued against Shankara that the soul and God are distinct yet inseparable, keeping a personal God at the center.", "Dvaita (Madhva)": "Madhva went further, teaching that God and souls are eternally separate, rejecting nondualism entirely.", "Gaudiya Vaishnavism": "Chaitanya taught that ecstatic chanting of Krishna's name, not ritual or caste, is the way to God.", "ISKCON (Hare Krishna)": "Bhaktivedanta Swami brought Gaudiya devotion to the West, founding a global missionary movement.", "Swaminarayan": "Followers believed Sahajanand Swami was a manifestation of God; he also promoted moral and social reform.", "Shaivism": "Devotees made Shiva the supreme God, as opposed to Vishnu or the Goddess.", "Shaiva Siddhanta": "The Tamil saints held that God and souls are distinct, joining devotional hymns with temple ritual.", "Kashmir Shaivism": "Taught instead that everything is Shiva's consciousness, a nondual Tantric reading of Shaivism.", "Nath tradition": "Gorakhnath's ascetics pursued liberation and bodily perfection through yoga rather than temple worship.", "Lingayatism": "Basava rejected caste, temple ritual and the Vedas, teaching direct devotion to Shiva for all.", "Shaktism": "Worshippers raised the Goddess, Devi, to supreme power above the male gods.", "Smartism": "Shankara's Advaita taught that only Brahman is real; followers worship several gods as equal forms of it.", "Sant movement": "Poet-saints rejected caste, idols and ritual, preaching love for a formless God accessible to anyone.", "Kabir Panth": "Kabir's followers rejected both Hindu and Muslim orthodoxy, organizing around his poems.", "Sikhism": "Guru Nanak taught \"there is no Hindu, no Muslim\": one God, equality of all people, and devotion without ritual or caste.", "Udasi": "Sri Chand favored celibate asceticism, which the later Gurus did not accept, so his followers formed a separate order.", "Nirankari": "Reformers called Sikhs back from Hindu rituals and idol worship to the formless God of Guru Nanak.", "Namdhari": "Believes the line of living Gurus continued after Guru Gobind Singh, unlike mainstream Sikhs who follow the scripture as Guru.", "Sant Mat (Radha Soami)": "Shiv Dayal Singh taught meditation on inner light and sound under a living master, independent of Sikh institutions.", "Eckankar": "Paul Twitchell repackaged Sant Mat's light-and-sound teaching as a new religion with its own masters.", "Brahmo Samaj": "Ram Mohan Roy, influenced by Christianity and the Enlightenment, rejected idol worship and caste for a rational monotheism.", "Arya Samaj": "Dayananda rejected idols, caste by birth and later scriptures, calling Hindus back to the Vedas alone.", "Ramakrishna Mission": "Vivekananda taught that all religions lead to the same truth and paired Vedanta with service to the poor.", "Transcendental Meditation": "Maharishi presented mantra meditation as a scientific technique, separate from Hindu ritual, for a global audience.", "Śramaṇa movement": "Wandering ascetics rejected Vedic sacrifice and the priests' authority, seeking liberation through renunciation.", "Ājīvika": "Makkhali Gosala taught strict fatalism: fate, not effort, decides liberation.", "Jainism": "Mahavira taught that only extreme nonviolence and self-discipline can free the soul from karma, rejecting the Vedas.", "Digambara": "Split over whether monks must give up all clothing, and whether women can attain liberation (Digambaras say no).", "Śvetāmbara": "Holds that monks may wear white robes and that women can reach liberation.", "Sthanakvasi": "Lonka Shah's followers rejected image worship and temples as contrary to the scriptures.", "Terapanth": "Acharya Bhikshu broke away over monastic discipline, demanding stricter rules and a single leader.", "Buddhism": "The Buddha rejected both Vedic ritual and extreme asceticism, teaching a Middle Way to end suffering.", "Theravada": "Kept the conservative \"elders'\" view of the early councils and the Pali Canon, rejecting later Mahayana scriptures.", "Thai Forest Tradition": "Ajahn Mun called monks back from scholarly temple life to strict meditation in the forest.", "Vipassana movement": "Burmese teachers opened insight meditation, once mostly for monks, to lay people.", "Dhammakaya movement": "Promotes a distinctive meditation method and mass rituals; critics say it departs from Theravada orthodoxy.", "Mahayana": "New scriptures taught the bodhisattva path: delaying one's own nirvana to save all beings.", "Pure Land": "For an age thought too corrupt for meditation, it taught salvation through faith in Amitabha Buddha.", "Jōdo-shū": "Hōnen taught that simply chanting Amitabha's name was enough, without other practices.", "Jōdo Shinshū": "Shinran taught that even chanting is not effort but gratitude for salvation already given; he allowed priests to marry.", "Chan": "Emphasized direct insight through meditation over scripture study.", "Thiền": "Chan carried to Vietnam, where it blended with Pure Land practice.", "Plum Village": "Thich Nhat Hanh made mindfulness and \"engaged Buddhism\" accessible to the West.", "Seon": "Chan carried to Korea, where its schools later merged into the Jogye Order.", "Zen": "Chan carried to Japan, where it became tied to the samurai class and the arts.", "Rinzai": "Eisai stressed sudden awakening through koans and strict training.", "Sōtō": "Dōgen taught that just sitting is itself enlightenment, rather than a method to reach it.", "Ōbaku": "Chinese monks brought late Ming Chan, which mixed in Pure Land chanting.", "Tiantai": "Zhiyi ranked all Buddhist teachings, with the Lotus Sutra as the supreme and final one.", "Tendai": "Saichō brought Tiantai to Japan and won independence from the Nara monasteries.", "Nichiren Buddhism": "Nichiren insisted that only the Lotus Sutra saves, and attacked all other schools as leading Japan to ruin.", "Nichiren Shōshū": "Nikkō broke with the other disciples, holding that Nichiren himself is the true Buddha.", "Soka Gakkai": "Began as its lay group, then was excommunicated in 1991 after clashes between lay leaders and priests.", "Risshō Kōsei Kai": "Lay members left Reiyūkai to focus on Lotus Sutra study and small-group counseling.", "Huayan": "Built a philosophy on the Flower Garland Sutra: every phenomenon contains every other.", "Vajrayana": "Tantric practitioners sought awakening in one lifetime through ritual, mantra and a guru's initiation.", "Tibetan Buddhism": "Tibetan kings invited Indian masters, mixing Vajrayana with local tradition.", "Nyingma": "Traces itself to Padmasambhava and the earliest translations, adding revealed \"treasure\" texts.", "Kagyu": "Marpa and Milarepa's lineage of yogic practice, from a new wave of Indian translations.", "Shambhala": "Chögyam Trungpa adapted Kagyu and Nyingma teachings for Westerners in secular form.", "Sakya": "Founded by the Khön family around their own translated tantras.", "Gelug": "Tsongkhapa reformed monastic discipline and study; it later ruled Tibet through the Dalai Lamas.", "Shingon": "Kūkai brought Chinese esoteric teaching to Japan as a separate school of mantra and mandala.", "Won Buddhism": "Sotaesan sought a modern, lay-centered Buddhism free of images and monasteries.", "Hòa Hảo": "Huỳnh Phú Sổ taught a simple Buddhism of home practice for peasants, without temples or clergy.", "Navayana": "Ambedkar reinterpreted Buddhism as social liberation and led Dalits to convert as an escape from caste.", "Triratna": "Sangharakshita created a nonmonastic Buddhism for Western culture.", "Ancient Near Eastern religions": "Cities and writing in Mesopotamia and Egypt created organized temple religion for the first time.", "Mesopotamian religion": "Sumerian city gods, later absorbed by Babylonians and Assyrians.", "Ancient Egyptian religion": "The Nile valley's own gods, centered on the divine pharaoh and the afterlife.", "Atenism": "Pharaoh Akhenaten abolished the old gods' cults in favor of the sun disk Aten alone; it was reversed after his death.", "Canaanite religion": "The gods of the Bronze Age Levant, from which Israel's religion emerged.", "Israelite religion": "Israel elevated its god Yahweh above, and later to the exclusion of, the Canaanite gods.", "Samaritanism": "Samaritans worshipped on Mount Gerizim instead of Jerusalem and accepted only the Torah as scripture.", "Judaism": "Exiles returning from Babylon rebuilt religion around the Torah and Jerusalem's temple.", "Sadducees": "Priestly elite who accepted only the written Torah and rejected resurrection and angels.", "Essenes": "Rejected the Jerusalem temple priesthood as corrupt and withdrew into ascetic communities.", "Rabbinic Judaism": "The Pharisees' acceptance of an oral law allowed Judaism to survive after the temple was destroyed in 70 CE.", "Kabbalah": "Mystics sought hidden meaning in the Torah and the inner structure of God.", "Hasidic Judaism": "The Baal Shem Tov taught that joyful prayer and devotion matter as much as scholarly learning.", "Chabad": "Schneur Zalman gave Hasidism an intellectual framework, balancing mind and emotion.", "Breslov": "Followers of Rebbe Nachman never named a successor, so his teachings stand alone.", "Satmar": "Strongly anti-Zionist, holding that a Jewish state must await the Messiah.", "Jewish Renewal": "Blends Hasidic spirituality with egalitarianism, feminism and meditation.", "Sabbateanism": "Followers believed Sabbatai Zevi was the Messiah, even after he converted to Islam.", "Dönmeh": "Sabbateans who imitated their messiah by outwardly becoming Muslim while keeping secret beliefs.", "Frankism": "Jacob Frank claimed to be Sabbatai's successor; his followers later mass-converted to Catholicism.", "Orthodox Judaism": "Formed in reaction to Reform: Jewish law is divine and cannot be changed.", "Haredi Judaism": "Rejects modern secular culture to preserve a fully traditional life.", "Modern Orthodoxy": "Hirsch held that strict observance can coexist with secular education and modern society.", "Reform Judaism": "The Enlightenment and Jewish emancipation led reformers to treat Jewish law as evolving and adapt worship.", "Humanistic Judaism": "Sherwin Wine kept Jewish culture and ethics while removing belief in God.", "Conservative Judaism": "Thought Reform went too far: Jewish law binds, but has always evolved historically.", "Reconstructionist Judaism": "Kaplan redefined Judaism as an evolving civilization rather than a supernatural revelation.", "Beta Israel": "Developed in isolation in Ethiopia, without the Talmud; its origins are debated.", "Karaite Judaism": "Rejected the rabbis' oral law, holding that only written scripture binds.", "Christianity": "Jews who believed Jesus was the Messiah and had risen from the dead; it opened to non-Jews without circumcision.", "Jewish Christianity": "Followers who kept the Mosaic law and saw Jesus as a prophet or messiah more than divine, as the gentile church grew.", "Gnosticism": "Taught salvation through secret knowledge and saw the material world as the work of a lesser god.", "Mandaeism": "Gnostics who revere John the Baptist and reject Jesus as a false messiah.", "Valentinianism": "Valentinus taught an elaborate cosmology of divine emanations within the church, which bishops condemned.", "Marcionism": "Marcion rejected the Hebrew Bible and its God, creating the first Christian canon of his own.", "Manichaeism": "Mani combined Christian, Zoroastrian and Buddhist ideas into a dualism of light against darkness.", "Paulicians": "Byzantine-frontier Christians who rejected the church hierarchy and icons, with dualist leanings.", "Bogomils": "Taught that the material world was made by Satan, rejecting church sacraments and authority.", "Cathars": "Western dualists who rejected the Catholic Church as corrupt, until crushed by crusade and inquisition.", "Great Church": "Bishops in apostolic succession defined orthodox belief against the Gnostics and others.", "Arianism": "Arius taught that Christ was created by the Father and was not equally God; the Council of Nicaea rejected it.", "Church of the East": "Followed Nestorius's emphasis on Christ's two distinct natures, rejected at Ephesus in 431, and grew under Persian rule.", "Oriental Orthodoxy": "Rejected Chalcedon's \"two natures\" formula, insisting on one united nature of Christ.", "Coptic Orthodox Church": "Egyptian Christians who rejected Chalcedon under their patriarch in Alexandria.", "Ethiopian Orthodox Tewahedo": "Long under the Coptic patriarch, it won its own patriarch in 1959.", "Armenian Apostolic Church": "Armenians formally rejected Chalcedon, partly in assertion of national independence.", "Syriac Orthodox Church": "Syriac Christians of Antioch who rejected Chalcedon.", "Eastern Orthodoxy": "Split with Rome over papal authority and the filioque clause added to the creed.", "Serbian Orthodox Church": "Saint Sava won independence for Serbia's church from Constantinople.", "Russian Orthodox Church": "Became independent after Constantinople accepted union with Rome at Florence, which Moscow rejected.", "Old Believers": "Refused Patriarch Nikon's reforms to rituals, such as how many fingers to cross oneself with.", "Doukhobors": "Rejected church, priests and icons, and refused military service; persecuted, many emigrated to Canada.", "Catholicism": "After 1054, the Western church under the Pope's universal authority.", "Waldensians": "Peter Waldo preached apostolic poverty without church permission and was condemned.", "Hussites": "Jan Hus attacked church corruption and indulgences; his burning sparked a revolt.", "Moravian Church": "Hussites committed to simple, peaceful Christian living.", "Eastern Catholic Churches": "Eastern churches accepted papal authority while keeping their own rites.", "Old Catholic Church": "Rejected the 1870 dogma of papal infallibility.", "Protestantism": "Luther attacked indulgences and taught salvation by faith alone, with scripture above church authority.", "Lutheranism": "Churches that followed Luther, keeping much traditional liturgy.", "Pietism": "Felt Lutheranism had become dry doctrine and stressed personal conversion and devotion.", "Swedenborgianism": "Swedenborg claimed visions of heaven revealing a new spiritual meaning of scripture.", "Reformed Christianity": "Zwingli and Calvin went further than Luther, removing images and stressing predestination and God's sovereignty.", "Presbyterianism": "Knox organized the Scottish church under elders instead of bishops.", "Dutch Reformed Church": "The Dutch Calvinist church, formed during the revolt against Catholic Spain.", "Unitarianism": "Rejected the Trinity as unscriptural, teaching that God is one person.", "Unitarian Universalism": "Unitarians and Universalists, who taught that all will be saved, merged into a creedless liberal faith.", "Congregationalism": "Puritans thought the Church of England remained too Catholic; each congregation should govern itself.", "United Church of Christ": "Union of Congregational and Evangelical-Reformed churches, part of the ecumenical movement.", "Anabaptism": "Rejected infant baptism and church-state ties, baptizing only believing adults.", "Hutterites": "Held that true Christians share all property in common.", "Mennonites": "Menno Simons gathered peaceful Anabaptists after violent radicals discredited the movement.", "Amish": "Jakob Ammann demanded stricter shunning of expelled members and separation from the world.", "Schwarzenau Brethren": "Pietists who adopted adult baptism by triple immersion.", "Anglicanism": "Henry VIII broke with the Pope, initially over his annulment; the church later took on Protestant doctrine.", "Baptists": "English Separatists who concluded that only believers should be baptized.", "Southern Baptist Convention": "Southern Baptists split from northern Baptists over allowing slaveholders as missionaries.", "National Baptist Convention": "Black Baptists formed their own convention for independence from white-controlled churches.", "Quakers": "George Fox taught that God's \"inner light\" speaks directly, rejecting clergy, sacraments and oaths.", "Shakers": "Ann Lee's followers believed in celibacy and Christ's second appearance in female form.", "Methodism": "The Wesleys' revival within the Church of England stressed personal holiness; it separated after John Wesley's death.", "African Methodist Episcopal": "Richard Allen and Black members walked out of a Philadelphia church after segregation in worship.", "Salvation Army": "William Booth organized an evangelical \"army\" to reach the urban poor that churches neglected.", "Holiness movement": "Taught a second work of grace, entire sanctification, beyond conversion.", "Church of the Nazarene": "Holiness groups united into a denomination after Methodism moved away from holiness teaching.", "Pentecostalism": "Taught that speaking in tongues is evidence of baptism in the Holy Spirit; interracial at first.", "Church of God in Christ": "Charles Mason adopted Pentecostal teaching after Azusa Street, splitting with Holiness colleagues.", "Zion Christian Church": "An African Initiated Church joining Christianity with healing and African tradition, free of mission control.", "Assemblies of God": "Mostly white Pentecostals organized their own fellowship, separate from the Black-led Church of God in Christ.", "Oneness Pentecostalism": "Rejected the Trinity, baptizing in Jesus' name only.", "Charismatic movement": "Spirit gifts spread into mainline churches without people leaving them.", "Vineyard Movement": "Emphasized \"signs and wonders\" in a casual, contemporary style.", "Episcopal Church": "After the American Revolution, Anglicans could no longer swear loyalty to the king, so they formed an independent church.", "Plymouth Brethren": "Darby rejected clergy and denominations, meeting simply as \"brethren.\"", "Restorationism": "Believed all existing churches had fallen away from early Christianity and sought to restore it.", "Latter Day Saint movement": "Joseph Smith taught that all churches had fallen into apostasy and that God restored the true church through new scripture and prophets.", "Pure Church of Christ": "Wycam Clark claimed his own revelations and the authority to lead a purer church than Smith's.", "Independent Church": "An early breakaway; little is recorded about the dispute.", "Church of Christ (Ezra Booth)": "Booth lost faith after a disappointing mission to Missouri and publicly denounced Smith's prophetic claims.", "Church of Christ (Parrishite)": "The 1837 failure of the Kirtland bank, backed by Smith, convinced Parrish's group that Smith was a fallen prophet.", "Church of Christ (William Chubby)": "A small late-1830s schism; the reasons are poorly documented.", "Alston Church": "Missionary Isaac Russell turned against Smith's leadership after the Missouri troubles and claimed his own revelations for his English converts.", "The Bride, the Lamb's Wife (Hinkle)": "George Hinkle, who surrendered Smith to the Missouri militia in 1838 and was excommunicated, organized his own church.", "Church of Christ (Hiram Page)": "Page had already clashed with Smith in 1830 over revelations from his own seer stone; he later broke away for good.", "True Church of Jesus Christ of Latter Day Saints": "William Law rejected plural marriage and Smith's growing political power; his newspaper's destruction led to Smith's arrest and death.", "The Church of Jesus Christ of Latter-day Saints": "Most members accepted that leadership passed to the Quorum of the Twelve under Brigham Young.", "Church of the Potter Christ": "Arnold Potter declared himself the spirit of Christ incarnate.", "Morrisites": "Joseph Morris claimed revelations of an imminent Second Coming and rejected Brigham Young's authority; it ended in an armed standoff in 1862.", "Kingdom of Heaven": "William Davies led Morrisites to a commune and proclaimed his son the reincarnated Christ.", "Church of Jesus Christ of Saints of the Most High": "Kept Morrisite teachings alive after Morris's death.", "Order of Enoch": "Drew members from Morrisite and RLDS backgrounds; little is recorded about the dispute.", "Gibsonite church": "Walter Gibson, sent as a missionary to Hawaii, sold church offices and kept church land on Lanai in his own name.", "Church of Zion (Godbeites)": "Merchants opposed Brigham Young's control of the economy and opening of mines, and leaned toward Spiritualism.", "Council of Friends": "The church ended plural marriage in 1890 and 1904; these men said John Taylor had secretly authorized it to continue.", "Latter Day Church of Christ (Kingstons)": "Elden Kingston organized a closed communal economic order alongside plural marriage.", "Fundamentalist Church (FLDS)": "Split from Allred's followers over \"one-man rule\": Leroy Johnson claimed supreme authority over the priesthood council.", "Centennial Park": "Rejected the one-man rule doctrine after members of the old priesthood council were pushed out.", "Church of JCLDS and the Kingdom of God": "A further leadership split within Centennial Park.", "Church of Jesus Christ (Original Doctrine)": "Winston Blackmore was removed as bishop by Warren Jeffs, and his Canadian community followed him.", "Apostolic United Brethren": "Rulon Allred's followers kept leadership by a council of priesthood leaders rather than one man.", "Church of the Firstborn of the Fulness of Times": "Joel LeBaron claimed his family held a special priesthood birthright passed down from early church leaders.", "Church of the Firstborn (Ross LeBaron)": "Ross LeBaron claimed the authority for himself instead of his brother Joel.", "Church of the First Born Lamb of God": "Ervil LeBaron claimed supreme authority and ordered the killing of rivals, including his brother Joel.", "Church of Jesus Christ in Solemn Assembly": "Alex Joseph led an independent polygamist community with his own claim to authority.", "Church of the New Covenant in Christ": "John Bryant claimed angelic visitations giving him priesthood authority.", "Sons Ahman Israel": "A splinter from Bryant's church; little is recorded about the dispute.", "Righteous Branch": "Gerald Peterson claimed his own priesthood authority to lead polygamist followers.", "House of Aaron": "Maurice Glendenning's revelations centered on the Aaronic priesthood and communal living.", "Zion's Order": "A small communal offshoot; little is recorded about the dispute.", "Third Convention": "Mexican members wanted a Mexican leader instead of an American mission president.", "El Reino de Dios en su Plenitud": "Margarito Bautista combined Mexican nationalism with plural marriage.", "Perfected Church of Jesus Christ of Immaculate LDS": "A small breakaway; little is recorded about the dispute.", "United Order Family of Christ": "Formed by gay Latter-day Saints seeking a communal religious life the church did not allow.", "School of the Prophets": "Robert Crossfield claimed revelations rebuking the church and calling it back to plural marriage.", "Church of Jesus Christ (Bullaite)": "Art Bulla claimed a prophetic calling to set the church in order.", "Restoration Church of Jesus Christ": "Antonio Feliz founded a church that fully welcomed gay and lesbian members.", "True and Living Church": "James Harmston taught that the LDS Church had abandoned early doctrines such as plural marriage and consecration.", "Church of the Firstborn and General Assembly of Heaven": "Terrill Dalton claimed revelations calling believers out of the church.", "Church of Jesus Christ in Zion": "John Eyre claimed revelations leading him to gather followers in Independence.", "Restored Branch of Jesus Christ": "Matthew Gill claimed a restoration of authority outside the LDS Church.", "Remnant movement": "Denver Snuffer, excommunicated in 2013, argues the church lost its authority by changing ordinances and doctrine; he stresses personal encounters with Christ.", "Strangite church": "James Strang claimed a letter from Smith appointing him successor, and angelic ordination.", "Church of Christ (Aaron Smith)": "Aaron Smith broke with Strang's leadership early on.", "Church of the Messiah": "George Adams broke with Strang and later led a colony to the Holy Land in 1866.", "Holy Church of Jesus Christ": "A French offshoot of the Strangites; little is recorded about the dispute.", "Church of Jesus Christ (Drewite)": "A split among Strangites, who have had no prophet since Strang's death.", "Rigdonites": "Sidney Rigdon claimed leadership as Smith's surviving counselor in the First Presidency, and opposed plural marriage.", "Church of Jesus Christ (Bickertonite)": "Former Rigdonites rejected plural marriage, temple rites and other Nauvoo doctrines, keeping to the Bible and Book of Mormon.", "Reorganized Church of Jesus Christ (Bickertonite)": "A quorum split within the Bickertonites that later merged back.", "Primitive Church of Jesus Christ": "A split within the Bickertonites that later merged back.", "Church of Christ (Wightite)": "Lyman Wight insisted on Smith's plan to settle in Texas and refused Brigham Young's authority.", "Church of Christ (Whitmerite)": "David Whitmer believed Smith went astray in the 1830s, adding offices and doctrines not in the original church.", "Church of Christ (Brewsterite)": "James Brewster claimed revelations from a lost book of scripture and planned a gathering in the Southwest.", "The Bride, the Lamb's Wife (Syfritt)": "A small group; little is recorded about the dispute.", "Congregation of Jehovah's Presbytery of Zion": "Charles Thompson claimed revelations to found a communal settlement in Iowa under his own authority.", "Gladdenites": "Gladden Bishop claimed revelations of his own and was repeatedly expelled by the church.", "Church of Jesus Christ (Cutlerite)": "Alpheus Cutler believed Smith gave him special authority, and taught that the church had been rejected; practices common property.", "True Church of Jesus Christ (Cutlerite)": "A leadership split among the Cutlerites, later healed.", "Restored Church of Jesus Christ (Walton)": "Eugene Walton claimed revelations of his own; little is recorded about the dispute.", "Community of Christ": "Members who rejected Brigham Young and plural marriage waited for Smith's son, believing leadership should pass by lineage.", "Church of the Christian Brotherhood": "Apostle R. C. Evans broke with the RLDS and later became a critic of the Book of Mormon.", "Church of Jesus Christ Restored (King)": "Stanley King claimed revelations of his own; little is recorded about the dispute.", "Restoration Branches": "Rejected the RLDS Church's 1984 decision to ordain women and its move toward mainstream Protestantism.", "Remnant Church of Jesus Christ of Latter Day Saints": "Wanted a direct descendant of Joseph Smith as prophet again, and chose Frederick Larsen.", "Church of Jesus Christ (Toneyite)": "Forrest Toney claimed prophetic authority; little is recorded about the dispute.", "Church of Christ (David B. Clark)": "A small RLDS offshoot; little is recorded about the dispute.", "Church of Jesus Christ Restored 1830": "Sought to return to the church as organized in 1830.", "Church of Jesus Christ (Zion's Branch)": "A small RLDS offshoot; little is recorded about the dispute.", "Lundgren Group": "Jeffrey Lundgren claimed prophecy and led an apocalyptic cult that committed murders in 1989.", "Restoration Church of Jesus Christ of Latter Day Saints": "RLDS dissidents opposed to the 1984 changes joined together.", "Church of Christ (Temple Lot)": "Rejected Nauvoo doctrines and the office of prophet-president; it holds the land Smith set aside for a temple in Independence.", "Church of Christ (Fettingite)": "Otto Fetting claimed messages from John the Baptist; the Temple Lot church rejected them when he required rebaptism.", "Church of Christ (Restored)": "A split among Fetting's followers after his death.", "Church of Christ with the Elijah Message": "William Draves claimed the messenger continued speaking to him after Fetting died.", "Church of Christ (Leighton-Floyd/Burt)": "A split within the Elijah Message church.", "True Church of Jesus Christ Restored": "David Roberts drew on both the Elijah Message and Strangite traditions.", "The Assured Way of the Lord": "A leadership split within the Elijah Message church.", "Church of Christ at Halley's Bluff": "A split from the Temple Lot church in the 1930s.", "Church of Israel": "Dan Gayman moved his congregation into Christian Identity theology.", "Church of Christ (Hancock)": "Pauline Hancock's group moved toward evangelical Christianity and eventually set aside the Book of Mormon.", "Independent congregations in Nigeria": "Nigerians found the Book of Mormon and organized themselves before the church allowed Black men to hold the priesthood in 1978.", "Independent congregations in Ghana": "Same situation in Ghana; most joined the church after the 1978 change.", "Apostolic Divine Church of Ghana": "A short-lived offshoot of the Ghana congregations.", "Pentecostal Church of Jesus Christ of Latter-day Saints": "Combined Latter Day Saint belief with Pentecostal worship.", "The Fellowship of Christ": "Separated from the LDS Church; little is recorded about the dispute.", "Stone–Campbell movement": "Sought to unite all Christians by dropping creeds and denominations and following the New Testament alone.", "Millerites": "William Miller calculated from Daniel that Christ would return in 1844.", "Seventh-day Adventist Church": "After the \"Great Disappointment,\" Ellen White reinterpreted 1844 and taught Saturday Sabbath.", "Davidians": "Victor Houteff called for reform of the Adventist church before Christ's return.", "Branch Davidians": "Ben Roden claimed leadership after Houteff's death; it later fell under David Koresh.", "Bible Student movement": "Charles Russell rejected hell and the Trinity, and taught a timeline of Christ's invisible presence.", "Jehovah's Witnesses": "Joseph Rutherford reorganized Russell's followers under central control; many Bible Students refused.", "Christadelphians": "John Thomas rejected the Trinity and immortal soul, seeking a return to first-century belief.", "Christian Science": "Mary Baker Eddy taught that matter and illness are illusions healed by spiritual understanding.", "New Thought": "Phineas Quimby's followers taught that right thinking brings health and abundance.", "Unity Church": "The Fillmores applied New Thought healing within a Christian framework.", "Religious Science": "Ernest Holmes systematized New Thought as the \"Science of Mind.\"", "Iglesia ni Cristo": "Felix Manalo taught that the true church disappeared and that he was God's messenger to restore it.", "Kimbanguism": "Followers of the Congolese prophet Simon Kimbangu formed an African church; the Belgians jailed him.", "Rastafari": "Jamaicans saw Haile Selassie's crowning as fulfilling prophecy of a Black redeemer, rejecting colonial Christianity.", "Unification Church": "Sun Myung Moon claimed a calling to complete Jesus' mission.", "Islam": "Muhammad reported revelations from God through Gabriel, calling Arabs away from idols to the God of Abraham.", "Sunni Islam": "Accepted the elected caliphs after Muhammad's death, beginning with Abu Bakr.", "Hanafi school": "Abu Hanifa's school of law gives room to reasoning and opinion.", "Deobandi": "Scholars founded a seminary after the 1857 revolt to defend Islam against British rule and Hindu influence.", "Ahmadiyya": "Followers believe Mirza Ghulam Ahmad was the promised messiah; most Muslims reject this.", "Barelvi": "Defended devotion to saints and the Prophet against Deobandi and Wahhabi criticism.", "Maliki school": "Malik's school relies on the practice of the people of Medina.", "Shafi'i school": "Al-Shafi'i set out a systematic method for deriving law.", "Hanbali school": "Ibn Hanbal favored strict reliance on the Quran and hadith, with little speculation.", "Wahhabism": "Called for strict monotheism and attacked saint veneration as idolatry; allied with the House of Saud.", "Salafism": "Seeks to return to the practice of the first Muslim generations, rejecting later traditions.", "Sufism": "Mystics sought inner closeness to God beyond legal observance.", "Chishti Order": "Stresses love, tolerance and music; spread across South Asia.", "Qadiriyya": "Followers of Abdul Qadir Gilani, one of the first organized Sufi orders.", "Mevlevi Order": "Rumi's followers developed the whirling dance as a form of remembrance of God.", "Naqshbandi": "Silent remembrance and close adherence to Islamic law.", "Mouride Brotherhood": "Amadou Bamba taught sanctification through work and nonviolent resistance to French rule.", "Kharijites": "Left Ali's camp when he accepted arbitration at Siffin, saying only God judges.", "Ibadi Islam": "The moderate branch of the Kharijites.", "Shia Islam": "Held that leadership belonged to Ali and the Prophet's descendants; Husayn's death at Karbala in 680 sealed the split.", "Zaydi Islam": "Followed Zayd ibn Ali as imam and held that any qualified descendant of the Prophet can lead.", "Ismaili Islam": "Split over succession after Ja'far al-Sadiq, following his son Ismail instead of Musa.", "Qarmatians": "Radical Ismailis who expected the end times and even took the Black Stone from Mecca in 930.", "Druze": "Believed the Fatimid caliph al-Hakim was a manifestation of God, then closed the faith to converts.", "Nizari Ismailism": "Followed Nizar in the Fatimid succession dispute of 1094; led today by the Aga Khan.", "Musta'li Ismailism": "Followed al-Musta'li in the same dispute.", "Alawites": "Followers of Ibn Nusayr developed esoteric beliefs about Ali.", "Twelver Shi'ism": "Believes the twelfth imam went into hiding in 874 and will return as the Mahdi.", "Shaykhism": "Shaykh Ahmad taught that a perfect Shia always mediates the hidden imam's guidance.", "Bábism": "The Báb declared himself the gateway to the hidden imam and then a new prophet; Iran executed him in 1850.", "Bahá'í Faith": "Bahá'u'lláh declared himself the messenger the Báb foretold, teaching the unity of all religions.", "Azali Bábism": "Followed Subh-i-Azal, the Báb's chosen leader, rejecting his half-brother Bahá'u'lláh.", "Alevism": "Turkish Alevis blended love for Ali with Sufi and Anatolian traditions, without mosque-based law.", "Moorish Science Temple": "Noble Drew Ali taught Black Americans that they were Moorish and Muslim by heritage.", "Nation of Islam": "Wallace Fard Muhammad and Elijah Muhammad preached Black self-reliance in a form of Islam that mainstream Muslims reject.", "Five-Percent Nation": "Clarence 13X taught that the Black man is God and left the Nation of Islam."};
+// parse
+const N=[],stack=[];
+RAW.trim().split('\n').forEach(line=>{
+  const m=line.match(/^(\.*)(.*)$/),d=m[1].length,[name,yr,place,note,tg='']=m[2].split('|');
+  const tags=tg.trim().split(/\s+/),fm=tags.find(t=>t[0]=='@');
+  const p=d?stack[d-1]:null;
+  const n={i:N.length,name,yr:+yr,place,note,major:tags.includes('M'),ext:tags.includes('X'),pre:tags.includes('P'),circa:tags.includes('C'),p,kids:[],d};
+  n.fam=fm?fm.slice(1):p.fam;n.why=WHY[name]||'';
+  n.pos=p?Math.max(n.yr,p.pos):n.yr;
+  if(p)p.kids.push(n);
+  stack[d]=n;stack.length=d+1;N.push(n);
+});
+const leaves=n=>n.lv=n.kids.length?n.kids.reduce((s,k)=>s+leaves(k),0):1;
+leaves(N[0]);
+const desc=n=>n.kids.reduce((s,k)=>s+1+desc(k),0);
+
+// geometry
+const STOPS=[[-5000,0],[-3000,90],[-1000,260],[0,380],[1000,560],[1500,720],[1800,900],[1900,1020],[2000,1150],[2026,1180]];
+const X0=24,ROW=22,TOP=10;
+const X=y=>{for(let i=1;i<STOPS.length;i++){const[a,xa]=STOPS[i-1],[b,xb]=STOPS[i];if(y<=b)return X0+xa+(xb-xa)*(Math.max(y,a)-a)/(b-a)}return X0+1180};
+const W=X0+1180+340,H=TOP*2+N.length*ROW;
+N.forEach(n=>{n.x=X(n.pos);n.y=TOP+n.d*0+n.i*ROW+ROW/2});
+const TICKS=[[-3000,'3000 BCE'],[-2000,'2000 BCE'],[-1000,'1000 BCE'],[0,'1 CE'],[500,'500'],[1000,'1000'],[1500,'1500'],[1800,'1800'],[1900,'1900'],[2000,'2000']];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.pre?'Prehistoric':n.circa?`c. ${n.yr}`:n.yr<0?`c. ${-n.yr} BCE`:n.yr<1500?`c. ${n.yr} CE`:String(n.yr);
+const col=f=>`var(${FAM[f][1]})`;
+
+const svg=document.getElementById('tree'),axis=document.getElementById('axis'),stage=document.getElementById('stage'),panel=document.getElementById('panel');
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+
+// draw tree
+let g='';
+N.forEach(n=>{g+=`<rect x="0" y="${n.y-ROW/2}" width="${W}" height="${ROW}" fill="${col(n.fam)}" fill-opacity=".07"/>`});
+TICKS.forEach(([y])=>{g+=`<line x1="${X(y)}" x2="${X(y)}" y1="0" y2="${H}" stroke="var(--grid)" stroke-width="1"/>`});
+N.forEach(c=>{if(!c.p)return;const p=c.p,r=Math.min(8,c.x-p.x,c.y-p.y),w=Math.min(1.3+Math.log2(c.lv)*0.95,7);
+  g+=`<path class="lk" data-c="${c.i}" d="M${p.x},${p.y} V${c.y-r} Q${p.x},${c.y} ${p.x+r},${c.y} H${c.x}" stroke="${col(c.fam)}" stroke-width="${w.toFixed(2)}"${c.ext?' stroke-dasharray="1 0"':''}/>`});
+N.forEach(n=>{const rr=n.major?6:4,tw=n.name.length*(n.major?8:6.9)+(n.ext?12:0)+18;
+  g+=`<g class="nd${n.major?' mj':''}${n.ext?' x':''}" data-i="${n.i}"><rect x="${n.x-10}" y="${n.y-ROW/2}" width="${tw+10}" height="${ROW}" fill="transparent"/><circle class="dot" cx="${n.x}" cy="${n.y}" r="${rr}" fill="${col(n.fam)}" stroke="${n.ext?col(n.fam):'var(--bg)'}"/><text x="${n.x+rr+5}" y="${n.y+4.5}">${esc(n.name)}${n.ext?' †':''}</text></g>`});
+g+=`<circle class="ring" id="ring" r="10" cx="-50" cy="-50"/>`;
+svg.innerHTML=g;
+
+// zoom
+let k=innerWidth<600?0.85:1;
+const drawAxis=()=>{axis.setAttribute('width',W*k);axis.innerHTML=TICKS.map(([y,l])=>`<text x="${X(y)*k}" y="20" text-anchor="middle">${l}</text>`).join('')+`<text x="${X0*k+2}" y="20">Prehistory</text>`};
+const applyZoom=nk=>{const cx=(stage.scrollLeft+stage.clientWidth/2)/k,cy=(stage.scrollTop+stage.clientHeight/2)/k;k=Math.max(.45,Math.min(1.8,nk));svg.setAttribute('width',W*k);svg.setAttribute('height',H*k);drawAxis();stage.scrollLeft=cx*k-stage.clientWidth/2;stage.scrollTop=cy*k-stage.clientHeight/2};
+applyZoom(k);stage.scrollTo(0,0);
+document.getElementById('zi').onclick=()=>applyZoom(k*1.2);
+document.getElementById('zo').onclick=()=>applyZoom(k/1.2);
+
+// highlight
+const nodesEl=[...svg.querySelectorAll('.nd')],linksEl=[...svg.querySelectorAll('.lk')];
+const light=set=>{svg.classList.toggle('focus',!!set);nodesEl.forEach(e=>e.classList.toggle('on',!!set&&set.has(+e.dataset.i)));linksEl.forEach(e=>e.classList.toggle('on',!!set&&set.has(+e.dataset.c)))};
+const lineage=n=>{const s=new Set();let a=n;while(a){s.add(a.i);a=a.p}const dn=m=>m.kids.forEach(c=>{s.add(c.i);dn(c)});dn(n);return s};
+
+let famOn=null,sel=null;
+const mobile=()=>matchMedia('(max-width:900px)').matches;
+const scrollTo=n=>{const fy=mobile()?.28:.45;stage.scrollTo({left:Math.max(0,n.x*k-stage.clientWidth*.25),top:Math.max(0,n.y*k+30-stage.clientHeight*fy),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+
+const intro=()=>{const cnt={};N.forEach(n=>cnt[n.fam]=(cnt[n.fam]||0)+1);const ext=N.filter(n=>n.ext).length;
+  panel.innerHTML=`<h2>${N.length} traditions, one tree</h2><p>Each branch starts at the time a faith, sect or movement emerged, and grows from the tradition it came out of. Thicker limbs carry more descendants. Hollow dots and † mark the ${ext} that are no longer practiced.</p><h3>Families</h3><div class="leg">${FORDER.map(f=>`<button data-f="${f}" style="--c:${col(f)}"><i></i>${FAM[f][0]}<b>${cnt[f]||0}</b></button>`).join('')}</div><p class="note">Dates are approximate and many origins are debated. Real religious history also involves borrowing between branches that a single line of descent cannot show. Inspired by the World Religions Tree commissioned by The 40 Foundation (2014). For the hidden currents behind the esoteric branch, see <a href="/esoteric-lineages.html">Esoteric Lineages</a>.</p>`};
+
+const ESO={"Ancient Egyptian religion": "egypt", "Mesopotamian religion": "meso", "Vedic religion": "india", "Israelite religion": "jud", "Zoroastrianism": "persia", "Orphism": "greek", "Maya religion": "maya", "Hermeticism": "herm", "Neoplatonism": "neo", "Western esotericism": "renh", "Gnosticism": "gnos", "Manichaeism": "mani", "Cathars": "cath", "Kabbalah": "zohar", "Sabbateanism": "sabb", "Hasidic Judaism": "hasid", "Rosicrucianism": "rosi", "Spiritualism": "spir", "Theosophy": "theos", "Anthroposophy": "anth", "New Age": "newage", "Hermetic Order of the Golden Dawn": "gd", "Thelema": "thel", "Wicca": "wicca", "The Church of Jesus Christ of Latter-day Saints": "nauv"};
+const esoLink=n=>ESO[n.name]?`<h3>Esoteric Lineages</h3><a class="xl" href="/esoteric-lineages.html#${ESO[n.name]}"><span>Trace its esoteric roots and offshoots</span><b>→</b></a>`:'';
+const show=n=>{sel=n;famOn=null;syncChips();light(lineage(n));
+  const ring=document.getElementById('ring');ring.setAttribute('cx',n.x);ring.setAttribute('cy',n.y);ring.setAttribute('r',n.major?10:8);
+  const anc=[];let a=n.p;while(a){anc.unshift(a);a=a.p}
+  const dc=desc(n);
+  panel.innerHTML=`<button class="x-close" id="xc" aria-label="Close">×</button><span class="fam" style="--c:${col(n.fam)}"><i></i>${FAM[n.fam][0]}</span><h2>${esc(n.name)}</h2>${n.ext?'<span class="gone">No longer practiced</span>':''}<dl><dt>Emerged</dt><dd>${fmt(n)}</dd><dt>Origin</dt><dd>${esc(n.place)}</dd>${dc?`<dt>Descendants</dt><dd>${dc} on this tree</dd>`:''}</dl><p>${esc(n.note)}</p>${n.why?`<h3>${n.p&&n.p.p?'Why it branched off':'How it began'}</h3><p>${esc(n.why)}</p>`:''}${anc.length?`<h3>Lineage</h3><div class="lin">${anc.map(x=>`<button class="lnk" data-i="${x.i}">${esc(x.name)}</button><span>›</span>`).join('')}<b>${esc(n.name)}</b></div>`:''}${n.kids.length?`<h3>Branches (${n.kids.length})</h3><div class="kids">${n.kids.map(c=>`<button class="kid" data-i="${c.i}" style="--c:${col(c.fam)}">${esc(c.name)}<small>${fmt(c)}</small></button>`).join('')}</div>`:''}${esoLink(n)}`;
+  panel.classList.add('open');panel.scrollTop=0;scrollTo(n)};
+const clear=()=>{sel=null;light(null);document.getElementById('ring').setAttribute('cx',-50);panel.classList.remove('open');intro()};
+
+svg.addEventListener('click',e=>{const t=e.target.closest('.nd');if(t)show(N[+t.dataset.i]);else if(sel||famOn){famOn=null;syncChips();clear()}});
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)return show(N[+b.dataset.i]);const f=e.target.closest('[data-f]');if(f)return pickFam(f.dataset.f);if(e.target.closest('#xc'))clear()});
+
+// family chips
+const chips=document.getElementById('chips');
+const cnt={};N.forEach(n=>cnt[n.fam]=(cnt[n.fam]||0)+1);
+chips.innerHTML=FORDER.map(f=>`<button class="chip" data-f="${f}" style="--c:${col(f)}"><i></i>${FAM[f][0]}<b>${cnt[f]}</b></button>`).join('');
+const syncChips=()=>chips.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.f===famOn));
+const pickFam=f=>{if(famOn===f){famOn=null;syncChips();return clear()}
+  sel=null;famOn=f;syncChips();document.getElementById('ring').setAttribute('cx',-50);
+  const s=new Set(N.filter(n=>n.fam===f).map(n=>n.i));light(s);
+  const first=N.find(n=>n.fam===f);panel.classList.remove('open');intro();scrollTo(first)};
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)pickFam(c.dataset.f)});
+
+// search
+const q=document.getElementById('q'),res=document.getElementById('res');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+N.forEach(n=>n.key=norm(n.name+' '+n.place));
+let hits=[],act=0;
+const renderHits=()=>{res.innerHTML=hits.map((n,j)=>`<li><button data-i="${n.i}" class="${j===act?'act':''}"><span>${esc(n.name)}</span><small>${fmt(n)}</small></button></li>`).join('')||'<li class="note" style="padding:10px">No match</li>';res.classList.toggle('show',!!q.value.trim())};
+q.addEventListener('input',()=>{const v=norm(q.value.trim());act=0;hits=v?N.filter(n=>n.key.includes(v)).sort((a,b)=>norm(a.name).indexOf(v)-norm(b.name).indexOf(v)).slice(0,10):[];renderHits()});
+q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){act=Math.min(act+1,hits.length-1);renderHits();e.preventDefault()}else if(e.key==='ArrowUp'){act=Math.max(act-1,0);renderHits();e.preventDefault()}else if(e.key==='Enter'&&hits[act]){pick(hits[act])}else if(e.key==='Escape'){q.value='';res.classList.remove('show')}});
+const pick=n=>{res.classList.remove('show');q.value='';q.blur();show(n)};
+res.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)pick(N[+b.dataset.i])});
+document.addEventListener('click',e=>{if(!e.target.closest('.find'))res.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.activeElement!==q)clear()});
+
+document.getElementById('sub').textContent=`${N.length} faiths, sects and movements from prehistory to today. Tap any branch to trace its lineage.`;
+intro();
+// deep links: /world-religions-tree.html#theosophy
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const n=N.find(m=>slug(m.name)===h);if(n&&n!==sel)show(n)};
+addEventListener('hashchange',fromHash);fromHash();
+}
+</script>
+</body>
+</html>

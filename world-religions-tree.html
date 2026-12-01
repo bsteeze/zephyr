@@ -89,6 +89,8 @@ h3{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:.12em;text-tr
 .leg i{width:26px;height:6px;border-radius:3px;background:var(--c)}
 .leg b{margin-left:auto;font-weight:400;color:var(--mut)}
 .note{font-size:13px;color:var(--mut)}
+.note a{color:var(--gold)}
+.xl{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 12px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:14px}.xl:hover{border-color:var(--gold)}.xl b{color:var(--gold);font-weight:600}
 .x-close{display:none}
 @media(max-width:900px){
 main{grid-template-columns:minmax(0,1fr)}
@@ -104,7 +106,7 @@ main{grid-template-columns:minmax(0,1fr)}
 <body>
 <header class="top">
   <div class="ttl">
-    <a class="home" href="/">← Zephyr Observatory</a>
+    <a class="home" href="/">← Zephyr Observatory</a><a class="home" href="/esoteric-lineages.html" style="margin-left:18px;color:var(--mut)">Esoteric Lineages →</a>
     <h1>World Religions Tree</h1>
     <p class="sub" id="sub">From prehistory to today. Tap any branch to trace its lineage.</p>
   </div>
@@ -595,13 +597,15 @@ const mobile=()=>matchMedia('(max-width:900px)').matches;
 const scrollTo=n=>{const fy=mobile()?.28:.45;stage.scrollTo({left:Math.max(0,n.x*k-stage.clientWidth*.25),top:Math.max(0,n.y*k+30-stage.clientHeight*fy),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 
 const intro=()=>{const cnt={};N.forEach(n=>cnt[n.fam]=(cnt[n.fam]||0)+1);const ext=N.filter(n=>n.ext).length;
-  panel.innerHTML=`<h2>${N.length} traditions, one tree</h2><p>Each branch starts at the time a faith, sect or movement emerged, and grows from the tradition it came out of. Thicker limbs carry more descendants. Hollow dots and † mark the ${ext} that are no longer practiced.</p><h3>Families</h3><div class="leg">${FORDER.map(f=>`<button data-f="${f}" style="--c:${col(f)}"><i></i>${FAM[f][0]}<b>${cnt[f]||0}</b></button>`).join('')}</div><p class="note">Dates are approximate and many origins are debated. Real religious history also involves borrowing between branches that a single line of descent cannot show. Inspired by the World Religions Tree commissioned by The 40 Foundation (2014).</p>`};
+  panel.innerHTML=`<h2>${N.length} traditions, one tree</h2><p>Each branch starts at the time a faith, sect or movement emerged, and grows from the tradition it came out of. Thicker limbs carry more descendants. Hollow dots and † mark the ${ext} that are no longer practiced.</p><h3>Families</h3><div class="leg">${FORDER.map(f=>`<button data-f="${f}" style="--c:${col(f)}"><i></i>${FAM[f][0]}<b>${cnt[f]||0}</b></button>`).join('')}</div><p class="note">Dates are approximate and many origins are debated. Real religious history also involves borrowing between branches that a single line of descent cannot show. Inspired by the World Religions Tree commissioned by The 40 Foundation (2014). For the hidden currents behind the esoteric branch, see <a href="/esoteric-lineages.html">Esoteric Lineages</a>.</p>`};
 
+const ESO={"Ancient Egyptian religion": "egypt", "Mesopotamian religion": "meso", "Vedic religion": "india", "Israelite religion": "jud", "Zoroastrianism": "persia", "Orphism": "greek", "Maya religion": "maya", "Hermeticism": "herm", "Neoplatonism": "neo", "Western esotericism": "renh", "Gnosticism": "gnos", "Manichaeism": "mani", "Cathars": "cath", "Kabbalah": "zohar", "Sabbateanism": "sabb", "Hasidic Judaism": "hasid", "Rosicrucianism": "rosi", "Spiritualism": "spir", "Theosophy": "theos", "Anthroposophy": "anth", "New Age": "newage", "Hermetic Order of the Golden Dawn": "gd", "Thelema": "thel", "Wicca": "wicca", "The Church of Jesus Christ of Latter-day Saints": "nauv"};
+const esoLink=n=>ESO[n.name]?`<h3>Esoteric Lineages</h3><a class="xl" href="/esoteric-lineages.html#${ESO[n.name]}"><span>Trace its esoteric roots and offshoots</span><b>→</b></a>`:'';
 const show=n=>{sel=n;famOn=null;syncChips();light(lineage(n));
   const ring=document.getElementById('ring');ring.setAttribute('cx',n.x);ring.setAttribute('cy',n.y);ring.setAttribute('r',n.major?10:8);
   const anc=[];let a=n.p;while(a){anc.unshift(a);a=a.p}
   const dc=desc(n);
-  panel.innerHTML=`<button class="x-close" id="xc" aria-label="Close">×</button><span class="fam" style="--c:${col(n.fam)}"><i></i>${FAM[n.fam][0]}</span><h2>${esc(n.name)}</h2>${n.ext?'<span class="gone">No longer practiced</span>':''}<dl><dt>Emerged</dt><dd>${fmt(n)}</dd><dt>Origin</dt><dd>${esc(n.place)}</dd>${dc?`<dt>Descendants</dt><dd>${dc} on this tree</dd>`:''}</dl><p>${esc(n.note)}</p>${n.why?`<h3>${n.p&&n.p.p?'Why it branched off':'How it began'}</h3><p>${esc(n.why)}</p>`:''}${anc.length?`<h3>Lineage</h3><div class="lin">${anc.map(x=>`<button class="lnk" data-i="${x.i}">${esc(x.name)}</button><span>›</span>`).join('')}<b>${esc(n.name)}</b></div>`:''}${n.kids.length?`<h3>Branches (${n.kids.length})</h3><div class="kids">${n.kids.map(c=>`<button class="kid" data-i="${c.i}" style="--c:${col(c.fam)}">${esc(c.name)}<small>${fmt(c)}</small></button>`).join('')}</div>`:''}`;
+  panel.innerHTML=`<button class="x-close" id="xc" aria-label="Close">×</button><span class="fam" style="--c:${col(n.fam)}"><i></i>${FAM[n.fam][0]}</span><h2>${esc(n.name)}</h2>${n.ext?'<span class="gone">No longer practiced</span>':''}<dl><dt>Emerged</dt><dd>${fmt(n)}</dd><dt>Origin</dt><dd>${esc(n.place)}</dd>${dc?`<dt>Descendants</dt><dd>${dc} on this tree</dd>`:''}</dl><p>${esc(n.note)}</p>${n.why?`<h3>${n.p&&n.p.p?'Why it branched off':'How it began'}</h3><p>${esc(n.why)}</p>`:''}${anc.length?`<h3>Lineage</h3><div class="lin">${anc.map(x=>`<button class="lnk" data-i="${x.i}">${esc(x.name)}</button><span>›</span>`).join('')}<b>${esc(n.name)}</b></div>`:''}${n.kids.length?`<h3>Branches (${n.kids.length})</h3><div class="kids">${n.kids.map(c=>`<button class="kid" data-i="${c.i}" style="--c:${col(c.fam)}">${esc(c.name)}<small>${fmt(c)}</small></button>`).join('')}</div>`:''}${esoLink(n)}`;
   panel.classList.add('open');panel.scrollTop=0;scrollTo(n)};
 const clear=()=>{sel=null;light(null);document.getElementById('ring').setAttribute('cx',-50);panel.classList.remove('open');intro()};
 
@@ -634,6 +638,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.activeElem
 
 document.getElementById('sub').textContent=`${N.length} faiths, sects and movements from prehistory to today. Tap any branch to trace its lineage.`;
 intro();
+// deep links: /world-religions-tree.html#theosophy
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const n=N.find(m=>slug(m.name)===h);if(n&&n!==sel)show(n)};
+addEventListener('hashchange',fromHash);fromHash();
 }
 </script>
 </body>

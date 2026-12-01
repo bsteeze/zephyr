@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050914">
+<title>Esoteric Lineages: Hermetic, Gnostic, Kabbalah & Occult Traditions | Zephyr</title>
+<script src="/analytics.js"></script>
+<meta name="description" content="An interactive chart of 65 esoteric traditions across 5,000 years: Hermeticism, astrology, alchemy, Kabbalah, Gnosticism, tarot, ritual magic, Rosicrucians, Theosophy and the New Age. Tap any point to see where it came from and why it split.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.zephyr.guru/esoteric-lineages.html">
+<link rel="icon" href="/zephyr-logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE companion to the World Religions Tree: calm and exact, a museum wall chart for the hidden currents
+   IDEA a stream map: ten esoteric traditions as lanes on one true time axis, lines of descent and influence between them
+   PICTURE the full map filling the screen; tap a point to light up its ancestors and offspring
+   COLOUR Zephyr night sky (#050914), gold accent, one ink per stream, vermilion for the Egypt thread
+   TYPE Georgia/Literata for names and titles + Inter for labels, matching the Religions Tree
+   LAYOUT laptop: bar on top, map left, detail panel right; phone: bar, chips, map, sheet slides up */
+:root{color-scheme:dark;--bg:#050914;--ink:#f7f8ff;--mut:#aeb9cf;--line:rgba(159,184,229,.16);--panel:#0b1530;--grid:rgba(159,184,229,.07);--gold:#efc466;--verm:#ef6a55;
+--s-roots:#efc466;--s-astro:#79a5f2;--s-herm:#55c88c;--s-gnos:#b394e6;--s-kab:#f07686;--s-alc:#f6a15c;--s-mag:#e8d75a;--s-tar:#e984ad;--s-fra:#43c6c7;--s-mod:#a8d672}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(239,196,102,.08),transparent 60%),radial-gradient(900px 500px at 0% 100%,rgba(79,110,200,.12),transparent 60%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
+button{font:inherit;color:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px max(2vw,16px) 8px;border-bottom:1px solid var(--line)}
+.ttl{flex:1 1 300px}
+.homes{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:2px}
+.home{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-decoration:none}.home:hover{color:var(--ink)}
+.home.alt{color:var(--mut)}.home.alt:hover{color:var(--gold)}
+h1{font:500 clamp(26px,3.2vw,36px)/1.05 Georgia,serif;letter-spacing:-.02em;margin:0;color:#f7f8ff}
+.sub{margin:4px 0 0;color:var(--mut);font-size:14px}
+.tools{display:flex;gap:8px;align-items:center;flex:1 1 380px;justify-content:flex-end}
+.find{position:relative;flex:1 1 200px;max-width:340px}
+#q{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:16px;padding:0 12px}
+#q:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#res{position:absolute;left:0;right:0;top:48px;z-index:20;list-style:none;margin:0;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgb(0 0 0/.3);display:none;max-height:60vh;overflow:auto}
+#res.show{display:block}
+#res button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:6px 10px;border:0;background:none;text-align:left;border-radius:6px;cursor:pointer}
+#res button:hover,#res button.act{background:var(--panel)}
+#res small{color:var(--mut);white-space:nowrap}
+.zb{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:20px;cursor:pointer;flex:none}
+.zb:hover{border-color:var(--mut)}
+.egb{flex:none;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.egb i{width:12px;height:12px;border-radius:50%;border:2px solid var(--verm)}
+.egb[aria-pressed=true]{background:var(--verm);border-color:var(--verm);color:#fff}.egb[aria-pressed=true] i{border-color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px max(2vw,16px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.chip{flex:none;display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);cursor:pointer;font-size:14px;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#050914}
+.chip.on i{background:#050914}
+.chip b{font-weight:400;color:var(--mut)}
+.chip.on b{color:#050914;opacity:.75}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:0}
+#stage{overflow:auto;position:relative;overscroll-behavior:contain}
+.axis{position:sticky;top:0;z-index:5;height:30px;background:rgba(5,9,20,.88);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.axis svg{display:block;height:30px}
+.axis text{font-size:12px;fill:var(--mut)}
+#map{display:block}
+#map text{font-size:12.5px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+#map .ln{font:600 13.5px Georgia,serif;letter-spacing:.01em}
+.nd{cursor:pointer}
+.nd:hover text{text-decoration:underline}
+.dot{stroke:var(--bg);stroke-width:1.5}
+.lk{fill:none;stroke-linecap:round;opacity:.5}
+.lk.inf{stroke-dasharray:4 5;opacity:.3}
+.ring{fill:none;stroke:var(--gold);stroke-width:2}
+.er{display:none;fill:none;stroke:var(--verm);stroke-width:2.2}
+.er.cl{stroke-dasharray:3 3}
+#map.focus .nd:not(.on){opacity:.18}
+#map.focus .lk:not(.on){opacity:.05}
+#map.focus .lk.on{opacity:.95}
+#map.egy .nd:not(.eg){opacity:.2}
+#map.egy .lk{opacity:.06}
+#map.egy .er{display:inline}
+#map .nd,#map .lk{transition:opacity .25s}
+#panel{border-left:1px solid var(--line);background:linear-gradient(180deg,#0f1d3b,#08101f);overflow:auto;padding:20px 22px 28px}
+#panel h2{font:500 28px/1.1 Georgia,serif;letter-spacing:-.02em;margin:6px 0 10px;text-wrap:balance}
+#panel p{margin:0 0 14px}
+.fam{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--c)}
+.fam i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 16px;font-size:14px}
+dt{color:var(--mut)}dd{margin:0;font-weight:600}
+h3{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px}
+.egn{font-size:13px;color:#ffc4b8;border-left:3px solid var(--verm);padding:2px 0 2px 10px}
+.lin{display:flex;flex-wrap:wrap;gap:2px 4px;font-size:14px;align-items:center}
+.lin span{color:var(--mut)}
+.lnk{border:0;background:none;padding:6px 2px;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.lnk:hover{text-decoration-color:currentColor}
+.kids{display:flex;flex-wrap:wrap;gap:6px}
+.kid{min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:14px;text-align:left}
+.kid.inf{border-style:dashed}
+.kid:hover{border-color:var(--c)}
+.kid small{color:var(--mut);margin-left:6px}
+.xl{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 12px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:14px}
+.xl:hover{border-color:var(--gold)}.xl b{color:var(--gold);font-weight:600}
+.leg{display:grid;gap:4px;margin:6px 0 16px}
+.leg button{display:flex;align-items:center;gap:10px;min-height:38px;border:0;background:none;padding:0 4px;cursor:pointer;border-radius:6px;font-size:14px;text-align:left}
+.leg button:hover{background:var(--bg)}
+.leg i{width:26px;height:6px;border-radius:3px;background:var(--c)}
+.leg b{margin-left:auto;font-weight:400;color:var(--mut)}
+.key{display:grid;grid-template-columns:34px minmax(0,1fr);gap:6px 10px;align-items:center;font-size:14px;margin:0 0 16px}
+.key svg{display:block}
+.note{font-size:13px;color:var(--mut)}
+.note a{color:var(--gold)}
+.x-close{display:none}
+@media(max-width:900px){
+main{grid-template-columns:minmax(0,1fr)}
+#panel{position:fixed;left:0;right:0;bottom:0;max-height:56%;z-index:30;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgb(0 0 0/.35);transform:translateY(105%);transition:transform .3s;padding:14px 18px 24px}
+#panel.open{transform:none}
+.x-close{display:grid;place-items:center;position:sticky;top:0;float:right;width:44px;height:44px;margin:-6px -8px 0 8px;border:0;background:var(--bg);border-radius:50%;font-size:20px;cursor:pointer}
+#panel h2{font-size:24px}
+}
+@media(max-width:600px){.top{padding-top:10px;gap:8px}.tools{flex-basis:100%}.find{max-width:none}.sub,.zb,.wd{display:none}.homes{gap:4px 14px}.home{letter-spacing:.1em}.egb{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){#panel,#map .nd,#map .lk{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="ttl">
+    <div class="homes"><a class="home" href="/">← Zephyr Observatory</a><a class="home alt" href="/world-religions-tree.html"><span class="wd">World </span>Religions Tree →</a></div>
+    <h1>Esoteric Lineages</h1>
+    <p class="sub" id="sub">The hidden currents, from Egyptian temples to the New Age. Tap any point to trace its lineage.</p>
+  </div>
+  <div class="tools">
+    <div class="find">
+      <input id="q" type="search" placeholder="Search a tradition, person or text" autocomplete="off" aria-label="Search">
+      <ul id="res" role="listbox"></ul>
+    </div>
+    <button class="egb" id="egb" aria-pressed="false"><i></i>Egypt thread</button>
+    <button class="zb" id="zo" aria-label="Zoom out">−</button>
+    <button class="zb" id="zi" aria-label="Zoom in">+</button>
+  </div>
+</header>
+<nav class="chips" id="chips" aria-label="Streams"></nav>
+<main>
+  <div id="stage">
+    <div class="axis"><svg id="axis"></svg></div>
+    <svg id="map" role="img" aria-label="Lineage map of esoteric traditions across time"></svg>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+{
+const L=[
+ {id:'roots',n:'Ancient roots'},{id:'astro',n:'Astrology'},{id:'herm',n:'Hermetic & Platonic'},{id:'gnos',n:'Gnostic & dualist'},{id:'kab',n:'Kabbalah'},
+ {id:'alc',n:'Alchemy'},{id:'mag',n:'Ritual magic'},{id:'tar',n:'Tarot'},{id:'fra',n:'Orders & lodges'},{id:'mod',n:'Theosophy & New Age'}
+];
+const N=[
+// ROOTS
+{id:'egypt',l:'roots',n:'Egyptian temple religion',s:'Egypt',y:-3100,d:'c. 3100 BC – AD 390s',pl:'Nile valley',p:[],i:[],w:'The priestly religion of pharaonic Egypt, where magic (heka) was a divine force priests wielded through words, images and ritual.',f:'Thoth (god of writing and magic), Imhotep, lector-priests',t:'Pyramid Texts, Coffin Texts, Book of the Dead, Book of Breathings',k:'Heka, the power of names, the soul\'s journey through the underworld, the 36 decans',sh:'The source layer. Later traditions either inherited real Egyptian material or borrowed Egypt\'s prestige for ideas that were not Egyptian at all.',eg:'real'},
+{id:'meso',l:'roots',n:'Babylonian star-omens',s:'Babylon',y:-1800,d:'c. 1800 – 300 BC',pl:'Mesopotamia',p:[],i:[],w:'Court scholars read the sky as messages about the king and the state.',f:'Chaldean astronomer-priests',t:'Enuma Anu Enlil, MUL.APIN',k:'Planetary omens, the 12-sign zodiac (by c. 400 BC), the oldest known birth horoscope (410 BC)',sh:'Gave astrology its planets and zodiac. Greek writers later used "Chaldean" simply to mean astrologer.'},
+{id:'india',l:'roots',n:'Indian traditions',s:'India',y:-1500,d:'Vedic era onward',pl:'South Asia',p:[],i:[],w:'Vedic, Hindu and Buddhist teachings on karma, rebirth and yoga.',f:'Vedic seers, the Buddha',t:'Vedas, Upanishads',k:'Karma, reincarnation, chakras, cosmic cycles',sh:'Largely separate from the Western lines until the 1800s, when Theosophy fused them into Western occultism.'},
+{id:'jud',l:'roots',n:'Israelite & Second Temple lore',s:'Israel',y:-1200,d:'c. 1200 BC onward',pl:'Judea',p:[],i:[],w:'Israelite religion and later Jewish apocalyptic writings full of angels, heavenly journeys and secret names.',f:'Prophets, Enochic scribes',t:'Hebrew Bible, Book of Enoch',k:'One God, sacred divine names, angelic hierarchies, visions of the heavenly throne',sh:'Seed of Kabbalah. Its angels and divine names flowed into magical practice everywhere.'},
+{id:'persia',l:'roots',n:'Zoroastrianism & the Magi',s:'Magi',y:-1000,d:'c. 1000 BC onward',pl:'Iran',p:[],i:[],w:'Persian religion of a cosmic struggle between good and evil. Its priests, the magi, gave Western languages the word "magic."',f:'Zarathustra, the magi',t:'Avesta',k:'Cosmic dualism, angels and demons, final judgment',sh:'Its dualism resurfaced in Gnosticism and Manichaeism.'},
+{id:'greek',l:'roots',n:'Greek mysteries & Pythagoreans',s:'Pythagoras',y:-550,d:'c. 550 – 350 BC',pl:'Greece & southern Italy',p:[],i:[],w:'Initiatory cults and philosophical brotherhoods promising salvation through secret knowledge and purification.',f:'Pythagoras, Orpheus (legendary), Plato',t:'Orphic hymns, Plato\'s Timaeus',k:'Number as the key to reality, harmony of the spheres, reincarnation, the soul\'s ascent',sh:'Supplied the philosophical frame that Hermetism, Gnosticism and Neoplatonism built on. Greek writers claimed Pythagoras and Plato learned from Egyptian priests.',eg:'claimed'},
+// ASTROLOGY
+{id:'decans',l:'astro',n:'Egyptian decans',s:'Decans',y:-2100,d:'c. 2100 BC',pl:'Egypt',p:['egypt'],i:[],w:'Thirty-six star groups rising in turn through the night, first painted on coffin lids as a star clock.',f:'Middle Kingdom priests',t:'Diagonal star tables on coffin lids',k:'Timekeeping by rising stars, each decan a deity',sh:'Absorbed into Greek astrology as the 10° faces of each sign, still used today.',eg:'real'},
+{id:'maya',l:'astro',n:'Maya calendar',s:'Tzolk\'in',y:-600,d:'c. 600 BC onward',pl:'Mesoamerica',p:[],i:[],w:'An independent sky tradition with no link to the Old World lineages.',f:'Maya daykeepers (still active in Guatemala)',t:'Dresden Codex',k:'260-day Tzolk\'in of 20 day signs × 13 numbers, the Long Count',sh:'A separate root. Resemblances to Western astrology are convergence, not descent.',z:1},
+{id:'hell',l:'astro',n:'Hellenistic astrology',s:'Hellenistic',y:-150,d:'c. 150 BC – AD 500',pl:'Alexandria',p:['meso','decans'],i:['greek'],w:'The fusion that created the personal birth chart, in Ptolemaic Egypt.',f:'"Nechepso and Petosiris," Dorotheus, Vettius Valens',t:'Dorotheus\'s Pentateuch, Valens\'s Anthology',k:'Ascendant, 12 houses, aspects, lots, planetary rulerships',sh:'Moved from omens for kings to a horoscope for any person, cast for the moment of birth. Its founding texts were credited to an Egyptian pharaoh and priest.',eg:'real'},
+{id:'ptol',l:'astro',n:'Ptolemy\'s Tetrabiblos',s:'Ptolemy',y:150,d:'c. AD 150',pl:'Alexandria',p:['hell'],i:[],w:'Ptolemy recast astrology as a natural science of celestial influence.',f:'Claudius Ptolemy',t:'Tetrabiblos, Almagest',k:'Tropical zodiac tied to the equinoxes, physical influence rather than divine signs',sh:'Dropped much of the older technique and became the authority for 1,400 years.'},
+{id:'jyot',l:'astro',n:'Jyotisha',s:'Jyotisha',y:240,d:'AD 149/150 onward',pl:'India',p:['hell'],i:['india'],w:'Greek horoscopy translated into Sanskrit and fused with Indian lunar mansions.',f:'Yavanesvara, Varahamihira',t:'Yavanajataka, Brihat Parashara Hora Shastra',k:'Sidereal zodiac, 27 nakshatras, dashas (planetary periods)',sh:'Kept a star-fixed zodiac while the West kept the equinox-fixed one. The two now differ by about 24°.'},
+{id:'arab',l:'astro',n:'Persian & Arabic astrology',s:'Arabic',y:760,d:'c. 750 – 1100',pl:'Baghdad',p:['hell'],i:['jyot','ptol'],w:'Scholars at the Abbasid court translated Greek, Persian and Indian sources and expanded them.',f:'Masha\'allah, Abu Ma\'shar, al-Biruni',t:'Abu Ma\'shar\'s Great Introduction',k:'Great conjunctions of Jupiter and Saturn, mundane astrology, many more lots',sh:'Preserved and extended the tradition while Latin Europe had lost it.'},
+{id:'renas',l:'astro',n:'Medieval & Renaissance astrology',s:'Lilly',y:1200,d:'c. 1130 – 1700',pl:'Latin Europe',p:['arab'],i:['ptol'],w:'Arabic texts translated into Latin made astrology a university subject and a medical tool.',f:'Guido Bonatti, Marsilio Ficino, William Lilly',t:'Liber Astronomiae, Christian Astrology (1647)',k:'Horary questions, electional timing, medical astrology',sh:'Lost academic standing after the Copernican and Newtonian revolutions and survived in almanacs.'},
+{id:'modas',l:'astro',n:'Modern psychological astrology',s:'Modern',y:1900,d:'1890s – today',pl:'London, United States',p:['renas'],i:['theos'],w:'Revived through Theosophy and reframed as a map of character rather than fate.',f:'Alan Leo, Dane Rudhyar, Liz Greene',t:'Astrology for All, The Astrology of Personality',k:'Sun-sign focus, Jungian archetypes, the natal chart as a growth tool',sh:'Shifted from predicting events to describing the psyche. Newspaper sun-sign columns began in 1930.',z:1},
+{id:'dream',l:'astro',n:'Dreamspell',s:'Dreamspell',y:1990,d:'1990',pl:'United States',p:['maya'],i:['newage'],w:'José and Lloydine Argüelles\'s New Age reworking of the Maya calendar.',f:'José Argüelles',t:'Dreamspell kit (1990)',k:'13-moon calendar, galactic signatures',sh:'It skips leap days, so its count drifts from the traditional K\'iche\' count and the two give different day signs.',z:1},
+// HERMETIC
+{id:'herm',l:'herm',n:'The Hermetica',s:'Hermetica',y:100,d:'c. AD 100 – 300',pl:'Alexandria',p:['egypt','greek'],i:[],w:'Greek dialogues credited to Hermes Trismegistus, the Egyptian god Thoth recast as a sage.',f:'Hermes Trismegistus (pseudonym)',t:'Corpus Hermeticum, Asclepius',k:'The divine Mind (Nous), the human as microcosm, salvation through gnosis',sh:'Greek philosophy in Egyptian dress. In 1614 Isaac Casaubon showed the texts were written after Christ, not in the age of Moses.',eg:'claimed'},
+{id:'neo',l:'herm',n:'Neoplatonism',s:'Plotinus',y:250,d:'c. AD 250 – 530',pl:'Rome, Athens, Alexandria',p:['greek'],i:[],w:'Plotinus\'s system of reality flowing out from the One.',f:'Plotinus, Porphyry',t:'Enneads',k:'Emanation, the One, return of the soul by contemplation',sh:'Turned Plato into a mystical ladder and became the backbone of later esotericism.'},
+{id:'theu',l:'herm',n:'Theurgy',s:'Iamblichus',y:380,d:'c. AD 300 – 500',pl:'Syria, Athens',p:['neo'],i:['egypt'],w:'Ritual "god-work" meant to unite the soul with the divine.',f:'Iamblichus, Proclus',t:'Chaldean Oracles, On the Mysteries of the Egyptians',k:'Ritual and symbols accomplish what thinking alone cannot',sh:'The split: Porphyry favored pure contemplation; Iamblichus, writing as an Egyptian priest, argued ritual was necessary. That defense of ritual underwrites later magic.',eg:'claimed'},
+{id:'renh',l:'herm',n:'Renaissance Hermeticism',s:'Ficino',y:1463,d:'1463 – 1600s',pl:'Florence',p:['herm','neo'],i:['ckab'],w:'Cosimo de\' Medici had Ficino translate the Hermetica before Plato. That\'s how highly they rated it.',f:'Marsilio Ficino, Pico della Mirandola, Giordano Bruno',t:'Pimander (1471), Oration on the Dignity of Man',k:'Prisca theologia: one ancient wisdom running from Hermes to Plato to Christ',sh:'Revived "Egyptian" wisdom as compatible with Christianity. Bruno pushed it too far and was burned in 1600.',eg:'claimed'},
+// GNOSTIC
+{id:'gnos',l:'gnos',n:'Gnosticism',s:'Gnostics',y:120,d:'c. AD 100 – 400',pl:'Egypt, Syria, Rome',p:['greek','persia'],i:['jud'],w:'Christian-era movements teaching salvation through secret knowledge.',f:'Valentinus, Basilides, the Sethians',t:'Nag Hammadi library, Pistis Sophia',k:'A flawed creator (the demiurge) traps divine sparks in matter; knowledge frees them',sh:'Split from emerging orthodox Christianity over whether the creator was good. Branded heresy by Irenaeus around 180.'},
+{id:'mani',l:'gnos',n:'Manichaeism',s:'Mani',y:240,d:'AD 240 – c. 1300s',pl:'Persia to China',p:['gnos'],i:['persia'],w:'A prophet\'s world religion of Light against Darkness.',f:'Mani',t:'Shabuhragan, Kephalaia',k:'Light versus darkness, a church of the Elect',sh:'Turned Gnostic dualism into an organized missionary church reaching from Rome to China.'},
+{id:'cath',l:'gnos',n:'Bogomils & Cathars',s:'Cathars',y:1000,d:'c. 950 – 1320s',pl:'Bulgaria, Languedoc',p:['mani'],i:[],w:'Dualist Christian movements of medieval Europe. Their link to Manichaeism is debated.',f:'Bogomil, the Cathar perfecti',t:'Interrogatio Iohannis',k:'Matter is evil, the perfected few, rejection of the sacraments',sh:'Crushed by the Albigensian Crusade (1209–29) and the Inquisition.'},
+{id:'gnrev',l:'gnos',n:'Gnostic revival',s:'Neo-Gnostic',y:1890,d:'1890 – today',pl:'France, then worldwide',p:['cath'],i:['theos'],w:'Modern churches and thinkers reclaiming Gnosticism.',f:'Jules Doinel, C. G. Jung',t:'Nag Hammadi codices (found 1945)',k:'Gnosis as inner awakening',sh:'The 1945 Nag Hammadi find put the original texts in revivalists\' hands for the first time.'},
+// KABBALAH
+{id:'merk',l:'kab',n:'Merkabah mysticism',s:'Merkabah',y:100,d:'c. 100 BC – AD 1000',pl:'Judea, Babylonia',p:['jud'],i:[],w:'Visionary ascents through heavenly palaces to the divine chariot-throne.',f:'Rabbi Akiva and Rabbi Ishmael (attributed)',t:'Hekhalot literature',k:'Ascent, angelic gatekeepers, secret names',sh:'The first Jewish mystical practice. Its name-magic fed directly into the grimoires.'},
+{id:'yetz',l:'kab',n:'Sefer Yetzirah',s:'Yetzirah',y:400,d:'c. 3rd – 6th century',pl:'Palestine or Babylonia',p:['merk'],i:['greek'],w:'A short, cryptic "Book of Formation."',f:'Anonymous (attributed to Abraham)',t:'Sefer Yetzirah',k:'Creation through 10 sefirot (numbers) and 22 Hebrew letters',sh:'Introduced the sefirot and the letter cosmology every later Kabbalah builds on.'},
+{id:'zohar',l:'kab',n:'Medieval Kabbalah',s:'Zohar',y:1280,d:'1180s – 1400s',pl:'Provence, Castile',p:['yetz'],i:['neo'],w:'The classic Kabbalah of the Bahir and the Zohar.',f:'Isaac the Blind, Moses de León',t:'Bahir, Zohar',k:'Ein Sof, the ten sefirot as a Tree, mystical reading of the Torah',sh:'Gave the sefirot a Neoplatonic emanation structure: the "Tree of Life."'},
+{id:'ckab',l:'kab',n:'Christian Cabala',s:'Christian Cabala',y:1486,d:'1486 – 1600s',pl:'Italy, Germany',p:['zohar'],i:['renh'],w:'Renaissance Christians adopting Kabbalah.',f:'Pico della Mirandola, Johannes Reuchlin',t:'On the Art of the Kabbalah (1517)',k:'Kabbalah as proof of Christian doctrine',sh:'Pulled Kabbalah out of Judaism and into Christian occult philosophy.'},
+{id:'luria',l:'kab',n:'Lurianic Kabbalah',s:'Luria',y:1570,d:'1569 – 1700s',pl:'Safed',p:['zohar'],i:[],w:'Isaac Luria\'s new cosmology, taught in the hill town of Safed.',f:'Isaac Luria, Hayyim Vital',t:'Etz Chaim',k:'Tzimtzum (contraction), the shattering of the vessels, tikkun (repair)',sh:'A myth of cosmic exile and repair, written in the aftermath of the 1492 expulsion from Spain.'},
+{id:'sabb',l:'kab',n:'Sabbateanism',s:'Sabbatai Zevi',y:1665,d:'1665 – 1700s',pl:'Ottoman Empire',p:['luria'],i:[],w:'A mass messianic movement built on Lurianic ideas.',f:'Sabbatai Zevi, Nathan of Gaza',t:'Letters of Nathan of Gaza',k:'Messianic redemption, holiness through transgression',sh:'Collapsed when Zevi converted to Islam in 1666.'},
+{id:'hasid',l:'kab',n:'Hasidism',s:'Hasidism',y:1740,d:'1740s – today',pl:'Ukraine, Poland',p:['luria'],i:[],w:'A popular revival movement of joyful devotion.',f:'The Baal Shem Tov',t:'Tanya (1797)',k:'God in all things, the tzaddik, ecstatic prayer',sh:'Brought Lurianic ideas to ordinary worshipers and was fiercely opposed by the rabbinic Mitnagdim.'},
+{id:'hqab',l:'kab',n:'Hermetic Qabalah',s:'Hermetic Qabalah',y:1860,d:'1850s – today',pl:'Paris, London',p:['ckab'],i:['levi'],w:'The occult Qabalah of Lévi and the Golden Dawn.',f:'Éliphas Lévi, S. L. MacGregor Mathers, Dion Fortune',t:'The Mystical Qabalah (1935)',k:'22 paths of the Tree mapped to tarot trumps, astrology and colors',sh:'Turned the Tree of Life into a universal filing system for every symbol system.'},
+// ALCHEMY
+{id:'zos',l:'alc',n:'Greco-Egyptian alchemy',s:'Zosimos',y:300,d:'c. AD 100 – 600',pl:'Alexandria, Panopolis',p:['egypt','herm'],i:[],w:'Egyptian metalworking and dyeing recipes fused with Greek philosophy.',f:'Zosimos of Panopolis, Maria the Jewess',t:'Zosimos\'s treatises, the Leiden and Stockholm papyri',k:'Transmutation, color stages, distillation apparatus',sh:'Alchemy\'s founding layer. The word may trace to Kemet, Egypt\'s own name for itself.',eg:'real'},
+{id:'emer',l:'alc',n:'Emerald Tablet',s:'Emerald Tablet',y:750,d:'c. 6th – 8th century (Arabic)',pl:'Near East',p:['herm'],i:[],w:'A short text attributed to Hermes, first known in Arabic.',f:'Hermes (attributed); Balinas (Apollonius)',t:'Emerald Tablet',k:'"That which is above is like that which is below"',sh:'Became alchemy\'s founding charter and the motto of Hermeticism.',eg:'claimed'},
+{id:'jabir',l:'alc',n:'Arabic alchemy',s:'Jabir',y:850,d:'c. 750 – 1100',pl:'Kufa, Baghdad',p:['zos'],i:['emer'],w:'Laboratory alchemy of the Islamic golden age.',f:'Jabir ibn Hayyan, al-Razi',t:'The Jabirian corpus',k:'Sulfur–mercury theory of metals, the elixir (al-iksir)',sh:'Made alchemy systematic and laboratory-based.'},
+{id:'latin',l:'alc',n:'European alchemy',s:'Latin alchemy',y:1200,d:'c. 1144 – 1700',pl:'Europe',p:['jabir'],i:[],w:'Arabic alchemy translated into Latin from the 1140s.',f:'Roger Bacon, Nicolas Flamel (legend), Isaac Newton',t:'Rosarium philosophorum',k:'The philosopher\'s stone, nigredo–albedo–rubedo',sh:'The tradition Isaac Newton practiced in private alongside his physics.'},
+{id:'para',l:'alc',n:'Paracelsianism',s:'Paracelsus',y:1530,d:'1520s – 1700s',pl:'Switzerland, Germany',p:['latin'],i:[],w:'A rebel physician\'s chemical medicine.',f:'Paracelsus',t:'Opus Paramirum',k:'Tria prima (salt, sulfur, mercury), chemical remedies, signatures',sh:'Broke with ancient medicine to treat disease chemically. Fed both Rosicrucianism and Böhme.'},
+{id:'chem',l:'alc',n:'Chemistry splits off',s:'Chemistry',y:1661,d:'1661 onward',pl:'England, France',p:['latin'],i:[],w:'Experimental chemistry separating from alchemy.',f:'Robert Boyle, Antoine Lavoisier',t:'The Sceptical Chymist (1661)',k:'Experiment, elements, conservation of mass',sh:'The practical side became chemistry; the spiritual side stayed esoteric.'},
+{id:'jung',l:'alc',n:'Psychological alchemy',s:'Jung',y:1944,d:'1944 – today',pl:'Zurich',p:['latin'],i:['gnrev'],w:'Alchemy reread as a map of the psyche.',f:'C. G. Jung',t:'Psychology and Alchemy (1944)',k:'Alchemy as a projection of inner transformation (individuation)',sh:'This is how most people meet alchemy today.'},
+// MAGIC
+{id:'pgm',l:'mag',n:'Greek Magical Papyri',s:'PGM',y:-100,d:'c. 100 BC – AD 400s',pl:'Egypt',p:['egypt'],i:['greek','jud'],w:'Working spellbooks of Greco-Roman Egypt.',f:'Anonymous Egyptian practitioners',t:'Papyri Graecae Magicae',k:'Barbarous names, invocations, amulets, the "Headless One"',sh:'The direct ancestor of the European grimoire tradition.',eg:'real'},
+{id:'pica',l:'mag',n:'Picatrix',s:'Picatrix',y:1000,d:'c. 10th – 11th century',pl:'al-Andalus',p:['pgm'],i:['arab','herm'],w:'Ghayat al-Hakim, a manual of astral talismanic magic.',f:'Attributed to al-Majriti',t:'Ghayat al-Hakim / Picatrix',k:'Drawing planetary spirits down into images',sh:'Carried Hellenistic astral magic into Latin Europe (translated 1256).'},
+{id:'solo',l:'mag',n:'Solomonic grimoires',s:'Key of Solomon',y:1400,d:'c. 1300s – 1700s',pl:'Europe',p:['pgm'],i:['pica','merk'],w:'Handbooks for summoning and binding spirits.',f:'Attributed to King Solomon',t:'Key of Solomon, Lesser Key (Goetia)',k:'Commanding spirits through divine names, circles and seals',sh:'Framed ritual magic as pious control of demons through God\'s names.'},
+{id:'agri',l:'mag',n:'Occult philosophy',s:'Agrippa',y:1533,d:'1510 – 1533',pl:'Germany',p:['renh'],i:['ckab','solo'],w:'The great Renaissance synthesis of magic.',f:'Heinrich Cornelius Agrippa',t:'Three Books of Occult Philosophy',k:'Natural, celestial and ceremonial magic in one system',sh:'The magic encyclopedia every later magician mined.'},
+{id:'dee',l:'mag',n:'Enochian magic',s:'Dee',y:1582,d:'1582 – 1589',pl:'England, Prague',p:['agri'],i:[],w:'Angelic conversations recorded by Queen Elizabeth\'s astrologer.',f:'John Dee, Edward Kelley',t:'Dee\'s spirit diaries',k:'An angelic language, the Enochian tables',sh:'Claimed angelic dictation; rebuilt three centuries later by the Golden Dawn.'},
+{id:'levi',l:'mag',n:'French occult revival',s:'Lévi',y:1855,d:'1854 – 1890s',pl:'Paris',p:['agri'],i:['geb'],w:'The revival that made "occultism" a word.',f:'Éliphas Lévi, Papus',t:'Dogme et Rituel de la Haute Magie (1854–56)',k:'The astral light, tarot–Hebrew letter correspondences',sh:'Fused magic, Kabbalah and tarot into a single system.'},
+{id:'gd',l:'mag',n:'Hermetic Order of the Golden Dawn',s:'Golden Dawn',y:1888,d:'1888 – 1903',pl:'London',p:['levi'],i:['mason','dee','hqab','rosi'],w:'A Victorian magical order with graded initiations.',f:'S. L. MacGregor Mathers, William Westcott, W. B. Yeats',t:'The Golden Dawn rituals (published 1937–40)',k:'Graded initiation, the elements, scrying, the pentagram ritual',sh:'Synthesized nearly everything on this chart, with Egyptian god-forms in its temples. It split in 1900 over Mathers\'s leadership.',eg:'claimed'},
+{id:'thel',l:'mag',n:'Thelema',s:'Crowley',y:1904,d:'1904 – today',pl:'Cairo',p:['gd'],i:['egypt'],w:'Aleister Crowley\'s new religion.',f:'Aleister Crowley',t:'The Book of the Law (1904)',k:'"Do what thou wilt," the Aeon of Horus',sh:'Crowley said he received his scripture in Cairo from a messenger of Horus, prompted by an Egyptian funerary stele in a museum there.',eg:'claimed'},
+{id:'wicca',l:'mag',n:'Wicca',s:'Wicca',y:1954,d:'1954 – today',pl:'England',p:['gd'],i:['thel','mason'],w:'Modern witchcraft religion.',f:'Gerald Gardner, Doreen Valiente',t:'Witchcraft Today (1954)',k:'Goddess and God, the wheel of the year, coven initiation',sh:'Presented as a surviving witch religion. Historians see a 20th-century blend of ceremonial magic, Masonry and folklore.'},
+{id:'chaos',l:'mag',n:'Chaos magic',s:'Chaos magic',y:1978,d:'1978 – today',pl:'England',p:['thel'],i:[],w:'Results-focused magic with no fixed belief system.',f:'Peter Carroll, Ray Sherwin',t:'Liber Null (1978)',k:'Belief as a tool, sigils',sh:'Dropped the claim to ancient authority altogether.'},
+// TAROT
+{id:'taro',l:'tar',n:'Tarocchi card game',s:'Tarocchi',y:1440,d:'1440s',pl:'Milan, Ferrara',p:[],i:[],w:'Italian trick-taking cards with an added suit of trumps.',f:'Visconti and Sforza courts',t:'Visconti-Sforza decks',k:'Trumps (trionfi) as a game suit',sh:'Tarot began as a game. No occult use is recorded for more than 300 years.'},
+{id:'geb',l:'tar',n:'The Egyptian tarot myth',s:'Court de Gébelin',y:1781,d:'1781 – 1789',pl:'Paris',p:['taro'],i:['egypt'],w:'The claim that tarot preserves the lost Book of Thoth.',f:'Antoine Court de Gébelin, Etteilla',t:'Le Monde primitif (1781)',k:'Tarot as hidden Egyptian wisdom',sh:'Pure invention, written 40 years before hieroglyphs were deciphered (1822). Etteilla then published the first deck made for divination.',eg:'claimed'},
+{id:'rws',l:'tar',n:'Rider–Waite–Smith',s:'Rider–Waite',y:1909,d:'1909',pl:'London',p:['geb'],i:['gd'],w:'The Golden Dawn\'s tarot made public.',f:'Pamela Colman Smith, A. E. Waite',t:'The Pictorial Key to the Tarot (1910)',k:'Fully illustrated minor arcana',sh:'Became the template for most modern decks.',z:1},
+{id:'thoth',l:'tar',n:'Thoth Tarot',s:'Thoth deck',y:1944,d:'1938 – 1944 (published 1969)',pl:'England',p:['rws'],i:['thel'],w:'Crowley\'s rival to Waite\'s deck.',f:'Aleister Crowley, Frieda Harris',t:'The Book of Thoth (1944)',k:'Thelemic and astrological correspondences',sh:'Named, once again, for the Egyptian god Thoth.',eg:'claimed'},
+// ORDERS
+{id:'rosi',l:'fra',n:'Rosicrucian manifestos',s:'Rosicrucians',y:1614,d:'1614 – 1616',pl:'Kassel, Germany',p:['para'],i:['renh','ckab'],w:'Pamphlets announcing a secret brotherhood.',f:'Johann Valentin Andreae (probable author)',t:'Fama Fraternitatis, Confessio, Chymical Wedding',k:'A hidden brotherhood promising universal reformation',sh:'Probably a Lutheran literary hoax. No order existed until readers founded them in response.'},
+{id:'mason',l:'fra',n:'Speculative Freemasonry',s:'Freemasonry',y:1717,d:'1717 – today',pl:'London',p:['rosi'],i:[],w:'Gentlemen\'s lodges adapting stonemason guild rituals. The Rosicrucian link is debated.',f:'Grand Lodge of London (1717)',t:'Anderson\'s Constitutions (1723)',k:'Degrees of initiation, Solomon\'s Temple, the allegory of building',sh:'Gave Western esotericism its organizational model: lodges, oaths and degrees.'},
+{id:'egyr',l:'fra',n:'Egyptian Rite Masonry',s:'Egyptian Rite',y:1784,d:'1784 – 1880s',pl:'France, Italy',p:['mason'],i:['egypt'],w:'Masonic rites built on imagined Egyptian priesthoods.',f:'Cagliostro; Rites of Memphis and Misraïm',t:'Cagliostro\'s Egyptian Rite',k:'Imagined Egyptian priestly degrees',sh:'Egyptomania in lodge form, decades before anyone could read hieroglyphs.',eg:'claimed'},
+{id:'nauv',l:'fra',n:'Nauvoo temple endowment',s:'Nauvoo',y:1842,d:'1842',pl:'Nauvoo, Illinois',p:['mason'],i:[],w:'Joseph Smith was initiated as a Mason in March 1842 and introduced the temple endowment that May.',f:'Joseph Smith',t:'—',k:'Sacred ritual drama, signs and tokens, eternal covenants',sh:'Latter-day Saints see it as a restoration of ancient temple ordinances. Historians note close parallels to Masonic ritual.'},
+{id:'mros',l:'fra',n:'Modern Rosicrucian orders',s:'SRIA · AMORC',y:1866,d:'1866 – today',pl:'England, United States',p:['rosi'],i:['mason','theos'],w:'Real Rosicrucian orders, finally founded.',f:'Robert Wentworth Little, Max Heindel, H. Spencer Lewis',t:'The Rosicrucian Cosmo-Conception (1909)',k:'Rosicrucian degrees for Masons; mail-order mysticism (AMORC, 1915)',sh:'Created the orders the 1614 manifestos only imagined. SRIA members founded the Golden Dawn.'},
+// MODERN
+{id:'boeh',l:'mod',n:'Christian theosophy',s:'Böhme',y:1612,d:'1612 – 1700s',pl:'Görlitz, Germany',p:['para'],i:[],w:'A shoemaker\'s mystical visions.',f:'Jacob Böhme',t:'Aurora (1612)',k:'God\'s self-birth, Sophia, the inner light',sh:'Gave Protestant mysticism an alchemical vocabulary.'},
+{id:'swed',l:'mod',n:'Swedenborgianism',s:'Swedenborg',y:1745,d:'1745 – 1800s',pl:'Sweden, London',p:[],i:['neo','boeh'],w:'A scientist\'s visionary reports of heaven and hell.',f:'Emanuel Swedenborg',t:'Heaven and Hell (1758)',k:'Correspondences, visits with spirits, marriage in heaven',sh:'Seeded spiritualism and much of 19th-century American religious imagination.'},
+{id:'mesm',l:'mod',n:'Mesmerism',s:'Mesmer',y:1775,d:'1775 – 1850s',pl:'Vienna, Paris',p:[],i:['para'],w:'Healing by "animal magnetism."',f:'Franz Anton Mesmer',t:'Mémoire sur la découverte du magnétisme animal (1779)',k:'Animal magnetism, induced trance',sh:'Debunked by a 1784 French commission that included Benjamin Franklin, but its trances fed spiritualism and hypnosis.'},
+{id:'spir',l:'mod',n:'Spiritualism',s:'Spiritualism',y:1848,d:'1848 – today',pl:'Hydesville, New York',p:['swed','mesm'],i:[],w:'Contact with the dead through mediums.',f:'The Fox sisters, Andrew Jackson Davis',t:'The Principles of Nature (1847)',k:'Séances, mediums, a progressive afterlife',sh:'Born in the same "Burned-over District" of upstate New York that produced Mormonism, a short ride from Palmyra.'},
+{id:'theos',l:'mod',n:'Theosophy',s:'Theosophy',y:1875,d:'1875 – today',pl:'New York; Adyar, India',p:['spir'],i:['herm','india','renh'],w:'The Theosophical Society of Blavatsky and Olcott.',f:'H. P. Blavatsky, Henry Olcott, Annie Besant',t:'Isis Unveiled (1877), The Secret Doctrine (1888)',k:'Hidden Masters, root races, karma and reincarnation for Westerners',sh:'Fused Western occultism with Hindu and Buddhist ideas. Nearly every 20th-century movement passes through it.'},
+{id:'anth',l:'mod',n:'Anthroposophy',s:'Steiner',y:1913,d:'1913 – today',pl:'Dornach, Switzerland',p:['theos'],i:[],w:'Rudolf Steiner\'s "spiritual science."',f:'Rudolf Steiner',t:'Theosophy (1904), An Outline of Esoteric Science (1910)',k:'A Christ-centered cosmology, Waldorf schools, biodynamic farming',sh:'Steiner broke away in 1912–13 when Theosophists promoted Krishnamurti as the coming World Teacher.'},
+{id:'bail',l:'mod',n:'Alice Bailey & Lucis Trust',s:'Bailey',y:1923,d:'1923 – today',pl:'New York',p:['theos'],i:[],w:'A Theosophical offshoot built on channeled teachings.',f:'Alice Bailey',t:'A Treatise on Cosmic Fire (1925)',k:'Ascended Masters, the coming Age of Aquarius',sh:'Split from Theosophy\'s leadership and popularized the phrase "New Age."'},
+{id:'newage',l:'mod',n:'New Age movement',s:'New Age',y:1970,d:'1970s – today',pl:'Worldwide',p:['bail'],i:['spir','modas','jung'],w:'A loose network of spiritual seekers and practices.',f:'No single founder',t:'The Aquarian Conspiracy (1980)',k:'Personal transformation, channeling, crystals, the Aquarian age',sh:'Decentralized: a marketplace drawing on every branch of this chart.'}
+];
+// Links into Zephyr's own tools
+const ZL={maya:['/mayan.html','Find your Maya day sign'],dream:['/mayan.html','Compare Tzolk\'in and Dreamspell'],hell:['/natal-chart.html','Cast a natal chart'],modas:['/natal-chart.html','Cast a free natal chart'],rws:['/tarot.html','Draw a tarot reading'],thoth:['/tarot.html','Draw a tarot reading'],geb:['/tarot.html','Try the Zephyr tarot deck']};
+// Same tradition on the World Religions Tree
+const BR={egypt:'Ancient Egyptian religion',meso:'Mesopotamian religion',india:'Vedic religion',jud:'Israelite religion',persia:'Zoroastrianism',greek:'Orphism',maya:'Maya religion',herm:'Hermeticism',neo:'Neoplatonism',renh:'Western esotericism',gnos:'Gnosticism',mani:'Manichaeism',cath:'Cathars',zohar:'Kabbalah',sabb:'Sabbateanism',hasid:'Hasidic Judaism',rosi:'Rosicrucianism',spir:'Spiritualism',theos:'Theosophy',anth:'Anthroposophy',newage:'New Age',gd:'Hermetic Order of the Golden Dawn',thel:'Thelema',wicca:'Wicca',nauv:'The Church of Jesus Christ of Latter-day Saints'};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const col=l=>`var(--s-${l})`;
+
+const ROWH=80,LABW=170,PADR=60,W=1780,H=L.length*ROWH+10;
+const A=[[-3200,0],[-1500,.1],[-600,.19],[0,.28],[600,.38],[1200,.48],[1500,.6],[1700,.72],[1850,.84],[1950,.95],[2000,1]];
+const sx=y=>{for(let i=1;i<A.length;i++)if(y<=A[i][0]){const a=A[i-1],b=A[i];return a[1]+(y-a[0])/(b[0]-a[0])*(b[1]-a[1])}return 1};
+const X=y=>LABW+24+sx(y)*(W-LABW-24-PADR);
+const TICKS=[[-3000,'3000 BCE'],[-1500,'1500 BCE'],[-600,'600 BCE'],[0,'1 CE'],[600,'600'],[1200,'1200'],[1500,'1500'],[1700,'1700'],[1850,'1850'],[1950,'1950']];
+
+const M={},LI={};L.forEach((l,i)=>{LI[l.id]=i;l.c=0});
+N.forEach(n=>{M[n.id]=n;n.kids=[];n.ikids=[];L[LI[n.l]].c++});
+N.forEach(n=>{n.p.forEach(p=>M[p].kids.push(n.id));n.i.forEach(p=>M[p].ikids.push(n.id))});
+L.forEach((l,li)=>N.filter(n=>n.l===l.id).sort((a,b)=>a.y-b.y).forEach((n,k)=>{n.x=X(n.y);n.cy=li*ROWH+ROWH/2+6;n.up=k%2===0}));
+
+const svg=document.getElementById('map'),axis=document.getElementById('axis'),stage=document.getElementById('stage'),panel=document.getElementById('panel'),egb=document.getElementById('egb');
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+
+// draw map
+let g='';
+L.forEach((l,i)=>{g+=`<rect x="0" y="${i*ROWH}" width="${W}" height="${ROWH}" fill="${col(l.id)}" fill-opacity="${i%2?.05:.08}"/>`});
+TICKS.forEach(([y])=>{g+=`<line x1="${X(y)}" x2="${X(y)}" y1="0" y2="${H}" stroke="var(--grid)"/>`});
+L.forEach((l,i)=>{g+=`<text class="ln" x="14" y="${i*ROWH+ROWH/2+5}" style="fill:${col(l.id)}">${esc(l.n)}</text>`});
+const edge=(pa,ch,inf)=>{const P=M[pa],C=M[ch],mx=(P.x+C.x)/2;return `<path class="lk${inf?' inf':''}" data-p="${pa}" data-c="${ch}" d="M${P.x},${P.cy} C${mx},${P.cy} ${mx},${C.cy} ${C.x},${C.cy}" stroke="${col(C.l)}" stroke-width="${inf?1.3:1.8}"/>`};
+N.forEach(n=>{n.p.forEach(p=>g+=edge(p,n.id,0));n.i.forEach(p=>g+=edge(p,n.id,1))});
+N.forEach(n=>{const ty=n.up?-13:23;
+ g+=`<g class="nd${n.eg?' eg':''}" data-id="${n.id}" transform="translate(${n.x},${n.cy})" tabindex="0" role="button" aria-label="${esc(n.n)}"><rect x="-34" y="-30" width="68" height="62" fill="transparent"/>${n.eg?`<circle class="er${n.eg==='claimed'?' cl':''}" r="12"/>`:''}<circle class="dot" r="6.5" fill="${col(n.l)}"/><text y="${ty}" text-anchor="middle">${esc(n.s)}</text></g>`});
+g+=`<circle class="ring" id="ring" r="11" cx="-50" cy="-50"/>`;
+svg.innerHTML=g;
+
+// zoom
+let k=innerWidth<600?0.8:1;
+const drawAxis=()=>{axis.setAttribute('width',W*k);axis.innerHTML=TICKS.map(([y,l])=>`<text x="${X(y)*k}" y="20" text-anchor="middle">${l}</text>`).join('')};
+const applyZoom=nk=>{const cx=(stage.scrollLeft+stage.clientWidth/2)/k,cy=(stage.scrollTop+stage.clientHeight/2)/k;k=Math.max(.45,Math.min(1.8,nk));svg.setAttribute('width',W*k);svg.setAttribute('height',H*k);drawAxis();stage.scrollLeft=cx*k-stage.clientWidth/2;stage.scrollTop=cy*k-stage.clientHeight/2};
+applyZoom(k);stage.scrollTo(0,0);
+document.getElementById('zi').onclick=()=>applyZoom(k*1.2);
+document.getElementById('zo').onclick=()=>applyZoom(k/1.2);
+
+// highlight
+const nodesEl=[...svg.querySelectorAll('.nd')],linksEl=[...svg.querySelectorAll('.lk')];
+const light=set=>{svg.classList.toggle('focus',!!set);nodesEl.forEach(e=>e.classList.toggle('on',!!set&&set.has(e.dataset.id)));linksEl.forEach(e=>e.classList.toggle('on',!!set&&set.has(e.dataset.p)&&set.has(e.dataset.c)))};
+const lineage=id=>{const s=new Set([id]);const up=c=>M[c].p.concat(M[c].i).forEach(p=>{if(!s.has(p)){s.add(p);up(p)}});const dn=c=>M[c].kids.concat(M[c].ikids).forEach(x=>{if(!s.has(x)){s.add(x);dn(x)}});up(id);dn(id);return s};
+const rootPath=id=>{const out=[];let c=M[id];while(c.p.length){c=M[c.p[0]];out.unshift(c)}return out};
+
+let sel=null,lnOn=null,egOn=false;
+const mobile=()=>matchMedia('(max-width:900px)').matches;
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+const scrollTo=n=>{const fy=mobile()?.22:.42;stage.scrollTo({left:Math.max(0,n.x*k-stage.clientWidth*.4),top:Math.max(0,n.cy*k+30-stage.clientHeight*fy),behavior:smooth()})};
+const sd=d=>{const[a,b]=d.split(' – ');return b&&/BC/.test(b)&&!/BC/.test(a)?a+' BC':a};
+const kid=(id,inf)=>{const c=M[id];return `<button class="kid${inf?' inf':''}" data-go="${id}" style="--c:${col(c.l)}">${esc(c.n)}<small>${esc(sd(c.d))}</small></button>`};
+const setEg=on=>{egOn=on;egb.setAttribute('aria-pressed',on);svg.classList.toggle('egy',on)};
+const setHash=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname)}catch(e){}};
+
+const intro=()=>{
+ panel.innerHTML=`<h2>${N.length} traditions, ten streams</h2><p>Each point marks when an esoteric tradition emerged, in the lane of the stream it belongs to. Lines show what it grew out of, so you can follow ideas as they cross from astrology into magic, or from Kabbalah into tarot.</p>
+ <div class="key"><svg width="34" height="10"><line x1="0" x2="34" y1="5" y2="5" stroke="var(--mut)" stroke-width="2"/></svg><span>Direct descent</span><svg width="34" height="10"><line x1="0" x2="34" y1="5" y2="5" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 5"/></svg><span>Major influence</span></div>
+ <h3>Streams</h3><div class="leg">${L.map(l=>`<button data-l="${l.id}" style="--c:${col(l.id)}"><i></i>${esc(l.n)}<b>${l.c}</b></button>`).join('')}</div>
+ <p class="note">Dates are approximate. Several links, such as Rosicrucians to Freemasonry and Manichaeans to Cathars, are debated. For how these currents sit among the world's faiths, see the <a href="/world-religions-tree.html">World Religions Tree</a>.</p>`};
+
+const egPanel=()=>{const real=N.filter(n=>n.eg==='real'),cl=N.filter(n=>n.eg==='claimed');
+ panel.innerHTML=`<button class="x-close" id="xc" aria-label="Close">×</button><span class="fam" style="--c:var(--verm)"><i></i>Egypt thread</span><h2>Real and imagined Egypt</h2><p>Egypt runs through this whole chart, but in two very different ways. Some traditions truly inherited Egyptian material. Others borrowed Egypt's prestige for ideas that weren't Egyptian at all, often before anyone could read hieroglyphs (deciphered in 1822).</p><p class="note">Joseph Smith's Book of Abraham (1835) belongs to the same wave of 1800s Egyptomania.</p>
+ <h3>Real inheritance (solid ring)</h3><div class="kids">${real.map(n=>kid(n.id)).join('')}</div>
+ <h3>Claimed Egyptian origin (dashed ring)</h3><div class="kids">${cl.map(n=>kid(n.id)).join('')}</div>`;
+ panel.classList.add('open');panel.scrollTop=0};
+
+const show=n=>{sel=n;lnOn=null;syncChips();setEg(false);light(lineage(n.id));
+ const ring=document.getElementById('ring');ring.setAttribute('cx',n.x);ring.setAttribute('cy',n.cy);
+ const anc=rootPath(n.id),z=ZL[n.id],b=BR[n.id];
+ const egTxt=n.eg==='real'?'Egypt thread: genuine Egyptian inheritance.':n.eg==='claimed'?'Egypt thread: claims an Egyptian origin it doesn\'t really have.':'';
+ panel.innerHTML=`<button class="x-close" id="xc" aria-label="Close">×</button><span class="fam" style="--c:${col(n.l)}"><i></i>${esc(L[LI[n.l]].n)}</span><h2>${esc(n.n)}</h2>
+ <dl><dt>Emerged</dt><dd>${esc(n.d)}</dd><dt>Origin</dt><dd>${esc(n.pl)}</dd></dl><p>${esc(n.w)}</p>
+ <h3>${n.p.length?'Why it branched off':'How it began'}</h3><p>${esc(n.sh)}</p>${egTxt?`<p class="egn">${egTxt}</p>`:''}
+ <dl><dt>Figures</dt><dd>${esc(n.f)}</dd><dt>Texts</dt><dd>${esc(n.t)}</dd><dt>Ideas</dt><dd>${esc(n.k)}</dd></dl>
+ ${anc.length?`<h3>Lineage</h3><div class="lin">${anc.map(x=>`<button class="lnk" data-go="${x.id}">${esc(x.s)}</button><span>›</span>`).join('')}<b>${esc(n.s)}</b></div>`:''}
+ ${n.i.length?`<h3>Also influenced by</h3><div class="kids">${n.i.map(x=>kid(x,1)).join('')}</div>`:''}
+ ${n.kids.length||n.ikids.length?`<h3>Gave rise to (${n.kids.length+n.ikids.length})</h3><div class="kids">${n.kids.map(x=>kid(x)).join('')}${n.ikids.map(x=>kid(x,1)).join('')}</div>`:''}
+ ${z||b?`<h3>Elsewhere on Zephyr</h3>`:''}${z?`<a class="xl" href="${z[0]}"><span>${esc(z[1])}</span><b>→</b></a>`:''}${b?`<a class="xl" href="/world-religions-tree.html#${slug(b)}"><span>${esc(b)} on the World Religions Tree</span><b>→</b></a>`:''}`;
+ panel.classList.add('open');panel.scrollTop=0;scrollTo(n);setHash(n.id)};
+const clear=()=>{sel=null;light(null);document.getElementById('ring').setAttribute('cx',-50);panel.classList.remove('open');setHash('');intro()};
+
+svg.addEventListener('click',e=>{const t=e.target.closest('.nd');if(t)show(M[t.dataset.id]);else if(sel||lnOn||egOn){lnOn=null;syncChips();setEg(false);clear()}});
+svg.addEventListener('keydown',e=>{const t=e.target.closest('.nd');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(M[t.dataset.id])}});
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)return show(M[b.dataset.go]);const l=e.target.closest('[data-l]');if(l)return pickLane(l.dataset.l);if(e.target.closest('#xc')){setEg(false);clear()}});
+
+// Egypt thread
+egb.addEventListener('click',()=>{if(egOn){setEg(false);return clear()}
+ sel=null;lnOn=null;syncChips();light(null);document.getElementById('ring').setAttribute('cx',-50);setHash('');setEg(true);egPanel();stage.scrollTo({left:0,top:0,behavior:smooth()})});
+
+// stream chips
+const chips=document.getElementById('chips');
+chips.innerHTML=L.map(l=>`<button class="chip" data-l="${l.id}" style="--c:${col(l.id)}"><i></i>${esc(l.n)}<b>${l.c}</b></button>`).join('');
+const syncChips=()=>chips.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.l===lnOn));
+const pickLane=l=>{if(lnOn===l){lnOn=null;syncChips();return clear()}
+ sel=null;lnOn=l;syncChips();setEg(false);document.getElementById('ring').setAttribute('cx',-50);setHash('');
+ const s=new Set(N.filter(n=>n.l===l).map(n=>n.id));light(s);panel.classList.remove('open');intro();
+ const first=N.filter(n=>n.l===l).sort((a,b)=>a.y-b.y)[0];scrollTo(first)};
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)pickLane(c.dataset.l)});
+
+// search
+const q=document.getElementById('q'),res=document.getElementById('res');
+N.forEach(n=>n.key=norm([n.n,n.s,n.pl,n.f,n.t,n.k].join(' ')));
+let hits=[],act=0;
+const renderHits=()=>{res.innerHTML=hits.map((n,j)=>`<li><button data-go="${n.id}" class="${j===act?'act':''}"><span>${esc(n.n)}</span><small>${esc(sd(n.d))}</small></button></li>`).join('')||'<li class="note" style="padding:10px">No match</li>';res.classList.toggle('show',!!q.value.trim())};
+q.addEventListener('input',()=>{const v=norm(q.value.trim());act=0;hits=v?N.filter(n=>n.key.includes(v)).sort((a,b)=>(norm(a.n).includes(v)?0:1)-(norm(b.n).includes(v)?0:1)).slice(0,10):[];renderHits()});
+q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){act=Math.min(act+1,hits.length-1);renderHits();e.preventDefault()}else if(e.key==='ArrowUp'){act=Math.max(act-1,0);renderHits();e.preventDefault()}else if(e.key==='Enter'&&hits[act]){pick(hits[act])}else if(e.key==='Escape'){q.value='';res.classList.remove('show')}});
+const pick=n=>{res.classList.remove('show');q.value='';q.blur();show(n)};
+res.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)pick(M[b.dataset.go])});
+document.addEventListener('click',e=>{if(!e.target.closest('.find'))res.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.activeElement!==q){setEg(false);clear()}});
+
+// deep links: /esoteric-lineages.html#theos
+const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&M[h]&&(!sel||sel.id!==h))show(M[h])};
+addEventListener('hashchange',fromHash);
+
+document.getElementById('sub').textContent=`${N.length} esoteric traditions across 5,000 years, from Egyptian temples to the New Age. Tap any point to trace its lineage.`;
+intro();fromHash();
+}
+</script>
+</body>
+</html>
