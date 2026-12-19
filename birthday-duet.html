@@ -137,7 +137,7 @@
               <button class="zd-play" id="zd-play" type="button"><i class="zd-play-icon" aria-hidden="true"></i><span>Play the sample</span></button>
               <button class="zd-alternate" id="zd-mode" type="button">Use our birthdays</button>
             </div>
-            <label class="zd-local">Sound <select id="zd-mix"><option value="speaker">Speaker bells</option><option value="classic">Original duet</option></select></label>
+            <label class="zd-local">Sound <select id="zd-mix"><option value="classic" selected>Original duet</option><option value="speaker">Speaker bells</option></select></label>
             <div class="zd-extras" id="zd-extras" hidden>
               <button class="zd-link" id="zd-reverse" type="button">Switch who leads</button>
               <button class="zd-link" id="zd-add" type="button" hidden>Add a third birthday</button>
@@ -351,7 +351,7 @@
         const t = i / rate;
         const attack = Math.min(1, t / .018);
         const release = Math.min(1, (duration - t) / .13);
-        const envelope = attack * release * Math.exp(-(speakerMix ? .16 : .75) * t / duration);
+        const envelope = attack * release * Math.exp(-.16 * t / duration);
         let value = 0;
         for (const hz of frequencies) {
           const p = 2 * Math.PI * hz * t;
@@ -364,7 +364,7 @@
           value += Math.sin(p) + .52 * Math.sin(2*p) + .30 * Math.sin(3*p) + .13 * Math.sin(4*p);
         }
         // Round off brief peaks before applying the envelope to keep the bell present.
-        const tone = speakerMix ? Math.tanh(2.1 * value / Math.sqrt(frequencies.length)) : value;
+        const tone = Math.tanh(2.1 * value / Math.sqrt(frequencies.length));
         samples[offset+i] = tone * envelope;
         peak = Math.max(peak, Math.abs(samples[offset+i]));
       }
