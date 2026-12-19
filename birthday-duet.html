@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1629">
+  <title>Birthday Duet | Zephyr Observatory</title>
+  <meta name="description" content="Hear two birthdays as a musical interval, switch who leads, and add a third voice to the chord.">
+  <style>
+    html { color-scheme: dark; background: #091221; }
+    body { margin: 0; padding: clamp(12px, 4vw, 48px); }
+  </style>
+  <style>
+  #zephyr-birthday-duet {
+    container-type: inline-size;
+    width: 100%; max-width: 760px; margin-inline: auto;
+    --zd-sky: #0c1629;
+    --zd-paper: #f8f0dc;
+    --zd-muted: #c3c9d6;
+    --zd-gold: #f0cc8e;
+    --zd-hairline: #455066;
+  }
+  #zephyr-birthday-duet * { box-sizing: border-box; }
+  #zephyr-birthday-duet [hidden] { display: none !important; }
+  #zephyr-birthday-duet .zd-instrument {
+    margin: 0;
+    padding: clamp(14px, 3.8cqi, 29px);
+    color-scheme: dark;
+    color: var(--zd-paper);
+    background: radial-gradient(ellipse at 84% 36%, #1c3141 0%, transparent 49%),
+                linear-gradient(135deg, #101c33, #0b1425 76%);
+    background-color: var(--zd-sky);
+    border: 1px solid var(--zd-hairline);
+    border-radius: 18px;
+    font: 400 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  #zephyr-birthday-duet .zd-mast {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 0 0 13px; margin-bottom: 16px; border-bottom: 1px solid #526071;
+  }
+  #zephyr-birthday-duet .zd-home {
+    display: inline-flex; align-items: baseline; gap: 12px;
+    color: inherit; text-decoration: none;
+  }
+  #zephyr-birthday-duet .zd-home:focus-visible { outline: 3px solid #a8dbed; outline-offset: 3px; }
+  #zephyr-birthday-duet .zd-brand {
+    font: 500 19px/1 Georgia, "Times New Roman", serif;
+    text-transform: uppercase; letter-spacing: .2em;
+  }
+  #zephyr-birthday-duet .zd-edition {
+    color: var(--zd-gold); font: italic 16px/1 Georgia, serif;
+  }
+  #zephyr-birthday-duet .zd-layout {
+    display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);
+    grid-template-areas: "intro plate" "controls plate";
+    align-items: center; align-content: center; column-gap: clamp(12px, 3cqi, 24px); row-gap: 16px;
+  }
+  #zephyr-birthday-duet .zd-intro { grid-area: intro; align-self: end; }
+  #zephyr-birthday-duet h1 {
+    margin: 0; max-width: 13.3ch; color: var(--zd-paper);
+    font: 400 clamp(34px, 5.8cqi, 45px)/1.05 Georgia, "Times New Roman", serif;
+    letter-spacing: -.035em; text-wrap: balance;
+  }
+  #zephyr-birthday-duet h1 em { color: var(--zd-gold); font-weight: 400; }
+  #zephyr-birthday-duet .zd-intro p { color: var(--zd-muted); margin: 12px 0 0; max-width: 31ch; line-height: 1.45; }
+  #zephyr-birthday-duet .zd-plate { grid-area: plate; margin: 0; display: grid; justify-items: center; align-self: center; }
+  #zephyr-birthday-duet canvas { display: block; width: min(100%, 265px); height: auto; aspect-ratio: 1; }
+  #zephyr-birthday-duet figcaption { text-align: center; min-height: 49px; margin-top: 1px; }
+  #zephyr-birthday-duet #zd-cast { display: block; font-size: 12px; letter-spacing: .11em; text-transform: uppercase; color: var(--zd-muted); }
+  #zephyr-birthday-duet #zd-reading { display: block; margin-top: 4px; font: 400 20px/1.18 Georgia, serif; color: var(--zd-paper); }
+  #zephyr-birthday-duet #zd-listen { display: block; margin: 5px auto 0; max-width: 28ch; color: var(--zd-muted); font-size: 13px; }
+  #zephyr-birthday-duet .zd-controls { grid-area: controls; align-self: start; }
+  #zephyr-birthday-duet .zd-actions, #zephyr-birthday-duet .zd-extras { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  #zephyr-birthday-duet button, #zephyr-birthday-duet select {
+    font: inherit; font-size: 15px; min-height: 44px; letter-spacing: 0;
+  }
+  #zephyr-birthday-duet button { padding: 8px 13px; border-radius: 8px; border: 1px solid transparent; }
+  #zephyr-birthday-duet .zd-play {
+    background: var(--zd-gold); color: #171c23; font-weight: 650; display: inline-flex;
+    align-items: center; justify-content: center; gap: 7px;
+  }
+  #zephyr-birthday-duet .zd-play:hover:enabled { background: #f9deab; }
+  #zephyr-birthday-duet .zd-play:disabled { background: #424652; color: #c5c7ce; }
+  #zephyr-birthday-duet .zd-play-icon {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-block: 6px solid transparent;
+    border-inline-start: 9px solid currentColor;
+  }
+  #zephyr-birthday-duet .zd-alternate { background: #152337; color: var(--zd-paper); border-color: #56647a; }
+  #zephyr-birthday-duet .zd-alternate:hover { background: #22344a; }
+  #zephyr-birthday-duet .zd-extras { gap: 6px 15px; margin-top: 3px; }
+  #zephyr-birthday-duet .zd-link { text-decoration: underline; text-underline-offset: 4px; padding: 4px 0; color: var(--zd-gold); background: transparent; font-size: 14px; }
+  #zephyr-birthday-duet button:focus-visible, #zephyr-birthday-duet select:focus-visible { outline: 3px solid #a8dbed; outline-offset: 3px; }
+  #zephyr-birthday-duet .zd-local { margin: 8px 0 12px; color: var(--zd-muted); font-size: 13px; line-height: 1.4; }
+  #zephyr-birthday-duet .zd-person { border: 0; padding: 0; margin: 0 0 10px; min-width: 0; }
+  #zephyr-birthday-duet .zd-person legend { display: block; padding: 0; margin: 0 0 4px; color: var(--zd-paper); font-size: 14px; }
+  #zephyr-birthday-duet .zd-pickers { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  #zephyr-birthday-duet select { max-width: 100%; font-size: 16px; color: var(--zd-paper); background: #162638; border: 1px solid #667386; border-radius: 6px; padding: 5px 8px; }
+  @container (max-width: 550px) {
+    #zephyr-birthday-duet .zd-layout { grid-template-areas: "intro" "plate" "controls"; grid-template-columns: minmax(0, 1fr); justify-items: stretch; row-gap: 10px; }
+    #zephyr-birthday-duet h1 { max-width: 18ch; }
+    #zephyr-birthday-duet .zd-intro p { max-width: 38ch; margin-top: 8px; }
+    #zephyr-birthday-duet canvas { width: min(100%, 172px); }
+    #zephyr-birthday-duet figcaption { min-height: 44px; }
+    #zephyr-birthday-duet .zd-actions { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <div id="zephyr-birthday-duet">
+      <section class="zd-instrument" aria-labelledby="zd-title">
+        <header class="zd-mast">
+          <a class="zd-home" href="./" aria-label="Zephyr Observatory home"><span class="zd-brand">Zephyr</span><span class="zd-edition">Observatory</span></a>
+        </header>
+        <div class="zd-layout">
+          <div class="zd-intro">
+            <h1 id="zd-title"><span id="zd-question">What do the two of you</span> <em>sound like?</em></h1>
+            <p>Hear each birthday on its own. Then hear them ring together.</p>
+          </div>
+          <figure class="zd-plate">
+            <canvas id="zd-dial" role="img" aria-label="Orion and Aurora on the solar wheel">Two birthdays on a circular calendar.</canvas>
+            <figcaption aria-live="polite" aria-atomic="true">
+              <span id="zd-cast">Orion &amp; Aurora</span>
+              <strong id="zd-reading">Sample duet</strong>
+              <small id="zd-listen" hidden></small>
+            </figcaption>
+          </figure>
+          <div class="zd-controls">
+            <div id="zd-editor" hidden>
+              <div id="zd-people"></div>
+              <p class="zd-local">The wheel measures clockwise from the lead birthday.</p>
+            </div>
+            <div class="zd-actions">
+              <button class="zd-play" id="zd-play" type="button"><i class="zd-play-icon" aria-hidden="true"></i><span>Play the sample</span></button>
+              <button class="zd-alternate" id="zd-mode" type="button">Use our birthdays</button>
+            </div>
+            <div class="zd-extras" id="zd-extras" hidden>
+              <button class="zd-link" id="zd-reverse" type="button">Switch who leads</button>
+              <button class="zd-link" id="zd-add" type="button" hidden>Add a third birthday</button>
+            </div>
+            <p class="zd-local" id="zd-audio-status" role="status" hidden></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+<script>
+(() => {
+  const root = document.getElementById("zephyr-birthday-duet");
+  const el = (selector) => root.querySelector(selector);
+  const dial = el("#zd-dial");
+  const playButton = el("#zd-play");
+  const modeButton = el("#zd-mode");
+  const editor = el("#zd-editor");
+  const people = el("#zd-people");
+  const extras = el("#zd-extras");
+  const reverseButton = el("#zd-reverse");
+  const addButton = el("#zd-add");
+  const cast = el("#zd-cast");
+  const reading = el("#zd-reading");
+  const listen = el("#zd-listen");
+  const question = el("#zd-question");
+  const audioStatus = el("#zd-audio-status");
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const commonMonthStart = [0,31,59,90,120,151,181,212,243,273,304,334];
+  const monthLength = [31,29,31,30,31,30,31,31,30,31,30,31];
+  const solarYear = 365.2422;
+  const fullTurn = Math.PI * 2;
+  const palette = ["#f1c980","#c7b3ee","#95d7cd"];
+  const sample = [
+    { name: "Orion", fraction: 134/360, voice: 0 },
+    { name: "Aurora", fraction: 344/360, voice: 1 }
+  ];
+  const intervals = ["Unison","Minor second","Major second","Minor third","Major third","Perfect fourth",
+    "Tritone","Perfect fifth","Minor sixth","Major sixth","Minor seventh","Major seventh","Octave"];
+  const personalNames = ["You","Them","Third voice"];
+  const fieldLabels = ["Your birthday","Their birthday","Third birthday"];
+  const birthdays = [{month: "", day: ""}, {month: "", day: ""}];
+  let personal = false;
+  let reverse = false;
+  let hasPlayed = false;
+  let activeVoices = [];
+  let audioContext;
+  let playing = null;
+
+  // Project month and day onto one turn of the calendar.
+  function monthDayFraction(month, day) {
+    // A mean-year calendar. March and later include the average leap-day contribution.
+    const ordinal = commonMonthStart[month] + day - 1 + (month > 1 ? solarYear - 365 : 0);
+    return ordinal / solarYear;
+  }
+  function voices() {
+    if (!personal) return sample;
+    return birthdays.flatMap((person, index) => {
+      if (person.month === "" || person.day === "") return [];
+      return [{ name: personalNames[index], fraction: monthDayFraction(+person.month, +person.day), voice: index }];
+    });
+  }
+  function orderedVoices() {
+    const list = voices();
+    return reverse && list.length === 2 ? list.slice().reverse() : list;
+  }
+  function distance(from, to) {
+    return (to.fraction - from.fraction + 1) % 1;
+  }
+  function intervalName(pair) {
+    const cents = distance(pair[0], pair[1]) * 1200;
+    const step = Math.round(cents / 100);
+    const name = intervals[step];
+    if (Math.abs(cents - step * 100) < 0.5) return name;
+    return "Near " + (name === "Octave" ? "an " : "a ") + name.toLowerCase();
+  }
+  function isReady() {
+    return !personal || voices().length === birthdays.length;
+  }
+  function listeningCue(list) {
+    if (list.length === 3) return "Replay it and follow the last voice into the chord.";
+    const step = Math.round(distance(list[0],list[1])*12);
+    if (step === 0 || step === 12) return "Listen for the two voices blending into one.";
+    if (step === 7) return "Listen for the open space above the low note.";
+    if (step === 5) return "Hear how the upper note sits closer to the first.";
+    if (step === 1 || step === 11) return "Listen for the shimmer when the notes meet.";
+    if (step === 6) return "Try humming where the upper note wants to go.";
+    return "Hum the first note while the second rings.";
+  }
+  function syncControls() {
+    const trio = personal && birthdays.length === 3;
+    question.textContent = trio ? "What does your circle" : "What do the two of you";
+    playButton.disabled = !isReady();
+    playButton.querySelector("span").textContent = playing ? "Stop" : personal ? (trio ? "Play our chord" : "Play our duet") : "Play the sample";
+    const icon = playButton.querySelector(".zd-play-icon");
+    if (icon) icon.style.display = playing ? "none" : "";
+    modeButton.textContent = personal ? "Back to sample" : "Use our birthdays";
+    editor.hidden = !personal;
+    extras.hidden = playing !== null || !hasPlayed || trio;
+    addButton.hidden = !personal;
+    cast.textContent = personal ? (trio ? "Your three birthdays" : "Your two birthdays") : "Orion & Aurora";
+    listen.hidden = !hasPlayed || playing !== null || !isReady();
+    if (!listen.hidden) listen.textContent = listeningCue(orderedVoices());
+  }
+  function restReading() {
+    const list = orderedVoices();
+    if (!isReady()) return "Choose the birthdays";
+    if (!hasPlayed) return personal ? "Ready to play" : "Sample duet";
+    return list.length === 2 ? intervalName(list) : "Three voices together";
+  }
+
+  // Draw the calendar ring, interval arc, and markers for each voice.
+  function drawDial() {
+    const w = dial.getBoundingClientRect().width;
+    if (!w) return;
+    const density = Math.min(3, window.devicePixelRatio || 1);
+    const pixels = Math.round(w * density);
+    if (dial.width !== pixels || dial.height !== pixels) { dial.width = pixels; dial.height = pixels; }
+    const g = dial.getContext("2d");
+    if (!g) return;
+    g.setTransform(pixels/w,0,0,pixels/w,0,0);
+    g.clearRect(0,0,w,w);
+    const c = w/2, radius = w*.352;
+    const point = (fraction, r) => {
+      const a = fraction * fullTurn - Math.PI/2;
+      return [c + r*Math.cos(a), c + r*Math.sin(a)];
+    };
+    function circle(r, stroke, width) {
+      g.beginPath(); g.arc(c,c,r,0,fullTurn); g.strokeStyle = stroke; g.lineWidth = width; g.stroke();
+    }
+    function line(start, end, color, width) {
+      g.beginPath(); g.moveTo(...start); g.lineTo(...end); g.strokeStyle=color; g.lineWidth=width; g.stroke();
+    }
+    const field = g.createRadialGradient(c-w*.1,c-w*.12,0,c,c,w*.49);
+    field.addColorStop(0,"#263c4a"); field.addColorStop(.68,"#13283a"); field.addColorStop(1,"#0c192b");
+    g.beginPath(); g.arc(c,c,w*.488,0,fullTurn); g.fillStyle=field; g.fill();
+    circle(w*.488,"#a38a63",1); circle(w*.473,"#53616a",.7);
+    for (const scale of [.28,.52,.78,1,1.13]) circle(radius*scale,scale===1?"#b49a71":"#586574",scale===1?1.1:.65);
+    for (let i=0;i<120;i++) {
+      const major = i%10===0, mid = i%5===0;
+      line(point(i/120,radius*(major?1.014:mid?1.046:1.082)),point(i/120,radius*1.13),major?"#d0b68d":"#839090",major?1.3:.7);
+    }
+    for (let i=0;i<12;i++) line(point(i/12,radius*.28),point(i/12,radius*.97),"#354c5b",.75);
+    g.textAlign="center"; g.textBaseline="middle"; g.fillStyle="#e4d4b5";
+    g.font="500 " + Math.max(11,Math.round(w*.047)) + "px Georgia, serif";
+    for (const m of [0,3,6,9]) g.fillText(months[m].slice(0,3).toUpperCase(),...point(monthDayFraction(m,1),radius*1.245));
+    const list = orderedVoices();
+    const points = list.map((v,i) => {
+      const near = list.slice(0,i).filter(p => Math.min(distance(v,p),distance(p,v)) < .035).length;
+      return point(v.fraction,radius*(1-near*.17));
+    });
+    if (points.length >= 2) {
+      g.beginPath(); g.moveTo(...points[0]);
+      for (const p of points.slice(1)) g.lineTo(...p);
+      if (points.length===3) { g.closePath(); g.fillStyle="rgba(161,186,207,.09)"; g.fill(); }
+      g.strokeStyle=activeVoices.length>1?"#f1d69f":"#ac9fa6"; g.lineWidth=activeVoices.length>1?2.5:1.5; g.stroke();
+      if (points.length===2 && distance(list[0],list[1])>.001) {
+        const start=list[0].fraction*fullTurn-Math.PI/2;
+        g.beginPath(); g.arc(c,c,radius*.86,start,start+distance(list[0],list[1])*fullTurn);
+        g.strokeStyle="rgba(237,204,146,.72)"; g.lineWidth=1.3; g.stroke();
+      }
+    }
+    // The eight-point engraving marks the center of the instrument.
+    for(let i=0;i<8;i++) {
+      line(point(i/8,radius*.045),point(i/8,radius*(i%2?.105:.17)),"#d8b77e",i%2?.7:1.15);
+    }
+    circle(radius*.048,"#e4c48d",1);
+    list.forEach((v,i) => {
+      const [x,y]=points[i], active=activeVoices.includes(v.voice);
+      const r=Math.max(4,w*.024);
+      g.save(); g.translate(x,y);
+      if (active) {
+        g.beginPath(); g.arc(0,0,r*2.35,0,fullTurn); g.strokeStyle=palette[v.voice]; g.lineWidth=1.6; g.stroke();
+        g.shadowBlur=9; g.shadowColor=palette[v.voice];
+      }
+      g.beginPath();
+      if (v.voice===0) g.arc(0,0,r,0,fullTurn);
+      else if (v.voice===1) { g.moveTo(0,-r*1.2); g.lineTo(r*1.2,0); g.lineTo(0,r*1.2); g.lineTo(-r*1.2,0); g.closePath(); }
+      else { g.moveTo(0,-r*1.2); g.lineTo(r*1.12,r*.8); g.lineTo(-r*1.12,r*.8); g.closePath(); }
+      g.fillStyle=palette[v.voice]; g.fill(); g.strokeStyle="#182333"; g.lineWidth=1.2; g.stroke(); g.restore();
+    });
+    dial.setAttribute("aria-label", list.length ? "Solar wheel showing " + list.map(v=>v.name).join(", ") + " in playing order" : "Solar wheel waiting for two birthdays");
+  }
+
+  // Stop scheduled tones and visual cues together.
+  function stopPlayback() {
+    if (playing) {
+      const run=playing;
+      playing=null;
+      run.timers.forEach(clearTimeout);
+      if (run.bus) {
+        const now=audioContext.currentTime;
+        run.bus.gain.cancelScheduledValues(now);
+        run.bus.gain.setTargetAtTime(.0001,now,.012);
+        for (const osc of run.oscillators) { try { osc.stop(now+.06); } catch (_) {} }
+        setTimeout(()=>run.bus.disconnect(),100);
+      }
+    }
+    activeVoices=[]; syncControls(); reading.textContent=restReading(); drawDial();
+  }
+  function resetReading() {
+    hasPlayed=false; reverse=false; audioStatus.hidden=true; stopPlayback();
+  }
+  function ring(run, hz, start, duration, volume) {
+    // A quiet bell with a short-lived octave and twelfth above its fundamental.
+    for (const [multiple,weight,decay] of [[1,1,1],[2,.18,.8],[3,.07,.6]]) {
+      const oscillator=audioContext.createOscillator();
+      const gain=audioContext.createGain();
+      oscillator.frequency.value=hz*multiple;
+      gain.gain.setValueAtTime(.0001,start);
+      gain.gain.exponentialRampToValueAtTime(volume*weight,start+.027);
+      gain.gain.exponentialRampToValueAtTime(.0001,start+duration*decay);
+      oscillator.connect(gain); gain.connect(run.bus);
+      oscillator.onended=()=>{ oscillator.disconnect(); gain.disconnect(); };
+      oscillator.start(start); oscillator.stop(start+duration*decay+.025);
+      run.oscillators.push(oscillator);
+    }
+  }
+  // The lead voice anchors C4. Play each voice separately, then the full chord.
+  async function startPlayback() {
+    if (!isReady()) return;
+    const list=orderedVoices();
+    const run={timers:[],oscillators:[],bus:null};
+    playing=run; activeVoices=[]; audioStatus.hidden=true;
+    syncControls(); reading.textContent="Starting…";
+    let audible=false;
+    try {
+      const Audio=window.AudioContext || window.webkitAudioContext;
+      if (Audio && !audioContext) audioContext=new Audio();
+      if (audioContext && audioContext.state!=="running") {
+        await Promise.race([audioContext.resume(),new Promise(resolve=>setTimeout(resolve,450))]);
+      }
+      audible=audioContext && audioContext.state==="running";
+    } catch (_) {}
+    if (playing!==run) return;
+    const beat=.74, together=list.length*beat+.08, finish=together+1.38;
+    const delay=.045;
+    if (audible) {
+      try {
+        run.bus=audioContext.createGain(); run.bus.gain.value=.75; run.bus.connect(audioContext.destination);
+        const base=audioContext.currentTime+delay;
+        list.forEach((v,i)=>{
+          const hz=261.625565*Math.pow(2,distance(list[0],v));
+          ring(run,hz,base+i*beat,.68,.27);
+          ring(run,hz,base+together,1.31,.32/Math.sqrt(list.length));
+        });
+      } catch (_) { if (run.bus) run.bus.disconnect(); audible=false; }
+    }
+    if (!audible) {
+      audioStatus.textContent="Sound is unavailable here. Follow the notes on the wheel.";
+      audioStatus.hidden=false;
+    }
+    function at(seconds, fn) {
+      run.timers.push(setTimeout(()=>{ if(playing===run) fn(); },(seconds+delay)*1000));
+    }
+    list.forEach((v,i)=>at(i*beat,()=>{
+      const solo = personal ? ["Your note","Their note","Third voice"][v.voice] : v.name + "’s note";
+      activeVoices=[v.voice]; reading.textContent=solo; drawDial();
+    }));
+    at(together,()=>{
+      activeVoices=list.map(v=>v.voice); hasPlayed=true;
+      reading.textContent=list.length===2 ? "Together · " + intervalName(list).toLowerCase() : "Three voices together";
+      drawDial();
+    });
+    at(finish,()=>stopPlayback());
+  }
+
+  // Keep the available days in sync with the selected month, including February 29.
+  function populateDays(select,month,day) {
+    select.replaceChildren(new Option("Day",""));
+    if(month!=="") for(let n=1;n<=monthLength[+month];n++) select.add(new Option(String(n),String(n)));
+    select.value=day; select.disabled=month==="";
+  }
+  function buildEditors() {
+    people.replaceChildren();
+    birthdays.forEach((birthday,index)=>{
+      const row=document.createElement("fieldset"); row.className="zd-person";
+      const legend=document.createElement("legend"); legend.textContent=fieldLabels[index];
+      const pickers=document.createElement("div"); pickers.className="zd-pickers";
+      const month=document.createElement("select"), day=document.createElement("select");
+      month.setAttribute("aria-label",fieldLabels[index]+" month"); day.setAttribute("aria-label",fieldLabels[index]+" day");
+      month.add(new Option("Month","")); months.forEach((name,m)=>month.add(new Option(name,String(m))));
+      month.value=birthday.month; populateDays(day,birthday.month,birthday.day);
+      month.addEventListener("change",()=>{
+        birthday.month=month.value;
+        if(birthday.month==="" || +birthday.day>monthLength[+birthday.month]) birthday.day="";
+        populateDays(day,birthday.month,birthday.day); resetReading();
+      });
+      day.addEventListener("change",()=>{ birthday.day=day.value; resetReading(); });
+      pickers.append(month,day);
+      if(index===2) {
+        const remove=document.createElement("button"); remove.type="button"; remove.className="zd-link"; remove.textContent="Remove third";
+        remove.addEventListener("click",()=>{ birthdays.pop(); buildEditors(); resetReading(); playButton.focus(); });
+        pickers.append(remove);
+      }
+      row.append(legend,pickers); people.append(row);
+    });
+  }
+  playButton.addEventListener("click",()=>{ if(playing) stopPlayback(); else startPlayback(); });
+  modeButton.addEventListener("click",()=>{
+    personal=!personal; if(personal) buildEditors(); resetReading();
+    if(personal) people.querySelector("select").focus(); else playButton.focus();
+  });
+  reverseButton.addEventListener("click",()=>{ reverse=!reverse; startPlayback(); });
+  addButton.addEventListener("click",()=>{
+    if(birthdays.length>=3) return;
+    birthdays.push({month:"",day:""}); buildEditors(); resetReading(); people.lastElementChild.querySelector("select").focus();
+  });
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden && playing) stopPlayback(); });
+  window.addEventListener("pagehide",stopPlayback);
+  if(window.ResizeObserver) new ResizeObserver(drawDial).observe(dial);
+  else window.addEventListener("resize",drawDial);
+  syncControls(); drawDial();
+})();
+</script>
+</body>
+</html>
