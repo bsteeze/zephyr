@@ -352,6 +352,7 @@
         const t = i / rate;
         const attack = Math.min(1, t / (celesta ? .035 : .018));
         const shimmer = celesta ? Math.exp(-3.6 * t) : 0;
+        const chime = celesta ? Math.exp(-6 * t) : 0;
         const release = Math.min(1, (duration - t) / .13);
         const envelope = attack * release * Math.exp(-.16 * t / duration);
         let value = 0;
@@ -360,7 +361,8 @@
           if (celesta) {
             // Keep the birthday pitch at the center, with a softly beating octave above.
             value += .85*Math.sin(p) + .46*Math.sin(2*p) + .20*Math.sin(2.005*p)
-                   + shimmer*(.16*Math.sin(4*p) + .09*Math.sin(5.98*p));
+                   + shimmer*(.28*Math.sin(4*p) + .16*Math.sin(5.98*p))
+                   + chime*(.29*Math.sin(8*p) + .14*Math.sin(10*p));
             continue;
           }
           if (mix === "speaker") {
