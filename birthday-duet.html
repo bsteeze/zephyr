@@ -376,8 +376,15 @@
         samples[offset+i] = tone * envelope;
         peak = Math.max(peak, Math.abs(samples[offset+i]));
       }
-      const scale = .92 / Math.max(.001, peak);
-      for (let i = 0; i < count; i++) samples[offset+i] *= scale;
+      const scale = 1 / Math.max(.001, peak);
+      for (let i = 0; i < count; i++) {
+        const x = samples[offset+i] * scale;
+        // Gently lift the body of the celesta while retaining headroom for the strike.
+        const magnitude = Math.abs(x);
+        samples[offset+i] = celesta
+          ? .98 * x * (1 + .84 * (1 - magnitude) * (2 - magnitude))
+          : .92 * x;
+      }
     }
     pitches.forEach((hz,i) => phrase([hz], i * beat, .68));
     phrase(pitches, together, 1.31);
