@@ -341,13 +341,14 @@
     hasPlayed=false; reverse=false; audioStatus.hidden=true; stopPlayback();
   }
   function ring(run, hz, start, duration, volume) {
-    // A quiet bell with a short-lived octave and twelfth above its fundamental.
+    // Keep the bell audible between its initial strike and final release.
     for (const [multiple,weight,decay] of [[1,1,1],[2,.18,.8],[3,.07,.6]]) {
       const oscillator=audioContext.createOscillator();
       const gain=audioContext.createGain();
       oscillator.frequency.value=hz*multiple;
       gain.gain.setValueAtTime(.0001,start);
       gain.gain.exponentialRampToValueAtTime(volume*weight,start+.027);
+      gain.gain.exponentialRampToValueAtTime(volume*weight*.42,start+duration*decay*.55);
       gain.gain.exponentialRampToValueAtTime(.0001,start+duration*decay);
       oscillator.connect(gain); gain.connect(run.bus);
       oscillator.onended=()=>{ oscillator.disconnect(); gain.disconnect(); };
@@ -376,12 +377,12 @@
     const delay=.045;
     if (audible) {
       try {
-        run.bus=audioContext.createGain(); run.bus.gain.value=.75; run.bus.connect(audioContext.destination);
+        run.bus=audioContext.createGain(); run.bus.gain.value=1; run.bus.connect(audioContext.destination);
         const base=audioContext.currentTime+delay;
         list.forEach((v,i)=>{
           const hz=261.625565*Math.pow(2,distance(list[0],v));
-          ring(run,hz,base+i*beat,.68,.27);
-          ring(run,hz,base+together,1.31,.32/Math.sqrt(list.length));
+          ring(run,hz,base+i*beat,.68,.65);
+          ring(run,hz,base+together,1.31,.72/list.length);
         });
       } catch (_) { if (run.bus) run.bus.disconnect(); audible=false; }
     }
