@@ -1583,6 +1583,8 @@ const KNOWN_UPC={
    notes:'Shifts deep purplish red → greenish yellow → yellow-green. Use over a black basecoat (looks grey over white). Gloss/satin varnish recommended. SKU TDK015434.'},
  '850052885694':{name:'Shell Shocked',brand:'Turbo Dork',line:'TurboShift',type:'Colorshift',size:22,hex:'#8E4FC9',shift:['#C9E68F'],
    notes:'SKU TDK015694. Shifts strong purple → light yellowish green. Use over a black basecoat (looks white over white). Gloss/satin varnish recommended.'},
+ '8435568334854':{name:'Fire Orange',brand:'AK Interactive',line:'The Inks',type:'Ink',size:30,hex:'#E8561C',
+   notes:'Code AK16012. Semi-transparent acrylic ink, gloss, highest lightfastness. Brush or airbrush; works as a filter or wash.'},
  '8435568347328':{name:'Fluor Blue',brand:'AK Interactive',line:'The Inks',type:'Ink',size:30,hex:'#1F5AE0',
    notes:'Code AK16046. Semi-transparent fluorescent acrylic ink, gloss. Brightest over white or a pale base. Brush or airbrush.'}
 };
@@ -2203,7 +2205,9 @@ function stopScan(){$('#torchBtn').style.display='none';$('#torchBtn').classList
 $('#scanBtn').addEventListener('click',startScan);
 $('#upcGo').addEventListener('click',()=>{const c=$('#upcIn').value.replace(/\D/g,'');if(c.length<6){toast('That code looks too short');return}onCode(c)});
 $('#upcIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#upcGo').click()}});
+const cleanUpc=c=>String(c||'').replace(/\D/g,'').replace(/^0+(?=\d{12}$)/,'');
 function onCode(code){
+  code=cleanUpc(code);
   navigator.vibrate?.(60);
   const have=state.paints.find(p=>p.upc&&normUpc(p.upc)===normUpc(code));
   if(have){quickAdd({upc:code,name:have.name,brand:have.brand});$('#scanStatus').innerHTML=`<div class="hit"><div class="s" style="background:${swBg(have.hex,have.shift)}"></div><div style="flex:1"><b>${esc(have.name)}</b> · ${paintColor(have)}<br><small>Now ${have.qty} pots. Scan the next one!</small></div></div>`;return}
@@ -2239,11 +2243,27 @@ function askWhich(code,guess,g){
   const q=$('#catQ');q.value=(guess||'').replace(/\b(paint|acrylic|bottle|dropper|ml|oz)\b/ig,'').trim().split(/\s+/).slice(-2).join(' ');
   q.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>q.focus(),350);renderCatalog();
 }
+/* Barcodes that carry the paint's own product number:
+   Vallejo      8429551 + 5-digit ref (70.331 -> 70331) + check digit
+   Army Painter 5713799 + 4-digit number (WP1460 -> 1460) + variant (0 = Warpaints, 8 = Warpaints Air) + check digit */
+function catalogByUpc(code){
+  if(!CATALOG)return null;const c=cleanUpc(code);let hits=[],air=false;
+  if(/^8429551\d{6}$/.test(c)){const ref=c.slice(7,12);hits=CATALOG.filter(x=>x.brand==='Vallejo'&&nrm(x.code)===ref)}
+  else if(/^5713799\d{6}$/.test(c)){const n=c.slice(7,11);air=c[11]==='8';
+    hits=CATALOG.filter(x=>x.brand==='The Army Painter'&&/\d{4}[A-Z]?$/i.test(x.code)&&x.code.replace(/[A-Z]$/i,'').slice(-4)===n);
+    const wp=hits.filter(x=>/^WP/i.test(x.code));if(wp.length)hits=wp}
+  if(!hits.length)return null;const x=hits[0];
+  return{name:x.name,brand:x.brand,line:air?'Warpaints Air':x.line,type:air?'Air':catType(x.line,x.brand),size:18,unit:'ml',hex:x.hex,air,
+    notes:x.code?'Code '+x.code+'.':'',sure:hits.length===1,guessed:true,code:x.code};
+}
 async function lookup(code){
-  const known=KNOWN_UPC[code]||KNOWN_UPC[code.replace(/^0+/,'')];
+  code=cleanUpc(code);const known=KNOWN_UPC[code]||KNOWN_UPC[code.replace(/^0+/,'')];
   if(known){const p=quickAdd(Object.assign({upc:code},known));showAdded(p);return}
   await loadCatalog();const td=turboDorkByUpc(code);
   if(td){const p=quickAdd(Object.assign({upc:code},td));showAdded(p);return}
+  const cb=catalogByUpc(code);
+  if(cb&&cb.sure){const p=quickAdd({name:cb.name,brand:cb.brand,line:cb.line,type:cb.type,size:cb.size,unit:cb.unit,hex:cb.hex,upc:code,air:cb.air,notes:cb.notes});showAdded(p);return}
+  if(cb){askWhich(code,cb.name,cb);return}
   $('#scanStatus').textContent=`Looking up ${code}…`;
   let j=null;await loadCatalog();
   try{const r=await fetch('/api/upc?code='+encodeURIComponent(code));if(r.ok)j=await r.json()}catch(e){}
