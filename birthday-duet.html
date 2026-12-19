@@ -183,7 +183,8 @@
   let reverse = false;
   let hasPlayed = false;
   let activeVoices = [];
-  let audioContext;
+  const player = new Audio();
+  player.setAttribute('playsinline', '');
   let playing = null;
 
   // Project month and day onto one turn of the calendar.
@@ -327,65 +328,76 @@
       const run=playing;
       playing=null;
       run.timers.forEach(clearTimeout);
-      if (run.bus) {
-        const now=audioContext.currentTime;
-        run.bus.gain.cancelScheduledValues(now);
-        run.bus.gain.setTargetAtTime(.0001,now,.012);
-        for (const osc of run.oscillators) { try { osc.stop(now+.06); } catch (_) {} }
-        setTimeout(()=>run.bus.disconnect(),100);
-      }
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      if (run.url) URL.revokeObjectURL(run.url);
     }
     activeVoices=[]; syncControls(); reading.textContent=restReading(); drawDial();
   }
   function resetReading() {
     hasPlayed=false; reverse=false; audioStatus.hidden=true; stopPlayback();
   }
-  function ring(run, hz, start, duration, volume) {
-    // Keep the bell audible between its initial strike and final release.
-    for (const [multiple,weight,decay] of [[1,1,1],[2,.18,.8],[3,.07,.6]]) {
-      const oscillator=audioContext.createOscillator();
-      const gain=audioContext.createGain();
-      oscillator.frequency.value=hz*multiple;
-      gain.gain.setValueAtTime(.0001,start);
-      gain.gain.exponentialRampToValueAtTime(volume*weight,start+.027);
-      gain.gain.exponentialRampToValueAtTime(volume*weight*.42,start+duration*decay*.55);
-      gain.gain.exponentialRampToValueAtTime(.0001,start+duration*decay);
-      oscillator.connect(gain); gain.connect(run.bus);
-      oscillator.onended=()=>{ oscillator.disconnect(); gain.disconnect(); };
-      oscillator.start(start); oscillator.stop(start+duration*decay+.025);
-      run.oscillators.push(oscillator);
-    }
-  }
-  // The lead voice anchors C4. Play each voice separately, then the full chord.
-  async function startPlayback() {
-    if (!isReady()) return;
-    const list=orderedVoices();
-    const run={timers:[],oscillators:[],bus:null};
-    playing=run; activeVoices=[]; audioStatus.hidden=true;
-    syncControls(); reading.textContent="Starting…";
-    let audible=false;
-    try {
-      const Audio=window.AudioContext || window.webkitAudioContext;
-      if (Audio && !audioContext) audioContext=new Audio();
-      if (audioContext && audioContext.state!=="running") {
-        await Promise.race([audioContext.resume(),new Promise(resolve=>setTimeout(resolve,450))]);
+  function makeRecording(pitches, beat, together, finish) {
+    const rate = 32000;
+    const samples = new Float32Array(Math.ceil(finish * rate));
+    function phrase(frequencies, start, duration) {
+      const offset = Math.round(start * rate);
+      const count = Math.floor(duration * rate);
+      let peak = 0;
+      for (let i = 0; i < count; i++) {
+        const t = i / rate;
+        const attack = Math.min(1, t / .018);
+        const release = Math.min(1, (duration - t) / .13);
+        const envelope = attack * release * Math.exp(-.75 * t / duration);
+        let value = 0;
+        for (const hz of frequencies) {
+          const p = 2 * Math.PI * hz * t;
+          value += Math.sin(p) + .52 * Math.sin(2*p) + .30 * Math.sin(3*p) + .13 * Math.sin(4*p);
+        }
+        samples[offset+i] = value * envelope;
+        peak = Math.max(peak, Math.abs(samples[offset+i]));
       }
-      audible=audioContext && audioContext.state==="running";
-    } catch (_) {}
-    if (playing!==run) return;
-    const beat=.74, together=list.length*beat+.08, finish=together+1.38;
-    const delay=.045;
-    if (audible) {
-      try {
-        run.bus=audioContext.createGain(); run.bus.gain.value=1; run.bus.connect(audioContext.destination);
-        const base=audioContext.currentTime+delay;
-        list.forEach((v,i)=>{
-          const hz=261.625565*Math.pow(2,distance(list[0],v));
-          ring(run,hz,base+i*beat,.68,.65);
-          ring(run,hz,base+together,1.31,.72/list.length);
-        });
-      } catch (_) { if (run.bus) run.bus.disconnect(); audible=false; }
+      const scale = .92 / Math.max(.001, peak);
+      for (let i = 0; i < count; i++) samples[offset+i] *= scale;
     }
+    pitches.forEach((hz,i) => phrase([hz], i * beat, .68));
+    phrase(pitches, together, 1.31);
+    const data = new ArrayBuffer(44 + samples.length * 2);
+    const view = new DataView(data);
+    function label(at, text) {
+      for (let i=0; i<text.length; i++) view.setUint8(at+i, text.charCodeAt(i));
+    }
+    label(0, 'RIFF'); view.setUint32(4, data.byteLength-8, true);
+    label(8, 'WAVE'); label(12, 'fmt '); view.setUint32(16,16,true);
+    view.setUint16(20,1,true); view.setUint16(22,1,true);
+    view.setUint32(24,rate,true); view.setUint32(28,rate*2,true);
+    view.setUint16(32,2,true); view.setUint16(34,16,true);
+    label(36,'data'); view.setUint32(40,samples.length*2,true);
+    samples.forEach((v,i) => view.setInt16(44+2*i,Math.round(v*32767),true));
+    return new Blob([data], {type:'audio/wav'});
+  }
+  async function startPlayback() {
+    if (!isReady() || playing) return;
+    const list = orderedVoices();
+    const run = {timers: [], url: null};
+    playing = run;
+    activeVoices = [];
+    audioStatus.hidden = true;
+    syncControls();
+    reading.textContent = "Starting…";
+    const beat = .74, together = list.length*beat+.08, finish = together+1.38;
+    let audible = false;
+    try {
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {}
+      const pitches = list.map(v => 261.625565 * 2 ** distance(list[0],v));
+      run.url = URL.createObjectURL(makeRecording(pitches, beat, together, finish));
+      player.src = run.url;
+      await player.play();
+      audible = true;
+    } catch (_) {}
+    if (playing !== run) return;
+    const delay = audible ? -player.currentTime : 0;
     if (!audible) {
       audioStatus.textContent="Sound is unavailable here. Follow the notes on the wheel.";
       audioStatus.hidden=false;
