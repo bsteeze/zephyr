@@ -133,8 +133,8 @@
               <div id="zd-people"></div>
               <p class="zd-local">The wheel measures clockwise from the lead birthday.</p>
             </div>
-            <label class="zd-local">Planetary influence
-              <select id="zd-planet"><option value="">Birthdays alone</option><option value="jupiter">Jupiter</option><option value="saturn">Saturn</option><option value="venus">Venus</option><option value="mars">Mars</option><option value="mercury">Mercury</option><option value="moon">Moon</option></select>
+            <label class="zd-local">What to compare
+              <select id="zd-planet"><option value="">Birthdays alone</option><option value="jupiter">Jupiter</option><option value="saturn">Saturn</option><option value="venus">Venus</option><option value="mars">Mars</option><option value="mercury">Mercury</option><option value="moon">Moon</option><optgroup label="Compare two charts"><option value="connection">Connection · Sun–Moon</option><option value="comfort">Emotional familiarity · Moon–Moon</option><option value="chemistry">Chemistry · Venus–Mars</option></optgroup></select>
             </label>
             <p class="zd-local" id="zd-planet-info" hidden></p>
             <p class="zd-local" id="zd-angles" aria-live="polite" hidden></p>
@@ -206,6 +206,15 @@
     const requested = params.get("planet");
     planet.value = Array.from(planet.options).some(o => o.value && o.value === requested) ? requested : "jupiter";
   }
+  const comparisons = {
+    connection: ["sun","moon","How self-expression meets emotional rhythms."],
+    comfort: ["moon","moon","How two people experience comfort and familiarity."],
+    chemistry: ["venus","mars","How affection meets desire and initiative."]
+  };
+  const comparison = () => comparisons[planet.value];
+  if (params.get("view")==="synastry") planet.value="connection";
+  const demoCharts = [{year:1976,month:4,day:15},{year:1977,month:4,day:8}];
+  let cross = null;
   let useYearSample = Boolean(planet.value);
   const yearSample = [1976,1977].map((year,voice)=>({year, month:4, day:15, voice, name:String(year), fraction:monthDayFraction(4,15)}));
   let skyParts = [];
@@ -214,15 +223,38 @@
     if (!Number.isInteger(year) || year < 1800 || year > 2199 || b.month === "" || b.day === "") return false;
     return new Date(Date.UTC(year,+b.month,+b.day)).getUTCMonth() === +b.month;
   }
-  function planetLayer(v) {
-    const b = personal ? birthdays[v.voice] : yearSample[v.voice];
+  function chartFor(b) {
     const engine = window.ZephyrNatalEngine;
     const origin = new engine.Origin({year:+b.year, month:+b.month, date:+b.day, hour:12, minute:0, latitude:0, longitude:0});
     const chart = new engine.Horoscope({origin, houseSystem:"equal-house", zodiac:"tropical", language:"en"});
-    const longitude = key => chart.CelestialBodies[key].ChartPosition.Ecliptic.DecimalDegrees;
+    return key => chart.CelestialBodies[key].ChartPosition.Ecliptic.DecimalDegrees;
+  }
+  function planetLayer(v) {
+    const longitude = chartFor(personal ? birthdays[v.voice] : yearSample[v.voice]);
     const angle = (longitude(planet.value) - longitude("sun") + 360) % 360;
     if (!Number.isFinite(angle)) throw Error("Planet position unavailable");
     return {voice:v.voice, angle, fraction:v.fraction};
+  }
+  function describeAspect(angle) {
+    const aspects = [[0,"Conjunction"],[60,"Sextile"],[90,"Square"],[120,"Trine"],[180,"Opposition"]];
+    const [exact,name] = aspects.reduce((best,a)=>Math.abs(angle-a[0])<Math.abs(angle-best[0]) ? a : best);
+    const orb = Math.abs(angle-exact);
+    return orb<=6 ? name+" · "+orb.toFixed(1)+"° orb" : "Between major aspects";
+  }
+  function compareCharts(list) {
+    const points=list.map((v,i)=>{
+      const data=personal ? birthdays[v.voice] : demoCharts[v.voice];
+      const body=comparison()[i];
+      const lon=chartFor(data)(body);
+      if (!Number.isFinite(lon)) throw Error("Missing position");
+      const owner=personal ? ["Your","Their"][v.voice] : String(data.year)+"’s";
+      return {...v, fraction:lon/360, name:owner+" "+body[0].toUpperCase()+body.slice(1)};
+    });
+    const turn=distance(points[0],points[1]);
+    const signed=turn>.5 ? turn-1 : turn;
+    const angle=Math.abs(signed)*360;
+    const interval=intervalName([{fraction:0},{fraction:Math.abs(signed)}]);
+    return {points,signed,angle,interval,aspect:describeAspect(angle)};
   }
   function voices() {
     if (!personal) return useYearSample ? yearSample : sample;
@@ -233,7 +265,8 @@
   }
   function orderedVoices() {
     const list = voices();
-    return reverse && list.length === 2 ? list.slice().reverse() : list;
+    const selected = comparison() ? list.filter(v=>v.voice<2) : list;
+    return reverse && selected.length === 2 ? selected.slice().reverse() : selected;
   }
   function distance(from, to) {
     return (to.fraction - from.fraction + 1) % 1;
@@ -246,6 +279,7 @@
     return "Near " + (name === "Octave" ? "an " : "a ") + name.toLowerCase();
   }
   function isReady() {
+    if (comparison()) return !personal || birthdays.slice(0,2).every(validYear);
     return !personal || (voices().length === birthdays.length && (!planet.value || birthdays.every(validYear)));
   }
   function listeningCue(list) {
@@ -259,7 +293,7 @@
     return "Hum the first note while the second rings.";
   }
   function syncControls() {
-    const trio = personal && birthdays.length === 3;
+    const trio = personal && !comparison() && birthdays.length === 3;
     question.textContent = trio ? "What does your circle" : "What do the two of you";
     playButton.disabled = !isReady();
     el("#zd-mix").disabled = Boolean(playing);
@@ -273,16 +307,20 @@
     info.textContent = (personal ? "Enter each birth year (1800–2199) and a valid calendar date. " : "Sample: May 15, 1976 and May 15, 1977. ") +
       "Positions are calculated at noon UTC. The angle from the Sun to the selected body sets a softer second note; a full turn spans one octave." +
       (planet.value === "moon" ? " The Moon moves quickly, so its note at your birth hour may differ." : "");
+    if (comparison()) info.textContent = (personal ? "Enter both birth dates, including years. " : "Sample charts: May 15, 1976 and May 8, 1977. ") +
+      comparison()[2]+" Positions use noon UTC; the Moon depends on birth time. The shorter angle between the two charts sets the interval. Major aspects use a 6° orb.";
     extras.hidden = playing !== null || !hasPlayed || trio;
-    addButton.hidden = !personal;
+    addButton.hidden = !personal || Boolean(comparison());
     cast.textContent = personal ? (trio ? "Your three birthdays" : "Your two birthdays") : useYearSample ? "May 15 · 1976 & 1977" : "Orion & Aurora";
+    if (comparison()) cast.textContent = "Cross-chart synastry";
     listen.hidden = !hasPlayed || playing !== null || !isReady();
-    if (!listen.hidden) listen.textContent = listeningCue(orderedVoices());
+    if (!listen.hidden) listen.textContent = cross ? cross.points.map(v=>v.name).join(" + ") : listeningCue(orderedVoices());
   }
   function restReading() {
     const list = orderedVoices();
     if (!isReady()) return planet.value ? "Complete the birth dates and years" : "Choose the birthdays";
     if (!hasPlayed) return personal ? "Ready to play" : "Sample duet";
+    if (cross) return cross.aspect+" · "+cross.interval;
     return list.length === 2 ? intervalName(list) : "Three voices together";
   }
 
@@ -320,8 +358,9 @@
     for (let i=0;i<12;i++) line(point(i/12,radius*.28),point(i/12,radius*.97),"#354c5b",.75);
     g.textAlign="center"; g.textBaseline="middle"; g.fillStyle="#e4d4b5";
     g.font="500 " + Math.max(11,Math.round(w*.047)) + "px Georgia, serif";
-    for (const m of [0,3,6,9]) g.fillText(months[m].slice(0,3).toUpperCase(),...point(monthDayFraction(m,1),radius*1.245));
-    const list = orderedVoices();
+    if (comparison()) ["0°","90°","180°","270°"].forEach((label,i)=>g.fillText(label,...point(i/4,radius*1.245)));
+    else for (const m of [0,3,6,9]) g.fillText(months[m].slice(0,3).toUpperCase(),...point(monthDayFraction(m,1),radius*1.245));
+    const list = comparison() ? (cross?.points || []) : orderedVoices();
     const points = list.map((v,i) => {
       const near = list.slice(0,i).filter(p => Math.min(distance(v,p),distance(p,v)) < .035).length;
       return point(v.fraction,radius*(1-near*.17));
@@ -333,7 +372,7 @@
       g.strokeStyle=activeVoices.length>1?"#f1d69f":"#ac9fa6"; g.lineWidth=activeVoices.length>1?2.5:1.5; g.stroke();
       if (points.length===2 && distance(list[0],list[1])>.001) {
         const start=list[0].fraction*fullTurn-Math.PI/2;
-        g.beginPath(); g.arc(c,c,radius*.86,start,start+distance(list[0],list[1])*fullTurn);
+        g.beginPath(); const turn=cross ? cross.signed : distance(list[0],list[1]); g.arc(c,c,radius*.86,start,start+turn*fullTurn,turn<0);
         g.strokeStyle="rgba(237,204,146,.72)"; g.lineWidth=1.3; g.stroke();
       }
     }
@@ -363,7 +402,7 @@
       else { g.moveTo(0,-r*1.2); g.lineTo(r*1.12,r*.8); g.lineTo(-r*1.12,r*.8); g.closePath(); }
       g.fillStyle=palette[v.voice]; g.fill(); g.strokeStyle="#182333"; g.lineWidth=1.2; g.stroke(); g.restore();
     });
-    dial.setAttribute("aria-label", list.length ? "Solar wheel showing " + list.map(v=>v.name).join(", ") + " in playing order" : "Solar wheel waiting for two birthdays");
+    dial.setAttribute("aria-label", list.length ? (comparison() ? "Cross-chart zodiac wheel showing " : "Solar wheel showing ") + list.map(v=>v.name).join(", ") + " in playing order" : "Solar wheel waiting for two birthdays");
   }
 
   // Stop scheduled tones and visual cues together.
@@ -380,7 +419,7 @@
     activeVoices=[]; syncControls(); reading.textContent=restReading(); drawDial();
   }
   function resetReading() {
-    skyParts=[]; el("#zd-angles").hidden=true;
+    cross=null; skyParts=[]; el("#zd-angles").hidden=true;
     hasPlayed=false; reverse=false; audioStatus.hidden=true; stopPlayback();
   }
   function makeRecording(pitches, beat, together, finish, mix, companions = []) {
@@ -461,7 +500,14 @@
     syncControls();
     reading.textContent = "Starting…";
     const beat = .74, together = list.length*beat+.08, finish = together+1.38;
-    if (planet.value) {
+    if (comparison()) {
+      try { cross=compareCharts(list); }
+      catch (_) { cross=null; stopPlayback(); audioStatus.textContent="Could not load the two charts. Please retry."; audioStatus.hidden=false; return; }
+      const detail=el("#zd-angles");
+      detail.textContent=cross.points.map(v=>v.name+" ("+(v.fraction*360).toFixed(1)+"°)").join(" ↔ ")+" · "+cross.angle.toFixed(1)+"° apart · "+cross.aspect+" · "+cross.interval;
+      detail.hidden=false;
+      drawDial();
+    } else if (planet.value) {
       try { skyParts = list.map(planetLayer); }
       catch (_) {
         stopPlayback(); audioStatus.textContent="Planet positions could not load. Retry or choose Birthdays alone."; audioStatus.hidden=false; return;
@@ -473,7 +519,7 @@
     let audible = false;
     try {
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {}
-      const pitches = list.map(v => 261.625565 * 2 ** distance(list[0],v));
+      const pitches = cross ? [261.625565,261.625565*2**Math.abs(cross.signed)] : list.map(v => 261.625565 * 2 ** distance(list[0],v));
       run.url = URL.createObjectURL(makeRecording(pitches, beat, together, finish, el("#zd-mix").value, skyParts.map((p,i)=>pitches[i]*2**(p.angle/360))));
       player.src = run.url;
       await player.play();
@@ -489,12 +535,12 @@
       run.timers.push(setTimeout(()=>{ if(playing===run) fn(); },(seconds+delay)*1000));
     }
     list.forEach((v,i)=>at(i*beat,()=>{
-      const solo = personal ? ["Your note","Their note","Third voice"][v.voice] : v.name + "’s note";
+      const solo = cross ? cross.points[i].name : personal ? ["Your note","Their note","Third voice"][v.voice] : v.name + "’s note";
       activeVoices=[v.voice]; reading.textContent=solo; drawDial();
     }));
     at(together,()=>{
       activeVoices=list.map(v=>v.voice); hasPlayed=true;
-      reading.textContent=list.length===2 ? "Together · " + intervalName(list).toLowerCase() : "Three voices together";
+      reading.textContent=cross ? cross.aspect+" · "+cross.interval : list.length===2 ? "Together · " + intervalName(list).toLowerCase() : "Three voices together";
       drawDial();
     });
     at(finish,()=>stopPlayback());
@@ -509,6 +555,7 @@
   function buildEditors() {
     people.replaceChildren();
     birthdays.forEach((birthday,index)=>{
+      if (comparison() && index>1) return;
       const row=document.createElement("fieldset"); row.className="zd-person";
       const legend=document.createElement("legend"); legend.textContent=fieldLabels[index];
       const pickers=document.createElement("div"); pickers.className="zd-pickers";
