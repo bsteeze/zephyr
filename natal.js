@@ -132,6 +132,7 @@
       state.profile=p;state.horoscope=horoscope;
       $('#natalTimezone').textContent=`Resolved time zone: ${origin.timezone?.name||'local zone'} · UTC birth time ${origin.utcTimeFormatted||''}`;
       renderAll();
+      try{window.ZephyrNatalState={profile:p,horoscope};dispatchEvent(new CustomEvent('zephyr:natal-chart',{detail:window.ZephyrNatalState}));}catch{}
       restoreExpertStory();
       updateProfileSummary();
       setStatus('','Chart complete',`${horoscope.SunSign?.label||'Natal'} chart · ${labelHouseSystem(p.houseSystem)} houses`);
