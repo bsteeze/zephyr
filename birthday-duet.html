@@ -134,7 +134,7 @@
               <p class="zd-local">The wheel measures clockwise from the lead birthday.</p>
             </div>
             <label class="zd-local">Planetary influence
-              <select id="zd-planet"><option value="">Birthdays alone</option><option value="jupiter">Jupiter</option><option value="saturn">Saturn</option><option value="venus">Venus</option></select>
+              <select id="zd-planet"><option value="">Birthdays alone</option><option value="jupiter">Jupiter</option><option value="saturn">Saturn</option><option value="venus">Venus</option><option value="mars">Mars</option><option value="mercury">Mercury</option><option value="moon">Moon</option></select>
             </label>
             <p class="zd-local" id="zd-planet-info" hidden></p>
             <p class="zd-local" id="zd-angles" aria-live="polite" hidden></p>
@@ -201,7 +201,11 @@
     return ordinal / solarYear;
   }
   const planet = el("#zd-planet");
-  if (new URLSearchParams(location.search).get("view") === "planets") planet.value = "jupiter";
+  const params = new URLSearchParams(location.search);
+  if (params.get("view") === "planets") {
+    const requested = params.get("planet");
+    planet.value = Array.from(planet.options).some(o => o.value && o.value === requested) ? requested : "jupiter";
+  }
   let useYearSample = Boolean(planet.value);
   const yearSample = [1976,1977].map((year,voice)=>({year, month:4, day:15, voice, name:String(year), fraction:monthDayFraction(4,15)}));
   let skyParts = [];
@@ -267,7 +271,8 @@
     const info = el("#zd-planet-info");
     info.hidden = !planet.value;
     info.textContent = (personal ? "Enter each birth year (1800–2199) and a valid calendar date. " : "Sample: May 15, 1976 and May 15, 1977. ") +
-      "Positions are calculated at noon UTC. The angle from the Sun to the planet sets a softer second note; a full turn spans one octave.";
+      "Positions are calculated at noon UTC. The angle from the Sun to the selected body sets a softer second note; a full turn spans one octave." +
+      (planet.value === "moon" ? " The Moon moves quickly, so its note at your birth hour may differ." : "");
     extras.hidden = playing !== null || !hasPlayed || trio;
     addButton.hidden = !personal;
     cast.textContent = personal ? (trio ? "Your three birthdays" : "Your two birthdays") : useYearSample ? "May 15 · 1976 & 1977" : "Orion & Aurora";
