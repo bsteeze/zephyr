@@ -133,6 +133,11 @@
               <div id="zd-people"></div>
               <p class="zd-local">The wheel measures clockwise from the lead birthday.</p>
             </div>
+            <label class="zd-local">Planetary influence
+              <select id="zd-planet"><option value="">Birthdays alone</option><option value="jupiter">Jupiter</option><option value="saturn">Saturn</option><option value="venus">Venus</option></select>
+            </label>
+            <p class="zd-local" id="zd-planet-info" hidden></p>
+            <p class="zd-local" id="zd-angles" aria-live="polite" hidden></p>
             <div class="zd-actions">
               <button class="zd-play" id="zd-play" type="button"><i class="zd-play-icon" aria-hidden="true"></i><span>Play the sample</span></button>
               <button class="zd-alternate" id="zd-mode" type="button">Use our birthdays</button>
@@ -148,6 +153,7 @@
       </section>
     </div>
   </main>
+<script src="natal-engine.bundle.js?v=1.1.0" defer></script>
 <script>
 (() => {
   const root = document.getElementById("zephyr-birthday-duet");
@@ -194,8 +200,28 @@
     const ordinal = commonMonthStart[month] + day - 1 + (month > 1 ? solarYear - 365 : 0);
     return ordinal / solarYear;
   }
+  const planet = el("#zd-planet");
+  if (new URLSearchParams(location.search).get("view") === "planets") planet.value = "jupiter";
+  let useYearSample = Boolean(planet.value);
+  const yearSample = [1976,1977].map((year,voice)=>({year, month:4, day:15, voice, name:String(year), fraction:monthDayFraction(4,15)}));
+  let skyParts = [];
+  function validYear(b) {
+    const year = Number(b.year);
+    if (!Number.isInteger(year) || year < 1800 || year > 2199 || b.month === "" || b.day === "") return false;
+    return new Date(Date.UTC(year,+b.month,+b.day)).getUTCMonth() === +b.month;
+  }
+  function planetLayer(v) {
+    const b = personal ? birthdays[v.voice] : yearSample[v.voice];
+    const engine = window.ZephyrNatalEngine;
+    const origin = new engine.Origin({year:+b.year, month:+b.month, date:+b.day, hour:12, minute:0, latitude:0, longitude:0});
+    const chart = new engine.Horoscope({origin, houseSystem:"equal-house", zodiac:"tropical", language:"en"});
+    const longitude = key => chart.CelestialBodies[key].ChartPosition.Ecliptic.DecimalDegrees;
+    const angle = (longitude(planet.value) - longitude("sun") + 360) % 360;
+    if (!Number.isFinite(angle)) throw Error("Planet position unavailable");
+    return {voice:v.voice, angle, fraction:v.fraction};
+  }
   function voices() {
-    if (!personal) return sample;
+    if (!personal) return useYearSample ? yearSample : sample;
     return birthdays.flatMap((person, index) => {
       if (person.month === "" || person.day === "") return [];
       return [{ name: personalNames[index], fraction: monthDayFraction(+person.month, +person.day), voice: index }];
@@ -216,7 +242,7 @@
     return "Near " + (name === "Octave" ? "an " : "a ") + name.toLowerCase();
   }
   function isReady() {
-    return !personal || voices().length === birthdays.length;
+    return !personal || (voices().length === birthdays.length && (!planet.value || birthdays.every(validYear)));
   }
   function listeningCue(list) {
     if (list.length === 3) return "Replay it and follow the last voice into the chord.";
@@ -238,15 +264,19 @@
     if (icon) icon.style.display = playing ? "none" : "";
     modeButton.textContent = personal ? "Back to sample" : "Use our birthdays";
     editor.hidden = !personal;
+    const info = el("#zd-planet-info");
+    info.hidden = !planet.value;
+    info.textContent = (personal ? "Enter each birth year (1800–2199) and a valid calendar date. " : "Sample: May 15, 1976 and May 15, 1977. ") +
+      "Positions are calculated at noon UTC. The angle from the Sun to the planet sets a softer second note; a full turn spans one octave.";
     extras.hidden = playing !== null || !hasPlayed || trio;
     addButton.hidden = !personal;
-    cast.textContent = personal ? (trio ? "Your three birthdays" : "Your two birthdays") : "Orion & Aurora";
+    cast.textContent = personal ? (trio ? "Your three birthdays" : "Your two birthdays") : useYearSample ? "May 15 · 1976 & 1977" : "Orion & Aurora";
     listen.hidden = !hasPlayed || playing !== null || !isReady();
     if (!listen.hidden) listen.textContent = listeningCue(orderedVoices());
   }
   function restReading() {
     const list = orderedVoices();
-    if (!isReady()) return "Choose the birthdays";
+    if (!isReady()) return planet.value ? "Complete the birth dates and years" : "Choose the birthdays";
     if (!hasPlayed) return personal ? "Ready to play" : "Sample duet";
     return list.length === 2 ? intervalName(list) : "Three voices together";
   }
@@ -302,6 +332,13 @@
         g.strokeStyle="rgba(237,204,146,.72)"; g.lineWidth=1.3; g.stroke();
       }
     }
+    skyParts.forEach(({angle,voice,fraction})=>{
+      const start=fraction*fullTurn-Math.PI/2, r=radius*(.50+.11*voice);
+      g.beginPath(); g.arc(c,c,r,start,start+angle*Math.PI/180);
+      g.strokeStyle=palette[voice]; g.lineWidth=activeVoices.includes(voice)?3:1.4; g.stroke();
+      const [x,y]=point(fraction+angle/360,r);
+      g.beginPath(); g.arc(x,y,3,0,fullTurn); g.fillStyle=palette[voice]; g.fill();
+    });
     // The eight-point engraving marks the center of the instrument.
     for(let i=0;i<8;i++) {
       line(point(i/8,radius*.045),point(i/8,radius*(i%2?.105:.17)),"#d8b77e",i%2?.7:1.15);
@@ -338,13 +375,14 @@
     activeVoices=[]; syncControls(); reading.textContent=restReading(); drawDial();
   }
   function resetReading() {
+    skyParts=[]; el("#zd-angles").hidden=true;
     hasPlayed=false; reverse=false; audioStatus.hidden=true; stopPlayback();
   }
-  function makeRecording(pitches, beat, together, finish, mix) {
+  function makeRecording(pitches, beat, together, finish, mix, companions = []) {
     const celesta = mix === "celesta";
     const rate = 32000;
     const samples = new Float32Array(Math.ceil(finish * rate));
-    function phrase(frequencies, start, duration) {
+    function phrase(frequencies, start, duration, softNotes) {
       const offset = Math.round(start * rate);
       const count = Math.floor(duration * rate);
       let peak = 0;
@@ -373,6 +411,10 @@
           }
           value += Math.sin(p) + .52 * Math.sin(2*p) + .30 * Math.sin(3*p) + .13 * Math.sin(4*p);
         }
+        for (const hz of softNotes) {
+          const phase = 2*Math.PI*hz*t;
+          value += .33*(Math.sin(phase)+.18*Math.sin(2*phase));
+        }
         // Round off brief peaks before applying the envelope to keep the bell present.
         const tone = Math.tanh(2.1 * value / Math.sqrt(frequencies.length));
         samples[offset+i] = tone * envelope;
@@ -388,8 +430,8 @@
           : .92 * x;
       }
     }
-    pitches.forEach((hz,i) => phrase([hz], i * beat, .68));
-    phrase(pitches, together, 1.31);
+    pitches.forEach((hz,i) => phrase([hz], i * beat, .68, companions.slice(i,i+1)));
+    phrase(pitches, together, 1.31, companions);
     const data = new ArrayBuffer(44 + samples.length * 2);
     const view = new DataView(data);
     function label(at, text) {
@@ -414,11 +456,20 @@
     syncControls();
     reading.textContent = "Starting…";
     const beat = .74, together = list.length*beat+.08, finish = together+1.38;
+    if (planet.value) {
+      try { skyParts = list.map(planetLayer); }
+      catch (_) {
+        stopPlayback(); audioStatus.textContent="Planet positions could not load. Retry or choose Birthdays alone."; audioStatus.hidden=false; return;
+      }
+      const detail = el("#zd-angles");
+      detail.textContent = list.map((v,i)=>v.name+" · "+skyParts[i].angle.toFixed(1)+"°").join(" / ")+" clockwise from the Sun to "+planet.selectedOptions[0].textContent+".";
+      detail.hidden=false;
+    }
     let audible = false;
     try {
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {}
       const pitches = list.map(v => 261.625565 * 2 ** distance(list[0],v));
-      run.url = URL.createObjectURL(makeRecording(pitches, beat, together, finish, el("#zd-mix").value));
+      run.url = URL.createObjectURL(makeRecording(pitches, beat, together, finish, el("#zd-mix").value, skyParts.map((p,i)=>pitches[i]*2**(p.angle/360))));
       player.src = run.url;
       await player.play();
       audible = true;
@@ -467,6 +518,14 @@
       });
       day.addEventListener("change",()=>{ birthday.day=day.value; resetReading(); });
       pickers.append(month,day);
+      if (planet.value) {
+        const year=document.createElement("input");
+        year.type="number"; year.inputMode="numeric"; year.min="1800"; year.max="2199"; year.placeholder="Year";
+        year.style.cssText="width:6em;min-height:44px;font-size:16px"; year.setAttribute("aria-label",fieldLabels[index]+" year");
+        year.value=birthday.year || "";
+        year.addEventListener("input",()=>{birthday.year=year.value; resetReading();});
+        pickers.append(year);
+      }
       if(index===2) {
         const remove=document.createElement("button"); remove.type="button"; remove.className="zd-link"; remove.textContent="Remove third";
         remove.addEventListener("click",()=>{ birthdays.pop(); buildEditors(); resetReading(); playButton.focus(); });
@@ -475,6 +534,7 @@
       row.append(legend,pickers); people.append(row);
     });
   }
+  planet.addEventListener("change",()=>{if(planet.value) useYearSample=true; if(personal) buildEditors(); resetReading();});
   playButton.addEventListener("click",()=>{ if(playing) stopPlayback(); else startPlayback(); });
   modeButton.addEventListener("click",()=>{
     personal=!personal; if(personal) buildEditors(); resetReading();
@@ -489,7 +549,7 @@
   window.addEventListener("pagehide",stopPlayback);
   if(window.ResizeObserver) new ResizeObserver(drawDial).observe(dial);
   else window.addEventListener("resize",drawDial);
-  syncControls(); drawDial();
+  syncControls(); reading.textContent=restReading(); drawDial();
 })();
 </script>
 </body>
