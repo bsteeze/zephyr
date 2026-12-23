@@ -84,6 +84,7 @@ function syncNow() {
       if (id && !edited) return;                     // unchanged row
       const row = { row: i + 2, id: id, editedAt: edited instanceof Date ? edited.getTime() : Date.now() };
       KEYS.forEach((k, c) => { if (k !== 'id') row[k] = v[c] instanceof Date ? '' : v[c]; });
+      if (typeof row.hex === 'number') row.hex = String(row.hex).padStart(6, '0');   // e.g. 123456 typed without #
       rows.push(row);
     });
 
@@ -95,6 +96,22 @@ function syncNow() {
     if (code === 401) { toast_('Wrong Forge PIN — run Paint Forge → Set up sync… again.'); return; }
     if (code !== 200) { toast_('Sync failed (' + code + '). Your edits are kept and will retry.'); return; }
     const j = JSON.parse(resp.getContentText());
+
+    // If anything was typed while we were syncing, don't overwrite it: give new rows their IDs,
+    // clear the stamps we just sent, and leave the rest for the next sync.
+    const nowVals = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, HEAD.length).getValues() : [];
+    const key = v => JSON.stringify(v.slice(0, EDITED_COL - 1));
+    const typedMeanwhile = nowVals.length !== values.length || nowVals.some((v, i) => key(v) !== key(values[i]) || String(v[EDITED_COL - 1]) !== String(values[i][EDITED_COL - 1]));
+    if (typedMeanwhile) {
+      (j.created || []).forEach(c => { if (c.row) sh.getRange(c.row, 1).setValue(c.id); });
+      rows.forEach(r => {
+        const now = nowVals[r.row - 2];
+        if (now && key(now) === key(values[r.row - 2])) sh.getRange(r.row, EDITED_COL).setValue('');
+      });
+      props.deleteProperty('LAST_HASH');
+      toast_('Saved ' + rows.length + ' edit' + (rows.length === 1 ? '' : 's') + '. Newer typing will sync next round.');
+      return;
+    }
 
     // Rewrite the sheet only when something changed (keeps it calm while you work)
     const hash = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(j.rows)));
