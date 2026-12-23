@@ -194,6 +194,11 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px}
 /* scan */
 .video{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/3;max-height:420px;margin:0 auto 12px;display:none}
 .video.on{display:block}
+.sheetsync{margin-top:18px;padding-top:14px;border-top:1px solid #ffffff1a}
+.sheetsync h3{margin:0 0 6px;font-size:16px;color:var(--brass)}
+.sheetsync ol{margin:8px 0 10px;padding-left:22px;line-height:1.55}
+.sheetsync li{margin:3px 0}
+.sheetsync .btnlink{align-self:center;color:var(--brass);font-weight:700;text-decoration:underline;padding:8px 4px}
 .video video{width:100%;height:100%;object-fit:cover}
 .video .scanbar,.video .scanfoot{display:none}
 .video.on{position:fixed!important;inset:0;z-index:9999;margin:0!important;border-radius:0!important;aspect-ratio:auto!important;max-height:none!important;width:100vw;height:100dvh}
@@ -1391,6 +1396,23 @@ dialog.wide{max-width:860px;width:96vw}
       <button id="importBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Restore backup</button>
       <button id="loadSamples2">Load starter set</button>
     </div>
+    <div class="sheetsync admin-only">
+      <h3>Google Sheet sync</h3>
+      <p class="tip">Keep a Google Sheet and the Forge in step: edits in either show up in the other within about 5 minutes. Do this once, on a computer.</p>
+      <ol>
+        <li>Make a new Google Sheet.</li>
+        <li>Click <b>Extensions → Apps Script</b>. A code editor opens in a new tab.</li>
+        <li>Delete the starter lines (<i>function myFunction…</i>).</li>
+        <li>Tap <b>Copy the sync script</b> below and paste it into the editor.</li>
+        <li>Click <b>Save</b> (the disk icon) and close that tab.</li>
+        <li>Reload the sheet. A <b>Paint Forge</b> menu appears at the end of the menu bar.</li>
+        <li>Choose <b>Paint Forge → Set up sync…</b></li>
+        <li>Allow access when Google asks. If it says the app isn't verified, click <b>Advanced → Go to (your project) → Allow</b>. That's normal for your own script.</li>
+        <li>Run <b>Set up sync…</b> again if the PIN box didn't appear, enter your Forge Master PIN, and click OK.</li>
+      </ol>
+      <p class="tip">A <b>Paints</b> tab fills in with every paint, color cells shaded. Edit a row to change a paint; type a name on a blank row (ID left empty) to add one. If both sides change the same paint, the newest edit wins. Deleting a row in the sheet doesn't delete the paint: delete it here instead.</p>
+      <div class="row"><button id="copySheetScript">Copy the sync script</button><a class="btnlink" href="/colortheory/sheet-sync/Code.gs" download="Paint Forge Sheet Sync.gs">Download it</a></div>
+    </div>
   </details>
 </section>
 </main>
@@ -2247,6 +2269,7 @@ function setupTorch(){const t=camTrack(),b=$('#torchBtn');torchOn=false;b.classL
 $('#torchBtn').addEventListener('click',async()=>{const t=camTrack();if(!t)return;try{torchOn=!torchOn;await t.applyConstraints({advanced:[{torch:torchOn}]});$('#torchBtn').classList.toggle('lit',torchOn)}catch(e){toast('Flashlight not available')}});
 function stopScan(){clearTimeout(window._scanSlow);$('#videoBox').classList.remove('slow');document.documentElement.classList.remove('scanopen');$('#scanTorch2').classList.add('hidden');$('#scanTorch2').classList.remove('lit');$('#torchBtn').style.display='none';$('#torchBtn').classList.remove('lit');scanning=false;try{reader&&reader.reset()}catch(e){}$('#videoBox').classList.remove('on');$('#scanBtn').innerHTML=ICO.scan+'Scan a barcode'}
 $('#scanBtn').addEventListener('click',startScan);
+$('#copySheetScript').addEventListener('click',async()=>{try{const t=await fetch('/colortheory/sheet-sync/Code.gs',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()});await navigator.clipboard.writeText(t);toast('Sync script copied — paste it into Apps Script')}catch(e){toast('Couldn’t copy — use Download it instead')}});
 $('#scanClose').addEventListener('click',()=>stopScan());
 $('#scanManual').addEventListener('click',()=>{stopScan();const i=$('#upcIn');i.scrollIntoView({block:'center'});setTimeout(()=>i.focus(),200)});
 $('#scanTorch2').addEventListener('click',async()=>{$('#torchBtn').click();setTimeout(()=>$('#scanTorch2').classList.toggle('lit',$('#torchBtn').classList.contains('lit')),150)});
