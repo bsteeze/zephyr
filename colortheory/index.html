@@ -171,6 +171,19 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px}
 
 /* schemes */
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+.skillbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.skillbar .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.seg{display:inline-flex;border:1px solid #ffffff26;border-radius:999px;overflow:hidden;background:#0007}
+.seg button{border:0;border-radius:0;background:none;padding:8px 16px;min-height:40px;font-size:14px;font-weight:700;color:var(--muted)}
+.seg button+button{border-left:1px solid #ffffff1f}
+.seg button.on{background:var(--brass);color:#120d04}
+.skilltip{margin:4px 0 10px}
+.steps{margin:6px 0 12px;padding:12px 14px;border:1px solid #ffffff1a;border-radius:12px;background:#0005}
+.steps:empty{display:none}
+.steps h3{margin:0 0 6px;font-size:15px;color:var(--brass)}
+.steps ol,.saved ol.how{margin:0;padding-left:22px;line-height:1.55}
+.steps li i,.saved ol.how li i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;border:1px solid #fff4}
+.saved .lvl{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#ffffff14;color:var(--brass);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .chips button{border-radius:20px;padding:7px 14px;font-size:14px}
 .chips button.on{background:var(--lime);color:#0b0b0d;border-color:#0a0b0d;font-weight:700}
 .presult{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
@@ -1319,7 +1332,10 @@ dialog.wide{max-width:860px;width:96vw}
     </div>
     <div class="chips" id="hChips"></div>
     <p class="tip" id="hTip"></p>
+    <div class="skillbar"><span class="lbl">Painter level</span><div class="seg" id="skillChips" role="group" aria-label="Painter level"></div></div>
+    <p class="tip skilltip" id="skillTip"></p>
     <div id="pResult" class="presult"></div>
+    <div id="pSteps" class="steps"></div>
     <p class="tip" style="margin-top:0">Small circle = the ideal color theory says. Big swatch = the closest pot in your Armoury. Tap a slot to try the next-closest pot.</p>
     <div class="row admin-only">
       <label>Scheme name<input id="pName" placeholder="e.g., Ultramarines 2nd Co."></label>
@@ -1995,6 +2011,31 @@ const HARM={
  recipe:{label:'Starter recipes',roles:[],tip:'Proven armor and skin ladders to start from. Pick one and the forge matches each step to paints you own.'}
 };
 const LADDER=['wash','shade','base','layer','edge'];
+/* Painter level: same scheme, simplified for less experienced painters */
+const SKILL={
+ beginner:{label:'Beginner',ladder:['base','wash'],extra:2,tip:'Beginner: a base coat and a wash for the main color, plus up to two detail colors. Fast, forgiving, and it looks good on the table.'},
+ intermediate:{label:'Intermediate',ladder:['base','wash','layer'],extra:3,tip:'Intermediate: base, wash, then a layer to bring the raised areas back up. The classic tabletop standard.'},
+ master:{label:'Master',ladder:LADDER,extra:99,tip:'Master: the full ladder (deep shade, base, wash, layer, edge highlight) and every detail color.'}
+};
+let skill='master';try{skill=localStorage.getItem('forgeSkill')||'master'}catch(e){}if(!SKILL[skill])skill='master';
+function skillKeep(keys,lv){const L=SKILL[lv||skill]||SKILL.master;let extra=0;
+  return keys.map((k,i)=>LADDER.includes(k)?(L.ladder.includes(k)?i:-1):(extra++<L.extra?i:-1)).filter(i=>i>=0)}
+const STEP_ORDER=['main','base','second','shade','wash','layer','edge','metal','accent','spot'];
+function stepText(k,name,lv){
+  return({main:`Base coat the main areas with ${name}. Two thin coats beat one thick one.`,
+    base:`Base coat with ${name}. Two thin coats beat one thick one.`,
+    second:`Paint the secondary areas (cloth, panels, trim) with ${name}.`,
+    shade:`Paint the lowest, darkest areas with ${name} for deep shadow.`,
+    wash:lv==='beginner'?`Wash ${name} all over and let it pool in the recesses. Let it dry fully.`:`Wash ${name} into the recesses and let it dry fully.`,
+    layer:`Layer ${name} on the raised areas, leaving the darker color showing in the recesses.`,
+    edge:`Edge highlight the sharpest edges and corners with ${name}.`,
+    metal:`Paint the metal trim with ${name}.`,
+    accent:`Pick out accents with ${name}.`,
+    spot:`Spot color for eyes, lenses and gems: ${name}.`})[k]||`${name}`}
+function stepsHtml(items,lv){ // items: [{key,name,hex}]
+  const o=items.slice().sort((a,b)=>STEP_ORDER.indexOf(a.key)-STEP_ORDER.indexOf(b.key));
+  return o.map(it=>`<li><i style="background:${it.hex}"></i>${esc(stepText(it.key,it.name,lv))}</li>`).join('')}
+const ROLE_KEY=()=>Object.fromEntries(Object.entries(ROLE).map(([k,v])=>[v.name,k]));
 const RECIPES=[
  {id:'blue',name:'Blue power armor',note:'Classic loyal-chapter blue.',lad:['#0A1530','#142C5C','#1D4F94','#3B78C4','#9CC8F2'],acc:[['metal','#B8892E'],['spot','#C4121B']]},
  {id:'red',name:'Blood-red armor',note:'Deep crimson with warm highlights.',lad:['#2A0507','#5A0C10','#9A1A1A','#C8352A','#F08A6A'],acc:[['metal','#B8892E'],['accent','#1A1A1A']]},
@@ -2078,8 +2119,12 @@ function renderSchemes(){
   if(rec)$('#pRecipe').value=recipeId;
   const[,s]=rgbToHsl(hexToRgb(baseHex()));const R0=RECIPES.find(x=>x.id===recipeId);
   $('#hTip').textContent=(rec&&R0?R0.name+': '+R0.note+' ':'')+HARM[harmony].tip+(s<12&&!['mono','recipe'].includes(harmony)?' (Heads up: greys and blacks have almost no hue, so wheel harmonies get weird. Try a colored base.)':'');
+  $('#skillChips').innerHTML=Object.entries(SKILL).map(([k,v])=>`<button type="button" data-skill="${k}" class="${k===skill?'on':''}" aria-pressed="${k===skill}">${v.label}</button>`).join('');
+  $('#skillTip').textContent=SKILL[skill].tip;
+  const ALL=state.paints.length?buildSlots():[],KEEP=new Set(skillKeep(ALL.map(s=>s.roleKey)));
+  $('#pSteps').innerHTML=ALL.length?`<h3>How to paint it · ${SKILL[skill].label}</h3><ol>${stepsHtml(ALL.filter((s,i)=>KEEP.has(i)).map(s=>({key:s.roleKey,name:s.paint?s.paint.name:colorName(s.target).toLowerCase()+' (to buy)',hex:s.paint?s.paint.hex:s.target})),skill)}</ol>`:'';
   if(!state.paints.length){$('#pResult').innerHTML='<p class="empty">Add some paints to the Armoury and they\'ll show up here.</p>';}
-  else $('#pResult').innerHTML=buildSlots().map((sl,i)=>{
+  else $('#pResult').innerHTML=ALL.map((sl,i)=>{if(!KEEP.has(i))return'';
     const p=sl.paint,[cls,lbl]=!p?['b-miss','Need to buy']:matchBadge(sl.d);
     const pc=p?swBg(p.hex,p.shift):sl.target,b=sl.buy;
     return`<div class="slot" data-i="${i}" title="Tap for the next-best pot"><div class="big" style="--c:${p?p.hex:sl.target};${p&&p.shift&&p.shift.length?'background:'+pc:''}"><span class="role">${sl.role}</span><span class="ideal" style="--t:${sl.target}" title="Ideal ${sl.target}"></span></div>
@@ -2091,6 +2136,7 @@ $('#pBase').addEventListener('change',()=>{resetSlots();renderSchemes()});
 $('#pCustom').addEventListener('input',()=>{$('#pBase').value='';resetSlots();renderSchemes()});
 $('#hChips').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;harmony=b.dataset.h;resetSlots();renderSchemes();drawWheel()});
 $('#pRecipe').addEventListener('change',()=>{recipeId=$('#pRecipe').value;resetSlots();renderSchemes()});
+$('#skillChips').addEventListener('click',e=>{const b=e.target.closest('[data-skill]');if(!b)return;skill=b.dataset.skill;try{localStorage.setItem('forgeSkill',skill)}catch(x){}renderSchemes()});
 $('#pResult').addEventListener('click',e=>{
   const mi=e.target.closest('[data-mixit]');if(mi){const sl=buildSlots()[+mi.dataset.mixit];if(sl)mixFor(sl.target,sl.role+' · '+colorName(sl.target).toLowerCase());return}
   const bb=e.target.closest('[data-buy]');if(bb){const sl=buildSlots()[+bb.dataset.buy],c=sl&&sl.buy;if(c)addToList(c,'for a scheme');return}
@@ -2111,16 +2157,18 @@ $('#pSave').addEventListener('click',()=>{
 });
 function renderSaved(){
   const L=state.palettes;
-  $('#saved').innerHTML=L.length?L.map(pl=>`<div class="saved" id="pal-${pl.id}"><header><div><b>${esc(pl.name)}</b><br><small>${HARM[pl.mode]?.label||''}${pl.client&&editable()?' · for '+esc(pl.client):''} · ${new Date(pl.created).toLocaleDateString()}</small></div>
+  $('#saved').innerHTML=L.length?L.map(pl=>`<div class="saved" id="pal-${pl.id}"><header><div><b>${esc(pl.name)}</b><br><small>${HARM[pl.mode]?.label||''}${pl.client&&editable()?' · for '+esc(pl.client):''} · ${new Date(pl.created).toLocaleDateString()}</small><span class="lvl">${SKILL[skill].label}</span></div>
     <div style="display:flex;gap:6px"><button data-copyp="${pl.id}" aria-label="Copy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button><button class="danger admin-only" data-delp="${pl.id}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header>
-    <div class="strip">${pl.items.map(it=>`<i style="background:${it.hex}" title="${esc(it.name)}"></i>`).join('')}</div>
-    <ol>${pl.items.map(it=>`<li>${esc(it.role)}: <b>${esc(it.name)}</b> ${it.brand?'<small>('+esc(it.brand)+')</small>':''}</li>`).join('')}</ol></div>`).join('')
+    ${(()=>{const its=palItems(pl);return`<div class="strip">${its.map(it=>`<i style="background:${it.hex}" title="${esc(it.name)}"></i>`).join('')}</div>
+    <ol class="how">${stepsHtml(its.map(it=>({key:it.key,name:it.name+(it.brand?' ('+it.brand+')':''),hex:it.hex})),skill)}</ol>`})()}</div>`).join('')
     :'<p class="tip">No schemes yet. Forge one above and save it. They work as recipe cards for commissions.</p>';
 }
+// A saved scheme keeps every step; the painter level picks which ones show
+function palItems(pl){const RK=ROLE_KEY(),its=(pl.items||[]).map(it=>Object.assign({},it,{key:RK[it.role]||'accent'}));const keep=new Set(skillKeep(its.map(i=>i.key)));return its.filter((x,i)=>keep.has(i))}
 $('#saved').addEventListener('click',e=>{
   const d=e.target.closest('[data-delp]'),c=e.target.closest('[data-copyp]');
   if(d){const pl=state.palettes.find(p=>p.id===d.dataset.delp);if(!pl||!confirm(`Move “${pl.name}” to Recently Deleted?`))return;softDelete('scheme',pl,null,pl.name,()=>{state.palettes=state.palettes.filter(p=>p.id!==pl.id)})}
-  if(c){const pl=state.palettes.find(p=>p.id===c.dataset.copyp);if(pl)copy(`${pl.name}${pl.client?' ('+pl.client+')':''}\n`+pl.items.map(it=>`${it.role}: ${it.name}${it.brand?' – '+it.brand:''} ${it.hex}`).join('\n'))}
+  if(c){const pl=state.palettes.find(p=>p.id===c.dataset.copyp);if(pl){const its=palItems(pl).sort((a,b)=>STEP_ORDER.indexOf(a.key)-STEP_ORDER.indexOf(b.key));copy(`${pl.name}${pl.client&&editable()?' ('+pl.client+')':''} · ${SKILL[skill].label} version\n`+its.map((it,i)=>`${i+1}. ${stepText(it.key,it.name+(it.brand?' ('+it.brand+')':''),skill)}`).join('\n'))}}
 });
 
 /* ---------- mixer ---------- */
