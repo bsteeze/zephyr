@@ -184,6 +184,29 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px}
 .steps ol,.saved ol.how{margin:0;padding-left:22px;line-height:1.55}
 .steps li i,.saved ol.how li i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;border:1px solid #fff4}
 .saved .lvl{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#ffffff14;color:var(--brass);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+/* basing box */
+.basing{margin:16px 0;padding:14px 16px 16px;border:1px solid #5e4520;border-radius:14px;background:linear-gradient(180deg,#1a150c 0%,#0d0e10 45%)}
+.basing .bhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.basing h3{margin:0;font-size:17px;color:var(--brass)}
+.basing .bhead .lvl,.bsaved .lvl{padding:1px 8px;border-radius:999px;background:#ffffff14;color:var(--brass);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.basing h4{margin:14px 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;align-items:start}
+@media(max-width:820px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.basing .chips button{min-height:40px}
+.bown{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.bown label{flex:1 1 150px;min-width:0;margin:0}
+.bown button{min-height:42px}
+.bpaints{display:grid;gap:6px}
+.bpaint{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);cursor:pointer}
+.bpaint>i{width:30px;height:30px;border-radius:7px;flex:none;border:1px solid #fff3}
+.bpaint>span{flex:1;min-width:0;line-height:1.3;font-size:14px}
+.bpaint>.otag{flex:0 0 auto}
+.bpaint small{display:block;color:var(--muted);font-size:12px}
+.bpaint button{padding:6px 10px;min-height:36px;font-size:12px}
+.basing .steps{margin:14px 0 0}
+.bsaved{margin-top:10px;padding-top:10px;border-top:1px dashed #5e4520}
+.bsaved>b{color:var(--brass);font-size:14px}
+.saved .addbase{margin-top:10px;font-size:13px}
 .chips button{border-radius:20px;padding:7px 14px;font-size:14px}
 .chips button.on{background:var(--lime);color:#0b0b0d;border-color:#0a0b0d;font-weight:700}
 .presult{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
@@ -1337,6 +1360,21 @@ dialog.wide{max-width:860px;width:96vw}
     <div id="pResult" class="presult"></div>
     <div id="pSteps" class="steps"></div>
     <p class="tip" style="margin-top:0">Small circle = the ideal color theory says. Big swatch = the closest pot in your Armoury. Tap a slot to try the next-closest pot.</p>
+    <div class="basing" id="basingBox">
+      <div class="bhead"><h3>Basing</h3><span class="lvl" id="bLvl"></span></div>
+      <p class="tip" id="bTip" style="margin:6px 0 10px"></p>
+      <div class="chips" id="bStyles" role="group" aria-label="Type of base"></div>
+      <div id="bBody" class="hidden">
+        <div class="bgrid">
+          <div><div id="bMats"></div>
+            <h4>Something else</h4>
+            <div class="bown"><label>Material<input id="bOwnName" maxlength="40" placeholder="e.g., crushed brick" autocomplete="off"></label><label>Goes on<select id="bOwnWhen"><option value="pre">Before paint</option><option value="post">After paint</option></select></label><button type="button" id="bOwnAdd">Add</button></div>
+          </div>
+          <div><h4>Ground colors</h4><div class="bpaints" id="bPaints"></div>
+            <div id="bSteps" class="steps"></div></div>
+        </div>
+      </div>
+    </div>
     <div class="row admin-only">
       <label>Scheme name<input id="pName" placeholder="e.g., Ultramarines 2nd Co."></label>
       <label>Client / commission<input id="pClient" placeholder="optional"></label>
@@ -2108,6 +2146,102 @@ function buildSlots(){
     return{target:t,paint:pick,d,role:(ROLE[role]||ROLE.accent).name,roleKey:role,buy};
   });
 }
+/* ---------- basing: ground type + materials, one kit per painter level ---------- */
+const BMAT={ // t = steps for beginner / intermediate / master
+ cork:{n:'Cork board',g:'build',t:['Tear off a chunk of cork board and super glue it to the base. Torn edges look like rock.','Tear two or three pieces of cork board, stack them off-center and super glue them down.','Stack cork board into ledges, carve and roughen the edges with a knife, then pin the model through it so it stands solid.']},
+ slate:{n:'Slate & rocks',g:'build',t:['Super glue one or two small rocks to the base.','Super glue rocks in mixed sizes, grouped to one side.','Set the biggest rock first, group smaller ones around it at the same angle, and bury the bottoms so they look planted.']},
+ bark:{n:'Bark chips',g:'build',t:['Super glue a bark chip down as a rock or stump.','Layer bark chips with the grain running the same way for a rock shelf.','Build a rock face from bark chips with the grain lined up, then fill the joins so no gaps show.']},
+ rubble:{n:'Plaster & brick rubble',g:'build',t:['Glue a few broken bits of plaster to the base.','Glue down rubble in mixed sizes, with the big pieces first.','Lay big slabs at angles, pack smaller rubble around them, and add plastic rod or mesh as bent rebar.']},
+ roots:{n:'Sticks & roots',g:'build',t:['Glue a dry twig across the base as a fallen log.','Glue down a twig log and a few thin roots around it.','Run dried roots over and into the ground so they look like they grew there.']},
+ putty:{n:'Epoxy putty',g:'putty',t:['Mix the two parts of putty and press it into any big gaps.','Fill the gaps with epoxy putty and stipple it with an old brush so it looks like ground.','Sculpt the ground with epoxy putty: blend every join, press in rock texture with foil or a stone, and let it cure overnight.']},
+ filler:{n:'Wall filler',g:'putty',t:['Spread a thin coat of wall filler over the base and let it dry.','Spread wall filler unevenly and rough it up while it is wet.','Build up slopes with thin coats of wall filler, drying between coats so it does not crack, then press in tracks or footprints.']},
+ paste:{n:'Texture paste',g:'tex',t:['Spread texture paste over the base with an old brush and let it dry.','Spread texture paste thick in some spots and thin in others.','Work texture paste up against the rocks and feet in two passes, with the second only in patches.']},
+ grit:{n:'Coarse sand & grit',g:'tex',t:['Brush on PVA glue and dip the base in coarse sand.','Glue coarse sand in patches, not all over, then seal it with thinned PVA.','Place coarse grit by hand where rubble would collect, against rocks and in low spots, then seal it with thinned PVA.']},
+ fine:{n:'Fine sand',g:'tex',t:['Brush on PVA glue, dip the base in fine sand and tap off the extra.','Glue fine sand between the bigger pieces, then seal it with thinned PVA.','Use fine sand to blend between the bigger textures, then seal it with thinned PVA so it does not shed.']},
+ crackle:{n:'Crackle paste',g:'tex',t:['Spread crackle paste over the base and leave it alone until it cracks.','Spread crackle paste at different depths. Thicker paste makes bigger cracks.','Put crackle paste over a sealed base coat, vary the depth to control the cracks, then lock it down with thinned PVA.']},
+ pigment:{n:'Weathering powder',g:'fin',t:['Dust a little weathering powder over the ground.','Brush weathering powder into the low spots and around the feet.','Layer two or three weathering powders in the recesses and fix them with pigment fixer.']},
+ grass:{n:'Static grass',g:'fin',t:['Dab on PVA glue and sprinkle static grass over it.','Add static grass in patches, then blow on it gently to lift the fibers.','Mix two shades of static grass and build it in small patches, thicker near rocks.']},
+ tufts:{n:'Grass tufts',g:'fin',t:['Stick on one or two grass tufts.','Place tufts in a small uneven group beside a rock or edge.','Mix tuft sizes and colors in an uneven group, then drybrush the tips to match the ground.']},
+ leaves:{n:'Leaf litter',g:'fin',t:['Glue on a pinch of leaf litter.','Scatter leaf litter where wind would push it, against rocks and logs.','Layer leaf litter in two tones, darker underneath, and seal it with thinned matte medium.']},
+ snow:{n:'Snow',g:'fin',t:['Mix snow powder with PVA glue and dab it on in patches.','Build snow up against one side of the rocks, as if the wind blew it there.','Layer snow paste in drifts, thin it out at the edges, and sprinkle dry snow on top while it is wet.']},
+ water:{n:'Water effect',g:'fin',t:['Brush a thin coat of gloss water effect into the low spots for puddles.','Pour water effect in thin layers and let each one dry clear.','Tint the first thin layer of water effect, build up clear layers over it, then stipple gloss gel for ripples. If you use resin, wear gloves and open a window.']}
+};
+const BGROUP={build:'Build it up',putty:'Putty & filler',tex:'Texture',fin:'Finishing touches, after paint'};
+const BSTYLE={ // c = wash, ground, drybrush, highlight
+ none:{n:'No basing'},
+ rock:{n:'Rock',c:['#1A1C20','#4A4E55','#8A9097','#C9CED2'],k:[['cork','fine'],['cork','grit','tufts'],['cork','putty','grit','fine','pigment','tufts']]},
+ desert:{n:'Desert',c:['#5A3A1C','#A9783F','#D2A866','#F0DDB0'],k:[['fine'],['slate','fine','tufts'],['slate','putty','crackle','fine','pigment','tufts']]},
+ mud:{n:'Mud',c:['#1C120A','#4A3220','#7A5A3A','#A88A62'],k:[['paste'],['paste','grit','tufts'],['roots','filler','paste','leaves','water']]},
+ forest:{n:'Forest floor',c:['#20160C','#4F3822','#80613F','#B59A6E'],k:[['fine','grass'],['bark','fine','grass','tufts'],['bark','roots','putty','fine','grass','tufts','leaves']]},
+ snow:{n:'Snow & ice',c:['#16202B','#4B5560','#8D99A4','#D5DEE6'],k:[['fine','snow'],['cork','grit','snow'],['cork','putty','grit','snow','water']]},
+ urban:{n:'City ruins',c:['#17181A','#55585B','#8E9193','#C7C8C6'],k:[['rubble','fine'],['rubble','grit','fine'],['rubble','putty','grit','fine','pigment','water']]},
+ own:{n:'My own mix',c:['#20160C','#4F3822','#80613F','#B59A6E'],k:[[],[],[]]}
+};
+const LV=['beginner','intermediate','master'];
+const BP=[['wash','wash','Wash'],['base','base','Ground'],['dry','layer','Drybrush'],['high','edge','Top highlight']];
+const BPSHOW={beginner:['base','dry'],intermediate:['base','wash','dry'],master:['base','wash','dry','high']};
+const BPTEXT={base:n=>`Paint the ground with ${n}.`,wash:n=>`Wash ${n} over the ground and let it dry fully.`,dry:n=>`Drybrush ${n} across the raised texture.`,high:n=>`Lightly drybrush ${n} on only the highest edges.`};
+const BTIP={beginner:'Beginner: one or two materials, a ground color and a drybrush.',intermediate:'Intermediate: add some height, a wash and a finishing touch.',master:'Master: sculpted ground, layered textures and a full set of ground colors.'};
+const kitFor=st=>Object.fromEntries(LV.map((l,i)=>[l,[...BSTYLE[st].k[i]]]));
+let basing={style:'none',kits:kitFor('own'),own:[]},bOff={};
+try{const b=JSON.parse(localStorage.getItem('forgeBasing'));if(b&&BSTYLE[b.style]&&b.kits&&LV.every(l=>Array.isArray(b.kits[l])))basing={style:b.style,kits:b.kits,own:Array.isArray(b.own)?b.own:[]}}catch(e){}
+function keepBasing(){try{localStorage.setItem('forgeBasing',JSON.stringify(basing))}catch(e){}}
+// Materials typed in by hand are stored as "pre:Name" or "post:Name"
+const ownMat=k=>{const m=/^(pre|post):(.+)$/.exec(k);return m&&{when:m[1],n:m[2]}};
+const matName=k=>BMAT[k]?BMAT[k].n:(ownMat(k)||{}).n||'';
+function ownMats(){const a=[...basing.own];(state.palettes||[]).forEach(pl=>pl.basing&&LV.forEach(l=>(pl.basing.kits?.[l]||[]).forEach(k=>{if(ownMat(k))a.push(k)})));LV.forEach(l=>basing.kits[l].forEach(k=>{if(ownMat(k))a.push(k)}));return[...new Set(a)]}
+function basingPaints(){
+  const c=BSTYLE[basing.style].c;if(!c)return[];const used=[],out={};
+  ['base','wash','dry','high'].forEach(k=>{const i=BP.findIndex(b=>b[0]===k),role=BP[i][1],t=c[i],off=bOff[k]||0;
+    const n=rankFor(t,role,used,null).filter(x=>off||(x.d<30&&x.score<38)),x=n.length?n[off%n.length]:null;if(x)used.push(x.p.id);
+    out[k]={key:k,label:BP[i][2],target:t,paintId:x?x.p.id:null,name:x?x.p.name:'',brand:x?x.p.brand||'':'',hex:x?x.p.hex:t,buy:x?null:buyFor(t,role)}});
+  return Object.values(out);
+}
+const bpName=(p,brand)=>p.name?p.name+(brand&&p.brand?' ('+p.brand+')':''):colorName(p.target).toLowerCase()+' (to buy)';
+function basingSteps(b,paints,lv,brand){ // → [{t,hex}]
+  const kit=b.kits?.[lv]||[],i=LV.indexOf(lv),order=Object.keys(BMAT),out=[];
+  const own=w=>kit.map(ownMat).filter(o=>o&&o.when===w).map(o=>({t:w==='pre'?`Glue down the ${o.n} and let it dry.`:`Add the ${o.n} last, once the paint is dry.`}));
+  const std=f=>order.filter(k=>kit.includes(k)&&(BMAT[k].g==='fin')===f).map(k=>({t:BMAT[k].t[i]}));
+  const pre=[...std(false),...own('pre')],post=[...std(true),...own('post')];
+  out.push(...pre);
+  if(pre.length)out.push({t:'Once everything is fully dry, prime the base.'});
+  BPSHOW[lv].forEach(k=>{const p=paints.find(x=>x.key===k);if(p)out.push({t:BPTEXT[k](bpName(p,brand)),hex:p.hex})});
+  if(post.length&&lv==='master')out.push({t:'Seal the paint with matte varnish before the finishing touches.'});
+  out.push(...post);
+  out.push({t:lv==='master'?'Paint the rim a solid black or dark brown, and dust a little ground color onto the feet so the model belongs there.':'Paint the rim a solid black or dark brown for a clean finish.'});
+  return out;
+}
+const bStepsHtml=a=>a.map(x=>`<li>${x.hex?`<i style="background:${x.hex}"></i>`:''}${esc(x.t)}</li>`).join('');
+const basingSnapshot=()=>basing.style==='none'?null:{style:basing.style,kits:JSON.parse(JSON.stringify(basing.kits)),paints:basingPaints().map(({buy,...p})=>p)};
+const savedBasing=pl=>pl.basing&&BSTYLE[pl.basing.style]&&pl.basing.style!=='none'?pl.basing:null;
+function renderBasing(){
+  const on=basing.style!=='none',kit=basing.kits[skill];
+  $('#bLvl').textContent=SKILL[skill].label;
+  $('#bTip').textContent=on?BTIP[skill]+' Each painter level keeps its own list of materials.':'Pick the kind of ground the model stands on. You get materials, ground colors and steps for each painter level.';
+  $('#bStyles').innerHTML=Object.entries(BSTYLE).map(([k,v])=>`<button type="button" data-bs="${k}" class="${k===basing.style?'on':''}" aria-pressed="${k===basing.style}">${v.n}</button>`).join('');
+  $('#bBody').classList.toggle('hidden',!on);if(!on)return;
+  const chip=k=>`<button type="button" data-bm="${esc(k)}" class="${kit.includes(k)?'on':''}" aria-pressed="${kit.includes(k)}">${esc(matName(k))}</button>`,own=ownMats();
+  $('#bMats').innerHTML=Object.entries(BGROUP).map(([g,l])=>`<h4>${l}</h4><div class="chips">${Object.keys(BMAT).filter(k=>BMAT[k].g===g).map(chip).join('')}</div>`).join('')+(own.length?`<h4>My materials</h4><div class="chips">${own.map(chip).join('')}</div>`:'');
+  const P=basingPaints();
+  $('#bPaints').innerHTML=BPSHOW[skill].map(k=>{const p=P.find(x=>x.key===k),b=p.buy,st=b&&ownState(b);
+    return`<div class="bpaint" data-bp="${k}" title="Tap for the next-best pot"><i style="background:${p.hex}"></i><span><b>${p.name?esc(p.name):'Nothing close yet'}</b><small>${p.label} · ${colorName(p.hex).toLowerCase()}${b?' · buy '+esc(b.brand+' '+b.name):''}</small></span>${p.name?otag('owned'):!b?'':st==='list'?otag('list'):editable()?`<button type="button" data-bbuy="${k}" aria-label="Add to shopping list">+ List</button>`:''}</div>`}).join('');
+  $('#bSteps').innerHTML=`<h3>How to base it · ${SKILL[skill].label}</h3><ol>${bStepsHtml(basingSteps(basing,P,skill))}</ol>`;
+}
+$('#bStyles').addEventListener('click',e=>{const b=e.target.closest('[data-bs]');if(!b)return;const st=b.dataset.bs;if(st===basing.style)return;
+  if(st!=='none'&&st!=='own')basing.kits=kitFor(st); // "My own mix" keeps what is already picked
+  basing.style=st;bOff={};keepBasing();renderBasing()});
+$('#bMats').addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!b)return;const k=b.dataset.bm,kit=basing.kits[skill];
+  if(ownMat(k)&&!basing.own.includes(k))basing.own.push(k);
+  basing.kits[skill]=kit.includes(k)?kit.filter(x=>x!==k):[...kit,k];keepBasing();renderBasing()});
+function addOwnMat(){const n=$('#bOwnName').value.trim().replace(/\s+/g,' ');if(!n){toast('Type the material first');return}
+  const std=Object.keys(BMAT).find(k=>BMAT[k].n.toLowerCase()===n.toLowerCase()),w=$('#bOwnWhen').value,k=std||ownMats().find(x=>ownMat(x).when===w&&ownMat(x).n.toLowerCase()===n.toLowerCase())||w+':'+n;
+  if(!std&&!basing.own.includes(k))basing.own.push(k);if(!basing.kits[skill].includes(k))basing.kits[skill].push(k);
+  $('#bOwnName').value='';keepBasing();renderBasing()}
+$('#bOwnAdd').addEventListener('click',addOwnMat);
+$('#bOwnName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addOwnMat()}});
+$('#bPaints').addEventListener('click',e=>{
+  const by=e.target.closest('[data-bbuy]');if(by){const p=basingPaints().find(x=>x.key===by.dataset.bbuy);if(p&&p.buy)addToList(p.buy,'for basing');return}
+  const r=e.target.closest('[data-bp]');if(!r)return;bOff[r.dataset.bp]=(bOff[r.dataset.bp]||0)+1;renderBasing()});
 function resetSlots(){slotOffsets={}}
 function paintOptions(sel,val,blank){const opts=spectrum(state.paints).map(p=>`<option value="${p.id}">${esc(p.name)}${p.brand?' — '+esc(p.brand):''}</option>`).join('');sel.innerHTML=(blank?`<option value="">${blank}</option>`:'')+opts;if(val!==undefined&&[...sel.options].some(o=>o.value===val))sel.value=val}
 function renderSchemes(){
@@ -2130,7 +2264,7 @@ function renderSchemes(){
     return`<div class="slot" data-i="${i}" title="Tap for the next-best pot"><div class="big" style="--c:${p?p.hex:sl.target};${p&&p.shift&&p.shift.length?'background:'+pc:''}"><span class="role">${sl.role}</span><span class="ideal" style="--t:${sl.target}" title="Ideal ${sl.target}"></span></div>
       <div class="meta">${p?otag(p.qty>0?'owned':'list'):''}<b>${p?esc(p.name):'Nothing close yet'}</b><small>${p?esc(p.type||'')+' · '+colorName(p.hex):''}</small><small class="idl">ideal: ${colorName(sl.target).toLowerCase()} · ${(ROLE[sl.roleKey]||ROLE.accent).hint}</small>${sl.d>=6?`<button class="mixit" data-mixit="${i}">Mix it from my paints</button>`:''}<span class="badge ${cls}">${lbl}</span>
       ${b?(()=>{const st=ownState(b);return`<div class="buy"><i style="background:${b.hex}"></i><span><em>${p?'Closer match to buy':'Buy to finish'}</em>${esc(b.brand)} ${esc(b.name)}</span>${st==='list'?'<span class="onlist">On your list</span>':editable()?`<button data-buy="${i}" aria-label="Add to shopping list">+ List</button>`:''}</div>`})():''}</div></div>`}).join('');
-  renderSaved();renderMixer();renderMixMatch();
+  renderBasing();renderSaved();renderMixer();renderMixMatch();
 }
 $('#pBase').addEventListener('change',()=>{resetSlots();renderSchemes()});
 $('#pCustom').addEventListener('input',()=>{$('#pBase').value='';resetSlots();renderSchemes()});
@@ -2151,7 +2285,8 @@ $('#surprise').addEventListener('click',()=>{
 $('#pSave').addEventListener('click',()=>{
   if(!state.paints.length)return;
   const base=byId($('#pBase').value),R1=RECIPES.find(x=>x.id===recipeId),name=$('#pName').value.trim()||(harmony==='recipe'&&R1?R1.name:((base?base.name:baseHex())+' · '+HARM[harmony].label));
-  state.palettes.unshift({id:uid(),name,client:$('#pClient').value.trim(),mode:harmony,created:Date.now(),
+  const bs=basingSnapshot();
+  state.palettes.unshift({id:uid(),name,client:$('#pClient').value.trim(),mode:harmony,created:Date.now(),...(bs?{basing:bs}:{}),
     items:buildSlots().map(s=>({role:s.role,target:s.target,paintId:s.paint?.id||null,hex:s.paint?.hex||s.target,name:s.paint?.name||'(need to buy)',brand:s.paint?.brand||''}))});
   $('#pName').value='';$('#pClient').value='';save();toast('Scheme saved');
 });
@@ -2160,15 +2295,16 @@ function renderSaved(){
   $('#saved').innerHTML=L.length?L.map(pl=>`<div class="saved" id="pal-${pl.id}"><header><div><b>${esc(pl.name)}</b><br><small>${HARM[pl.mode]?.label||''}${pl.client&&editable()?' · for '+esc(pl.client):''} · ${new Date(pl.created).toLocaleDateString()}</small><span class="lvl">${SKILL[skill].label}</span></div>
     <div style="display:flex;gap:6px"><button data-copyp="${pl.id}" aria-label="Copy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button><button class="danger admin-only" data-delp="${pl.id}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header>
     ${(()=>{const its=palItems(pl);return`<div class="strip">${its.map(it=>`<i style="background:${it.hex}" title="${esc(it.name)}"></i>`).join('')}</div>
-    <ol class="how">${stepsHtml(its.map(it=>({key:it.key,name:it.name+(it.brand?' ('+it.brand+')':''),hex:it.hex})),skill)}</ol>`})()}</div>`).join('')
+    <ol class="how">${stepsHtml(its.map(it=>({key:it.key,name:it.name+(it.brand?' ('+it.brand+')':''),hex:it.hex})),skill)}</ol>`})()}${(()=>{const b=savedBasing(pl);return(b?`<div class="bsaved"><b>Basing · ${BSTYLE[b.style].n}</b><ol class="how">${bStepsHtml(basingSteps(b,b.paints||[],skill,true))}</ol></div>`:'')+(basing.style!=='none'?`<button class="addbase admin-only" data-basep="${pl.id}">${b?'Replace basing with':'Add basing'}: ${BSTYLE[basing.style].n}</button>`:'')})()}</div>`).join('')
     :'<p class="tip">No schemes yet. Forge one above and save it. They work as recipe cards for commissions.</p>';
 }
 // A saved scheme keeps every step; the painter level picks which ones show
 function palItems(pl){const RK=ROLE_KEY(),its=(pl.items||[]).map(it=>Object.assign({},it,{key:RK[it.role]||'accent'}));const keep=new Set(skillKeep(its.map(i=>i.key)));return its.filter((x,i)=>keep.has(i))}
 $('#saved').addEventListener('click',e=>{
-  const d=e.target.closest('[data-delp]'),c=e.target.closest('[data-copyp]');
+  const d=e.target.closest('[data-delp]'),c=e.target.closest('[data-copyp]'),ab=e.target.closest('[data-basep]');
+  if(ab){const pl=state.palettes.find(p=>p.id===ab.dataset.basep),b=basingSnapshot();if(!pl||!b||!guard())return;if(savedBasing(pl)&&!confirm(`Replace the basing saved with “${pl.name}”?`))return;pl.basing=b;save();toast('Basing saved with '+pl.name);return}
   if(d){const pl=state.palettes.find(p=>p.id===d.dataset.delp);if(!pl||!confirm(`Move “${pl.name}” to Recently Deleted?`))return;softDelete('scheme',pl,null,pl.name,()=>{state.palettes=state.palettes.filter(p=>p.id!==pl.id)})}
-  if(c){const pl=state.palettes.find(p=>p.id===c.dataset.copyp);if(pl){const its=palItems(pl).sort((a,b)=>STEP_ORDER.indexOf(a.key)-STEP_ORDER.indexOf(b.key));copy(`${pl.name}${pl.client&&editable()?' ('+pl.client+')':''} · ${SKILL[skill].label} version\n`+its.map((it,i)=>`${i+1}. ${stepText(it.key,it.name+(it.brand?' ('+it.brand+')':''),skill)}`).join('\n'))}}
+  if(c){const pl=state.palettes.find(p=>p.id===c.dataset.copyp);if(pl){const its=palItems(pl).sort((a,b)=>STEP_ORDER.indexOf(a.key)-STEP_ORDER.indexOf(b.key));copy(`${pl.name}${pl.client&&editable()?' ('+pl.client+')':''} · ${SKILL[skill].label} version\n`+its.map((it,i)=>`${i+1}. ${stepText(it.key,it.name+(it.brand?' ('+it.brand+')':''),skill)}`).join('\n')+(savedBasing(pl)?`\n\nBasing: ${BSTYLE[pl.basing.style].n}\n`+basingSteps(pl.basing,pl.basing.paints||[],skill,true).map((x,i)=>`${i+1}. ${x.t}`).join('\n'):''))}}
 });
 
 /* ---------- mixer ---------- */
