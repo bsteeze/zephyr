@@ -1511,7 +1511,7 @@ dialog.wide{max-width:860px;width:96vw}
   <div class="dhead steel"><div><h2>Studio info</h2><span>Shown at the top of the public portfolio</span></div><button value="cancel" class="x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dbody">
     <label>Studio name<input id="st_name" maxlength="60"></label>
-    <label>Tagline<input id="st_tag" maxlength="120" placeholder="Commissioned miniature painting · tabletop to competition"></label>
+    <label>Tagline<input id="st_tag" maxlength="120" placeholder="Commissioned miniature painting · Bronze, Silver and Gold tiers"></label>
     <label>About (optional)<textarea id="st_about" rows="3" maxlength="400" placeholder="A line or two about you, your style and what you paint"></textarea></label>
     <label>Commission contact<input id="st_contact" maxlength="120" placeholder="email, @instagram or website"></label>
   </div>
@@ -2778,7 +2778,7 @@ function groupCard(n,i,sib){const c=coverOf(n),F=allFigs(n);return`<div class="t
 function figCard(f,i,sib){const ph=(f.photos||[])[0],ps=(f.paints||[]).map(byId).filter(Boolean);return`<div class="fcard" data-fig="${f.id}"><div class="cov">${f.private?`<span class="lock">${ICO.lock}</span>`:''}${ph?`<img data-ph="${ph}" src="${photoSrc(ph)}" alt="${esc(f.name)}" loading="lazy">`:'No photo yet'}</div><div class="meta"><b>${esc(f.name)}</b><small>${esc(f.unit||'')}</small><span class="stat-chip st-${f.status||'Planned'}">${f.status||'Planned'}</span>${ps.length?`<div class="dots">${ps.slice(0,8).map(p=>`<i style="background:${swBg(p.hex,p.shift)}" title="${esc(p.name)}"></i>`).join('')}</div>`:''}</div>${organize?orgBar('fig',f.id,i,sib):''}</div>`}
 const orgBar=(k,id,i,n)=>`<div class="orgbar"><button data-mv="${k}:${id}:-1" ${i===0?'disabled':''} aria-label="Move earlier">${ICO.left}</button><button data-mvto="${k}:${id}" aria-label="Move to another group">${ICO.move}</button><button data-mv="${k}:${id}:1" ${i===n-1?'disabled':''} aria-label="Move later">${ICO.right}</button></div>`;
 /* ---------- portfolio landing hero ---------- */
-const studio=()=>Object.assign({name:'Iron Yeti Studio',tag:'Commissioned miniature painting · tabletop to competition',about:'',contact:''},(state.settings||{}).studio||{});
+const studio=()=>Object.assign({name:'Iron Yeti Studio',tag:'Commissioned miniature painting · Bronze, Silver and Gold tiers',about:'',contact:''},(state.settings||{}).studio||{});
 function heroShots(){
   const all=[];eachNode(n=>{if(n.private)return;(n.figures||[]).forEach(f=>{if(!f.private&&(f.photos||[]).length)all.push(f)})});
   const feat=all.filter(f=>f.featured),done=all.filter(f=>!f.featured&&f.status==='Done').reverse(),rest=all.filter(f=>!f.featured&&f.status!=='Done').reverse();
@@ -3075,7 +3075,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!
 function renderLowCfg(){const c=lowCfg();if($('#lowFill'))$('#lowFill').value=String(c.fill);if($('#lowKeep'))$('#lowKeep').value=String(c.keep)}
 ['lowFill','lowKeep'].forEach(id=>$('#'+id).addEventListener('change',()=>{if(!guard()){renderLowCfg();return}state.settings=Object.assign({},state.settings||{},{fill:+$('#lowFill').value,keep:+$('#lowKeep').value});save();toast('Low-stock alert updated')}));
 /* ================= STUDIO: price menu · time & materials · proposals ================= */
-const TIERS=['Tabletop','Showcase','Competition'];
+const TIERS=['Bronze','Silver','Gold'];
 const DEF_PRICING={rate:30,mlCost:0.35,mlPerModel:[1.5,3,5],supply:1.5,markup:15,
  types:[
   {id:'inf',name:'Infantry (28–32mm)',prices:[12,28,70],hours:[0.75,2,6]},
