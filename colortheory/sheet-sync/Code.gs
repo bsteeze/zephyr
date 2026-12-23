@@ -7,8 +7,8 @@
  * Rules:
  *  - Edit any cell in a paint's row; the change goes to the Forge on the next sync.
  *  - Add a paint: type a Name on an empty row (leave ID blank). The Forge gives it an ID.
- *  - Remove a paint in the Forge (it goes to Recently Deleted). Deleting a row here does NOT
- *    delete it; it comes back on the next sync.
+ *  - DON'T DELETE PAINTS HERE. Delete them in the Forge (they go to Recently Deleted).
+ *    A row deleted here comes back on the next sync, and you'll get a reminder.
  *  - If the same paint changed in both places, the latest edit wins.
  */
 const FORGE_URL = 'https://www.zephyr.guru';
@@ -16,6 +16,7 @@ const SHEET_NAME = 'Paints';
 const HEAD = ['ID', 'Name', 'Brand', 'Line', 'Type', 'Color', 'UPC', 'Pots', 'Fill %', 'Size', 'Unit', 'Keep on hand', 'Notes', 'Edited'];
 const KEYS = ['id', 'name', 'brand', 'line', 'type', 'hex', 'upc', 'qty', 'fill', 'size', 'unit', 'keep', 'notes'];
 const EDITED_COL = HEAD.length;                      // last column: stamped when a row is edited here
+const DELETE_NOTE = 'Don\'t delete paints here. Delete them in the Forge (they go to Recently Deleted) and they drop off this sheet on the next sync. A row deleted here comes back.\n\nID is set by the Forge: leave it blank on a new row.';
 const TYPES = ['Base', 'Layer', 'Shade / Wash', 'Contrast', 'Air', 'Metallic', 'Colorshift', 'Dry', 'Technical', 'Primer', 'Ink', 'Acrylic', 'Enamel', 'Lacquer', 'Other'];
 
 function onOpen() {
@@ -36,6 +37,18 @@ function onEdit(e) {
   sh.getRange(r0, EDITED_COL, r1 - r0 + 1, 1).setValue(new Date());
 }
 
+// Pops a reminder if someone deletes rows on the Paints tab (installable onChange trigger).
+function onSheetChange_(e) {
+  if (!e || e.changeType !== 'REMOVE_ROW') return;
+  const sh = SpreadsheetApp.getActive().getActiveSheet();
+  if (!sh || sh.getName() !== SHEET_NAME) return;
+  SpreadsheetApp.getActive().toast('Don\'t delete paints here — delete them in the Forge. Deleted rows come back on the next sync.', 'Paint Forge', 10);
+}
+function ensureChangeTrigger_() {
+  if (ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'onSheetChange_')) return;
+  ScriptApp.newTrigger('onSheetChange_').forSpreadsheet(SpreadsheetApp.getActive()).onChange().create();
+}
+
 function setup() {
   const ui = SpreadsheetApp.getUi();
   const ans = ui.prompt('Paint Forge sync', 'Enter your Forge Master PIN. It is stored privately in this sheet\'s script settings.', ui.ButtonSet.OK_CANCEL);
@@ -44,6 +57,7 @@ function setup() {
   sheet_();
   stopSync();
   ScriptApp.newTrigger('syncNow').timeBased().everyMinutes(5).create();
+  ensureChangeTrigger_();
   syncNow();
   ui.alert('Paint Forge sync is on. It runs every 5 minutes, or use Paint Forge → Sync now.');
 }
@@ -62,7 +76,10 @@ function sheet_() {
     sh.setColumnWidth(1, 90); sh.setColumnWidth(2, 220); sh.setColumnWidth(3, 150); sh.setColumnWidth(13, 260);
     sh.getRange(2, 5, sh.getMaxRows() - 1, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(TYPES, true).setAllowInvalid(true).build());
     sh.getRange(1, EDITED_COL).setNote('Filled in automatically when you edit a row. Cleared after each sync.');
-    sh.getRange(1, 1).setNote('Set by the Forge. Leave blank on a new row.');
+  }
+  if (sh.getRange(1, 1).getNote() !== DELETE_NOTE) {
+    sh.getRange(1, 1).setNote(DELETE_NOTE);
+    sh.getRange(1, 2).setNote(DELETE_NOTE);
   }
   return sh;
 }
@@ -75,6 +92,7 @@ function syncNow() {
     const pin = props.getProperty('FORGE_PIN');
     if (!pin) { toast_('Run Paint Forge → Set up sync… first.'); return; }
     const sh = sheet_();
+    try { ensureChangeTrigger_(); } catch (e) {}
     const last = sh.getLastRow();
     const values = last > 1 ? sh.getRange(2, 1, last - 1, HEAD.length).getValues() : [];
     const rows = [];
