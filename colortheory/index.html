@@ -195,6 +195,19 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px}
 .video{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/3;max-height:420px;margin:0 auto 12px;display:none}
 .video.on{display:block}
 .video video{width:100%;height:100%;object-fit:cover}
+.video .scanbar,.video .scanfoot{display:none}
+.video.on{position:fixed!important;inset:0;z-index:9999;margin:0!important;border-radius:0!important;aspect-ratio:auto!important;max-height:none!important;width:100vw;height:100dvh}
+.video.on .frame{inset:36% 8%!important}
+.video.on .scanbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:absolute;left:0;right:0;top:0;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;background:linear-gradient(#000c,#0000);color:#fff;font-size:16px}
+.video.on .scanbar b{font-weight:700;letter-spacing:.02em;text-shadow:0 1px 3px #000}
+.video.on .scanx{flex:0 0 auto;width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center;background:#000a;border:1px solid #fff5;color:#fff}
+.video.on .scanx .ico{width:22px;height:22px;margin:0}
+.video.on .scanfoot{display:flex;gap:10px;justify-content:center;position:absolute;left:0;right:0;bottom:0;padding:16px 16px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000c)}
+.video.on .scanfoot button{flex:1 1 0;max-width:260px;min-height:52px;border-radius:14px;background:#000b;border:1px solid #fff6;color:#fff;font-weight:800;font-size:15px}
+.video.on .scanfoot #scanTorch2{flex:0 0 auto;max-width:none;padding:0 18px}
+.video.on .scanfoot #scanTorch2.lit{background:#ffd76a;color:#111}
+.video.on.slow #scanManual{border-color:var(--brass);box-shadow:0 0 0 2px #ffd76a66,0 0 18px #ffd76a55}
+html.scanopen,html.scanopen body{overflow:hidden}
 .video .frame{position:absolute;inset:28% 12%;border:3px solid var(--brass);border-radius:12px;box-shadow:0 0 0 999px #0007}
 .video .laser{position:absolute;left:14%;right:14%;top:50%;height:2px;background:var(--blood);box-shadow:0 0 10px var(--blood);animation:sweep 1.6s ease-in-out infinite}
 @keyframes sweep{0%,100%{transform:translateY(-40px)}50%{transform:translateY(40px)}}
@@ -1339,7 +1352,7 @@ dialog.wide{max-width:860px;width:96vw}
 <section id="tab-scan" class="tab">
   <div class="card">
     <h2>Requisition a paint</h2>
-    <div class="video" id="videoBox"><video id="video" playsinline muted></video><div class="frame"></div><div class="laser"></div></div>
+    <div class="video" id="videoBox"><video id="video" playsinline muted></video><div class="frame"></div><div class="laser"></div><div class="scanbar"><b id="scanHint">Point at the barcode on the pot</b><button type="button" class="scanx" id="scanClose" aria-label="Close scanner"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scanfoot"><button type="button" id="scanTorch2" class="hidden"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4l-2 3v11h-2V10L9 7z"/><path d="M9 5h6"/></svg>Light</button><button type="button" id="scanManual">Type it in instead</button></div></div>
     <div class="scanrow"><button class="primary big" id="scanBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 8v8M11 8v8M13.5 8v8M16 8v8"/></svg>Scan a barcode</button><button class="torch" id="torchBtn" title="Flashlight"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4l-2 3v11h-2V10L9 7z"/><path d="M9 5h6"/></svg></button></div>
     <div class="row">
       <label>…or type the UPC / EAN<input id="upcIn" inputmode="numeric" placeholder="e.g., 5011921026111"></label>
@@ -2222,18 +2235,22 @@ async function startScan(){
   if(!navigator.mediaDevices?.getUserMedia){toast('Camera needs the https:// site on a phone browser');return}
   const hints=new Map();hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E,ZXing.BarcodeFormat.EAN_8]);
   reader=new ZXing.BrowserMultiFormatReader(hints);scanning=true;
-  $('#videoBox').classList.add('on');$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='Point the camera at the barcode on the pot…';
-  $('#videoBox').scrollIntoView({behavior:'smooth',block:'center'});
+  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Point at the barcode on the pot';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
+  clearTimeout(window._scanSlow);window._scanSlow=setTimeout(()=>{if(scanning){$('#videoBox').classList.add('slow');$('#scanHint').textContent='Not catching it? Add light, or type it in'}},15000);
   setTimeout(setupTorch,900);
-  try{await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}}},$('#video'),res=>{if(res&&scanning){const code=res.getText();stopScan();onCode(code)}})}
-  catch(err){stopScan();$('#scanStatus').textContent='Couldn’t open the camera. Allow camera access for this site, or type the code below.'}
+  try{await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}}},$('#video'),res=>{if(res&&scanning){const code=res.getText();stopScan();onCode(code);setTimeout(()=>$('#scanStatus').scrollIntoView({behavior:'smooth',block:'center'}),150)}})}
+  catch(err){stopScan();$('#scanStatus').textContent='Couldn’t open the camera. Allow camera access for this site, or type the code below.';$('#upcIn').scrollIntoView({block:'center'})}
 }
 let torchOn=false;
 function camTrack(){const s=$('#video').srcObject;return s&&s.getVideoTracks?s.getVideoTracks()[0]:null}
-function setupTorch(){const t=camTrack(),b=$('#torchBtn');torchOn=false;b.classList.remove('ok');try{if(t&&t.getCapabilities&&t.getCapabilities().torch){b.classList.add('ok');b.style.display='inline-block'}}catch(e){}}
+function setupTorch(){const t=camTrack(),b=$('#torchBtn');torchOn=false;b.classList.remove('ok');try{if(t&&t.getCapabilities&&t.getCapabilities().torch){b.classList.add('ok');b.style.display='inline-block';$('#scanTorch2').classList.remove('hidden')}}catch(e){}}
 $('#torchBtn').addEventListener('click',async()=>{const t=camTrack();if(!t)return;try{torchOn=!torchOn;await t.applyConstraints({advanced:[{torch:torchOn}]});$('#torchBtn').classList.toggle('lit',torchOn)}catch(e){toast('Flashlight not available')}});
-function stopScan(){$('#torchBtn').style.display='none';$('#torchBtn').classList.remove('lit');scanning=false;try{reader&&reader.reset()}catch(e){}$('#videoBox').classList.remove('on');$('#scanBtn').innerHTML=ICO.scan+'Scan a barcode'}
+function stopScan(){clearTimeout(window._scanSlow);$('#videoBox').classList.remove('slow');document.documentElement.classList.remove('scanopen');$('#scanTorch2').classList.add('hidden');$('#scanTorch2').classList.remove('lit');$('#torchBtn').style.display='none';$('#torchBtn').classList.remove('lit');scanning=false;try{reader&&reader.reset()}catch(e){}$('#videoBox').classList.remove('on');$('#scanBtn').innerHTML=ICO.scan+'Scan a barcode'}
 $('#scanBtn').addEventListener('click',startScan);
+$('#scanClose').addEventListener('click',()=>stopScan());
+$('#scanManual').addEventListener('click',()=>{stopScan();const i=$('#upcIn');i.scrollIntoView({block:'center'});setTimeout(()=>i.focus(),200)});
+$('#scanTorch2').addEventListener('click',async()=>{$('#torchBtn').click();setTimeout(()=>$('#scanTorch2').classList.toggle('lit',$('#torchBtn').classList.contains('lit')),150)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&scanning)stopScan()});
 $('#upcGo').addEventListener('click',()=>{const c=$('#upcIn').value.replace(/\D/g,'');if(c.length<6){toast('That code looks too short');return}onCode(c)});
 $('#upcIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#upcGo').click()}});
 const cleanUpc=c=>String(c||'').replace(/\D/g,'').replace(/^0+(?=\d{12}$)/,'');
