@@ -172,11 +172,8 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px}
 /* schemes */
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .skillbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.skillbar .seg{flex:1;max-width:420px;margin:0}
 .skillbar .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.seg{display:inline-flex;border:1px solid #ffffff26;border-radius:999px;overflow:hidden;background:#0007}
-.seg button{border:0;border-radius:0;background:none;padding:8px 16px;min-height:40px;font-size:14px;font-weight:700;color:var(--muted)}
-.seg button+button{border-left:1px solid #ffffff1f}
-.seg button.on{background:var(--brass);color:#120d04}
 .skilltip{margin:4px 0 10px}
 .steps{margin:6px 0 12px;padding:12px 14px;border:1px solid #ffffff1a;border-radius:12px;background:#0005}
 .steps:empty{display:none}
@@ -1130,6 +1127,21 @@ button.icon{padding:6px!important;min-height:0!important;line-height:0}
 .tmOut .tot{border-color:var(--gold2)}.tmOut .tot b{color:var(--gold3)}
 .tmOut small{color:#8b98a5;font-size:11px}
 @media(max-width:600px){.tmOut{grid-template-columns:1fr}}
+.wipCard{display:grid!important;grid-template-columns:1fr auto;gap:4px 10px;text-align:left;padding:12px!important;border-radius:14px!important;align-items:start;width:100%}
+.wipCard b{font-size:15px}.wipCard small{color:var(--muted);font-weight:400;grid-column:1/-1}
+.wipCard .wtags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.wtag{padding:2px 8px;border-radius:999px;background:#ffffff14;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#f1cb77}
+.wtag.pay-trade{color:#9fd7ff}.wtag.owed{color:#ff9b9b}.wtag.paid{color:#9fe6a8}
+.wbar{grid-column:1/-1;height:8px;border-radius:6px;background:#ffffff12;overflow:hidden}.wbar i{display:block;height:100%;background:linear-gradient(90deg,#b8892e,#f3d58f)}
+.wstage{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.wdue{font-size:12px;color:var(--muted);white-space:nowrap}.wdue.late{color:#ff9b9b;font-weight:700}
+.stages{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.stages button{border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px}
+.stages button.done{background:#b8892e33!important;border-color:#b8892e88!important;color:#f3d58f!important}
+.stages button.cur{background:linear-gradient(180deg,#f3d58f,#b8892e)!important;border-color:#f3d58f!important;color:#140e03!important;font-weight:800;text-shadow:none!important}
+.finished .fin{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid #ffffff14}
+.finished .fin:first-of-type{border-top:0}
+.finished .fin small{color:var(--muted)}
 .propTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .pstat{max-width:180px}
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
@@ -3085,9 +3097,17 @@ const DEF_PRICING={rate:30,mlCost:0.35,mlPerModel:[1.5,3,5],supply:1.5,markup:15
  starter:true};
 const pricing=()=>{state.settings=state.settings||{};if(!state.settings.pricing)state.settings.pricing=JSON.parse(JSON.stringify(DEF_PRICING));return state.settings.pricing};
 const props=()=>state.proposals||(state.proposals=[]);
+/* Works in progress: outside projects, who they're owed to, level and payment (cash or trade) */
+const wips=()=>state.projects||(state.projects=[]);
+const WSTAGES=['Not started','Assembled','Primed','Base coats','Shading','Layers','Details','Basing','Varnished'];
+const WPAY=['Cash','Trade','Free / gift','Other'];
+const WPAID=['Unpaid','Deposit paid','Paid in full','Trade done'];
+let wipOpen=null;
+const wipPct=w=>Math.round(100*(w.stage||0)/(WSTAGES.length-1));
+const wipPayTxt=w=>w.pay==='Cash'?(w.amount?money(w.amount):'Cash'):w.pay==='Trade'?('Trade'+(w.trade?': '+w.trade:'')):(w.pay||'');
 const money=n=>'$'+(Math.round((+n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:(+n||0)%1?2:0,maximumFractionDigits:2});
 const PSTAT=['Draft','Sent','Accepted','Deposit paid','In progress','Done','Paid in full','Declined'];
-let studioView='proposals',propOpen=null;
+let studioView='wip',propOpen=null;
 const tm={models:5,tier:1,hours:2,ml:3};
 function propCalc(q){
   const P=pricing();let models=0,modelSub=0,extraSub=0,custom=0,hours=0,pct=0;
@@ -3107,7 +3127,7 @@ function renderStudio(){
   const el=$('#studioBody');if(!el)return;
   if(!editable()){el.innerHTML='<div class="empty"><h2>Studio is for the Forge Master</h2></div>';return}
   const P=pricing();
-  const seg=`<div class="seg studioSeg">${[['proposals','Proposals'],['menu','Price menu'],['tm','Time &amp; <span class="lg">materials</span><span class="sm">mat.</span>']].map(([k,l])=>`<button data-sv="${k}" class="${studioView===k?'on':''}">${l}</button>`).join('')}</div>`;
+  const seg=`<div class="seg studioSeg">${[['wip','Projects'],['proposals','<span class="lg">Proposals</span><span class="sm">Quotes</span>'],['menu','<span class="lg">Price menu</span><span class="sm">Prices</span>'],['tm','<span class="lg">Time &amp; materials</span><span class="sm">T&amp;M</span>']].map(([k,l])=>`<button data-sv="${k}" class="${studioView===k?'on':''}">${l}</button>`).join('')}</div>`;
   const warn=P.starter?`<p class="tip starterTip">These are <b>starter numbers</b> to get going. Set your real prices in <b>Price menu</b>, then this note goes away.</p>`:'';
   let body='';
   if(studioView==='menu'){
@@ -3127,6 +3147,8 @@ function renderStudio(){
       <label>Hourly rate (for Time &amp; materials)<input type="number" min="0" step="any" data-p="rate" value="${P.rate}"></label></div>
       <label>Terms printed on proposals<textarea rows="3" data-p="terms">${esc(P.terms)}</textarea></label>
       ${P.starter?`<div class="row"><button class="primary" id="pricesSet">These are my real prices</button></div>`:''}</div>`;
+  }else if(studioView==='wip'){
+    body=wipHtml();
   }else if(studioView==='tm'){
     const rate=+P.rate||0,labor=tm.hours*tm.models*rate,ml=tm.ml*tm.models,mat=ml*P.mlCost+tm.models*P.supply,mk=mat*(P.markup/100),tot=labor+mat+mk,per=tm.models?tot/tm.models:0;
     const menuT=P.types[0],menuPer=menuT?menuT.prices[tm.tier]:0,menuHrs=menuT?menuT.hours[tm.tier]:0;
@@ -3184,12 +3206,44 @@ function renderStudio(){
   }
   el.innerHTML=seg+warn+body;
 }
+function wipHtml(){
+  const L=wips(),w=wipOpen&&L.find(x=>x.id===wipOpen),sch=state.palettes||[];
+  if(w){
+    const opt=(arr,v)=>arr.map(x=>`<option ${v===x?'selected':''}>${esc(x)}</option>`).join('');
+    return`<div class="card propEd"><div class="propTop"><button id="wipBack">${ICO.left}All projects</button>${w.done?'<span class="wtag paid">Finished</span>':''}</div>
+     <div class="grid2">
+      <label>Project<input data-w="title" value="${esc(w.title||'')}" placeholder="e.g., Ork Warboss for Jake"></label>
+      <label>Owed to<input data-w="client" value="${esc(w.client||'')}" placeholder="Who gets the model?"></label>
+      <label>Models<input type="number" min="1" data-w="models" data-num value="${w.models||1}"></label>
+      <label>Painting level<select data-w="tier">${TIERS.map((t,i)=>`<option value="${i}" ${+w.tier===i?'selected':''}>${t}</option>`).join('')}</select></label>
+      <label>Payment<select data-w="pay">${opt(WPAY,w.pay)}</select></label>
+      ${w.pay==='Cash'?`<label>Amount<input type="number" min="0" step="any" inputmode="decimal" data-w="amount" data-num value="${w.amount||0}"></label>`:w.pay==='Trade'?`<label>Trading for<input data-w="trade" value="${esc(w.trade||'')}" placeholder="e.g., box of Intercessors"></label>`:`<label>Payment note<input data-w="trade" value="${esc(w.trade||'')}" placeholder="optional"></label>`}
+      <label>Payment status<select data-w="paid">${opt(WPAID,w.paid)}</select></label>
+      <label>Due<input type="date" data-w="due" value="${esc(w.due||'')}"></label>
+     </div>
+     <span class="lbl">Progress · ${wipPct(w)}%</span>
+     <div class="stages">${WSTAGES.map((st,i)=>`<button type="button" data-wstage="${i}" class="${i<(w.stage||0)?'done':''}${i===(w.stage||0)?' cur':''}">${st}</button>`).join('')}</div>
+     <label>Color scheme (from Schemes)<select data-w="schemeId"><option value="">None</option>${sch.map(x=>`<option value="${x.id}" ${w.schemeId===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+     <label>Notes<textarea rows="3" data-w="notes" placeholder="Reference photos, special requests, where you left off">${esc(w.notes||'')}</textarea></label>
+     <div class="dfoot propFoot"><button class="danger" id="wipDel">${ICO.bin}Delete</button>${w.done?`<button id="wipReopen">Back to in progress</button>`:`<button class="primary" id="wipDone">Mark finished</button>`}</div></div>`;
+  }
+  const open=L.filter(x=>!x.done).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')),fin=L.filter(x=>x.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
+  const today=new Date().toISOString().slice(0,10);
+  const card=w=>`<button class="wipCard" data-open-wip="${w.id}"><b>${esc(w.title||'Untitled project')}</b>${w.due?`<span class="wdue ${w.due<today?'late':''}">Due ${new Date(w.due+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span>`:'<span></span>'}
+    <small>${w.client?'For '+esc(w.client):'No one yet'} · ${w.models||1} model${(w.models||1)==1?'':'s'}</small>
+    <span class="wtags"><span class="wtag">${TIERS[+w.tier||0]}</span><span class="wtag ${w.pay==='Trade'?'pay-trade':''}">${esc(wipPayTxt(w))}</span><span class="wtag ${/Paid|done/.test(w.paid||'')?'paid':'owed'}">${esc(w.paid||'Unpaid')}</span></span>
+    <span class="wbar"><i style="width:${wipPct(w)}%"></i></span><span class="wstage">${WSTAGES[w.stage||0]} · ${wipPct(w)}%</span></button>`;
+  return`<div class="card"><div class="propTop"><h2 style="margin:0">Works in progress</h2><button class="primary" id="wipNew">${ICO.plus}New project</button></div>
+    ${open.length?`<div class="plist">${open.map(card).join('')}</div>`:`<div class="empty"><h2>Nothing on the bench</h2><p>Add an outside project to track who it's for, the painting level, and how you're getting paid.</p></div>`}</div>
+   <div class="card finished"><h2>Finished works</h2>${fin.length?fin.map(w=>`<button class="fin wipCard" data-open-wip="${w.id}"><b>${esc(w.title||'Untitled project')}</b><span class="wdue">${w.doneAt?new Date(w.doneAt).toLocaleDateString():''}</span><small>${w.client?'For '+esc(w.client)+' · ':''}${TIERS[+w.tier||0]} · ${esc(wipPayTxt(w))} · ${esc(w.paid||'Unpaid')}</small></button>`).join(''):'<p class="tip">Finished projects land here when you mark them done.</p>'}</div>`;
+}
 function studioSave(){state.updatedAt=Date.now();persist();queueSync();renderStudio()}
 document.addEventListener('change',e=>{
   const t=e.target;if(!t.closest||!t.closest('#studioBody'))return;if(!editable())return;
   const num=t.type==='number'||t.hasAttribute('data-num');const v=t.type==='checkbox'?t.checked:num?(+t.value||0):t.value;
   if(t.dataset.p!==undefined){setPath(pricing(),t.dataset.p,num?v:v);studioSave();return}
   if(t.dataset.tm!==undefined){tm[t.dataset.tm]=+t.value||0;renderStudio();return}
+  if(t.dataset.w!==undefined){const w=wips().find(x=>x.id===wipOpen);if(!w)return;w[t.dataset.w]=t.dataset.w==='tier'?+t.value:v;w.updated=Date.now();studioSave();return}
   const q=props().find(x=>x.id===propOpen);if(!q)return;
   if(t.dataset.q!==undefined){q[t.dataset.q]=v;studioSave();return}
   if(t.dataset.l!==undefined){const[i,k]=t.dataset.l.split('.');q.lines[+i][k]=v;studioSave();return}
@@ -3205,6 +3259,15 @@ document.addEventListener('click',e=>{
   if(b.dataset.delExtra!==undefined){P.extras.splice(+b.dataset.delExtra,1);studioSave();return}
   if(b.id==='pricesSet'){P.starter=false;studioSave();toast('Price menu saved');return}
   if(b.id==='propNew'){newProposal();studioSave();return}
+  if(b.id==='wipNew'){const w={id:uid(),created:Date.now(),title:'',client:'',models:1,tier:0,pay:'Cash',amount:0,trade:'',paid:'Unpaid',due:'',stage:0,notes:'',schemeId:'',done:false};wips().unshift(w);wipOpen=w.id;studioSave();setTimeout(()=>$('[data-w=title]')?.focus(),50);return}
+  if(b.dataset.openWip){wipOpen=b.dataset.openWip;renderStudio();window.scrollTo({top:0});return}
+  if(b.id==='wipBack'){wipOpen=null;renderStudio();return}
+  {const w=wips().find(x=>x.id===wipOpen);if(w){
+    if(b.dataset.wstage!==undefined){w.stage=+b.dataset.wstage;w.updated=Date.now();studioSave();return}
+    if(b.id==='wipDone'){w.done=true;w.doneAt=Date.now();w.stage=WSTAGES.length-1;wipOpen=null;studioSave();toast('Finished — moved to Finished works');return}
+    if(b.id==='wipReopen'){w.done=false;w.doneAt=null;studioSave();return}
+    if(b.id==='wipDel'){const L=wips(),i=L.indexOf(w);L.splice(i,1);wipOpen=null;studioSave();toastAct('Project deleted',[['Undo',()=>{wips().splice(i,0,w);wipOpen=w.id;studioSave()}]]);return}
+  }}
   if(b.dataset.openProp){propOpen=b.dataset.openProp;renderStudio();window.scrollTo({top:0});return}
   if(b.id==='propBack'){propOpen=null;renderStudio();return}
   if(b.id==='tmAdd'){let q=props().find(x=>x.id===propOpen);if(!q)q=newProposal(),q.lines=[];

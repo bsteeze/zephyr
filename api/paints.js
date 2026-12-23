@@ -34,6 +34,7 @@ export function publicCopy(d) {
   const o = JSON.parse(JSON.stringify(d));
   delete o.trash;                                   // Recently Deleted is admin-only
   delete o.proposals;                               // client quotes are admin-only
+  delete o.projects;                                // works in progress (who's owed, payment) are admin-only
   if (o.settings) delete o.settings.pricing;        // price menu & rates are admin-only (for now)
   (o.palettes || []).forEach(p => { delete p.client; });
   (o.paints || []).forEach(p => { delete p.client; });
