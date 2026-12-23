@@ -2825,8 +2825,10 @@ $('#kitAll').addEventListener('click',async()=>{
 var bootedTab=false;
 if(/^#(portfolio|gallery)$/i.test(location.hash))setTimeout(()=>go('gallery'),0);
 function go(tab){bootedTab=true;if(tab==='studio'&&!editable())tab='gallery';if(tab==='studio')setTimeout(renderStudio,0);$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));if(tab==='wheel')drawWheel();if(tab==='schemes')renderSchemes();if(tab==='gallery')renderGallery();if(tab==='scan')loadCatalog();if(tab!=='scan'&&scanning)stopScan();window.scrollTo({top:0})}
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+/* Scan opens straight to the camera: one tap from the nav bar or a Scan button */
+function openScan(){go('scan');if(scanning)return;let n=0;const tryStart=()=>{if(window.ZXing){startScan();return}if(++n<25)setTimeout(tryStart,200);else toast('Scanner still loading — tap Scan a barcode')};tryStart()}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;if(b.dataset.tab==='scan')openScan();else go(b.dataset.tab)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;if(g.dataset.go==='scan')openScan();else go(g.dataset.go)});
 function renderLowCfg(){const c=lowCfg();if($('#lowFill'))$('#lowFill').value=String(c.fill);if($('#lowKeep'))$('#lowKeep').value=String(c.keep)}
 ['lowFill','lowKeep'].forEach(id=>$('#'+id).addEventListener('change',()=>{if(!guard()){renderLowCfg();return}state.settings=Object.assign({},state.settings||{},{fill:+$('#lowFill').value,keep:+$('#lowKeep').value});save();toast('Low-stock alert updated')}));
 /* ================= STUDIO: price menu · time & materials · proposals ================= */
