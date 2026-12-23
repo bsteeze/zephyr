@@ -2415,7 +2415,13 @@ $('#importInput').addEventListener('change',async e=>{const f=e.target.files[0];
 let pin='';try{pin=localStorage.getItem(PINKEY)||''}catch(e){}
 function setSync(s){$('#syncState').classList.toggle('busy',s==='busy');$('#syncState').textContent={off:'Saved on this device',ok:'Synced · Forge Master',err:'Sync problem — saved on this device',busy:'Syncing…',bad:'Wrong forge PIN',pub:''}[s]||''}
 let st;function queueSync(){if(MODE!=='admin'||!pin)return;clearTimeout(st);st=setTimeout(pushSync,1200)}
-async function pushSync(){if(!pin)return;setSync('busy');try{const r=await fetch('/api/paints',{method:'POST',headers:{'Content-Type':'application/json','x-forge-pin':pin},body:JSON.stringify(state)});setSync(r.ok?'ok':r.status===401?'bad':'err')}catch(e){setSync('err')}}
+/* pulledAt = server time this device last matched the cloud; lets the server keep Google Sheet edits we haven't seen */
+let pulledAt=0;try{pulledAt=+localStorage.getItem('forgePulledAt')||0}catch(e){}
+function setPulled(t){pulledAt=t;try{localStorage.setItem('forgePulledAt',String(t))}catch(e){}}
+async function pushSync(){if(!pin)return;setSync('busy');try{const r=await fetch('/api/paints',{method:'POST',headers:{'Content-Type':'application/json','x-forge-pin':pin,'x-forge-pulled':String(pulledAt||0)},body:JSON.stringify(state)});
+  if(r.ok){const j=await r.json().catch(()=>({}));if(j.state&&Array.isArray(j.state.paints)){state=Object.assign(blank(),j.state);persist();renderAll()}setPulled(j.at||Date.now())}
+  setSync(r.ok?'ok':r.status===401?'bad':'err')}catch(e){setSync('err')}}
+let lastPull=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&MODE==='admin'&&pin&&!scanning&&Date.now()-lastPull>30000){lastPull=Date.now();syncBoot()}});
 const blank=()=>({paints:[],palettes:[],portfolio:{themes:[]},trash:[],updatedAt:0});
 /* Merge two copies of the forge (this device + cloud) so nothing is lost: the newer copy wins on edits,
    anything only one copy has is kept, and items sitting in Recently Deleted stay deleted. */
@@ -2450,7 +2456,8 @@ async function syncBoot(){
     const changed=!cloud||!sameState(state,cloud);
     if(changed)state.updatedAt=Date.now();
     persist();setMode('admin');
-    if(changed)await pushSync();
+    if(changed)await pushSync();else setPulled(Number(r.headers.get('x-forge-at'))||Date.now());
+    if(!changed)renderAll();
     migrateLocalPhotos().then(()=>renderGallery());purgeOld();
     setSync('ok');
   }else{
