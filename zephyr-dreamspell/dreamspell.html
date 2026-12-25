@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<script src="/analytics.js"></script>
+<title>Dreamspell Chart Maker: Galactic Signature &amp; Oracle | Zephyr</title>
+<meta name="description" content="Make your Dreamspell chart: galactic signature, five-part oracle, wavespell, castle, earth family, portal days, the 260-day Tzolkin grid and your 13-Moon birthday. Free and private.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.zephyr.guru/dreamspell.html">
+<link rel="icon" href="/zephyr-logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zephyr">
+<meta property="og:title" content="Dreamspell Chart Maker | Zephyr">
+<meta property="og:description" content="Your galactic signature, oracle, wavespell and 13-Moon birthday, with the math shown.">
+<meta property="og:url" content="https://www.zephyr.guru/dreamspell.html"><meta property="og:image" content="https://www.zephyr.guru/zephyr-social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/learn.css">
+<style>
+  .oracle-hero{padding:56px 0 22px;max-width:860px}
+  .oracle-hero h1{font-family:Georgia,serif;font-size:clamp(2.5rem,6vw,4.6rem);font-weight:500;line-height:.98;letter-spacing:-.035em;margin:14px 0 18px}
+  .date-form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:24px 0 8px}
+  .date-form label{display:grid;gap:6px;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .date-form input{font:inherit;font-size:1.05rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:220px;color-scheme:dark}
+  .btn-gold{font:inherit;font-weight:800;border:0;border-radius:12px;padding:13px 22px;background:linear-gradient(135deg,#ffe8a3,#e6b85d 45%,#b47a2c);color:#1b1206;cursor:pointer}
+  .btn-quiet{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:transparent;color:var(--muted);cursor:pointer}
+  .btn-quiet:disabled,.btn-gold:disabled{opacity:.55;cursor:default}
+  .note{color:#8493ae;font-size:.86rem;margin:6px 0 0}
+  .band{margin:0 0 24px;padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(15,29,59,.8),rgba(8,15,32,.8))}
+  .band h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(1.5rem,3vw,2rem);margin:6px 0 8px}
+  .band .dek2{color:#c2cbdb;margin:0 0 16px;max-width:760px}
+  /* Signature */
+  .sig{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+  .emblem{display:grid;place-items:center;border-radius:22px;border:2px solid rgba(255,255,255,.18);color:#151515;font-family:Georgia,serif;text-align:center;line-height:1.05;flex:none}
+  .emblem svg{display:block}
+  .emblem.big{width:150px;height:178px;padding:14px 10px}
+  .emblem.small{width:64px;height:78px;border-radius:12px;padding:6px 4px;font-size:.66rem}
+  .emblem .seal-word{font-size:1.05rem;margin-top:8px;font-weight:600}
+  .emblem.small .seal-word{font-size:.62rem;margin-top:3px}
+  .sig h2{font-size:clamp(1.9rem,4vw,2.7rem);margin:0}
+  .sig .kin{color:var(--gold);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  .keys{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+  .keys span{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:.82rem;color:#dfe5f2}
+  .sig p.read{color:#c9d2e3;margin:14px 0 0;max-width:640px;line-height:1.65}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .status{color:#8493ae;font-size:.85rem;margin:8px 0 0;min-height:1.2em}
+  /* Oracle */
+  .oracle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:820px}
+  .ocell{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(5,9,20,.45)}
+  .ocell small{display:block;color:var(--gold);font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .ocell b{display:block;font-family:Georgia,serif;font-weight:500;font-size:1.05rem;margin:3px 0 2px}
+  .ocell span{display:block;color:#aeb9cf;font-size:.8rem;line-height:1.4}
+  .ocell.on{border-color:var(--gold);box-shadow:0 0 0 1px rgba(239,196,102,.25) inset}
+  .o-guide{grid-column:2;grid-row:1}.o-antipode{grid-column:1;grid-row:2}.o-destiny{grid-column:2;grid-row:2}.o-analog{grid-column:3;grid-row:2}.o-occult{grid-column:2;grid-row:3}
+  .o-destiny{border-color:rgba(239,196,102,.6);background:rgba(239,196,102,.07)}
+  /* Facts */
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .fact{padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(5,9,20,.45)}
+  .fact small{display:block;color:var(--gold);font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .fact b{display:block;font-family:Georgia,serif;font-weight:500;font-size:1.1rem;margin:4px 0}
+  .fact span{display:block;color:#aeb9cf;font-size:.84rem;line-height:1.45}
+  /* Wavespell */
+  .wave{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;margin-top:6px}
+  .wcell{border:1px solid var(--line);border-radius:10px;padding:6px 2px;text-align:center;font-size:.62rem;color:#aeb9cf;background:rgba(5,9,20,.45)}
+  .wcell i{display:block;width:14px;height:14px;border-radius:4px;margin:0 auto 4px}
+  .wcell b{display:block;color:var(--ink);font-size:.74rem}
+  .wcell.on{border-color:var(--gold);background:rgba(239,196,102,.12);color:var(--ink)}
+  /* Grid */
+  .tz-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tz{display:grid;grid-template-columns:repeat(13,minmax(20px,1fr));gap:3px;min-width:310px;max-width:440px}
+  .tz div{aspect-ratio:1;border-radius:4px;opacity:.38;position:relative;font-size:.5rem;display:grid;place-items:center;color:#111}
+  .tz div.gap{opacity:.85;outline:1px solid rgba(255,255,255,.55);outline-offset:-1px}
+  .tz div.ora{opacity:1;box-shadow:0 0 0 2px #c7b3ee}
+  .tz div.today{opacity:1;box-shadow:0 0 0 2px #59d8f2}
+  .tz div.me{opacity:1;box-shadow:0 0 0 3px #efc466,0 0 14px rgba(239,196,102,.8);z-index:2;font-weight:800}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 0;color:#aeb9cf;font-size:.82rem}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .compare{padding:22px 26px;border:1px solid var(--line);border-radius:18px;background:rgba(239,196,102,.05);margin-bottom:30px}
+  .compare h2{font-family:Georgia,serif;font-weight:500;font-size:1.5rem;margin:0 0 10px}
+  .compare p{color:#c2cbdb;margin:0 0 10px}
+  .site-nav a.active{color:var(--gold)}
+  @media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.wave{grid-template-columns:repeat(7,minmax(0,1fr))}}
+  @media(max-width:560px){.sig{grid-template-columns:1fr}.emblem.big{width:128px;height:152px}.oracle{grid-template-columns:1fr 1fr}.o-guide{grid-column:1/-1}.o-destiny{grid-column:1/-1;grid-row:2}.o-antipode{grid-column:1;grid-row:3}.o-analog{grid-column:2;grid-row:3}.o-occult{grid-column:1/-1;grid-row:4}.facts{grid-template-columns:1fr}.band{padding:20px}.site-nav a.hide-sm{display:none}.ocell{flex-direction:column;align-items:flex-start}}
+  @media print{:root{--bg:#fff;--panel:#fff;--line:#d9dde5;--ink:#1d2433;--muted:#5d6678;--gold:#9a6f22}html,body{background:#fff!important;color:#1d2433}.band,.compare,.fact,.ocell,.wcell{background:#fff!important}.site-nav,.date-form,.actions,.today,button{display:none!important}p,li,h1,h2,b,span{color:#1d2433!important}.tz div{opacity:1}}
+</style>
+</head>
+<body>
+<header class="shell site-head"><a class="brand" href="/"><img src="/zephyr-logo.svg" alt="">ZEPHYR</a>
+  <nav class="site-nav"><a class="hide-sm" href="/">Solar Harmony</a><a href="/natal-chart.html">Natal</a><a class="active" href="/mayan.html">Mayan</a><a href="/tarot.html">Tarot</a></nav></header>
+<main class="shell">
+  <section class="oracle-hero">
+    <p class="eyebrow">Astrology · Dreamspell</p>
+    <h1>Make your Dreamspell chart.</h1>
+    <p class="dek">Your galactic signature, its five-part oracle, the wavespell and castle you belong to, your place on the 260-day grid, and your birthday in the 13-Moon calendar.</p>
+    <form class="date-form" id="dsForm">
+      <label>Birthday<input type="date" id="birth" required min="1600-01-01" max="2200-12-31"></label>
+      <button class="btn-gold" type="submit">Make my chart</button>
+      <button class="btn-quiet" type="button" id="todayBtn">Today's kin</button>
+    </form>
+    <p class="note" id="sampleNote">Calculated in your browser. Nothing is sent or stored.</p>
+  </section>
+
+  <section class="band" id="sigBand" aria-live="polite">
+    <div class="sig">
+      <div class="emblem big" id="sigEmblem"></div>
+      <div>
+        <p class="kin" id="sigKin"></p>
+        <h2 id="sigName"></h2>
+        <div class="keys" id="sigKeys"></div>
+        <p class="read" id="sigRead"></p>
+        <div class="actions">
+          <button class="btn-gold" type="button" id="playBtn">▶ Hear my oracle</button>
+          <button class="btn-quiet" type="button" id="copyBtn">Copy chart</button>
+          <button class="btn-quiet" type="button" id="pdfBtn">Save as PDF</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <p class="eyebrow">The fifth-force oracle</p>
+    <h2>Five kin around you</h2>
+    <p class="dek2">Dreamspell reads every signature as a cross of five: the guide above, support to one side, challenge to the other, and a hidden power below.</p>
+    <div class="oracle" id="oracle"></div>
+  </section>
+
+  <section class="band">
+    <p class="eyebrow">Your place in the count</p>
+    <h2>Wavespell, castle and family</h2>
+    <div class="facts" id="facts"></div>
+    <h2 style="font-size:1.2rem;margin-top:22px" id="waveTitle"></h2>
+    <div class="wave" id="wave"></div>
+  </section>
+
+  <section class="band">
+    <p class="eyebrow">The Tzolkin · 260 kin</p>
+    <h2>Your kin on the grid</h2>
+    <p class="dek2">Thirteen columns of twenty. The outlined squares are the 52 Galactic Activation Portal days.</p>
+    <div class="tz-wrap"><div class="tz" id="tz" role="img" aria-label="260-day Tzolkin grid"></div></div>
+    <div class="legend"><span><i style="background:#efc466"></i>You</span><span><i style="background:#c7b3ee"></i>Your oracle</span><span><i style="background:#59d8f2"></i>Today</span><span><i style="outline:1px solid #fff;background:transparent"></i>Portal day</span></div>
+  </section>
+
+  <section class="compare">
+    <h2>About Dreamspell</h2>
+    <p>Dreamspell is a modern system created by José and Lloydine Argüelles in 1987, inspired by the Maya calendar. It pins the 260-day count to the Gregorian year and skips February 29, so it drifts from the traditional Tzolk'in still kept by K'iche' Maya daykeepers. Zephyr shows it as its own lens. For the traditional count, the Maya Cross and compatibility, visit the <a href="/mayan.html">Mayan page</a>.</p>
+    <p>The emblems here are Zephyr's own simple designs, not the original Dreamspell artwork. The sound is Zephyr's idea: each kin is placed around one octave, the way the harmony wheel places birthdays.</p>
+  </section>
+  <div class="today" id="todayStrip" style="color:var(--muted);font-size:.9rem;margin:0 0 40px"></div>
+</main>
+<script src="/maya-core.js?v=20261224"></script>
+<script src="/maya-pdf.js?v=20261224"></script>
+<script>
+(() => {
+  'use strict';
+  const Z = window.ZephyrMaya, $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const HEX = { Red: '#d9573f', White: '#ebe6da', Blue: '#3a8fd6', Yellow: '#f2c14e' };
+  const INK = { Red: '#2a0d06', White: '#2a2a2a', Blue: '#061a2e', Yellow: '#2a1e04' };
+  const SEAL_READ = [
+    'Birth and nurturance. You hold space for new life and new ideas.',
+    'Spirit and communication. Your words carry breath and inspiration.',
+    'Dreams and abundance. You find riches in the inner world.',
+    'Awareness and flowering. You know when to plant and when to bloom.',
+    'Life force and survival. You trust the wisdom of the body.',
+    'Equality and opportunity. You build bridges and help others cross.',
+    'Knowing and accomplishment. You heal by doing and understanding.',
+    'Beauty and elegance. You bring art and harmony into form.',
+    'Purification and flow. You feel deeply and keep things moving.',
+    'Love and loyalty. Your heart leads, and others follow it.',
+    'Play and magic. You keep illusion light and spirit young.',
+    'Free will and wisdom. You choose your path consciously.',
+    'Exploration and wakefulness. You travel between earth and sky.',
+    'Timelessness and receptivity. You work by listening.',
+    'Vision and mind. You see patterns from a great height.',
+    'Intelligence and fearlessness. You question and press forward.',
+    'Navigation and synchronicity. You follow the earth’s signals.',
+    'Reflection and order. You show people what is true.',
+    'Catalysis and energy. You shake things loose so they can renew.',
+    'Enlightenment and life. You radiate and complete the cycle.'
+  ];
+  const ROLES = {
+    destiny: ['Destiny', 'You', 'Your galactic signature: the energy you came to express.'],
+    guide: ['Guide', 'Higher self', 'Same color and tone. The energy that leads and steadies you.'],
+    analog: ['Support', 'Analog', 'Your natural ally. People and moments with this energy make things easier.'],
+    antipode: ['Challenge', 'Antipode', 'The opposite pull. It stretches you, and it is where you grow strongest.'],
+    occult: ['Hidden power', 'Occult', 'The surprise ally underneath. Its kin and yours always add up to 261.']
+  };
+
+  function numeral(n, color, w = 70) {
+    const bars = Math.floor(n / 5), dots = n % 5; let y = 6, out = '';
+    if (dots) { const gap = 14, start = w / 2 - (dots - 1) * gap / 2; for (let i = 0; i < dots; i++) out += `<circle cx="${start + i * gap}" cy="${y + 5}" r="5.2" fill="${color}"/>`; y += 17; }
+    for (let i = 0; i < bars; i++) { out += `<rect x="6" y="${y}" width="${w - 12}" height="9" rx="4.5" fill="${color}"/>`; y += 14; }
+    return `<svg viewBox="0 0 ${w} ${Math.max(y, 30)}" width="100%" aria-hidden="true">${out}</svg>`;
+  }
+  function emblem(node, k, size) {
+    node.className = 'emblem ' + size;
+    node.style.background = `linear-gradient(160deg, ${HEX[k.color]}, ${shade(HEX[k.color])})`;
+    node.style.color = INK[k.color];
+    node.innerHTML = `<div style="width:${size === 'big' ? 96 : 42}px">${numeral(k.tone, INK[k.color])}</div><div class="seal-word">${esc(Z.SEALS[k.seal - 1])}</div>`;
+    node.setAttribute('role', 'img'); node.setAttribute('aria-label', `${k.name}, kin ${k.kin}`);
+  }
+  function shade(hex) { const n = parseInt(hex.slice(1), 16); const f = v => Math.max(0, Math.round(v * .72)); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
+
+  let chart = null;
+  function render(dateStr) {
+    const c = Z.dreamspellChart(dateStr); if (!c) return;
+    chart = c;
+    const k = c.self;
+    emblem($('sigEmblem'), k, 'big');
+    $('sigKin').textContent = `Kin ${k.kin} · ${prettyDate(dateStr)}`;
+    $('sigName').textContent = k.name;
+    $('sigKeys').innerHTML = [...c.toneKeys.map(x => `Tone · ${x}`), ...c.sealKeys.map(x => `Seal · ${x}`)].map(x => `<span>${esc(x)}</span>`).join('');
+    $('sigRead').textContent = `${SEAL_READ[k.seal - 1]} The ${Z.TONES[k.tone]} tone (${k.tone} of 13) points it toward ${c.toneKeys[2].toLowerCase()}: you ${c.toneKeys[0].toLowerCase()}, ${c.toneKeys[1].toLowerCase()} and carry ${c.toneKeys[2].toLowerCase()} into everything the ${Z.SEALS[k.seal - 1]} touches.${c.gap ? ' Your kin is also a Galactic Activation Portal day, one of 52 days Dreamspell treats as especially open.' : ''}`;
+    $('oracle').innerHTML = ['guide', 'antipode', 'destiny', 'analog', 'occult'].map(r => `<div class="ocell o-${r}"><div class="emblem small" data-k="${r}"></div><div><small>${ROLES[r][0]} · ${ROLES[r][1]}</small><b>${esc(c.oracle[r].name)}</b><span>Kin ${c.oracle[r].kin}. ${esc(ROLES[r][2])}</span></div></div>`).join('');
+    $('oracle').querySelectorAll('[data-k]').forEach(n => emblem(n, c.oracle[n.dataset.k], 'small'));
+    const m = c.moon;
+    $('facts').innerHTML = [
+      ['Wavespell', `${c.wavespell.number} of 20 · ${c.wavespell.start.color} ${Z.SEALS[c.wavespell.start.seal - 1]}`, `You sit at step ${c.wavespell.position} of its 13-day wave. The wave is named for the kin that starts it.`],
+      ['Castle', c.castle.name, `One of five 52-day castles: the ${c.castle.dir}, the castle of ${c.castle.theme}.`],
+      ['Earth family', `${c.family.name} family`, `The family that ${c.family.theme}: ${c.family.seals.map(s => Z.SEALS[s - 1]).join(', ')}.`],
+      ['Portal day', c.gap ? 'Yes, a portal kin' : 'Not a portal kin', c.gap ? 'One of the 52 Galactic Activation Portals on the grid below.' : 'Your kin sits outside the 52 outlined portal days.'],
+      ['13-Moon birthday', m.label, m.hunabKu ? 'Dreamspell gives Feb 29 the same kin as Feb 28 and no 13-Moon date.' : 'The 13-Moon year runs July 26 to July 25 in thirteen 28-day moons.'],
+      ['Birth year', m.bearer ? `${m.bearer.name} year` : '—', m.bearer ? `The ${m.yearLabel} 13-Moon year, named for the kin of its July 26 new year.` : '']
+    ].map(([a, b, d]) => `<div class="fact"><small>${a}</small><b>${esc(b)}</b><span>${esc(d)}</span></div>`).join('');
+    $('waveTitle').textContent = `The ${c.wavespell.start.color} ${Z.SEALS[c.wavespell.start.seal - 1]} wavespell`;
+    $('wave').innerHTML = c.wavespell.kins.map((kin, i) => { const x = Z.kinInfo(kin); return `<div class="wcell${kin === k.kin ? ' on' : ''}"><i style="background:${HEX[x.color]}"></i><b>${i + 1}</b>${esc(Z.SEALS[x.seal - 1])}<br>Kin ${kin}</div>`; }).join('');
+    drawGrid();
+    $('status').textContent = '';
+    try { history.replaceState(null, '', `?date=${dateStr}`); } catch (e) {}
+  }
+  const todayIso = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+  const todayKin = Z.dreamspellChart(todayIso).self.kin;
+  function drawGrid() {
+    const ora = new Set(['guide', 'analog', 'antipode', 'occult'].map(r => chart.oracle[r].kin));
+    let html = '';
+    for (let row = 0; row < 20; row++) for (let col = 0; col < 13; col++) {
+      const kin = col * 20 + row + 1, x = Z.kinInfo(kin);
+      const cls = [Z.GAP.has(kin) ? 'gap' : '', ora.has(kin) ? 'ora' : '', kin === todayKin ? 'today' : '', kin === chart.self.kin ? 'me' : ''].filter(Boolean).join(' ');
+      html += `<div class="${cls}" style="background:${HEX[x.color]}" title="Kin ${kin}: ${x.name}">${kin === chart.self.kin ? kin : ''}</div>`;
+    }
+    $('tz').innerHTML = html;
+  }
+  function prettyDate(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
+
+  // ---- Sound: borrowed from the Birthday Duet. Render a short WAV and play it through a media
+  // element, which works on iPhone even when Web Audio is blocked by the silent switch. ----
+  const player = new Audio(); player.setAttribute('playsinline', '');
+  let playing = null;
+  const kinHz = kin => 261.625565 * 2 ** ((kin - 1) / 260);
+  function wav(notes, chordAt, finish) {
+    const rate = 32000, samples = new Float32Array(Math.ceil(finish * rate));
+    function phrase(freqs, start, dur) {
+      const off = Math.round(start * rate), count = Math.floor(dur * rate); let peak = 0;
+      for (let i = 0; i < count; i++) {
+        const t = i / rate, attack = Math.min(1, t / .035), shimmer = Math.exp(-3.6 * t), chime = Math.exp(-6 * t);
+        const env = attack * Math.min(1, (dur - t) / .13) * Math.exp(-.16 * t / dur);
+        let v = 0;
+        for (const hz of freqs) { const p = 2 * Math.PI * hz * t; v += .85 * Math.sin(p) + .46 * Math.sin(2 * p) + .2 * Math.sin(2.005 * p) + shimmer * (.28 * Math.sin(4 * p) + .16 * Math.sin(5.98 * p)) + chime * (.29 * Math.sin(8 * p) + .14 * Math.sin(10 * p)); }
+        samples[off + i] = Math.tanh(2.1 * v / Math.sqrt(freqs.length)) * env; peak = Math.max(peak, Math.abs(samples[off + i]));
+      }
+      const sc = .92 / Math.max(.001, peak); for (let i = 0; i < count; i++) samples[off + i] *= sc;
+    }
+    notes.forEach((hz, i) => phrase([hz], i * .62, .6));
+    phrase(notes, chordAt, 1.6);
+    const buf = new ArrayBuffer(44 + samples.length * 2), view = new DataView(buf), str = (at, s) => { for (let i = 0; i < s.length; i++) view.setUint8(at + i, s.charCodeAt(i)); };
+    str(0, 'RIFF'); view.setUint32(4, buf.byteLength - 8, true); str(8, 'WAVE'); str(12, 'fmt '); view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); view.setUint16(22, 1, true); view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true);
+    view.setUint16(32, 2, true); view.setUint16(34, 16, true); str(36, 'data'); view.setUint32(40, samples.length * 2, true);
+    samples.forEach((v, i) => view.setInt16(44 + 2 * i, Math.round(v * 32767), true));
+    return new Blob([buf], { type: 'audio/wav' });
+  }
+  function stop() {
+    if (!playing) return;
+    playing.timers.forEach(clearTimeout); player.pause(); player.removeAttribute('src'); player.load();
+    URL.revokeObjectURL(playing.url); playing = null;
+    $('playBtn').textContent = '▶ Hear my oracle';
+    document.querySelectorAll('.ocell.on').forEach(n => n.classList.remove('on'));
+  }
+  $('playBtn').addEventListener('click', async () => {
+    if (playing) return stop();
+    if (!chart) return;
+    const order = ['guide', 'analog', 'antipode', 'occult', 'destiny'];
+    const notes = order.map(r => kinHz(chart.oracle[r].kin)), chordAt = order.length * .62 + .1, finish = chordAt + 1.7;
+    const run = { timers: [], url: URL.createObjectURL(wav(notes, chordAt, finish)) };
+    playing = run; $('playBtn').textContent = '■ Stop';
+    let audible = false;
+    try { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {} player.src = run.url; await player.play(); audible = true; } catch (_) {}
+    if (playing !== run) return;
+    $('status').textContent = audible ? 'Guide, support, challenge, hidden power, then you, and all five together.' : 'Sound is unavailable here. Follow the oracle as it lights up.';
+    const at = (s, fn) => run.timers.push(setTimeout(() => { if (playing === run) fn(); }, s * 1000));
+    order.forEach((r, i) => at(i * .62, () => { document.querySelectorAll('.ocell.on').forEach(n => n.classList.remove('on')); document.querySelector('.o-' + r).classList.add('on'); }));
+    at(chordAt, () => document.querySelectorAll('.ocell').forEach(n => n.classList.add('on')));
+    at(finish, stop);
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+
+  // ---- Copy & PDF ----
+  function chartText() {
+    const c = chart, k = c.self, o = c.oracle, out = [];
+    out.push(`ZEPHYR · DREAMSPELL CHART · ${prettyDate(c.date)}`);
+    out.push(`Kin ${k.kin} · ${k.name}\nTone: ${c.toneKeys.join(', ')} · Seal: ${c.sealKeys.join(', ')}\n${SEAL_READ[k.seal - 1]}`);
+    out.push('ORACLE\n' + ['destiny', 'guide', 'analog', 'antipode', 'occult'].map(r => `${ROLES[r][0]} (${ROLES[r][1]}): Kin ${o[r].kin} · ${o[r].name}`).join('\n'));
+    out.push(`Wavespell ${c.wavespell.number}: ${c.wavespell.start.color} ${Z.SEALS[c.wavespell.start.seal - 1]} (step ${c.wavespell.position} of 13)\n${c.castle.name}\n${c.family.name} earth family\n${c.gap ? 'Galactic Activation Portal day' : 'Not a portal day'}\n13-Moon birthday: ${c.moon.label}${c.moon.bearer ? `\nBirth year: ${c.moon.bearer.name} (${c.moon.yearLabel})` : ''}`);
+    out.push('Dreamspell is a modern (1987) system by José and Lloydine Argüelles, separate from the traditional Maya count.');
+    out.push(`https://www.zephyr.guru/dreamspell.html?date=${c.date}`);
+    return out.join('\n\n— — —\n\n');
+  }
+  $('copyBtn').addEventListener('click', () => {
+    if (!chart) return;
+    navigator.clipboard.writeText(chartText()).then(() => { $('copyBtn').textContent = 'Copied!'; setTimeout(() => $('copyBtn').textContent = 'Copy chart', 1600); }).catch(() => {});
+  });
+  $('pdfBtn').addEventListener('click', async () => {
+    if (!chart || !window.ZephyrMayaPDF) return;
+    const b = $('pdfBtn'); b.disabled = true; b.textContent = 'Preparing PDF…';
+    try { await window.ZephyrMayaPDF.dreamspell({ date: chart.date, sealRead: SEAL_READ[chart.self.seal - 1], roles: ROLES }); b.textContent = 'Save as PDF'; }
+    catch (e) { console.error(e); b.textContent = 'PDF failed · try again'; } finally { b.disabled = false; }
+  });
+
+  $('dsForm').addEventListener('submit', e => { e.preventDefault(); if ($('birth').value) { stop(); render($('birth').value); $('sigBand').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+  $('todayBtn').addEventListener('click', () => { stop(); $('birth').value = todayIso; render(todayIso); });
+  const t = Z.dreamspellChart(todayIso);
+  $('todayStrip').innerHTML = `Today is <b>Kin ${t.self.kin}</b>, ${esc(t.self.name)} · ${esc(t.moon.label)}${t.moon.bearer ? ` · ${esc(t.moon.bearer.name)} year` : ''}`;
+  const q = new URLSearchParams(location.search).get('date');
+  const start = q && Z.parseDate(q) ? q : todayIso;
+  if (!q) $('sampleNote').textContent = "Showing today's kin as a sample. Enter a birthday to make your own chart. Calculated in your browser; nothing is sent or stored.";
+  $('birth').value = start; render(start);
+})();
+</script>
+</body>
+</html>

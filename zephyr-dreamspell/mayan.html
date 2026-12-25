@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<script src="/analytics.js"></script>
+<title>Mayan Birth Sign Calculator: Tzolk'in &amp; Dreamspell | Zephyr</title>
+<meta name="description" content="Find your Mayan day sign two ways: the traditional Tzolk'in count (GMT correlation) with Haab and Long Count, and the modern Dreamspell galactic signature. Free and private.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.zephyr.guru/mayan.html">
+<link rel="icon" href="/zephyr-logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zephyr">
+<meta property="og:title" content="Mayan Birth Sign: Tzolk'in &amp; Dreamspell | Zephyr">
+<meta property="og:description" content="Your traditional Mayan day sign and your Dreamspell galactic signature, side by side, with the math shown.">
+<meta property="og:url" content="https://www.zephyr.guru/mayan.html"><meta property="og:image" content="https://www.zephyr.guru/zephyr-social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/learn.css">
+<style>
+  .oracle-hero{padding:56px 0 28px;max-width:860px}
+  .oracle-hero h1{font-family:Georgia,serif;font-size:clamp(2.6rem,6vw,4.8rem);font-weight:500;line-height:.98;letter-spacing:-.035em;margin:14px 0 18px}
+  .date-form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:26px 0 8px}
+  .date-form label{display:grid;gap:6px;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .date-form input{font:inherit;font-size:1.05rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:220px;color-scheme:dark}
+  .btn-gold{font:inherit;font-weight:800;border:0;border-radius:12px;padding:13px 22px;background:linear-gradient(135deg,#ffe8a3,#e6b85d 45%,#b47a2c);color:#1b1206;cursor:pointer}
+  .btn-quiet{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:transparent;color:var(--muted);cursor:pointer}
+  .note{color:#8493ae;font-size:.86rem;margin:6px 0 0}
+  .systems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:30px 0 26px}
+  .sys{position:relative;padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(15,29,59,.85),rgba(8,15,32,.85));overflow:hidden}
+  .sys::before{content:"";position:absolute;inset:-40% -20% auto auto;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,var(--glow,rgba(239,196,102,.18)),transparent 70%);pointer-events:none}
+  .sys .eyebrow{margin-bottom:14px}
+  .sign-head{display:flex;gap:20px;align-items:center}
+  .glyph{flex:none;width:112px;height:132px;display:grid;place-items:center;border-radius:26px;border:2px solid rgba(239,196,102,.5);background:radial-gradient(circle at 50% 35%,rgba(239,196,102,.16),rgba(5,9,20,.6))}
+  .glyph svg{width:92px;height:auto}
+  .sign-name{font-family:Georgia,serif;font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.02;margin:0}
+  .sign-sub{color:var(--muted);margin:6px 0 0;font-size:.95rem}
+  .sys p.read{color:#c9d2e3;margin:20px 0 0}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+  .fact{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(5,9,20,.4)}
+  .fact small{display:block;color:#8493ae;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .fact b{display:block;font-size:.98rem;margin-top:3px}
+  .cross{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,auto);gap:8px;margin-top:20px;max-width:420px}
+  .cross div{padding:10px;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:.82rem;background:rgba(5,9,20,.4)}
+  .cross div small{display:block;color:#8493ae;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+  .cross .c-center{border-color:rgba(239,196,102,.6);background:rgba(239,196,102,.08)}
+  .c-guide{grid-column:2;grid-row:1}.c-anti{grid-column:1;grid-row:2}.c-center{grid-column:2;grid-row:2}.c-analog{grid-column:3;grid-row:2}.c-occult{grid-column:2;grid-row:3}
+  .seal-chip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+  .compare{padding:24px 28px;border:1px solid var(--line);border-radius:18px;background:rgba(239,196,102,.05);margin-bottom:30px}
+  .compare h2{font-family:Georgia,serif;font-weight:500;font-size:1.6rem;margin:0 0 10px}
+  .compare p{color:#c2cbdb;margin:0 0 10px}
+  .today{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 40px;color:var(--muted);font-size:.9rem}
+  .today span{padding:7px 12px;border:1px solid var(--line);border-radius:999px}
+  .site-nav a.active{color:var(--gold)}
+  @media(max-width:860px){.systems{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.site-nav{gap:14px}.site-nav a{font-size:.82rem}}
+  @media(max-width:520px){.sign-head{flex-direction:column;align-items:flex-start}.sys{padding:22px}.site-nav a.hide-sm{display:none}}
+  .deep{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .deep .kiche{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+  .dir-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;color:#dfe5f2;margin:0 6px 6px 0}
+  .dir-chip i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.35)}
+  .deep dl{display:grid;gap:12px;margin:14px 0 0}
+  .deep dt{color:var(--gold);font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .deep dd{margin:3px 0 0;color:#c9d2e3;line-height:1.6}
+  .band{margin:0 0 28px;padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(15,29,59,.75),rgba(8,15,32,.75))}
+  .band h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(1.6rem,3vw,2.1rem);margin:6px 0 8px}
+  .band > p.dek2{color:#c2cbdb;margin:0 0 18px;max-width:760px}
+  .mcross{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px}
+  .mcross .pos{padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(5,9,20,.45);text-align:left}
+  .mcross .pos small{display:block;color:var(--gold);font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .mcross .pos b{display:block;font-family:Georgia,serif;font-size:1.25rem;font-weight:500;margin:4px 0 2px}
+  .mcross .pos span{display:block;color:var(--muted);font-size:.8rem}
+  .mcross .pos p{margin:8px 0 0;color:#c9d2e3;font-size:.86rem;line-height:1.5}
+  .mcross .center{border-color:rgba(239,196,102,.6);background:rgba(239,196,102,.08)}
+  .p-conception{grid-column:2;grid-row:1}.p-right{grid-column:1;grid-row:2}.p-center{grid-column:2;grid-row:2}.p-left{grid-column:3;grid-row:2}.p-destiny{grid-column:2;grid-row:3}
+  .maya-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .ai-out{margin-top:18px}
+  .ai-out h3{font-family:Georgia,serif;font-weight:500;font-size:1.35rem;margin:22px 0 6px}
+  .ai-out p,.ai-out li{color:#d3dae8;line-height:1.7}
+  .ai-out .ai-title{font-family:Georgia,serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:500;margin:4px 0 10px}
+  .ai-status{display:flex;align-items:center;gap:12px;color:var(--muted)}
+  .ai-status .orb{width:14px;height:14px;border-radius:50%;background:var(--gold);animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+  .ai-error{color:#f4a3a3}.ai-detail{color:#8493ae;font-size:.82rem}
+  .compat-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px}
+  .compat-form fieldset{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0;display:grid;gap:10px}
+  .compat-form legend{color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:0 6px}
+  .compat-form label{display:grid;gap:5px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .compat-form input{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color-scheme:dark}
+  .compat-actions{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .pair{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:22px 0 14px;font-family:Georgia,serif;font-size:1.45rem}
+  .pair .plus{color:var(--gold)}
+  .pair small{display:block;font-family:Inter,system-ui,sans-serif;font-size:.78rem;color:var(--muted)}
+  .verdicts{display:grid;gap:10px;max-width:760px}
+  .verdict{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(5,9,20,.45)}
+  .verdict .tag{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;justify-self:start}
+  .verdict.best .tag{background:rgba(102,214,173,.18);color:#7fe0bd;border:1px solid rgba(102,214,173,.4)}
+  .verdict.good .tag{background:rgba(239,196,102,.14);color:var(--gold);border:1px solid rgba(239,196,102,.35)}
+  .verdict.work .tag{background:rgba(240,118,135,.14);color:#f4a0ad;border:1px solid rgba(240,118,135,.35)}
+  .verdict h4{margin:0;font-size:1.05rem}.verdict p{margin:3px 0 0;color:#c9d2e3;font-size:.9rem}
+  .signals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;max-width:760px}
+  .signals h4{margin:0 0 8px;color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .signals ul{margin:0;padding-left:18px}.signals li{color:#c9d2e3;font-size:.88rem;margin-bottom:8px}.signals li b{color:var(--ink)}
+  @media(max-width:700px){.compat-form,.signals{grid-template-columns:1fr}.verdict{grid-template-columns:1fr}.mcross{grid-template-columns:1fr 1fr}.p-conception{grid-column:1/-1}.p-center{grid-column:1/-1;grid-row:2}.p-right{grid-column:1;grid-row:3}.p-left{grid-column:2;grid-row:3}.p-destiny{grid-column:1/-1;grid-row:4}.band{padding:22px}}
+  @media print{:root{--bg:#fff;--panel:#fff;--line:#d9dde5;--ink:#1d2433;--muted:#5d6678;--gold:#9a6f22}html,body{background:#fff!important;color:#1d2433}.sys,.band,.compare,.fact,.mcross .pos,.verdict,.cross div{background:#fff!important;box-shadow:none}.site-nav,.date-form,.compat-form,.today,button{display:none!important}p,dd,li,h1,h2,h3,h4,b{color:#1d2433!important}}
+</style>
+</head>
+<body>
+<header class="shell site-head"><a class="brand" href="/"><img src="/zephyr-logo.svg" alt="">ZEPHYR</a>
+  <nav class="site-nav"><a class="hide-sm" href="/">Solar Harmony</a><a href="/natal-chart.html">Natal</a><a class="active" href="/mayan.html">Mayan</a><a href="/tarot.html">Tarot</a></nav></header>
+<main class="shell">
+  <section class="oracle-hero">
+    <p class="eyebrow">Astrology · The Mayan Count</p>
+    <h1>Your day in the sacred 260.</h1>
+    <p class="dek">The Maya tracked time with interlocking cycles: 20 day signs turning against 13 numbers. Enter a birthday to see your sign in the traditional count and in the modern Dreamspell, side by side.</p>
+    <form class="date-form" id="mayaForm">
+      <label>Birthday<input type="date" id="birth" required min="1600-01-01" max="2200-12-31"></label>
+      <button class="btn-gold" type="submit">Reveal my signs</button>
+      <button class="btn-quiet" type="button" id="todayBtn">Use today</button>
+    </form>
+    <p class="note">Calculated in your browser. Nothing is sent or stored unless you ask for a written AI reading.</p>
+  </section>
+
+  <section class="systems" id="results" aria-live="polite">
+    <article class="sys" style="--glow:rgba(102,214,173,.16)">
+      <p class="eyebrow">Traditional Tzolk'in</p>
+      <div class="sign-head"><div class="glyph" id="tzGlyph"></div><div><h2 class="sign-name" id="tzName">—</h2><p class="sign-sub" id="tzSub"></p></div></div>
+      <p class="read" id="tzRead"></p>
+      <div class="deep" id="tzDeep"></div>
+      <div class="facts">
+        <div class="fact"><small>Haab' date</small><b id="haab">—</b></div>
+        <div class="fact"><small>Long Count</small><b id="lc">—</b></div>
+        <div class="fact"><small>Day of 260</small><b id="tzDay">—</b></div>
+      </div>
+      <p class="note" style="margin-top:14px">Uses the GMT correlation (584283), the count still kept by K'iche' daykeepers in highland Guatemala.</p>
+    </article>
+    <article class="sys" style="--glow:rgba(128,104,244,.2)">
+      <p class="eyebrow">Dreamspell Galactic Signature</p>
+      <div class="sign-head"><div class="glyph" id="dsGlyph"></div><div><h2 class="sign-name" id="dsName">—</h2><p class="sign-sub" id="dsSub"></p></div></div>
+      <p class="read" id="dsRead"></p>
+      <div class="cross" id="dsCross"></div>
+      <p class="note" style="margin-top:14px">Dreamspell (José Argüelles, 1987) anchors to the Gregorian year and skips Feb 29, so it drifts from the traditional count.</p>
+      <p style="margin-top:12px"><a class="btn-quiet" id="dsLink" href="/dreamspell.html" style="display:inline-block;text-decoration:none">Make your full Dreamspell chart →</a></p>
+    </article>
+  </section>
+
+  <section class="band" id="crossBand">
+    <p class="eyebrow">Traditional · Your Maya Cross</p>
+    <h2>The five days that shape you</h2>
+    <p class="dek2">Daykeepers read a birth as a cross of five days: your birth sign at the center, the day of your roots eight days before, your destiny eight days after, and two helper days at your sides. Each keeps its own number.</p>
+    <div class="mcross" id="mcross"></div>
+    <p class="note" style="margin-top:14px">A practitioners' reading from the living K'iche' tradition (conception −8 days, destiny +8, sides −6 and +6). Daykeepers differ on the finer points, especially the sides.</p>
+  </section>
+
+  <section class="band" id="aiBand">
+    <p class="eyebrow">Zephyr Reading</p>
+    <h2>Your full Mayan reading</h2>
+    <p class="dek2">Weave your day sign, number, Maya Cross and Dreamspell signature into one personal story.</p>
+    <div class="maya-actions"><button class="btn-gold" type="button" id="mayaAI">✦ Write my full reading</button><button class="btn-quiet" type="button" id="copyReading">Copy reading</button><button class="btn-quiet" type="button" id="pdfReading">Save as PDF</button></div>
+    <div class="ai-out" id="mayaAIOut" aria-live="polite"></div>
+  </section>
+
+  <section class="band" id="compatBand">
+    <p class="eyebrow">Compatibility · Two birthdays</p>
+    <h2>How do your days fit together?</h2>
+    <p class="dek2">Compare two people in love, friendship and business. Zephyr reads the relationships between your signs in both the traditional count and Dreamspell.</p>
+    <form class="compat-form" id="compatForm">
+      <fieldset><legend>Person one</legend>
+        <label>Name (optional)<input type="text" id="cNameA" maxlength="30" placeholder="You"></label>
+        <label>Birthday<input type="date" id="cDateA" required min="1600-01-01" max="2200-12-31"></label>
+      </fieldset>
+      <fieldset><legend>Person two</legend>
+        <label>Name (optional)<input type="text" id="cNameB" maxlength="30" placeholder="Them"></label>
+        <label>Birthday<input type="date" id="cDateB" required min="1600-01-01" max="2200-12-31"></label>
+      </fieldset>
+      <div class="compat-actions"><button class="btn-gold" type="submit">Compare</button><span class="note">Calculated in your browser.</span></div>
+    </form>
+    <div id="compatOut" aria-live="polite"></div>
+  </section>
+
+  <section class="compare">
+    <h2>Why two answers?</h2>
+    <p>The traditional Tzolk'in has run unbroken for more than two thousand years and is still kept in Guatemala. Dreamspell is a 20th-century reinterpretation with its own colors, tones and "oracle" relationships. It's popular, but it doesn't line up with the ancient count.</p>
+    <p>Neither one is "wrong." Each is a different lens. Zephyr shows both and lets you notice which one rings true.</p>
+  </section>
+  <div class="today" id="todayStrip"></div>
+</main>
+
+<script src="/maya-core.js?v=20261224"></script>
+<script src="/maya-pdf.js?v=20261224"></script>
+<script>
+(() => {
+  'use strict';
+  const SIGNS = [
+    ['Imix','Crocodile','Primordial waters and beginnings. Nurturing, inventive and protective, Imix carries the instinct to create something from nothing.'],
+    ["Ik'",'Wind','Breath, voice and spirit. Quick-minded and expressive, Ik\' brings ideas in on the wind and needs room to move.'],
+    ["Ak'b'al",'Night','The dark house before dawn. Inward, intuitive and dreamy, Ak\'b\'al guards secrets and finds light in hidden places.'],
+    ["K'an",'Seed','Maize, ripening and abundance. Patient and generous, K\'an plants carefully and trusts the harvest.'],
+    ['Chikchan','Serpent','Life force and instinct. Magnetic and perceptive, Chikchan feels truth in the body before the mind catches up.'],
+    ['Kimi','Death','Transformation and the ancestors. Calm, wise and transitional, Kimi helps others let go and begin again.'],
+    ["Manik'",'Deer','Healing hands and steady grace. Devoted and sure-footed, Manik\' serves and protects with quiet strength.'],
+    ['Lamat','Star','Venus, harmony and plenty. Charming and multiplying, Lamat makes beauty grow wherever it settles.'],
+    ['Muluk','Water','Offering, emotion and flow. Feeling deeply, Muluk purifies, forgives and moves with the tides.'],
+    ['Ok','Dog','Loyalty and the heart\'s guide. Faithful and playful, Ok walks beside others and leads them home.'],
+    ['Chuwen','Monkey','The artisan and trickster. Creative, funny and clever, Chuwen weaves time, art and play together.'],
+    ["Eb'",'Road','The human path. Social and grounded, Eb\' walks the road of life and gathers wisdom from the journey.'],
+    ["B'en",'Reed','Pillar of the home and the sky. Upright and principled, B\'en builds structures that let others grow.'],
+    ['Ix','Jaguar','The jaguar shaman. Fierce, mysterious and earth-wise, Ix moves between worlds and protects sacred places.'],
+    ['Men','Eagle','Vision and aspiration. Far-seeing and ambitious, Men rises high to see the shape of things.'],
+    ["K'ib'",'Owl','Ancestral wisdom and forgiveness. Reflective and discerning, K\'ib\' learns from the past and clears old debts.'],
+    ["Kab'an",'Earth','Movement, thought and synchronicity. Earthy and wise, Kab\'an reads the signs and stays in step with the world.'],
+    ["Etz'nab'",'Flint','The mirror-blade of truth. Sharp and honest, Etz\'nab\' cuts away illusion and makes clear decisions.'],
+    ['Kawak','Storm','Thunder, rain and renewal. Healing and community-minded, Kawak clears the air and brings growth.'],
+    ['Ajaw','Sun','The lord and the flower. Radiant and whole, Ajaw shines, completes cycles and leads by example.']
+  ];
+  const NUMBERS = ['','Unity and initiation','Duality and balance','Movement and rhythm','Stability and form','Center and empowerment','Flow and response','Reflection and attunement','Harmony and integrity','Patience and completion','Manifestation','Release and resolution','Understanding and community','Transcendence and ascension'];
+  const HAAB = ['Pop',"Wo'",'Sip',"Sotz'",'Sek','Xul',"Yaxk'in",'Mol',"Ch'en",'Yax',"Sak'",'Keh','Mak',"K'ank'in",'Muwan','Pax',"K'ayab","Kumk'u","Wayeb'"];
+
+  const SEALS = ['Dragon','Wind','Night','Seed','Serpent','Worldbridger','Hand','Star','Moon','Dog','Monkey','Human','Skywalker','Wizard','Eagle','Warrior','Earth','Mirror','Storm','Sun'];
+  const SEAL_READ = [
+    'Birth and nurturance. You hold space for new life and new ideas.',
+    'Spirit and communication. Your words carry breath and inspiration.',
+    'Dreams and abundance. You find riches in the inner world.',
+    'Awareness and flowering. You know when to plant and when to bloom.',
+    'Life force and survival. You trust the wisdom of the body.',
+    'Equality and opportunity. You build bridges and help others cross.',
+    'Knowing and accomplishment. You heal by doing and understanding.',
+    'Beauty and elegance. You bring art and harmony into form.',
+    'Purification and flow. You feel deeply and keep things moving.',
+    'Love and loyalty. Your heart leads, and others follow it.',
+    'Play and magic. You keep illusion light and spirit young.',
+    'Free will and wisdom. You choose your path consciously.',
+    'Exploration and wakefulness. You travel between earth and sky.',
+    'Timelessness and receptivity. You work by listening.',
+    'Vision and mind. You see patterns from a great height.',
+    'Intelligence and fearlessness. You question and press forward.',
+    'Navigation and synchronicity. You follow the earth\'s signals.',
+    'Reflection and order. You show people what is true.',
+    'Catalysis and energy. You shake things loose so they can renew.',
+    'Enlightenment and life. You radiate and complete the cycle.'
+  ];
+  const TONES = ['','Magnetic','Lunar','Electric','Self-Existing','Overtone','Rhythmic','Resonant','Galactic','Solar','Planetary','Spectral','Crystal','Cosmic'];
+  const TONE_READ = ['','purpose','challenge','service','form','radiance','equality','attunement','integrity','intention','manifestation','liberation','cooperation','presence'];
+  const COLORS = [['Red','#e2553e'],['White','#e9e4d8'],['Blue','#3a8fd6'],['Yellow','#f2c14e']];
+
+  const mod = (a,n) => ((a % n) + n) % n;
+  function jdn(y,m,d){ const a=Math.floor((14-m)/12), yy=y+4800-a, mm=m+12*a-3;
+    return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045; }
+
+  function traditional(y,m,d){
+    const days = jdn(y,m,d) - 584283;
+    const number = mod(days+3,13)+1, sign = mod(days+19,20);
+    const h = mod(days+348,365);
+    const lcParts=[]; let r=days; [144000,7200,360,20,1].forEach(u=>{ lcParts.push(Math.floor(r/u)); r=mod(r,u); });
+    // position in 260 (1 Imix = 1)
+    let pos=0; for(let k=1;k<=260;k++){ if(mod(k-1,13)+1===number && mod(k-1,20)===sign){ pos=k; break; } }
+    return {number, sign, haabDay:h%20, haabMonth:Math.floor(h/20), lc:lcParts.join('.'), pos};
+  }
+
+  function noLeapIndex(y,m,d){ const cum=[0,31,59,90,120,151,181,212,243,273,304,334]; if(m===2&&d===29) d=28; return y*365+cum[m-1]+d; }
+  function dreamspell(y,m,d){
+    const kin = mod(33 + noLeapIndex(y,m,d) - noLeapIndex(1987,7,26), 260) + 1;
+    return kinInfo(kin);
+  }
+  function kinInfo(kin){
+    const seal = mod(kin-1,20)+1, tone = mod(kin-1,13)+1;
+    return {kin, seal, tone, color: COLORS[mod(seal-1,4)]};
+  }
+  const s20 = s => mod(s-1,20)+1;
+  function oracle(seal,tone){
+    const off = [0,0,12,4,16,8,0,12,4,16,8,0,12,4][tone];
+    return { guide:s20(seal+off), analog:s20(19-seal), antipode:s20(seal+10), occult:s20(21-seal), occultTone:14-tone };
+  }
+
+  // Maya bar-and-dot numeral, drawn as SVG.
+  function numeral(n, color){
+    const bars=Math.floor(n/5), dots=n%5, w=90; let y=10, out='';
+    if(dots){ const gap=17, start=w/2-(dots-1)*gap/2; for(let i=0;i<dots;i++) out+=`<circle cx="${start+i*gap}" cy="${y+6}" r="6.5" fill="${color}"/>`; y+=22; }
+    for(let i=0;i<bars;i++){ out+=`<rect x="8" y="${y}" width="${w-16}" height="12" rx="6" fill="${color}"/>`; y+=19; }
+    return `<svg viewBox="0 0 ${w} ${Math.max(y,40)}" role="img" aria-label="Maya numeral ${n}">${out}</svg>`;
+  }
+  function glyphBox(n, label, color){
+    return numeral(n,color) + `<div style="font-family:Georgia,serif;font-size:.95rem;color:${color};margin-top:6px;text-align:center;line-height:1.1">${label}</div>`;
+  }
+
+  const $ = id => document.getElementById(id);
+  function sealLabel(s){ const c=COLORS[mod(s-1,4)]; return `<span class="seal-chip" style="background:${c[1]}"></span>${c[0]} ${SEALS[s-1]}`; }
+
+  function render(dateStr){
+    const dl=document.getElementById('dsLink'); if(dl) dl.href='/dreamspell.html?date='+dateStr;
+    const [y,m,d] = dateStr.split('-').map(Number);
+    const t = traditional(y,m,d), sg = SIGNS[t.sign];
+    $('tzGlyph').innerHTML = glyphBox(t.number, sg[0], '#7fe0bd');
+    $('tzName').textContent = `${t.number} ${sg[0]}`;
+    $('tzSub').textContent = `${t.number} ${sg[1]} · ${NUMBERS[t.number]}`;
+    $('tzRead').textContent = sg[2] + ` Its number, ${t.number}, adds a note of ${NUMBERS[t.number].toLowerCase()}.`;
+    $('haab').textContent = `${t.haabDay} ${HAAB[t.haabMonth]}`;
+    $('lc').textContent = t.lc;
+    $('tzDay').textContent = `${t.pos} of 260`;
+
+    const ds = dreamspell(y,m,d), o = oracle(ds.seal, ds.tone);
+    const name = `${ds.color[0]} ${TONES[ds.tone]} ${SEALS[ds.seal-1]}`;
+    $('dsGlyph').innerHTML = glyphBox(ds.tone, SEALS[ds.seal-1], ds.color[1]);
+    $('dsName').textContent = name;
+    $('dsSub').textContent = `Kin ${ds.kin} · Tone ${ds.tone} (${TONES[ds.tone]})`;
+    $('dsRead').textContent = `${SEAL_READ[ds.seal-1]} The ${TONES[ds.tone]} tone points this toward ${TONE_READ[ds.tone]}.`;
+    $('dsCross').innerHTML =
+      `<div class="c-guide"><small>Guide</small>${sealLabel(o.guide)}</div>`+
+      `<div class="c-anti"><small>Challenge</small>${sealLabel(o.antipode)}</div>`+
+      `<div class="c-center"><small>You</small>${sealLabel(ds.seal)}</div>`+
+      `<div class="c-analog"><small>Support</small>${sealLabel(o.analog)}</div>`+
+      `<div class="c-occult"><small>Hidden</small>${sealLabel(o.occult)}</div>`;
+    try{ history.replaceState(null,'',`?date=${dateStr}`); }catch(e){}
+  }
+
+  function iso(dt){ return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`; }
+  const today = iso(new Date());
+  (function todayStrip(){
+    const [y,m,d]=today.split('-').map(Number), t=traditional(y,m,d), ds=dreamspell(y,m,d);
+    $('todayStrip').innerHTML = `<span>Today in the Tzolk'in: <b>${t.number} ${SIGNS[t.sign][0]}</b> (${SIGNS[t.sign][1]})</span><span>Today in Dreamspell: <b>Kin ${ds.kin}</b>, ${ds.color[0]} ${TONES[ds.tone]} ${SEALS[ds.seal-1]}</span>`;
+  })();
+
+  $('mayaForm').addEventListener('submit', e => { e.preventDefault(); if($('birth').value) render($('birth').value); });
+  $('todayBtn').addEventListener('click', () => { $('birth').value = today; render(today); });
+  const q = new URLSearchParams(location.search).get('date');
+  const start = (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) ? q : today;
+  $('birth').value = start; render(start);
+  window.__maya = {traditional, dreamspell, oracle};
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const Z = window.ZephyrMaya, $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const prose = t => String(t || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p.trim())}</p>`).join('');
+  const N = Z.NAMES, P = Z.PROFILES;
+  const label = d => `${d.number} ${N[d.sign][1]}`;
+  let current = null, aiReading = null, aiCompat = null;
+
+  function renderDeep(dateStr) {
+    const c = Z.chartFor(dateStr); if (!c) return;
+    current = c;
+    const t = c.trad, p = P[t.sign], dir = Z.DIRECTIONS[t.sign % 4], lvl = Z.intensity(t.number);
+    $('tzDeep').innerHTML = `
+      <p class="kiche">K'iche' name <b>${esc(N[t.sign][1])}</b> · Yucatec ${esc(N[t.sign][0])} · ${esc(N[t.sign][2])}</p>
+      <span class="dir-chip"><i style="background:${dir.hex}"></i>${dir.dir} · ${dir.color}</span><span class="dir-chip">Number ${t.number} · ${lvl}</span><span class="dir-chip">Trecena of ${esc(N[t.trecena][1])}</span>
+      <dl>
+        <div><dt>Essence</dt><dd>${esc(p.essence)}</dd></div>
+        <div><dt>Gifts</dt><dd>${esc(p.gifts)}</dd></div>
+        <div><dt>Shadow</dt><dd>${esc(p.shadow)}</dd></div>
+        <div><dt>Love &amp; friendship</dt><dd>${esc(p.love)}</dd></div>
+        <div><dt>Work &amp; purpose</dt><dd>${esc(p.work)}</dd></div>
+        <div><dt>The number ${t.number}: ${esc(Z.NUMBERS[t.number][0].toLowerCase())}</dt><dd>${esc(Z.NUMBERS[t.number][1])} ${esc(Z.INTENSITY_TEXT[lvl])}</dd></div>
+        <div><dt>The ${dir.dir}</dt><dd>${esc(N[t.sign][1])} belongs to the ${dir.dir} and the color ${dir.color.toLowerCase()}: ${esc(dir.theme)}.</dd></div>
+        <div><dt>Traditionally a good day for</dt><dd>${esc(cap(p.day))}</dd></div>
+      </dl>`;
+    $('mcross').innerHTML = Z.CROSS_POSITIONS.map(pos => {
+      const d = c.cross[pos.key];
+      return `<div class="pos p-${pos.key}${pos.key === 'center' ? ' center' : ''}"><small>${esc(pos.label)}</small><b>${esc(label(d))}</b><span>${esc(N[d.sign][2])} · ${esc(N[d.sign][0])}</span><p>${esc(pos.meaning)} ${esc(firstSentence(P[d.sign].essence))}</p></div>`;
+    }).join('');
+    aiReading = null; $('mayaAIOut').innerHTML = ''; $('mayaAI').disabled = false; $('mayaAI').textContent = '✦ Write my full reading';
+    if (!$('cDateA').value || $('cDateA').dataset.auto === '1') { $('cDateA').value = dateStr; $('cDateA').dataset.auto = '1'; }
+  }
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const firstSentence = s => (String(s).match(/^.*?[.!?](\s|$)/) || [s])[0].trim();
+
+  // ---- AI helpers ----
+  async function callAI(payload, box, btn, idleText, msgs) {
+    btn.disabled = true; btn.textContent = 'Writing…';
+    let i = 0; box.innerHTML = `<div class="ai-status"><span class="orb"></span><span class="m">${msgs[0]}</span></div>`;
+    const tick = setInterval(() => { const m = box.querySelector('.m'); if (m) m.textContent = msgs[++i % msgs.length]; }, 2600);
+    try {
+      const res = await fetch('/api/interpret-maya', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json().catch(() => null);
+      if (!data) throw Object.assign(new Error(res.status === 504 ? 'The reader ran out of time on the server.' : 'The reading could not be completed.'), { detail: `HTTP ${res.status}` });
+      if (!res.ok || !data.result) throw Object.assign(new Error(data.error || 'The reading could not be completed.'), { detail: data.detail || `HTTP ${res.status}` });
+      btn.textContent = '✦ Written';
+      return data.result;
+    } catch (err) {
+      box.innerHTML = `<p class="ai-error">${esc(err.message)}</p>${err.detail ? `<p class="ai-detail">Details: ${esc(err.detail)}</p>` : ''}`;
+      btn.disabled = false; btn.textContent = '✦ Try again';
+      return null;
+    } finally { clearInterval(tick); }
+  }
+
+  $('mayaAI').addEventListener('click', async () => {
+    if (!current) return;
+    const r = await callAI({ mode: 'reading', date: current.date }, $('mayaAIOut'), $('mayaAI'), '', ['Counting the days…', 'Reading your cross…', 'Listening to your nawal…']);
+    if (!r) return;
+    aiReading = r;
+    $('mayaAIOut').innerHTML = `<h3 class="ai-title">${esc(r.title)}</h3>${prose(r.opening)}` +
+      r.sections.map(s => `<h3>${esc(s.heading)}</h3>${prose(s.body)}`).join('') +
+      `<h3>Try this</h3><ul>${r.advice.map(a => `<li>${esc(a)}</li>`).join('')}</ul>${prose(r.closing)}`;
+  });
+
+
+  // ---- Copy & PDF ----
+  const nm = d => `${d.number} ${N[d.sign][1]} (${N[d.sign][2]})`;
+  function copyText(text, btn, idle) {
+    navigator.clipboard.writeText(text).then(() => { btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = idle, 1600); })
+      .catch(() => { btn.textContent = 'Copy failed'; setTimeout(() => btn.textContent = idle, 1600); });
+  }
+  async function makePDF(fn, btn) {
+    if (!window.ZephyrMayaPDF) return;
+    const idle = 'Save as PDF'; btn.disabled = true; btn.textContent = 'Preparing PDF…';
+    try { await fn(); btn.textContent = idle; } catch (e) { console.error(e); btn.textContent = 'PDF failed · try again'; } finally { btn.disabled = false; }
+  }
+  const SEP = '\n\n— — —\n\n';
+  function readingText() {
+    const c = current, t = c.trad, p = P[t.sign], dir = Z.DIRECTIONS[t.sign % 4], lvl = Z.intensity(t.number), o = c.ds.oracle, out = [];
+    out.push(`ZEPHYR · MAYAN BIRTH READING · ${c.date}`);
+    out.push(`${nm(t)} · Yucatec ${N[t.sign][0]} · ${dir.dir} (${dir.color}) · number ${t.number}, ${lvl}\nHaab' ${t.haabDay} ${Z.HAAB[t.haabMonth]} · Long Count ${t.lc} · Day ${t.pos} of 260`);
+    if (aiReading) out.push(`${aiReading.title}\n\n${aiReading.opening}\n\n` + aiReading.sections.map(s => `${s.heading.toUpperCase()}\n${s.body}`).join('\n\n') + `\n\nTRY THIS\n${aiReading.advice.map(a => `• ${a}`).join('\n')}\n\n${aiReading.closing}`);
+    out.push(`YOUR DAY SIGN\nEssence: ${p.essence}\nGifts: ${p.gifts}\nShadow: ${p.shadow}\nLove & friendship: ${p.love}\nWork & purpose: ${p.work}\nThe number ${t.number}: ${Z.NUMBERS[t.number][1]} ${Z.INTENSITY_TEXT[lvl]}\nTraditionally a good day for ${p.day}`);
+    out.push('YOUR MAYA CROSS\n' + Z.CROSS_POSITIONS.map(pos => `${pos.label}: ${nm(c.cross[pos.key])}`).join('\n'));
+    out.push(`DREAMSPELL\nKin ${c.ds.kin}, ${c.ds.color} ${Z.TONES[c.ds.tone]} ${Z.SEALS[c.ds.seal - 1]} · Guide ${Z.SEALS[o.guide - 1]} · Support ${Z.SEALS[o.analog - 1]} · Challenge ${Z.SEALS[o.antipode - 1]} · Hidden ${Z.SEALS[o.occult - 1]}`);
+    out.push(`https://www.zephyr.guru/mayan.html?date=${c.date}`);
+    return out.join(SEP);
+  }
+  function compatText() {
+    const L = lastCompat, nA = L.nameA || 'Person one', nB = L.nameB || 'Person two';
+    const r = Z.compatibility(L.dateA, L.dateB, L.nameA || 'You', L.nameB || 'they'), out = [];
+    out.push(`ZEPHYR · MAYAN COMPATIBILITY\n${nA}: ${nm(r.a.trad)} (${L.dateA})\n${nB}: ${nm(r.b.trad)} (${L.dateB})`);
+    out.push(r.verdicts.map(v => `${TAG[v.rating]} ${v.label}: ${v.reasons.length ? v.reasons.join(', ') : v.reason}`).join('\n'));
+    if (aiCompat) out.push(`${aiCompat.title}\n\n${aiCompat.summary}\n\n` + ['love', 'friendship', 'business'].map(d => `${TAG[aiCompat.ratings[d]].toUpperCase()} ${d.toUpperCase()}: ${aiCompat[d].headline}\n${aiCompat[d].body}`).join('\n\n') +
+      `\n\nWHERE YOU SHINE\n${aiCompat.strengths.map(x => `• ${x}`).join('\n')}\n\nWHERE YOU RUB\n${aiCompat.friction.map(x => `• ${x}`).join('\n')}\n\nTRY THIS TOGETHER\n${aiCompat.advice.map(x => `• ${x}`).join('\n')}\n\n${aiCompat.closing}`);
+    out.push('THE CONNECTIONS\n' + r.signals.map(s => `${s.title} (${s.system}): ${s.text}`).join('\n'));
+    out.push('https://www.zephyr.guru/mayan.html');
+    return out.join(SEP);
+  }
+  $('copyReading').addEventListener('click', () => current && copyText(readingText(), $('copyReading'), 'Copy reading'));
+  $('pdfReading').addEventListener('click', () => current && makePDF(() => window.ZephyrMayaPDF.reading({ date: current.date, ai: aiReading }), $('pdfReading')));
+
+  // ---- Compatibility ----
+  const TAG = { best: 'Best for', good: 'Good for', work: 'Takes work in' };
+  let lastCompat = null;
+  $('cDateA').addEventListener('input', () => { $('cDateA').dataset.auto = '0'; });
+  $('compatForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const nameA = $('cNameA').value.trim(), nameB = $('cNameB').value.trim();
+    const r = Z.compatibility($('cDateA').value, $('cDateB').value, nameA || 'You', nameB || 'they');
+    if (!r) { $('compatOut').innerHTML = '<p class="ai-error">Please enter two valid birthdays.</p>'; return; }
+    aiCompat = null;
+    lastCompat = { dateA: $('cDateA').value, dateB: $('cDateB').value, nameA, nameB };
+    const dA = nameA || 'Person one', dB = nameB || 'Person two';
+    const order = { best: 0, good: 1, work: 2 };
+    const verdicts = r.verdicts.slice().sort((x, y) => order[x.rating] - order[y.rating]);
+    const sig = sys => r.signals.filter(s => s.system === sys);
+    const list = arr => arr.length ? `<ul>${arr.map(s => `<li><b>${esc(s.title)}.</b> ${esc(s.text)}</li>`).join('')}</ul>` : '<p class="note">No special relationship in this system, so each sign’s natural leanings carry more weight.</p>';
+    $('compatOut').innerHTML = `
+      <div class="pair"><div>${esc(label(r.a.trad))}<small>${esc(dA)} · ${esc(N[r.a.trad.sign][2])} · Kin ${r.a.ds.kin}</small></div><span class="plus">+</span><div>${esc(label(r.b.trad))}<small>${esc(dB)} · ${esc(N[r.b.trad.sign][2])} · Kin ${r.b.ds.kin}</small></div></div>
+      <div class="verdicts">${verdicts.map(v => `<div class="verdict ${v.rating}"><span class="tag">${TAG[v.rating]}</span><div><h4>${v.label}</h4><p>${esc(v.reason)}${v.reasons.length > 1 ? ` · also ${esc(v.reasons.slice(1, 3).join(', ').toLowerCase())}` : ''}</p></div></div>`).join('')}</div>
+      <div class="signals"><div><h4>Traditional count</h4>${list(sig('traditional'))}</div><div><h4>Dreamspell</h4>${list(sig('dreamspell'))}</div></div>
+      <p class="note" style="margin-top:14px;max-width:760px">There is no ancient compatibility chart. Zephyr builds these ratings from traditional relationships between days (direction, number strength, each other's Maya Cross) and Dreamspell's oracle partners, plus each sign's natural leanings.</p>
+      <div style="margin-top:18px"><div class="maya-actions"><button class="btn-gold" type="button" id="compatAI">✦ Write our full comparison</button><button class="btn-quiet" type="button" id="copyCompat">Copy comparison</button><button class="btn-quiet" type="button" id="pdfCompat">Save as PDF</button></div><div class="ai-out" id="compatAIOut" aria-live="polite"></div></div>`;
+    $('compatAI').addEventListener('click', async () => {
+      const res = await callAI({ mode: 'compat', ...lastCompat }, $('compatAIOut'), $('compatAI'), '', ['Comparing your days…', 'Reading both crosses…', 'Finding where you fit…']);
+      if (!res) return;
+      aiCompat = res;
+      const block = (d, v) => `<h3>${TAG[res.ratings[d]]} ${Z.DOMAIN_LABEL[d].toLowerCase()} · ${esc(v.headline)}</h3>${prose(v.body)}`;
+      $('compatAIOut').innerHTML = `<h3 class="ai-title">${esc(res.title)}</h3>${prose(res.summary)}` +
+        ['love', 'friendship', 'business'].sort((x, y) => order[res.ratings[x]] - order[res.ratings[y]]).map(d => block(d, res[d])).join('') +
+        `<h3>Where you shine</h3><ul>${res.strengths.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
+        `<h3>Where you rub</h3><ul>${res.friction.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
+        `<h3>Try this together</h3><ul>${res.advice.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${prose(res.closing)}`;
+    });
+    $('copyCompat').addEventListener('click', () => copyText(compatText(), $('copyCompat'), 'Copy comparison'));
+    $('pdfCompat').addEventListener('click', () => makePDF(() => window.ZephyrMayaPDF.compat({ ...lastCompat, ai: aiCompat }), $('pdfCompat')));
+    $('compatOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('mayaForm').addEventListener('submit', () => { if ($('birth').value) renderDeep($('birth').value); });
+  $('todayBtn').addEventListener('click', () => renderDeep($('birth').value));
+  renderDeep($('birth').value);
+})();
+</script>
+</body>
+</html>
