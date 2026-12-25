@@ -211,5 +211,65 @@
     return doc;
   }
 
-  global.ZephyrMayaPDF = { reading, compat };
+
+  // ---------- Dreamspell chart ----------
+  const DS_FILL = { Red: [217, 87, 63], White: [236, 231, 219], Blue: [58, 143, 214], Yellow: [242, 193, 78] };
+  const DS_INK = { Red: [60, 18, 10], White: [55, 55, 60], Blue: [10, 32, 56], Yellow: [62, 44, 8] };
+  function dsEmblem(doc, k, z, x, y, w, h, kin) {
+    doc.setFillColor(...DS_FILL[kin.color]); doc.setDrawColor(...(kin.color === 'White' ? LINE : DS_FILL[kin.color])); doc.setLineWidth(.8);
+    doc.roundedRect(x, y, w, h, w * .12, w * .12, 'FD');
+    const bottom = k.numeral(kin.tone, x + w / 2, y + h * .14, w * .085, DS_INK[kin.color]);
+    k.font('times', 'bold', Math.max(7, w * .13)); k.color(DS_INK[kin.color]);
+    doc.text(clean(z.SEALS[kin.seal - 1]), x + w / 2, Math.max(bottom + w * .16, y + h * .82), { align: 'center' });
+  }
+  async function dreamspell(state) {
+    const jsPDF = await loadJsPDF(), z = Z(), c = z.dreamspellChart(state.date); if (!c) throw new Error('Invalid date');
+    const doc = new jsPDF({ unit: 'pt', format: 'letter', compress: true }), k = kit(doc), me = c.self, R = state.roles;
+    k.cover('A Dreamspell Chart', me.name, `Kin ${me.kin}  ·  born ${prettyDate(state.date)}`);
+    // Oracle cross
+    const w = 92, h = 108, gx = 26, gy = 14, cx = PW / 2, top = k.y;
+    const cell = { guide: [0, -1], antipode: [-1, 0], destiny: [0, 0], analog: [1, 0], occult: [0, 1] };
+    Object.entries(cell).forEach(([r, [ix, iy]]) => {
+      const x = cx - w / 2 + ix * (w + gx), y = top + (iy + 1) * (h + gy + 12);
+      k.tracked(R[r][0], x + w / 2, y - 4, 6, GOLD, { align: 'center', space: 1 });
+      dsEmblem(doc, k, z, x, y, w, h, c.oracle[r]);
+      k.font('helvetica', 'normal', 7); k.color(MUTED); doc.text(`Kin ${c.oracle[r].kin}`, x + w / 2, y + h + 10, { align: 'center' });
+    });
+    k.font('times', 'italic', 10); k.color(MUTED); doc.text('Your fifth-force oracle', PW / 2, PH - 74, { align: 'center' });
+    k.tracked('zephyr.guru', PW / 2, PH - 48, 6.5, GOLD, { align: 'center', space: 1.6 });
+
+    k.newPage();
+    k.eyebrow('Your Galactic Signature'); k.heading(`Kin ${me.kin} · ${me.name}`, 20);
+    k.text(`${state.sealRead} The ${z.TONES[me.tone]} tone (${me.tone} of 13) points it toward ${c.toneKeys[2].toLowerCase()}.`, { size: 11.5, lead: 1.5 });
+    k.labeled('Tone keywords', c.toneKeys.join(' · ')); k.labeled('Seal keywords', c.sealKeys.join(' · '));
+    k.section('The Oracle');
+    ['destiny', 'guide', 'analog', 'antipode', 'occult'].forEach(r => k.labeled(`${R[r][0]} (${R[r][1]}) · Kin ${c.oracle[r].kin} · ${c.oracle[r].name}`, R[r][2]));
+    k.section('Your Place in the Count');
+    k.labeled(`Wavespell ${c.wavespell.number} of 20`, `The ${c.wavespell.start.color} ${z.SEALS[c.wavespell.start.seal - 1]} wavespell. You sit at step ${c.wavespell.position} of 13: ${c.wavespell.kins.map(x => z.kinInfo(x)).map((x, i) => `${i + 1} ${z.SEALS[x.seal - 1]}`).join(', ')}.`);
+    k.labeled('Castle', `${c.castle.name}: the ${c.castle.dir}, the castle of ${c.castle.theme}.`);
+    k.labeled('Earth family', `${c.family.name}, the family that ${c.family.theme}: ${c.family.seals.map(s => z.SEALS[s - 1]).join(', ')}.`);
+    k.labeled('Galactic Activation Portal', c.gap ? 'Yes. Your kin is one of the 52 portal days.' : 'No. Your kin is not one of the 52 portal days.');
+    k.labeled('13-Moon birthday', c.moon.label + (c.moon.bearer ? `. Born in the ${c.moon.bearer.name} year (${c.moon.yearLabel}).` : ''));
+    // Mini Tzolkin grid
+    k.section('Your Kin on the 260-Day Grid');
+    const cs = 13, gap = 2, gw = 13 * (cs + gap), gh = 20 * (cs + gap); k.ensure(gh + 30);
+    const gx0 = (PW - gw) / 2, gy0 = k.y, ora = new Set(['guide', 'analog', 'antipode', 'occult'].map(r => c.oracle[r].kin));
+    for (let row = 0; row < 20; row++) for (let col = 0; col < 13; col++) {
+      const kin = col * 20 + row + 1, x = z.kinInfo(kin), X = gx0 + col * (cs + gap), Y = gy0 + row * (cs + gap);
+      const f = DS_FILL[x.color], light = kin === me.kin || ora.has(kin) ? 1 : z.GAP.has(kin) ? .7 : .32;
+      doc.setFillColor(...f.map(v => Math.round(255 - (255 - v) * light))); doc.rect(X, Y, cs, cs, 'F');
+      if (z.GAP.has(kin)) { doc.setDrawColor(...INK); doc.setLineWidth(.5); doc.rect(X, Y, cs, cs, 'S'); }
+      if (ora.has(kin)) { doc.setDrawColor(140, 110, 200); doc.setLineWidth(1.2); doc.rect(X - 1, Y - 1, cs + 2, cs + 2, 'S'); }
+      if (kin === me.kin) { doc.setDrawColor(...GOLD); doc.setLineWidth(2); doc.rect(X - 1.5, Y - 1.5, cs + 3, cs + 3, 'S'); }
+    }
+    k.y = gy0 + gh + 12;
+    k.text('Gold: your kin. Violet: your oracle. Outlined: the 52 portal days.', { size: 8.5, face: 'helvetica', color: MUTED, align: 'center' });
+    k.text('Dreamspell is a modern (1987) system by José and Lloydine Argüelles, inspired by the Maya calendar. It skips Feb 29 and drifts from the traditional Tzolk\u2019in kept by K\u2019iche\u2019 Maya daykeepers. Emblems are Zephyr\u2019s own designs.', { size: 8.5, face: 'helvetica', color: MUTED });
+    k.finish('Zephyr Observatory · Dreamspell Chart', prettyDate(state.date));
+    doc.setProperties({ title: `Kin ${me.kin} ${me.name} · Zephyr Dreamspell Chart`, author: 'Zephyr Observatory', creator: 'zephyr.guru' });
+    doc.save(`zephyr-dreamspell-kin${me.kin}-${state.date}.pdf`);
+    return doc;
+  }
+
+  global.ZephyrMayaPDF = { reading, compat, dreamspell };
 })(window);

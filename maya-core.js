@@ -228,6 +228,62 @@
       oracle: { guide: s20(seal + off), analog: s20(19 - seal), antipode: s20(seal + 10), occult: s20(21 - seal) } };
   }
 
+
+  // ---------- Dreamspell chart (José Argüelles, 1987) ----------
+  const SEAL_KEYS = [['Nurtures','Being','Birth'],['Communicates','Breath','Spirit'],['Dreams','Intuition','Abundance'],['Targets','Awareness','Flowering'],
+    ['Survives','Instinct','Life force'],['Equalizes','Opportunity','Death'],['Knows','Healing','Accomplishment'],['Beautifies','Art','Elegance'],
+    ['Purifies','Flow','Universal water'],['Loves','Loyalty','Heart'],['Plays','Illusion','Magic'],['Influences','Wisdom','Free will'],
+    ['Explores','Wakefulness','Space'],['Enchants','Receptivity','Timelessness'],['Creates','Mind','Vision'],['Questions','Fearlessness','Intelligence'],
+    ['Evolves','Synchronicity','Navigation'],['Reflects','Order','Endlessness'],['Catalyzes','Energy','Self-generation'],['Enlightens','Life','Universal fire']];
+  const TONE_KEYS = [null,['Unify','Attract','Purpose'],['Polarize','Stabilize','Challenge'],['Activate','Bond','Service'],['Define','Measure','Form'],
+    ['Empower','Command','Radiance'],['Organize','Balance','Equality'],['Channel','Inspire','Attunement'],['Harmonize','Model','Integrity'],
+    ['Pulse','Realize','Intention'],['Perfect','Produce','Manifestation'],['Dissolve','Release','Liberation'],['Dedicate','Universalize','Cooperation'],
+    ['Endure','Transcend','Presence']];
+  const CASTLES = [['Red Castle of Turning', 'East', 'birth and initiation'], ['White Castle of Crossing', 'North', 'death and refinement'],
+    ['Blue Castle of Burning', 'West', 'magic and transformation'], ['Yellow Castle of Giving', 'South', 'intelligence and ripening'],
+    ['Green Castle of Enchantment', 'Center', 'synchronization and matrix']];
+  const FAMILIES = [['Polar', 'receives and holds the galactic spectrum'], ['Cardinal', 'catalyzes and initiates'], ['Core', 'processes and transmits'],
+    ['Signal', 'signals and broadcasts'], ['Gateway', 'opens portals between worlds']];
+  const MOONS = ['Magnetic Bat', 'Lunar Scorpion', 'Electric Deer', 'Self-Existing Owl', 'Overtone Peacock', 'Rhythmic Lizard', 'Resonant Monkey',
+    'Galactic Hawk', 'Solar Jaguar', 'Planetary Dog', 'Spectral Serpent', 'Crystal Rabbit', 'Cosmic Turtle'];
+  const GAP = new Set([1, 20, 22, 39, 43, 50, 51, 58, 64, 69, 72, 77, 85, 88, 93, 96, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115]
+    .flatMap(k => [k, 261 - k]));
+  const kinOf = (seal, tone) => { for (let k = 1; k <= 260; k++) if (mod(k - 1, 20) + 1 === seal && mod(k - 1, 13) + 1 === tone) return k; return 0; };
+  const kinInfo = kin => { const seal = mod(kin - 1, 20) + 1, tone = mod(kin - 1, 13) + 1; return { kin, seal, tone, color: DS_COLORS[mod(seal - 1, 4)], name: `${DS_COLORS[mod(seal - 1, 4)]} ${TONES[tone]} ${SEALS[seal - 1]}` }; };
+  function thirteenMoon(y, m, d) {
+    if (m === 2 && d === 29) return { hunabKu: true, label: '0.0 Hunab Ku (Feb 29 sits outside the 13-Moon count)' };
+    const startYear = (m > 7 || (m === 7 && d >= 26)) ? y : y - 1;
+    const idx = noLeapIndex(y, m, d) - noLeapIndex(startYear, 7, 26);
+    const bearer = kinInfo(dreamspell(startYear, 7, 26).kin);
+    const yearLabel = `${startYear}–${String(startYear + 1).slice(2)}`;
+    if (idx === 364) return { doot: true, label: 'Day Out of Time (July 25)', yearLabel, bearer };
+    const moon = Math.floor(idx / 28) + 1, day = idx % 28 + 1;
+    return { moon, day, moonName: MOONS[moon - 1], label: `${MOONS[moon - 1]} Moon, day ${day}`, yearLabel, bearer };
+  }
+  function dreamspellChart(dateStr) {
+    const p = parseDate(dateStr); if (!p) return null;
+    const ds = dreamspell(p[0], p[1], p[2]), tone = ds.tone, o = ds.oracle;
+    const self = kinInfo(ds.kin);
+    const oracle = {
+      destiny: self,
+      guide: kinInfo(kinOf(o.guide, tone)),
+      analog: kinInfo(kinOf(o.analog, tone)),
+      antipode: kinInfo(kinOf(o.antipode, tone)),
+      occult: kinInfo(kinOf(o.occult, 14 - tone))
+    };
+    const waveStart = mod(ds.kin - tone, 260) + 1;
+    const castle = Math.floor((ds.kin - 1) / 52);
+    return {
+      date: dateStr, self, oracle,
+      wavespell: { number: Math.floor((ds.kin - 1) / 13) + 1, start: kinInfo(waveStart), position: tone, kins: Array.from({ length: 13 }, (_, i) => mod(waveStart - 1 + i, 260) + 1) },
+      castle: { index: castle, name: CASTLES[castle][0], dir: CASTLES[castle][1], theme: CASTLES[castle][2] },
+      family: { name: FAMILIES[self.seal % 5][0], theme: FAMILIES[self.seal % 5][1], seals: [0, 5, 10, 15].map(x => mod(self.seal % 5 + x - 1, 20) + 1).sort((a, b) => a - b) },
+      gap: GAP.has(ds.kin),
+      moon: thirteenMoon(p[0], p[1], p[2]),
+      sealKeys: SEAL_KEYS[self.seal - 1], toneKeys: TONE_KEYS[tone]
+    };
+  }
+
   const signName = i => `${NAMES[i][1]} (${NAMES[i][2]})`;
   const dayName = t => `${t.number} ${NAMES[t.sign][1]}`;
 
@@ -316,5 +372,6 @@
   const HAAB = ['Pop', "Wo'", 'Sip', "Sotz'", 'Sek', 'Xul', "Yaxk'in", 'Mol', "Ch'en", 'Yax', "Sak'", 'Keh', 'Mak', "K'ank'in", 'Muwan', 'Pax', "K'ayab", "Kumk'u", "Wayeb'"];
 
   return { NAMES, DIRECTIONS, PROFILES, NUMBERS, INTENSITY_TEXT, CROSS_POSITIONS, SEALS, TONES, HAAB, DOMAINS, DOMAIN_LABEL,
-    mod, parseDate, traditional, dreamspell, cross, chartFor, compatibility, intensity, factsFor, signName, dayName };
+    mod, parseDate, traditional, dreamspell, cross, chartFor, compatibility, intensity, factsFor, signName, dayName,
+    SEAL_KEYS, TONE_KEYS, CASTLES, FAMILIES, MOONS, GAP, kinInfo, kinOf, thirteenMoon, dreamspellChart, DS_COLORS };
 });

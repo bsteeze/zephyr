@@ -138,6 +138,7 @@
       <p class="read" id="dsRead"></p>
       <div class="cross" id="dsCross"></div>
       <p class="note" style="margin-top:14px">Dreamspell (José Argüelles, 1987) anchors to the Gregorian year and skips Feb 29, so it drifts from the traditional count.</p>
+      <p style="margin-top:12px"><a class="btn-quiet" id="dsLink" href="/dreamspell.html" style="display:inline-block;text-decoration:none">Make your full Dreamspell chart →</a></p>
     </article>
   </section>
 
@@ -183,8 +184,8 @@
   <div class="today" id="todayStrip"></div>
 </main>
 
-<script src="/maya-core.js?v=20261108"></script>
-<script src="/maya-pdf.js?v=20261108"></script>
+<script src="/maya-core.js?v=20261224"></script>
+<script src="/maya-pdf.js?v=20261224"></script>
 <script>
 (() => {
   'use strict';
@@ -284,6 +285,7 @@
   function sealLabel(s){ const c=COLORS[mod(s-1,4)]; return `<span class="seal-chip" style="background:${c[1]}"></span>${c[0]} ${SEALS[s-1]}`; }
 
   function render(dateStr){
+    const dl=document.getElementById('dsLink'); if(dl) dl.href='/dreamspell.html?date='+dateStr;
     const [y,m,d] = dateStr.split('-').map(Number);
     const t = traditional(y,m,d), sg = SIGNS[t.sign];
     $('tzGlyph').innerHTML = glyphBox(t.number, sg[0], '#7fe0bd');
