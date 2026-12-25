@@ -239,7 +239,16 @@
     k.tracked('zephyr.guru', PW / 2, PH - 48, 6.5, GOLD, { align: 'center', space: 1.6 });
 
     k.newPage();
-    k.eyebrow('Your Galactic Signature'); k.heading(`Kin ${me.kin} · ${me.name}`, 20);
+    const ai = state.ai;
+    if (ai) {
+      k.eyebrow('Your Zephyr Reading'); k.heading(clean(ai.title), 20);
+      paras(ai.opening).forEach(x => k.text(x, { size: 11.5, lead: 1.5, after: 9 }));
+      ai.sections.forEach(s => { k.y += 6; k.ensure(70); k.text(s.heading, { size: 14, style: 'bold', lead: 1.25, after: 5 }); paras(s.body).forEach(x => k.text(x, { size: 11, after: 8 })); });
+      k.section('Try This'); k.bullets(ai.advice);
+      if (ai.closing) { k.y += 8; k.ensure(60); k.ornament(PW / 2, k.y); k.y += 20; paras(ai.closing).forEach(x => k.text(x, { size: 11.5, style: 'italic', align: 'center', x: M + 30, w: CW - 60, after: 8 })); }
+      k.y += 10; k.section('Your Galactic Signature');
+    } else { k.eyebrow('Your Galactic Signature'); }
+    k.heading(`Kin ${me.kin} · ${me.name}`, 20);
     k.text(`${state.sealRead} The ${z.TONES[me.tone]} tone (${me.tone} of 13) points it toward ${c.toneKeys[2].toLowerCase()}.`, { size: 11.5, lead: 1.5 });
     k.labeled('Tone keywords', c.toneKeys.join(' · ')); k.labeled('Seal keywords', c.sealKeys.join(' · '));
     k.section('The Oracle');

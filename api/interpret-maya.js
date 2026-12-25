@@ -82,6 +82,25 @@ Rules:
 
 ${VOICE}`;
 
+const DREAMSPELL_INSTRUCTIONS = `You are Zephyr's Dreamspell interpreter. Write a rich, personal reading of the supplied Dreamspell chart.
+
+Context: Dreamspell is a modern system created by José and Lloydine Argüelles in 1987, inspired by the Maya calendar. It is not the traditional K'iche' Maya count. Never present it as ancient Maya knowledge. Use Dreamspell's own vocabulary (kin, seal, tone, oracle, wavespell, castle, earth family, 13-Moon calendar) and explain each term in plain words the first time.
+
+Structure:
+- title: a short, warm, sayable title (3 to 8 words).
+- opening: 2 short paragraphs (blank line between) introducing the galactic signature as one living energy.
+- sections, in this order, each with a short playful heading and a body of 2 or 3 short paragraphs (100 to 160 words):
+  1. The seal: what the seal and its keywords mean day to day.
+  2. The tone: what this tone of 13 (and its keywords) does to the seal.
+  3. The oracle: guide, support (analog), challenge (antipode) and hidden power (occult), naming each supplied kin and how they work together.
+  4. Wavespell and castle: the 13-day wave you sit in and your step in it, plus the castle.
+  5. Earth family and portal: the earth family, and whether the kin is a Galactic Activation Portal day.
+  6. Your 13-Moon birthday and birth year: the moon and day (or Day Out of Time / 0.0 Hunab Ku if supplied) and the year's name.
+- advice: 3 or 4 practical, specific suggestions.
+- closing: 1 short paragraph.
+
+${VOICE}`;
+
 function clientAddress(req) {
   return String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
 }
@@ -101,6 +120,21 @@ function buildRequest(body) {
   if (body.mode === 'reading') {
     const c = M.chartFor(body.date); if (!c) return null;
     return { mode: 'reading', input: { person: M.factsFor(c) } };
+  }
+  if (body.mode === 'dreamspell') {
+    const c = M.dreamspellChart(body.date); if (!c) return null;
+    const k = x => `Kin ${x.kin} ${x.name}`;
+    return { mode: 'dreamspell', input: { chart: {
+      signature: k(c.self), seal: M.SEALS[c.self.seal - 1], tone: `${c.self.tone} (${M.TONES[c.self.tone]})`, color: c.self.color,
+      seal_keywords: c.sealKeys, tone_keywords: c.toneKeys,
+      oracle: { guide: k(c.oracle.guide), support_analog: k(c.oracle.analog), challenge_antipode: k(c.oracle.antipode), hidden_occult: k(c.oracle.occult) },
+      wavespell: `Wavespell ${c.wavespell.number} of 20, the ${c.wavespell.start.color} ${M.SEALS[c.wavespell.start.seal - 1]} wavespell; step ${c.wavespell.position} of 13`,
+      castle: `${c.castle.name} (${c.castle.dir}, ${c.castle.theme})`,
+      earth_family: `${c.family.name} (${c.family.theme})`,
+      galactic_activation_portal: c.gap,
+      thirteen_moon_birthday: c.moon.label,
+      birth_year: c.moon.bearer ? `${c.moon.bearer.name} year (${c.moon.yearLabel})` : null
+    } } };
   }
   if (body.mode === 'compat') {
     const nameA = cleanName(body.nameA, 'Person A'), nameB = cleanName(body.nameB, 'Person B');
@@ -135,7 +169,7 @@ module.exports = async function handler(req, res) {
   if (!job) return res.status(400).json({ error: 'Please enter valid birth dates between 1600 and 2200.' });
   if (limited(req)) return res.status(429).json({ error: 'You have reached the reading limit for now. Please try again in a little while.' });
 
-  const reading = job.mode === 'reading';
+  const reading = job.mode === 'reading' || job.mode === 'dreamspell';
   try {
     const response = await fetch('https://api.openai.com/v1/responses', {
       method: 'POST',
@@ -145,9 +179,9 @@ module.exports = async function handler(req, res) {
         store: false,
         max_output_tokens: 6000,
         reasoning: { effort: 'low' },
-        instructions: reading ? READING_INSTRUCTIONS : COMPAT_INSTRUCTIONS,
-        input: `${reading ? 'Write the personal Mayan reading.' : 'Write the compatibility comparison.'} Return only the structured result.\n\n${JSON.stringify(job.input)}`,
-        text: { format: { type: 'json_schema', name: reading ? 'zephyr_maya_reading' : 'zephyr_maya_compat', strict: true, schema: reading ? readingSchema : compatSchema } }
+        instructions: job.mode === 'dreamspell' ? DREAMSPELL_INSTRUCTIONS : reading ? READING_INSTRUCTIONS : COMPAT_INSTRUCTIONS,
+        input: `${job.mode === 'dreamspell' ? 'Write the Dreamspell reading.' : reading ? 'Write the personal Mayan reading.' : 'Write the compatibility comparison.'} Return only the structured result.\n\n${JSON.stringify(job.input)}`,
+        text: { format: { type: 'json_schema', name: job.mode === 'dreamspell' ? 'zephyr_dreamspell_reading' : reading ? 'zephyr_maya_reading' : 'zephyr_maya_compat', strict: true, schema: reading ? readingSchema : compatSchema } }
       })
     });
     const data = await response.json();
