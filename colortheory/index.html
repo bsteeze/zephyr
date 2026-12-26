@@ -871,7 +871,7 @@ details.codes[open] summary{margin-bottom:8px}
 }
 @media(min-width:700px){.stat.gauge .gnum{display:none}}
 
-#xlsBtn,#xlsImp{font-family:Bungee,Impact,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:11px 20px}
+#xlsBtn,#xlsImp,.sheetbtn{font-family:Bungee,Impact,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:11px 20px}
 
 /* ===== table view ===== */
 .viewsw{display:inline-flex;border:1px solid #4a535e;border-radius:999px;padding:3px;background:#0c0e11;box-shadow:inset 0 2px 6px #000}
@@ -1331,6 +1331,31 @@ dialog.wide{max-width:860px;width:96vw}
 @media(max-width:699px){.wpicks{margin-bottom:96px}}
 .wheelstage{flex-wrap:wrap}
 .wheelstage>.wpicks{flex:0 0 100%;width:100%;max-width:100%;order:9}
+@media(min-width:700px){.toolbar{grid-template-columns:minmax(220px,1fr) auto auto auto auto!important}.toolbar #sortBy{max-width:210px}}
+.sheetbtn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(180deg,#1f2a22,#121a14);color:#d8f5df;text-decoration:none;padding:11px 20px;font-family:Bungee,Impact,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sheetbtn .ico{color:#34a853}.sheetbtn.nolink{opacity:.8}
+.sheetlink{display:grid;gap:8px;margin:6px 0 12px}.sheetlink .sheetbtn{justify-self:start}.sheetlink .row input{flex:1;min-width:0}
+.wheelstage{position:relative}
+.wtools{position:absolute;top:4px;right:4px;z-index:3;display:flex;gap:6px}
+.wtools button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font-size:12px;background:#0d1116cc;border:1px solid var(--line);color:var(--text);backdrop-filter:blur(4px)}
+.wtools .ico{width:16px;height:16px}
+#wheelFs .fsOff{display:none}html.wheelFull #wheelFs .fsOn{display:none}html.wheelFull #wheelFs .fsOff{display:inline}
+@media(max-width:699px){.wtools span{display:none}.wtools button{padding:9px}}
+html.wheelFull,html.wheelFull body{overflow:hidden}
+html.wheelFull #tab-wheel{display:block!important;position:fixed;inset:0;z-index:2000;margin:0;max-width:none;background:radial-gradient(circle at 50% 40%,#16202b,#07090c 75%);overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+html.wheelFull #tab-wheel .wheelwrap{display:block}
+html.wheelFull #tab-wheel #wheelInfo{display:none!important}
+html.wheelFull #tab-wheel .wheelchips{justify-content:center;margin:0 120px 6px 0}
+html.wheelFull .wtools{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px}
+@media(min-width:900px){html.wheelFull .wheelstage{flex-wrap:nowrap!important;align-items:flex-start;justify-content:center;gap:18px}html.wheelFull .wheelstage>.wpicks{flex:0 0 360px!important;max-height:calc(100vh - 90px);overflow:auto}}
+.wpHead .wpSend{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12px}
+.wpHead .wpSend .ico{width:15px;height:15px}
+#pbModal{width:min(1100px,96vw);padding:0}
+#pbModal::backdrop{background:#000b}#pbModal:focus{outline:none}
+.pbmHead{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.pbmHead small{color:var(--muted);flex:1;min-width:0}
+#pbmClose{width:38px;height:38px;border-radius:50%;padding:0}
+#pbCard.inModal{margin:0;border:0;box-shadow:none;background:transparent}
 .optn{display:inline-block;font-size:11px;opacity:.75;margin-left:6px}.pbpick .pbbrand{flex:1 1 100%;display:block;margin:0}.pbb sup{font-size:9px;margin-left:1px}
 </style>
 </head>
@@ -1382,18 +1407,24 @@ dialog.wide{max-width:860px;width:96vw}
     <input id="q" type="search" placeholder="Search: name, color (white), brand or a few code digits">
     <select id="fType"><option value="">All types</option></select>
     <div class="viewsw" role="group" aria-label="View"><button data-view="cards" class="on">Cards</button><button data-view="table">Table</button></div>
-    <select id="sortBy">
-      <option value="spectrum">By spectrum</option>
-      <option value="name">By name</option>
-      <option value="brand">By brand</option>
-      <option value="recent">Recently added</option>
+    <select id="sortBy" aria-label="Sort paints">
+      <option value="spectrum">Sort: Color families</option>
+      <option value="hue">Sort: Rainbow (hue)</option>
+      <option value="light">Sort: Light → dark</option>
+      <option value="dark">Sort: Dark → light</option>
+      <option value="vivid">Sort: Most vivid first</option>
+      <option value="brand">Sort: Brand</option>
+      <option value="type">Sort: Type</option>
+      <option value="name">Sort: Name A–Z</option>
+      <option value="recent">Sort: Recently added</option>
+      <option value="low">Sort: Running low first</option>
     </select>
     <div style="display:flex;gap:14px">
       <label class="chk"><input type="checkbox" id="fLow"> Resupply</label>
       <label class="chk"><input type="checkbox" id="fAir"> Airbrush</label>
     </div>
   </div>
-  <div class="sheetbar hidden" id="sheetbar"><span class="sbinfo" id="sbinfo"></span><button id="xlsBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button><button id="xlsImp" class="admin-only"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Import</button></div>
+  <div class="sheetbar hidden" id="sheetbar"><span class="sbinfo" id="sbinfo"></span><button id="xlsBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button><button id="xlsImp" class="admin-only"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Import</button><a id="sheetOpen2" class="admin-only sheetbtn" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Google Sheet</a></div>
   <div id="groups"></div>
   <input type="file" id="xlsIn" accept=".xlsx,.xls,.csv" hidden>
   <div id="empty" class="empty hidden">
@@ -1411,7 +1442,7 @@ dialog.wide{max-width:860px;width:96vw}
 <section id="tab-wheel" class="tab">
   <div class="chips wheelchips" id="wheelChips"></div>
   <div class="wheelwrap">
-    <div class="wheelstage"><canvas id="wheel" aria-label="Color wheel of your paints"></canvas><div id="wheelPicks" class="wpicks"></div></div>
+    <div class="wheelstage"><div class="wtools"><button type="button" id="wheelPal" title="Build a palette from the wheel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="8.5" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/><path d="M20 5v14"/></svg><span>Palette</span></button><button type="button" id="wheelFs" title="Full screen" aria-label="Full screen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fsOn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fsOff" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fsTxt">Full screen</span></button></div><canvas id="wheel" aria-label="Color wheel of your paints"></canvas><div id="wheelPicks" class="wpicks"></div></div>
     <div class="card wheelinfo" id="wheelInfo"><button class="wgrip" id="wheelGrip" aria-label="Show or hide details"><i></i></button><button class="wclose" id="wheelClose" aria-label="Close details"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="wheelSide"></div></div>
   </div>
 </section>
@@ -1537,6 +1568,9 @@ dialog.wide{max-width:860px;width:96vw}
     </div>
     <div class="sheetsync admin-only">
       <h3>Google Sheet sync</h3>
+      <div class="sheetlink"><a id="sheetOpen" class="sheetbtn" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Open the Google Sheet</a>
+        <div class="row"><input id="sheetUrlIn" type="url" placeholder="Paste the sheet's link (docs.google.com/spreadsheets/…)" autocomplete="off"><button type="button" id="sheetUrlSave">Save link</button></div>
+        <p class="tip" id="sheetLinkTip"></p></div>
       <p class="tip">Keep a Google Sheet and the Forge in step: edits in either show up in the other within about 5 minutes. Do this once, on a computer.</p>
       <ol>
         <li>Make a new Google Sheet.</li>
@@ -1558,12 +1592,13 @@ dialog.wide{max-width:860px;width:96vw}
 <footer class="sitefoot">
   <picture><source srcset="/colortheory/brand/wordmark-900.webp" type="image/webp"><img src="/colortheory/brand/wordmark-900.png" alt="Iron Yeti Studio" loading="lazy" width="900" height="859" onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove();this.src='brand/wordmark-900.png'"></picture>
   <p>Commissioned &amp; competition miniature painting</p>
-  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26d</span></small>
+  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26g</span></small>
   <div class="admin-only" style="margin-top:14px"><button id="kitOpen2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Brand kit</button></div>
 </footer>
 
 <!-- (gallery section is inside main) -->
 <!-- Figure dialog -->
+<dialog id="pbModal" class="wide" aria-label="Palette builder" tabindex="-1"><div class="pbmHead"><b>Palette builder</b><small id="pbmSub"></small><button type="button" id="pbmClose" aria-label="Close">✕</button></div><div id="pbModalBody"></div></dialog>
 <dialog id="figDialog"><div id="figBody"></div></dialog>
 <!-- Theme dialog -->
 <dialog id="themeDialog">
@@ -1856,6 +1891,20 @@ function family(hex){
 function groupOf(p){if(SUPPLY_TYPES.includes(p.type))return'Supplies';if(p.type==='Metallic')return'Metallics';if(p.type==='Colorshift'||(p.shift&&p.shift.length))return'Colorshift';if(p.type==='Shade / Wash'||p.type==='Ink')return'Shades & Washes';return family(p.hex)}
 function specKey(p){const g=GROUPS.indexOf(groupOf(p));const[h,s,l]=rgbToHsl(hexToRgb(p.hex));const hh=(h+15)%360;return g*100000+(['Greys & Neutrals','Flesh & Bone','Metallics','Shades & Washes'].includes(groupOf(p))?(100-l)*100:hh*100+(100-l))}
 const spectrum=list=>[...list].sort((a,b)=>specKey(a)-specKey(b));
+/* sort options (2026-12-26): the ribbon and the list follow the same order and the same search/filters */
+const SORT_LBL={spectrum:'Color families',hue:'Rainbow',light:'Light → dark',dark:'Dark → light',vivid:'Most vivid first',brand:'Brand',type:'Type',name:'Name A–Z',recent:'Recently added',low:'Running low first'};
+const hueKey=p=>{const[h,s,l]=rgbToHsl(hexToRgb(p.hex));return s<14||l<10||l>94?100000+(100-l):((h+15)%360)*100+(100-l)};
+const Lkey=p=>lab(p.hex)[0],Ckey=p=>{const[,a,b]=lab(p.hex);return Math.hypot(a,b)};
+function sortList(list,k){const L=[...list],nm=(a,b)=>a.name.localeCompare(b.name);
+  switch(k){case'hue':return L.sort((a,b)=>hueKey(a)-hueKey(b));
+    case'light':return L.sort((a,b)=>Lkey(b)-Lkey(a));case'dark':return L.sort((a,b)=>Lkey(a)-Lkey(b));
+    case'vivid':return L.sort((a,b)=>Ckey(b)-Ckey(a));
+    case'brand':return L.sort((a,b)=>(a.brand||'~').localeCompare(b.brand||'~')||specKey(a)-specKey(b));
+    case'type':return L.sort((a,b)=>(TYPES.indexOf(a.type)-TYPES.indexOf(b.type))||specKey(a)-specKey(b));
+    case'name':return L.sort(nm);case'recent':return L.sort((a,b)=>(b.added||0)-(a.added||0));
+    case'low':return L.sort((a,b)=>((a.qty?1:0)-(b.qty?1:0))||((isLow(b)?1:0)-(isLow(a)?1:0))||((a.fill??100)-(b.fill??100))||nm(a,b));
+    default:return spectrum(L)}}
+let armSort='spectrum';try{const v=localStorage.getItem('forgeSort');if(v&&SORT_LBL[v])armSort=v}catch(e){}
 /* ---------- smart search (2026-12-26): words in any order, partial words, color families, partial codes ---------- */
 // "white" finds Immaculate White and any near-white pot; "4417" finds codes/UPCs containing those digits (dots and dashes ignored); one typo forgiven on longer words.
 const COLOR_WORDS={grey:'gray',gray:'gray',silver:'silver',gold:'gold',bronze:'bronze',copper:'copper'};
@@ -1968,8 +2017,9 @@ function card(p){
 let view=(()=>{try{return localStorage.getItem('ironyeti.view')||'cards'}catch(e){return'cards'}})(),tSort={k:'spectrum',d:1};
 const TCOLS=[['name','Paint'],['color','Color'],['brand','Brand'],['line','Line'],['type','Type'],['qty','Pots'],['fill','Fill'],['size','Size'],['onhand','On hand'],['status','Status'],['use','Use'],['finish','Finish'],['notes','Notes']];
 function tVal(p,k){if(k==='use')return attrs(p).app;if(k==='finish')return attrs(p).finish;return k==='color'?paintColor(p):k==='onhand'?onHand(p):k==='status'?(!p.qty?2:isLow(p)?1:0):k==='size'?(+p.size||12):k==='fill'?(p.fill??100):k==='qty'?(p.qty||0):(p[k]||'')}
+function tableRows(list){return tSort.k==='spectrum'?sortList(list,($('#sortBy')&&$('#sortBy').value)||armSort):[...list].sort((a,b)=>{const x=tVal(a,tSort.k),y=tVal(b,tSort.k);return(typeof x==='number'?x-y:String(x).localeCompare(String(y)))*tSort.d})}
 function tableHtml(list){
-  let rows=tSort.k==='spectrum'?spectrum(list):[...list].sort((a,b)=>{const x=tVal(a,tSort.k),y=tVal(b,tSort.k);return(typeof x==='number'?x-y:String(x).localeCompare(String(y)))*tSort.d});
+  let rows=tableRows(list);
   const head=TCOLS.map(([k,l])=>`<th data-sort="${k}" class="${tSort.k===k?'on':''}">${l}${tSort.k===k?(tSort.d>0?' ▲':' ▼'):''}</th>`).join('');
   return`<div class="tablewrap"><table class="ptable"><thead><tr>${head}</tr></thead><tbody>${rows.map(p=>{const st=!p.qty?'<span class="badge b-miss">OUT</span>':isLow(p)?'<span class="badge b-kinda">LOW</span>':'';
     const ed=editable(),c=(f,v,cls='')=>ed?`<td class="ec ${cls}" contenteditable="plaintext-only" spellcheck="false" data-f="${f}">${esc(v)}</td>`:`<td class="${cls}">${esc(v)}</td>`;
@@ -1979,22 +2029,41 @@ function tableHtml(list){
     <td class="tq"><button data-act="dec" class="admin-only" aria-label="Used up a pot">−</button><span>${p.qty||0}</span><button data-act="inc" class="admin-only" aria-label="Add a pot">+</button></td>
     <td>${ed?`<input class="tfill" type="range" min="0" max="100" step="5" value="${p.fill??100}" data-f="fill" aria-label="Open pot fill">`:`<div class="fill tf"><i style="width:${p.qty?(p.fill??100):0}%"></i></div>`}</td><td class="tsz">${ed?`<span class="ec num" contenteditable="plaintext-only" data-f="size">${p.size||12}</span>`:(p.size||12)} ${unitSel}</td><td>${+onHand(p).toFixed(1)} ${p.unit||'ml'}</td><td>${st}</td>${ed?`<td><select class="tsel" data-f="app">${['Brush','Airbrush','Both'].map(o=>`<option ${o===attrs(p).app?'selected':''}>${o}</option>`).join('')}</select></td><td><select class="tsel" data-f="finish">${FINISHES.map(o=>`<option ${o===attrs(p).finish?'selected':''}>${o}</option>`).join('')}</select></td>`:`<td>${attrs(p).app}</td><td>${attrs(p).finish}</td>`}${c('notes',p.notes||'','tnotes')}</tr>`}).join('')}</tbody></table></div>`;
 }
+/* Google Sheet link (2026-12-26): saved in settings; the sync script also reports it on each sync */
+const SHEET_RE=/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]{20,}/;
+const sheetUrl=()=>{const u=(state.settings||{}).sheetUrl||'';return SHEET_RE.test(u)?u:''};
+function renderSheetLink(){const u=sheetUrl();
+  ['#sheetOpen','#sheetOpen2'].forEach(id=>{const a=$(id);if(!a)return;a.classList.toggle('nolink',!u);a.href=u||'#sheetUrlIn';a.target=u?'_blank':'';a.lastChild.textContent=u?(id==='#sheetOpen'?'Open the Google Sheet':'Google Sheet'):(id==='#sheetOpen'?'No sheet linked yet':'Link Google Sheet')});
+  const i=$('#sheetUrlIn');if(i&&document.activeElement!==i)i.value=u;
+  const t=$('#sheetLinkTip');if(t)t.textContent=u?'Linked. Anyone in Forge Master mode on any device gets this button.':'Paste the address from your browser while the sheet is open. Once the sync script is updated, it fills this in by itself.'}
+function goSheetSettings(){const d=$('#sheetUrlIn')&&$('#sheetUrlIn').closest('details');go('scan');if(d)d.open=true;setTimeout(()=>{$('#sheetUrlIn').scrollIntoView({block:'center',behavior:'smooth'});$('#sheetUrlIn').focus()},50)}
+document.addEventListener('click',e=>{const a=e.target.closest('#sheetOpen,#sheetOpen2');if(a&&!sheetUrl()){e.preventDefault();goSheetSettings()}});
 function renderArmoury(){
+  try{renderSheetLink()}catch(e){}
   const P=state.paints;
-  $('#ribbon').innerHTML=spectrum(P).map(p=>`<i style="background:${swBg(p.hex,p.shift)}" data-id="${p.id}" title="${esc(p.name)}"></i>`).join('');
-  $('#ribbon').classList.toggle('hidden',!P.length);
   $('#empty').classList.toggle('hidden',!!P.length);
-  const q=$('#q').value.trim().toLowerCase(),t=$('#fType').value,low=$('#fLow').checked,air=$('#fAir').checked,sort=$('#sortBy').value;
+  const q=$('#q').value.trim().toLowerCase(),t=$('#fType').value,low=$('#fLow').checked,air=$('#fAir').checked,sort=$('#sortBy').value||'spectrum';
+  armSort=sort;try{localStorage.setItem('forgeSort',sort)}catch(e){}
   const list=P.filter(p=>(!q||searchScore(paintIx(p),q)>0)&&(!t||p.type===t)&&(!low||isLow(p))&&(!air||attrs(p).airOk));
+  const tableHead=view==='table'&&tSort.k!=='spectrum';
+  const rib=tableHead?tableRows(list):sortList(list,sort),filtered=list.length!==P.length;
+  $('#ribbon').innerHTML=rib.map(p=>`<i style="background:${swBg(p.hex,p.shift)}" data-id="${p.id}" title="${esc(p.name)}"></i>`).join('');
+  $('#ribbon').classList.toggle('hidden',!rib.length);
+  $('#ribbon').title=(filtered?`${list.length} of ${P.length} paints`:'Your whole collection')+`, ${tableHead?'in table order':SORT_LBL[sort].toLowerCase()}. Tap a color.`;
   let html='';
   if(sort==='spectrum'){
     const g={};spectrum(list).forEach(p=>(g[groupOf(p)]=g[groupOf(p)]||[]).push(p));
     html='<div class="grid flow">';
     GROUPS.forEach(name=>{if(g[name])html+=`<div class="famTile" style="--fc:${GROUP_DOT[name].startsWith('conic')?'#7a5ea8':GROUP_DOT[name]}"><i></i><b>${name}</b><em>${g[name].length} paint${g[name].length==1?'':'s'}</em></div>`+g[name].map(card).join('')});
     html+='</div>';
+  }else if(sort==='brand'||sort==='type'){
+    const s=sortList(list,sort),g=new Map();s.forEach(p=>{const k=sort==='brand'?(p.brand||'No brand'):(p.type||'Other');if(!g.has(k))g.set(k,[]);g.get(k).push(p)});
+    html='<div class="grid flow">';
+    g.forEach((arr,name)=>{const mid=spectrum(arr)[Math.floor(arr.length/2)];html+=`<div class="famTile" style="--fc:${mid?mid.hex:'#888'}"><i></i><b>${esc(name)}</b><em>${arr.length} paint${arr.length==1?'':'s'}</em></div>`+arr.map(card).join('')});
+    html+='</div>';
   }else{
-    const s=[...list].sort(sort==='name'?(a,b)=>a.name.localeCompare(b.name):sort==='brand'?(a,b)=>(a.brand||'').localeCompare(b.brand||'')||a.name.localeCompare(b.name):(a,b)=>(b.added||0)-(a.added||0));
-    if(s.length)html=`<div class="group"><h3>All paints<em>${s.length}</em></h3><div class="grid">${s.map(card).join('')}</div></div>`;
+    const s=sortList(list,sort);
+    if(s.length)html=`<div class="group"><h3>${esc(SORT_LBL[sort])}<em>${s.length}</em></h3><div class="grid">${s.map(card).join('')}</div></div>`;
   }
   if(view==='table'){html=tableHtml(list);$('#sbinfo').textContent=`${list.length} item${list.length==1?'':'s'}${editable()?' · tap a cell to edit':''}`}
   if(P.length&&!list.length){const why=[low&&!q&&!t&&!air?'Nothing needs resupplying right now. Every paint is stocked.':'',q?`Nothing matches “${esc(q)}”.`:''].filter(Boolean)[0]||'No paints match these filters.';
@@ -2024,10 +2093,14 @@ $('#groups').addEventListener('click',e=>{
   openPaint(p);
 });
 $('#ribbon').addEventListener('click',e=>{const id=e.target.dataset.id;if(id)openPaint(byId(id))});
-['#q','#fType','#sortBy','#fLow','#fAir'].forEach(s=>$(s).addEventListener('input',renderArmoury));
+['#q','#fType','#fLow','#fAir'].forEach(s=>$(s).addEventListener('input',renderArmoury));
+$('#sheetUrlSave').addEventListener('click',()=>{if(!guard())return;const v=$('#sheetUrlIn').value.trim();
+  if(v&&!SHEET_RE.test(v)){toast('That isn\'t a Google Sheets link. It should start with docs.google.com/spreadsheets/d/');return}
+  state.settings=Object.assign({},state.settings||{},{sheetUrl:v?v.replace(/[#?].*$/,'').replace(/\/(edit|view).*$/,'')+'/edit':''});save();renderSheetLink();toast(v?'Google Sheet linked':'Sheet link removed')});
+$('#sortBy').value=armSort;$('#sortBy').addEventListener('input',()=>{tSort={k:'spectrum',d:1};renderArmoury()});
 document.addEventListener('click',e=>{if(!e.target.closest('#clearFilters'))return;$('#q').value='';$('#fType').value='';$('#fLow').checked=false;$('#fAir').checked=false;renderArmoury()});
 document.querySelector('.viewsw').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;view=b.dataset.view;try{localStorage.setItem('ironyeti.view',view)}catch(_){}syncView();renderArmoury()});
-function syncView(){$$('.viewsw button').forEach(b=>b.classList.toggle('on',b.dataset.view===view));$('#sortBy').classList.toggle('hidden',view==='table');$('#sheetbar').classList.toggle('hidden',view!=='table')}
+function syncView(){$$('.viewsw button').forEach(b=>b.classList.toggle('on',b.dataset.view===view));$('#sheetbar').classList.toggle('hidden',view!=='table')}
 syncView();
 
 /* ---------- paint editor ---------- */
@@ -2495,7 +2568,7 @@ $('#pbStrip').addEventListener('click',e=>{const l=e.target.closest('[data-pbloc
     if(s._opts.length<2){toast('No other close match'+(brandPick?' in this brand':''));return}
     const k=(s._k+1)%s._opts.length,keep=s.lock;pb.slots[i]=Object.assign({},s._opts[k],{lock:keep,_opts:s._opts,_k:k});toast(`Option ${k+1} of ${s._opts.length}`)}
   pbKeep();renderPalette()});
-document.addEventListener('keydown',e=>{if(e.code!=='Space'||!$('#tab-schemes').classList.contains('on'))return;const t=e.target;if(t.closest&&t.closest('input,textarea,select,button,[contenteditable]'))return;e.preventDefault();pbGenerate()});
+document.addEventListener('keydown',e=>{if(e.code!=='Space'||!($('#pbModal').open||($('#tab-schemes').classList.contains('on')&&!document.querySelector('dialog[open]'))))return;const t=e.target;if(t.closest&&t.closest('input,textarea,select,button,[contenteditable]'))return;e.preventDefault();pbGenerate()});
 const PB_ROLES=['main','second','accent','spot','accent','accent','accent','accent'];
 function pbList(){return pb.slots.filter(Boolean)}
 $('#pbCopy').addEventListener('click',()=>{const L=pbList();if(!L.length){toast('Generate a palette first');return}copy('Paint Forge palette\n'+L.map((s,i)=>`${i+1}. ${s.name}${s.brand?' ('+s.brand+')':''} ${s.hex}${pbState(s)==='owned'?'':' — need to buy'}`).join('\n'))});
@@ -2543,8 +2616,10 @@ function drawWheel(){
   let avail=cv.parentElement.clientWidth;
   const segs=window.viewport&&window.viewport.segments;
   let maxH=phone?innerHeight-260:innerHeight-230;
+  const full=document.documentElement.classList.contains('wheelFull');
+  if(full){avail=innerWidth>=900?innerWidth-400:innerWidth-24;maxH=innerHeight-(innerWidth>=900?80:120)}
   if(segs&&segs.length===2&&segs[0].width===segs[1].width)maxH=segs[0].height-150;
-  const css=Math.floor(Math.min(avail,600,Math.max(280,maxH)));if(css<=0)return;
+  const css=Math.floor(Math.min(avail,full?1100:600,Math.max(280,maxH)));if(css<=0)return;
   const dpr=Math.min(window.devicePixelRatio||1,2),W=Math.round(css*dpr);
   cv.style.width=css+'px';cv.style.height=css+'px';
   if(wheelW!==W){cv.width=W;cv.height=W;wheelW=W;wheelImg=null}
@@ -2606,12 +2681,12 @@ function renderWheelPicks(){const box=$('#wheelPicks');if(!box)return;const sel=
   if(sel){const roles=(HARM[harmony]&&HARM[harmony].roles)||[],T=targets(sel.hex,harmony),used=[sel.id],cards=[wpCard(sel,'Your pick')];
     T.forEach((t,i)=>{if(i===0&&t===sel.hex)return;const n=nearest(t,used)[0];if(!n)return;used.push(n.p.id);
       const q=n.d>=26?'poor match':n.d>=14?'rough match':'';cards.push(wpCard(n.p,ROLE_LBL[roles[i]]||'Match',q))});
-    box.innerHTML=`<div class="wpHead"><b>${esc(HARM[harmony].label)}</b><small>from your paints</small></div><div class="wpGrid">${cards.join('')}</div>`;return}
+    box.innerHTML=`<div class="wpHead"><b>${esc(HARM[harmony].label)}</b><small>from your paints</small><button type="button" class="wpSend" data-wpsend="1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="8.5" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/><path d="M20 5v14"/></svg>Build a palette</button></div><div class="wpGrid">${cards.join('')}</div>`;return}
   if(wheelPick){const L=nearest(wheelPick).slice(0,4);
-    box.innerHTML=`<div class="wpHead"><span class="wpDot" style="background:${wheelPick}"></span><b>Closest to ${colorName(wheelPick)}</b><small>from your paints</small></div><div class="wpGrid">${L.map((n,i)=>wpCard(n.p,i?'Also close':'Closest')).join('')||'<small>Nothing close yet.</small>'}</div>`;return}
+    box.innerHTML=`<div class="wpHead"><span class="wpDot" style="background:${wheelPick}"></span><b>Closest to ${colorName(wheelPick)}</b><small>from your paints</small><button type="button" class="wpSend" data-wpsend="1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="8.5" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/><path d="M20 5v14"/></svg>Build a palette</button></div><div class="wpGrid">${L.map((n,i)=>wpCard(n.p,i?'Also close':'Closest')).join('')||'<small>Nothing close yet.</small>'}</div>`;return}
   box.innerHTML='';
 }
-$('#wheelPicks').addEventListener('click',e=>{const b=e.target.closest('[data-wpopen]');if(!b)return;const p=byId(b.dataset.wpopen);if(p)openPaint(p)});
+$('#wheelPicks').addEventListener('click',e=>{if(e.target.closest('[data-wpsend]')){openWheelPalette(true);return}const b=e.target.closest('[data-wpopen]');if(!b)return;const p=byId(b.dataset.wpopen);if(p)openPaint(p)});
 function renderWheelSide(){
   renderWheelPicks();
   const el=$('#wheelSide'),sel=byId(wheelSel);
@@ -2655,6 +2730,38 @@ $('#wheelSide').addEventListener('click',e=>{
   const o=e.target.closest('[data-open]');if(o){openPaint(byId(o.dataset.open));return}
   const s=e.target.closest('[data-scheme]');if(s){go('schemes');$('#pBase').value=s.dataset.scheme;resetSlots();renderSchemes()}
 });
+/* full screen wheel (2026-12-26): browser full screen where allowed, otherwise a full-window overlay (iPhone) */
+function setWheelFull(on){const H=document.documentElement,tab=$('#tab-wheel');H.classList.toggle('wheelFull',on);
+  $('#wheelFs').title=on?'Exit full screen':'Full screen';$('#wheelFs').setAttribute('aria-label',$('#wheelFs').title);$('#wheelFs .fsTxt').textContent=on?'Exit':'Full screen';
+  try{if(on&&document.fullscreenEnabled&&!document.fullscreenElement)tab.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+  wheelW=0;setTimeout(drawWheel,60)}
+$('#wheelFs').addEventListener('click',()=>setWheelFull(!document.documentElement.classList.contains('wheelFull')));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.documentElement.classList.contains('wheelFull'))setWheelFull(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.documentElement.classList.contains('wheelFull')&&!document.querySelector('dialog[open]'))setWheelFull(false)});
+$('#tabs').addEventListener('click',()=>{if(document.documentElement.classList.contains('wheelFull'))setWheelFull(false)},true);
+/* wheel → palette builder, in a pop-up: what's highlighted on the wheel comes in locked, the open slots fill from your paints */
+const PB_FROM_HARM={mono:'tonal',complementary:'complementary',analogous:'analogous',split:'split',triadic:'triadic',tetradic:'auto'};
+function wheelColors(){const sel=byId(wheelSel);
+  if(sel){const T=targets(sel.hex,harmony),used=[sel.id],out=[sel];T.forEach((t,i)=>{if(i===0&&t===sel.hex)return;const n=nearest(t,used)[0];if(n&&n.d<26){used.push(n.p.id);out.push(n.p)}});return out}
+  if(wheelPick){const n=nearest(wheelPick)[0];return n?[n.p]:[]}return[]}
+let pbHome=null;
+function openWheelPalette(seed){const card=$('#pbCard');if(!card)return;
+  if(!pbHome)pbHome={parent:card.parentNode,next:card.nextSibling};
+  const cols=seed?wheelColors():[];
+  if(cols.length){const hadLocks=pb.slots.some(s=>s&&s.lock);
+    pb.slots=cols.slice(0,8).map(p=>Object.assign(pbFromPaint(p),{lock:true}));
+    pb.n=Math.min(8,Math.max(5,pb.slots.length+(pb.slots.length<5?0:1)));if(pb.n<pb.slots.length)pb.n=pb.slots.length;
+    pb.style=PB_FROM_HARM[harmony]||'auto';pbKeep();
+    $('#pbmSub').textContent=`${cols.length} from the wheel, locked · ${PB_STYLES[pb.style]}`+(hadLocks?' · replaced your earlier palette':'');
+  }else $('#pbmSub').textContent=seed?'Tap a pot on the wheel first to bring its colors in':'';
+  const dlg=$('#pbModal'),host=document.fullscreenElement||document.body;if(dlg.parentNode!==host)host.appendChild(dlg);$('#pbModalBody').appendChild(card);card.classList.add('inModal');
+  try{$('#pbBrand').innerHTML=brandOptions();renderPalette()}catch(e){}
+  if(!$('#pbModal').open){$('#pbModal').showModal();$('#pbModal').focus()}
+  if(cols.length&&(pb.slots.length<pb.n||pb.slots.some(x=>!x)))pbGenerate();}
+$('#wheelPal').addEventListener('click',()=>openWheelPalette(!!(wheelSel||wheelPick)));
+$('#pbmClose').addEventListener('click',()=>$('#pbModal').close());
+$('#pbModal').addEventListener('click',e=>{if(e.target===e.currentTarget)$('#pbModal').close()});
+$('#pbModal').addEventListener('close',()=>{const card=$('#pbCard');if(card&&pbHome){pbHome.parent.insertBefore(card,pbHome.next);card.classList.remove('inModal')}});
 const redraw=()=>{clearTimeout(window._rw);window._rw=setTimeout(drawWheel,150)};
 window.addEventListener('resize',redraw);
 screen.orientation&&screen.orientation.addEventListener('change',redraw);
@@ -2669,7 +2776,7 @@ async function startScan(){
   if(!navigator.mediaDevices?.getUserMedia){toast('Camera needs the https:// site on a phone browser');return}
   const hints=new Map();hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E,ZXing.BarcodeFormat.EAN_8]);
   reader=new ZXing.BrowserMultiFormatReader(hints);scanning=true;
-  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26d';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
+  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26g';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
   clearTimeout(window._scanSlow);window._scanSlow=setTimeout(()=>{if(scanning){$('#videoBox').classList.add('slow');$('#scanHint').textContent='Not catching it? Move back a little, add light, or type it in'}},15000);
   setTimeout(setupTorch,900);
   SCAN.n=0;SCAN.last={};$('#scanLast').innerHTML='';

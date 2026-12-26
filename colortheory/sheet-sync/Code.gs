@@ -108,7 +108,7 @@ function syncNow() {
 
     const resp = UrlFetchApp.fetch(FORGE_URL + '/api/sheet', {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-      headers: { 'x-forge-pin': pin }, payload: JSON.stringify({ rows: rows })
+      headers: { 'x-forge-pin': pin }, payload: JSON.stringify({ rows: rows, sheetUrl: SpreadsheetApp.getActiveSpreadsheet().getUrl() })
     });
     const code = resp.getResponseCode();
     if (code === 401) { toast_('Wrong Forge PIN — run Paint Forge → Set up sync… again.'); return; }

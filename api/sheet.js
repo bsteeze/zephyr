@@ -46,8 +46,8 @@ export default async function handler(req, res) {
   if (req.method === 'GET') return res.status(200).json({ at: now, rows: data.paints.map(toRow) });
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  let rows;
-  try { rows = (typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}).rows; if (!Array.isArray(rows)) throw 0; }
+  let rows, sheetUrl = '';
+  try { const b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}; rows = b.rows; sheetUrl = typeof b.sheetUrl === 'string' ? b.sheetUrl : ''; if (!Array.isArray(rows)) throw 0; }
   catch { return res.status(400).json({ error: 'Send {rows:[...]}' }); }
   if (rows.length > 5000) return res.status(413).json({ error: 'Too many rows' });
 
@@ -69,7 +69,11 @@ export default async function handler(req, res) {
       data.paints.push(np); byId.set(np.id, np); created.push({ row: row.row, id: np.id }); changed++;
     } else if (id && binned.has(id)) skipped.push(id);           // deleted in the Forge — stays deleted
   }
-  if (changed) {
+  // Remember which Google Sheet is syncing, so Forge Master mode can show an "Open the Google Sheet" button
+  let linkChanged = false;
+  const m = sheetUrl.match(/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]{20,}/);
+  if (m) { const u = m[0] + '/edit'; data.settings = data.settings || {}; if (data.settings.sheetUrl !== u) { data.settings.sheetUrl = u; linkChanged = true; } }
+  if (changed || linkChanged) {
     data.updatedAt = now;
     const body = JSON.stringify(data);
     await fetch(`${E.url}/set/${KEY}`, { method: 'POST', headers: auth, body });
