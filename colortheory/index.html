@@ -1274,6 +1274,7 @@ dialog.wide{max-width:860px;width:96vw}
 @media(max-width:699px){
   .dhead{padding-top:calc(16px + env(safe-area-inset-top))!important;padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important}
 }
+@media(max-width:699px){html.kbOpen .tabs{display:none!important}html.kbOpen .wheelinfo{bottom:calc(8px + var(--vvb,0px))!important}}
 </style>
 </head>
 <body>
@@ -3370,6 +3371,12 @@ document.body.dataset.mode=MODE;renderAll();syncBoot();$('#yr').textContent=new 
 
 /* Close buttons always close, even when a form inside the window has empty required fields */
 document.addEventListener('click',e=>{const x=e.target.closest('dialog .dhead .x, dialog button[value="cancel"]');if(!x)return;const d=x.closest('dialog');if(d&&d.open){e.preventDefault();d.close()}});
+
+/* Hide the bottom menu while the on-screen keyboard is open, instead of floating it over the keyboard */
+(()=>{const root=document.documentElement,isText=el=>el&&el.matches&&el.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=button]):not([type=submit]),textarea,[contenteditable="true"]');
+  const vv=window.visualViewport,kbBig=()=>vv?(innerHeight-vv.height-vv.offsetTop)>120:false;
+  let t;const set=()=>{clearTimeout(t);t=setTimeout(()=>root.classList.toggle('kbOpen',isText(document.activeElement)||kbBig()),60)};
+  document.addEventListener('focusin',set);document.addEventListener('focusout',set);if(vv)vv.addEventListener('resize',set);})();
 </script>
 <div id="printArea"></div>
 </body>
