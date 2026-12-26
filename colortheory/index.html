@@ -1238,14 +1238,19 @@ dialog.wide{max-width:860px;width:96vw}
 .pbsw .pbn{font-weight:800;font-size:15px;line-height:1.2;word-break:break-word}
 .pbsw small{display:block;font-size:12px;opacity:.85;margin-top:2px}
 .pbsw .otag{align-self:flex-start;margin-top:6px}
-.pbsw .pbb{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:center;gap:4px;opacity:.0;transition:opacity .2s}
-.pbsw:hover .pbb,.pbsw.lk .pbb,.pbsw:focus-within .pbb{opacity:1}
+.pbsw .pbb{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:center;gap:4px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
+.pbsw.show .pbb{opacity:1;visibility:visible;pointer-events:auto}
+.pbsw.show{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #000a}
+.pbwrap{position:relative}
+.pbhint{position:absolute;left:50%;top:14px;transform:translate(-50%,-6px);z-index:4;background:#0d1116f0;color:#fff;border:1px solid #d4a64a;border-radius:999px;padding:9px 16px;font:600 13px Inter,sans-serif;white-space:nowrap;box-shadow:0 8px 22px #000c;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.pbhint.on{opacity:1;transform:translate(-50%,0)}
+.pbsw .pblk{position:absolute;top:8px;right:8px;font-size:14px;line-height:1;padding:5px 6px;border-radius:999px;background:#000a;pointer-events:none}.pbsw.show .pblk{display:none}
 .pbsw .pbb button{width:34px;height:34px;min-height:0!important;padding:0;border-radius:50%;background:#000a;border:1px solid #fff4;color:#fff;font-size:15px}
 .pbsw.lk .pbb [data-pblock]{background:#000a;border-color:currentColor}
 .pbsw.empty{background:repeating-linear-gradient(45deg,#ffffff08 0 10px,transparent 10px 20px);color:var(--muted);justify-content:center;text-align:center}
 .pbsave input{flex:1 1 200px}
-@media(hover:none){.pbsw .pbb{opacity:1}}
-@media(max-width:640px){.pbstrip{flex-direction:column;min-height:0}.pbsw{flex:none;min-height:74px;padding:10px 12px 10px 14px;justify-content:center}.pbsw .pbb{top:50%;transform:translateY(-50%);left:auto;right:8px;opacity:1}.pbsw .pbn,.pbsw small{padding-right:118px}.pbsw .otag{margin-top:4px}}
+
+@media(max-width:640px){.pbstrip{flex-direction:column;min-height:0}.pbsw{flex:none;min-height:74px;padding:10px 12px 10px 14px;justify-content:center}.pbsw .pbb{top:50%;transform:translateY(-50%);left:auto;right:8px}.pbsw .pbn,.pbsw small{padding-right:118px}.pbsw .otag{margin-top:4px}}
 .otag{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid;flex:none}
 .o-owned{color:#7fe0a0;border-color:#2c6b44;background:#0f2418}
 .o-list{color:var(--gold3);border-color:var(--gold2);background:#221a0a}
@@ -1517,7 +1522,7 @@ html.wheelFull #tab-wheel #wheelInfo{display:none!important}
     <div class="chips" id="pbStyle" role="group" aria-label="Palette style"></div>
     <div class="pbpick"><input id="pbQ" type="search" placeholder="Add a paint: name, color (white), brand or code digits" autocomplete="off"><label class="chk"><input type="checkbox" id="pbBuy"> Include paints to buy</label><label class="pbbrand">Brand<select id="pbBrand" aria-label="Palette brand"></select></label></div>
     <div id="pbHits" class="pbhits"></div>
-    <div id="pbStrip" class="pbstrip"></div>
+    <div class="pbwrap"><div id="pbStrip" class="pbstrip"></div><div id="pbHint" class="pbhint" role="status">👆 Double-tap a color to show its buttons</div></div>
     <div class="row pbsave"><button type="button" id="pbCopy">Copy list</button><input id="pbName" class="admin-only" placeholder="Name it, e.g., Frost Yeti" maxlength="60"><button type="button" class="primary admin-only" id="pbSave">Save as scheme</button></div>
   </div>
   <div class="card"><h2>Saved schemes &amp; recipes</h2><div id="saved"></div></div>
@@ -1615,7 +1620,7 @@ html.wheelFull #tab-wheel #wheelInfo{display:none!important}
 <footer class="sitefoot">
   <picture><source srcset="/colortheory/brand/wordmark-900.webp" type="image/webp"><img src="/colortheory/brand/wordmark-900.png" alt="Iron Yeti Studio" loading="lazy" width="900" height="859" onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove();this.src='brand/wordmark-900.png'"></picture>
   <p>Commissioned &amp; competition miniature painting</p>
-  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26k</span></small>
+  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26l</span></small>
   <div class="admin-only" style="margin-top:14px"><button id="kitOpen2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Brand kit</button></div>
 </footer>
 
@@ -2518,7 +2523,7 @@ $('#pSave').addEventListener('click',()=>{
 });
 /* ---------- palette builder (2026-12-26): Coolors-style. Lock what you like, regenerate the rest from paints you own ---------- */
 const PB_STYLES={auto:'Surprise me',analogous:'Analogous',complementary:'Complementary',split:'Split-complementary',triadic:'Triadic',tonal:'Tonal'};
-let pb={n:5,style:'auto',buy:false,slots:[]};
+let pb={n:5,style:'auto',buy:false,slots:[]},pbShow=-1;
 try{const x=JSON.parse(localStorage.getItem('forgePalette'));if(x&&Array.isArray(x.slots))pb=Object.assign(pb,x)}catch(e){}
 function pbKeep(){try{localStorage.setItem('forgePalette',JSON.stringify(pb))}catch(e){}}
 const pbOwnPool=()=>state.paints.filter(p=>p.qty>0&&brandOk(p.brand)&&!SUPPLY_TYPES.includes(p.type)&&!['Shade / Wash','Ink','Metallic','Colorshift'].includes(p.type)&&!p.colorUnknown&&/^#[0-9a-f]{6}$/i.test(p.hex||''));
@@ -2536,6 +2541,7 @@ function pbTargets(anchor,k,style,taken){
     out.push(rgbToHex(hslToRgb(hh,ss,clamp(lv[i],6,92))))}
   return{style,targets:out}}
 function pbGenerate(){
+  pbShow=-1;
   const useCat=pb.buy||!!brandPick;
   if(!pbOwnPool().length&&!useCat){toast('Add some paints to your Armoury first');return}
   if(useCat&&!CATALOG){loadCatalog().then(pbGenerate);return}
@@ -2561,7 +2567,7 @@ function renderPalette(){
   while(pb.slots.length<pb.n)pb.slots.push(null);pb.slots.length=pb.n;
   $('#pbStrip').innerHTML=pb.slots.map((s,i)=>{if(!s)return`<div class="pbsw empty"><small>Open slot<br>Generate or add a paint</small></div>`;
     const[h,ss,l]=rgbToHsl(hexToRgb(s.hex)),fg=l>58?'#111':'#fff',st=pbState(s);
-    return`<div class="pbsw${s.lock?' lk':''}" style="background:${s.hex};color:${fg}"><div class="pbb"><button data-pblock="${i}" aria-label="${s.lock?'Unlock':'Lock'} ${esc(s.name)}" title="${s.lock?'Unlock':'Lock'}">${s.lock?'🔒':'🔓'}</button><button data-pbnext="${i}" aria-label="Try the next closest paint" title="Next of the 3 closest">⇄${s._opts?`<sup>${s._k+1}/${s._opts.length}</sup>`:''}</button><button data-pbdel="${i}" aria-label="Remove" title="Remove">✕</button></div>
+    return`<div class="pbsw${s.lock?' lk':''}${pbShow===i?' show':''}" data-pbi="${i}" style="background:${s.hex};color:${fg}">${s.lock?'<span class="pblk" aria-label="Locked">🔒</span>':''}<div class="pbb"><button data-pblock="${i}" aria-label="${s.lock?'Unlock':'Lock'} ${esc(s.name)}" title="${s.lock?'Unlock':'Lock'}">${s.lock?'🔒':'🔓'}</button><button data-pbnext="${i}" aria-label="Try the next closest paint" title="Next of the 3 closest">⇄${s._opts?`<sup>${s._k+1}/${s._opts.length}</sup>`:''}</button><button data-pbdel="${i}" aria-label="Remove" title="Remove">✕</button></div>
       <div class="pbn">${esc(s.name)}</div><small>${esc(s.brand)}${s.brand?' · ':''}${esc(colorName(s.hex))}</small>${otag(st)}</div>`}).join('');
 }
 function pbHits(){
@@ -2584,9 +2590,17 @@ $('#pbBrand').addEventListener('change',e=>setBrand(e.target.value));
 function pbResetOpts(){pb.slots.forEach(s=>{if(s){delete s._opts;delete s._k}})}
 $('#pbBuy').addEventListener('change',e=>{pb.buy=e.target.checked;pbKeep();if(pb.buy)loadCatalog();pbHits()});
 $('#pbStyle').addEventListener('click',e=>{const b=e.target.closest('[data-pbs]');if(!b)return;pb.style=b.dataset.pbs;pbKeep();renderPalette();pbGenerate()});
+let pbTap={i:-1,t:0},pbHintT=0;
+function pbHideHint(){clearTimeout(pbHintT);const h=$('#pbHint');if(h)h.classList.remove('on')}
+function pbShowHint(){const h=$('#pbHint');if(!h||!pb.slots.some(Boolean))return;clearTimeout(pbHintT);h.classList.add('on');pbHintT=setTimeout(pbHideHint,5000)}
+$('#pbCard').addEventListener('click',e=>{if(e.target.closest('button,input,select,label'))pbHideHint()},true);
+$('#pbCard').addEventListener('dblclick',pbHideHint);
+$('#pbStrip').addEventListener('click',e=>{if(e.target.closest('.pbb'))return;const sw=e.target.closest('.pbsw[data-pbi]');if(!sw)return;const i=+sw.dataset.pbi,now=Date.now();
+  if(pbTap.i===i&&now-pbTap.t<400){pbHideHint();pbShow=pbShow===i?-1:i;pbTap={i:-1,t:0};renderPalette()}else pbTap={i,t:now}});
+document.addEventListener('click',e=>{if(pbShow<0||e.target.closest('#pbStrip'))return;pbShow=-1;try{renderPalette()}catch(x){}},true);
 $('#pbStrip').addEventListener('click',e=>{const l=e.target.closest('[data-pblock]'),n=e.target.closest('[data-pbnext]'),d=e.target.closest('[data-pbdel]');
   if(l){const s=pb.slots[+l.dataset.pblock];if(s)s.lock=!s.lock}
-  if(d)pb.slots[+d.dataset.pbdel]=null;
+  if(d){pb.slots[+d.dataset.pbdel]=null;pbShow=-1}
   if(n){const i=+n.dataset.pbnext,s=pb.slots[i];if(!s)return;
     if(!s._opts){const others=pb.slots.filter((x,k)=>x&&k!==i),same=(a,b)=>a.src===b.src&&(a.src==='own'?a.id===b.id:a.ci===b.ci);
       const first=Object.assign({},s);delete first._opts;delete first._k;
@@ -2818,7 +2832,8 @@ function openWheelPalette(seed){const card=$('#pbCard');if(!card)return;
   const dlg=$('#pbModal'),host=document.fullscreenElement||document.body;if(dlg.parentNode!==host)host.appendChild(dlg);$('#pbModalBody').appendChild(card);card.classList.add('inModal');
   try{$('#pbBrand').innerHTML=brandOptions();renderPalette()}catch(e){}
   if(!$('#pbModal').open){$('#pbModal').showModal();$('#pbModal').focus()}
-  if(cols.length&&(pb.slots.length<pb.n||pb.slots.some(x=>!x)))pbGenerate();}
+  if(cols.length&&(pb.slots.length<pb.n||pb.slots.some(x=>!x)))pbGenerate();
+  setTimeout(pbShowHint,300);}
 function syncPotsBtn(){const b=$('#wheelPots');if(!b)return;b.setAttribute('aria-pressed',String(wheelPots));b.classList.toggle('off',!wheelPots);b.title=wheelPots?'Hide paint pots':'Show paint pots';b.querySelector('span').textContent=wheelPots?'Pots':'Pots off'}
 $('#wheelPots').addEventListener('click',()=>{wheelPots=!wheelPots;try{localStorage.setItem('forgeWheelPots',wheelPots?'1':'0')}catch(e){}syncPotsBtn();drawWheel();toast(wheelPots?'Paint pots shown':'Paint pots hidden. Tap anywhere to pick a color')});
 syncPotsBtn();
@@ -2841,7 +2856,7 @@ async function startScan(){
   if(!navigator.mediaDevices?.getUserMedia){toast('Camera needs the https:// site on a phone browser');return}
   const hints=new Map();hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E,ZXing.BarcodeFormat.EAN_8]);
   reader=new ZXing.BrowserMultiFormatReader(hints);scanning=true;
-  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26k';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
+  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26l';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
   clearTimeout(window._scanSlow);window._scanSlow=setTimeout(()=>{if(scanning){$('#videoBox').classList.add('slow');$('#scanHint').textContent='Not catching it? Move back a little, add light, or type it in'}},15000);
   setTimeout(setupTorch,900);
   SCAN.n=0;SCAN.last={};$('#scanLast').innerHTML='';
@@ -3503,7 +3518,7 @@ $('#kitAll').addEventListener('click',async()=>{
 /* ---------- tabs & boot ---------- */
 var bootedTab=false;
 if(/^#(portfolio|gallery)$/i.test(location.hash))setTimeout(()=>go('gallery'),0);
-function go(tab){bootedTab=true;if(tab==='studio'&&!editable())tab='gallery';if(tab==='studio')setTimeout(renderStudio,0);$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));if(tab==='wheel')drawWheel();if(tab==='schemes')renderSchemes();if(tab==='gallery')renderGallery();if(tab==='scan')loadCatalog();if(tab!=='scan'&&scanning)stopScan();window.scrollTo({top:0})}
+function go(tab){bootedTab=true;if(tab==='studio'&&!editable())tab='gallery';if(tab==='studio')setTimeout(renderStudio,0);$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+tab));if(tab==='wheel')drawWheel();if(tab==='schemes'){renderSchemes();setTimeout(pbShowHint,300)}if(tab==='gallery')renderGallery();if(tab==='scan')loadCatalog();if(tab!=='scan'&&scanning)stopScan();window.scrollTo({top:0})}
 /* Scan opens straight to the camera: one tap from the nav bar or a Scan button */
 function openScan(){go('scan');if(scanning)return;let n=0;const tryStart=()=>{if(window.ZXing){startScan();return}if(++n<25)setTimeout(tryStart,200);else toast('Scanner still loading — tap Scan a barcode')};tryStart()}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;if(b.dataset.tab==='scan')openScan();else go(b.dataset.tab)});
