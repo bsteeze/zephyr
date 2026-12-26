@@ -1857,9 +1857,10 @@ const spectrum=list=>[...list].sort((a,b)=>specKey(a)-specKey(b));
 /* ---------- smart search (2026-12-26): words in any order, partial words, color families, partial codes ---------- */
 // "white" finds Immaculate White and any near-white pot; "4417" finds codes/UPCs containing those digits (dots and dashes ignored); one typo forgiven on longer words.
 const COLOR_WORDS={grey:'gray',gray:'gray',silver:'silver',gold:'gold',bronze:'bronze',copper:'copper'};
-function colorTags(hex){if(!/^#[0-9a-f]{6}$/i.test(hex||''))return'';const[h,s,l]=rgbToHsl(hexToRgb(hex));const t=[colorName(hex),family(hex)];
-  if(l>82&&s<35)t.push('white');if(l<14)t.push('black');if(l>=14&&l<=86&&(s<12||(s<20&&l>20)))t.push('grey gray neutral');
-  if(l>70&&s>=35)t.push('light pastel');if(l<30&&l>=10)t.push('dark deep');if(s>70&&l>35&&l<65)t.push('bright vivid');
+function colorTags(hex){if(!/^#[0-9a-f]{6}$/i.test(hex||''))return'';const[L,A,B]=lab(hex),C=Math.hypot(A,B);const t=[colorName(hex),family(hex)];
+  // CIELAB: L* = lightness as the eye sees it, C* = how colorful. White = very light AND nearly colorless.
+  if(L>88&&C<12)t.push('white');if(L<20&&C<14)t.push('black');if(L>=20&&L<=88&&C<10)t.push('grey gray neutral');
+  if(L>75&&C>=12)t.push('light pastel');if(L<35&&L>=12)t.push('dark deep');if(C>55)t.push('bright vivid');
   return t.join(' ').toLowerCase()}
 function lev1(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++e>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1}
 function searchIndex(name,extra,hex,codes){const n=String(name||'').toLowerCase();return{name:n,text:(n+' '+String(extra||'').toLowerCase()),color:colorTags(hex),digits:String(codes||'').replace(/[^0-9]/g,' ').replace(/\s+/g,' '),dense:String(codes||'').replace(/[^0-9a-z]/gi,'').toLowerCase(),toks:(n+' '+String(extra||'').toLowerCase()).split(/[^a-z0-9]+/).filter(x=>x.length>3)}}
@@ -1872,7 +1873,7 @@ function searchScore(ix,q){const words=String(q||'').toLowerCase().split(/\s+/).
     else if(w.length>=5&&ix.toks.some(t=>lev1(t,w)))s=1;
     if(!s)return 0;sc+=s}
   return sc}
-const paintIx=p=>p._ix&&p._ix.k===p.name+p.hex+(p.brand||'')+(p.upc||'')?p._ix:(Object.defineProperty(p,'_ix',{value:Object.assign(searchIndex(p.name,[p.brand,p.line,p.hex,p.notes,p.thin,p.type,attrs(p).finish,attrs(p).chem,attrs(p).app].join(' '),p.hex,[p.upc,p.notes].join(' ')),{k:p.name+p.hex+(p.brand||'')+(p.upc||'')}),configurable:true,writable:true}),p._ix);
+const paintIx=p=>p._ix&&p._ix.k===p.name+p.hex+(p.brand||'')+(p.upc||'')?p._ix:(Object.defineProperty(p,'_ix',{value:Object.assign(searchIndex(p.name,[p.brand,p.line,p.hex,p.type,attrs(p).finish,attrs(p).chem,attrs(p).app,(String(p.notes||'').match(/\b(?:code|sku|item)\s*[:#]?\s*[A-Z0-9][A-Z0-9.\-]{2,}/gi)||[]).join(' ')].join(' '),p.hex,[p.upc,(String(p.notes||'').match(/[A-Z]{0,4}[\-.]?\d[\d.\-]{1,}/gi)||[]).join(' ')].join(' ')),{k:p.name+p.hex+(p.brand||'')+(p.upc||'')}),configurable:true,writable:true}),p._ix);
 const catIx=c=>c._ix||(c._ix=searchIndex(c.name,c.brand+' '+(c.line||'')+' '+(c.code||''),c.hex,c.code));
 
 /* ---------- state ---------- */
