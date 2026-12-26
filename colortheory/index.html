@@ -1643,7 +1643,7 @@ html.wheelFull #tab-wheel #wheelInfo{display:none!important}
 <footer class="sitefoot">
   <picture><source srcset="/colortheory/brand/wordmark-900.webp" type="image/webp"><img src="/colortheory/brand/wordmark-900.png" alt="Iron Yeti Studio" loading="lazy" width="900" height="859" onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove();this.src='brand/wordmark-900.png'"></picture>
   <p>Commissioned &amp; competition miniature painting</p>
-  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26m</span></small>
+  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26n</span></small>
   <div class="admin-only" style="margin-top:14px"><button id="kitOpen2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Brand kit</button></div>
 </footer>
 
@@ -1656,7 +1656,7 @@ html.wheelFull #tab-wheel #wheelInfo{display:none!important}
     <canvas id="eyePhoto" class="hidden"></canvas>
     <div class="eyeRing" id="eyeRing"><i></i></div>
     <div class="eyeEmpty hidden" id="eyeEmpty"><button type="button" class="primary" id="eyeLoad">Choose a photo</button><small>Client reference, box art, a finished model…</small></div>
-    <div class="eyeTools"><button type="button" id="eyeFreeze">Freeze</button><button type="button" id="eyeNew">New photo</button><button type="button" id="eyeWhite" title="Point at something white, then tap to correct for room lighting">Tap white</button></div>
+    <div class="eyeTools"><button type="button" id="eyeFreeze">Freeze</button><button type="button" id="eyeNew">New photo</button><button type="button" id="eyeWhite" title="Aim the ring at plain white paper, then tap">Set white balance</button></div>
   </div>
   <div class="eyePal hidden" id="eyePal"></div>
   <div class="eyeRead" id="eyeRead"></div>
@@ -2852,7 +2852,7 @@ function eyeMatches(hex){const own=nearest(hex).filter(x=>brandOk(x.p.brand)).sl
 function eyeRender(){const el=$('#eyeRead'),hex=EYE.hex;
   if(!hex){el.innerHTML=`<p class="tip">${EYE.mode==='live'?'Aim the ring at a color.':'Tap the photo to read a color, or use the main colors above.'}</p>`;return}
   const{own,buy}=eyeMatches(hex);
-  el.innerHTML=`<div class="eyeTop"><span class="s" style="background:${hex}"></span><div style="flex:1;min-width:0"><h3>${esc(colorName(hex))}</h3><small class="mono">${hex}${EYE.gain.some(g=>Math.abs(g-1)>.02)?' · lighting corrected':''}</small></div></div>
+  el.innerHTML=`<div class="eyeTop"><span class="s" style="background:${hex}"></span><div style="flex:1;min-width:0"><h3>${esc(colorName(hex))}</h3><small class="mono">${hex}${EYE.gain.some(g=>Math.abs(g-1)>.02)?' · white balanced':''}</small></div></div>
     ${own.length?own.map(x=>nearHtml(x)).join(''):'<p class="tip">You don’t own anything close yet.</p>'}
     ${buy?`<span class="lbl">Closest to buy${brandPick?' in this brand':''}</span>`+catRow({c:buy,st:ownState(buy)}):''}
     <div class="eyeActs"><button type="button" data-eyeact="wheel">Show on wheel</button><button type="button" data-eyeact="mix">Mix it from my paints</button><button type="button" class="primary" data-eyeact="pal">Add to palette</button></div>`}
@@ -2898,7 +2898,7 @@ $('#eyeDialog').addEventListener('click',e=>{
   if(e.target.closest('#eyeLoad,#eyeNew')){$('#eyeFile').click();return}
   if(e.target.closest('#eyeFreeze')){EYE.frozen=!EYE.frozen;const v=$('#eyeVideo');EYE.frozen?v.pause():v.play().catch(()=>{});$('#eyeFreeze').textContent=EYE.frozen?'Resume':'Freeze';$('#eyeFreeze').classList.toggle('on',EYE.frozen);return}
   if(e.target.closest('#eyeWhite')){const v=$('#eyeVideo');if(!v.videoWidth)return;const w=160,h=Math.round(160*v.videoHeight/v.videoWidth);eyeCv.width=w;eyeCv.height=h;eyeCtx.drawImage(v,0,0,w,h);
-    const raw=eyeAvg(eyeCtx,w>>1,h>>1,4);if(Math.min(...raw)<60){toast('Aim the ring at something white, like paper, then tap again');return}EYE.gain=raw.map(c=>clamp(242/c,.6,1.8));$('#eyeWhite').classList.add('on');toast('Lighting corrected. Colors read truer now');return}
+    const raw=eyeAvg(eyeCtx,w>>1,h>>1,4);if(Math.min(...raw)<60){toast('Aim the ring at plain white paper, then tap Set white balance');return}EYE.gain=raw.map(c=>clamp(242/c,.6,1.8));$('#eyeWhite').classList.add('on');$('#eyeWhite').textContent='White balance ✓';toast('White balance set for this light');return}
   const pi=e.target.closest('[data-epi]');if(pi){const o=EYE.pal[+pi.dataset.epi];if(o){EYE.hex=o.hex;eyeRender()}return}
   const n=e.target.closest('.near');if(n&&!n.classList.contains('cat')&&n.dataset.id){openPaint(byId(n.dataset.id));return}
   const ac=e.target.closest('[data-addcat]');if(ac){addToList(CATALOG[+ac.dataset.addcat],'from Color Eye');eyeRender();return}
@@ -2970,7 +2970,7 @@ async function startScan(){
   if(!navigator.mediaDevices?.getUserMedia){toast('Camera needs the https:// site on a phone browser');return}
   const hints=new Map();hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E,ZXing.BarcodeFormat.EAN_8]);
   reader=new ZXing.BrowserMultiFormatReader(hints);scanning=true;
-  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26m';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
+  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26n';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
   clearTimeout(window._scanSlow);window._scanSlow=setTimeout(()=>{if(scanning){$('#videoBox').classList.add('slow');$('#scanHint').textContent='Not catching it? Move back a little, add light, or type it in'}},15000);
   setTimeout(setupTorch,900);
   SCAN.n=0;SCAN.last={};$('#scanLast').innerHTML='';
