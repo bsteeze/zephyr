@@ -1271,6 +1271,9 @@ dialog.wide{max-width:860px;width:96vw}
 .figscheme .fsOpen{justify-content:flex-start!important;min-height:0!important;border-radius:0!important;width:auto!important;text-transform:none!important;letter-spacing:0!important;font-weight:400!important}
 .uoCard{border-radius:12px!important;justify-content:flex-start!important;align-items:stretch!important;text-transform:none!important;letter-spacing:0!important;font-weight:400!important;background:linear-gradient(180deg,#1d2228,#12151a)!important;height:auto!important}
 .uoCard::before,.uoCard::after{display:none!important}
+@media(max-width:699px){
+  .dhead{padding-top:calc(16px + env(safe-area-inset-top))!important;padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important}
+}
 </style>
 </head>
 <body>
@@ -1495,7 +1498,7 @@ dialog.wide{max-width:860px;width:96vw}
 <!-- Theme dialog -->
 <dialog id="themeDialog">
   <form method="dialog">
-    <div class="dhead steel"><div><h2 id="thTitle">New group</h2><span id="thSub">A project, army, client or commission</span></div><button value="cancel" class="x"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dhead steel"><div><h2 id="thTitle">New group</h2><span id="thSub">A project, army, client or commission</span></div><button value="cancel" class="x" formnovalidate><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="dbody">
       <label>Group name<input id="th_name" placeholder="e.g., Alani · Ultramarines 2nd Company"></label>
       <label>Faction / game<input id="th_faction" list="factionList" placeholder="Start typing — or write your own"></label>
@@ -1508,7 +1511,7 @@ dialog.wide{max-width:860px;width:96vw}
 </dialog>
 <!-- Move dialog -->
 <dialog id="studioDialog"><form method="dialog">
-  <div class="dhead steel"><div><h2>Studio info</h2><span>Shown at the top of the public portfolio</span></div><button value="cancel" class="x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dhead steel"><div><h2>Studio info</h2><span>Shown at the top of the public portfolio</span></div><button value="cancel" class="x" formnovalidate aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dbody">
     <label>Studio name<input id="st_name" maxlength="60"></label>
     <label>Tagline<input id="st_tag" maxlength="120" placeholder="Commissioned miniature painting · Bronze, Silver and Gold tiers"></label>
@@ -1518,18 +1521,18 @@ dialog.wide{max-width:860px;width:96vw}
   <div class="dfoot"><span></span><button type="button" class="primary" id="st_save">Save</button></div>
 </form></dialog>
 <dialog id="propDocDialog" class="wide"><form method="dialog">
-  <div class="dhead steel"><div><h2>Proposal</h2><span>Print it, or choose “Save as PDF” in the print screen to send it</span></div><button value="cancel" class="x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dhead steel"><div><h2>Proposal</h2><span>Print it, or choose “Save as PDF” in the print screen to send it</span></div><button value="cancel" class="x" formnovalidate aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dbody"><div id="propDocBody"></div></div>
   <div class="dfoot"><span></span><button type="button" class="primary" id="propPrint">Print / save PDF</button></div>
 </form></dialog>
 <dialog id="moveDialog"><form method="dialog">
-  <div class="dhead steel"><div><h2 id="mvTitle">Move</h2><span>Pick where it should live</span></div><button value="cancel" class="x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dhead steel"><div><h2 id="mvTitle">Move</h2><span>Pick where it should live</span></div><button value="cancel" class="x" formnovalidate aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dbody"><label>Move into<select id="mvTarget"></select></label></div>
   <div class="dfoot"><span></span><button type="button" class="primary" id="mvGo">Move here</button></div>
 </form></dialog>
 <!-- Brand kit -->
 <dialog id="kitDialog"><form method="dialog">
-  <div class="dhead steel"><img src="/colortheory/brand/cog-256.webp" alt="" class="dcog" onerror="this.remove()"><div style="flex:1"><h2>Brand Kit</h2><span>Iron Yeti Studio logo files · tap to download</span></div><button value="cancel" class="x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dhead steel"><img src="/colortheory/brand/cog-256.webp" alt="" class="dcog" onerror="this.remove()"><div style="flex:1"><h2>Brand Kit</h2><span>Iron Yeti Studio logo files · tap to download</span></div><button value="cancel" class="x" formnovalidate aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dbody"><div class="kitgrid" id="kitGrid"></div>
     <p class="tip" style="font-size:12px">Tip: use the transparent files on dark backgrounds. For white shirts or stickers, use “Cog badge for light backgrounds”.</p></div>
   <div class="dfoot"><span class="kitsum" id="kitSum"></span><button type="button" class="primary" id="kitAll"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download all (.zip)</button></div>
@@ -1537,7 +1540,7 @@ dialog.wide{max-width:860px;width:96vw}
 <!-- Forge Master unlock -->
 <dialog id="pinDialog">
   <form method="dialog">
-    <div class="dhead steel"><img src="/colortheory/brand/cog-256.webp" alt="" class="dcog" onerror="this.remove()"><div style="flex:1"><h2>Forge Master</h2><span>Enter the PIN to unlock editing on this device</span></div><button value="cancel" class="x"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dhead steel"><img src="/colortheory/brand/cog-256.webp" alt="" class="dcog" onerror="this.remove()"><div style="flex:1"><h2>Forge Master</h2><span>Enter the PIN to unlock editing on this device</span></div><button value="cancel" class="x" formnovalidate><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="dbody">
       <label>PIN<input id="pinEntry" type="password" autocomplete="current-password" inputmode="text"></label>
       <div id="pinMsg" class="tip"></div>
@@ -1553,7 +1556,7 @@ dialog.wide{max-width:860px;width:96vw}
   <form method="dialog" id="paintForm">
     <div class="dhead" id="dHead">
       <div><h2 id="dTitle">New paint</h2><span id="dSub"></span></div>
-      <button value="cancel" class="x" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button value="cancel" class="x" formnovalidate aria-label="Close"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="dbody">
       <div id="dFound" class="found hidden"></div>
@@ -3364,6 +3367,9 @@ document.body.dataset.mode=MODE;renderAll();syncBoot();$('#yr').textContent=new 
 
 
 
+
+/* Close buttons always close, even when a form inside the window has empty required fields */
+document.addEventListener('click',e=>{const x=e.target.closest('dialog .dhead .x, dialog button[value="cancel"]');if(!x)return;const d=x.closest('dialog');if(d&&d.open){e.preventDefault();d.close()}});
 </script>
 <div id="printArea"></div>
 </body>
