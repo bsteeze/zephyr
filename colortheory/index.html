@@ -1275,6 +1275,11 @@ dialog.wide{max-width:860px;width:96vw}
   .dhead{padding-top:calc(16px + env(safe-area-inset-top))!important;padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important}
 }
 @media(max-width:699px){html.kbOpen .tabs{display:none!important}html.kbOpen .wheelinfo{bottom:calc(8px + var(--vvb,0px))!important}}
+.scanfoot{flex-wrap:wrap}
+#scanMulti.on{background:var(--ice)!important;color:#0b0c0e!important;border-color:var(--ice)!important;font-weight:700}
+.scanLast{position:absolute;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;background:#000c;border-radius:12px;padding:8px 10px;color:#fff;font-size:14px}
+.scanLast:empty{display:none}.scanLast .s{width:30px;height:30px;border-radius:8px;flex:none}.scanLast small{color:#c9c4b8}
+.scanLast .n{background:var(--ice);color:#000;font-weight:800;border-radius:12px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px;flex:none}
 </style>
 </head>
 <body>
@@ -1427,7 +1432,7 @@ dialog.wide{max-width:860px;width:96vw}
 <section id="tab-scan" class="tab">
   <div class="card">
     <h2>Requisition a paint</h2>
-    <div class="video" id="videoBox"><video id="video" playsinline muted></video><div class="frame"></div><div class="laser"></div><div class="scanbar"><b id="scanHint">Point at the barcode on the pot</b><button type="button" class="scanx" id="scanClose" aria-label="Close scanner"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scanfoot"><button type="button" id="scanTorch2" class="hidden"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4l-2 3v11h-2V10L9 7z"/><path d="M9 5h6"/></svg>Light</button><button type="button" id="scanManual">Type it in instead</button></div></div>
+    <div class="video" id="videoBox"><video id="video" playsinline muted></video><div class="frame"></div><div class="laser"></div><div class="scanbar"><b id="scanHint">Point at the barcode on the pot</b><button type="button" class="scanx" id="scanClose" aria-label="Close scanner"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scanfoot"><button type="button" id="scanTorch2" class="hidden"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4l-2 3v11h-2V10L9 7z"/><path d="M9 5h6"/></svg>Light</button><button type="button" id="scanCam" class="hidden" aria-label="Switch camera"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2"/><path d="M14 9v2h2M10 17v-2H8"/></svg>Camera</button><button type="button" id="scanMulti" class="on">Scan many</button><button type="button" id="scanManual">Type it in</button></div><div id="scanLast" class="scanLast"></div></div>
     <div class="scanrow"><button class="primary big" id="scanBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M8 8v8M11 8v8M13.5 8v8M16 8v8"/></svg>Scan a barcode</button><button class="torch" id="torchBtn" title="Flashlight"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4l-2 3v11h-2V10L9 7z"/><path d="M9 5h6"/></svg></button></div>
     <div class="row">
       <label>…or type the UPC / EAN<input id="upcIn" inputmode="numeric" placeholder="e.g., 5011921026111"></label>
@@ -2457,13 +2462,47 @@ async function startScan(){
   if(!navigator.mediaDevices?.getUserMedia){toast('Camera needs the https:// site on a phone browser');return}
   const hints=new Map();hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E,ZXing.BarcodeFormat.EAN_8]);
   reader=new ZXing.BrowserMultiFormatReader(hints);scanning=true;
-  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Point at the barcode on the pot';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
-  clearTimeout(window._scanSlow);window._scanSlow=setTimeout(()=>{if(scanning){$('#videoBox').classList.add('slow');$('#scanHint').textContent='Not catching it? Add light, or type it in'}},15000);
+  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
+  clearTimeout(window._scanSlow);window._scanSlow=setTimeout(()=>{if(scanning){$('#videoBox').classList.add('slow');$('#scanHint').textContent='Not catching it? Move back a little, add light, or type it in'}},15000);
   setTimeout(setupTorch,900);
-  try{await reader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}}},$('#video'),res=>{if(res&&scanning){const code=res.getText();stopScan();onCode(code);setTimeout(()=>$('#scanStatus').scrollIntoView({behavior:'smooth',block:'center'}),150)}})}
+  SCAN.n=0;SCAN.last={};$('#scanLast').innerHTML='';
+  try{await reader.decodeFromConstraints(await camConstraints(),$('#video'),res=>{if(!res||!scanning)return;const code=cleanUpc(res.getText()),now=Date.now();
+      if(SCAN.last[code]&&now-SCAN.last[code]<2500)return;SCAN.last[code]=now;
+      if(!SCAN.multi){stopScan();onCode(code);setTimeout(()=>$('#scanStatus').scrollIntoView({behavior:'smooth',block:'center'}),150);return}
+      SCAN.n++;scanBeep();onCode(code)});
+    setTimeout(afterCamStart,400)}
   catch(err){stopScan();$('#scanStatus').textContent='Couldn’t open the camera. Allow camera access for this site, or type the code below.';$('#upcIn').scrollIntoView({block:'center'})}
 }
 let torchOn=false;
+/* ---- Scanner: best back camera, sharper picture, scan-many mode ---- */
+const SCAN={multi:(()=>{try{return localStorage.getItem('scanMulti')!=='0'}catch(e){return true}})(),n:0,last:{},cams:[],retried:false};
+const camRank=l=>{l=(l||'').toLowerCase();if(/front|user|face/.test(l))return -1;
+  if(/triple/.test(l))return 100;if(/dual wide/.test(l))return 90;if(/dual/.test(l))return 80;   /* iPhone virtual cameras switch to macro up close */
+  if(/ultra|wide angle|tele|depth|infrared/.test(l))return 10;
+  if(/back camera$|^back camera|camera2 0|camera 0/.test(l))return 60;if(/back|rear|environment/.test(l))return 50;return 20};
+async function listBackCams(){try{const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='videoinput');return d.filter(x=>camRank(x.label)>=0).sort((a,b)=>camRank(b.label)-camRank(a.label))}catch(e){return[]}}
+const camSaved=()=>{try{return localStorage.getItem('scanCam')||''}catch(e){return''}};
+async function camConstraints(){
+  SCAN.cams=await listBackCams();const saved=camSaved(),labelled=SCAN.cams.some(c=>c.label);
+  const pick=labelled?(SCAN.cams.find(c=>c.deviceId===saved)||SCAN.cams[0]):null;
+  const v={width:{ideal:1920},height:{ideal:1080},advanced:[{focusMode:'continuous'}]};
+  if(pick)v.deviceId={exact:pick.deviceId};else v.facingMode={ideal:'environment'};
+  return{video:v};
+}
+async function afterCamStart(){
+  const t=camTrack();if(!t)return;
+  try{const c=t.getCapabilities?t.getCapabilities():{};const adv={};
+    if(c.focusMode&&c.focusMode.includes('continuous'))adv.focusMode='continuous';
+    const lab=(t.label||'').toLowerCase();
+    if(c.zoom&&!/triple|dual wide/.test(lab))adv.zoom=Math.min(c.zoom.max,Math.max(c.zoom.min,1.8));   /* hold the pot farther back, where it can focus */
+    if(Object.keys(adv).length)await t.applyConstraints({advanced:[adv]});}catch(e){}
+  /* first run: camera names only appear after permission, so switch to the best one once */
+  if(!SCAN.retried){SCAN.retried=true;const cams=await listBackCams();SCAN.cams=cams;const best=cams[0],cur=t.getSettings?t.getSettings().deviceId:'';
+    if(best&&best.label&&cur&&best.deviceId!==cur&&!camSaved()){try{localStorage.setItem('scanCam',best.deviceId)}catch(e){}restartScan();return}}
+  $('#scanCam').classList.toggle('hidden',SCAN.cams.length<2);
+}
+function restartScan(){if(!scanning)return;try{reader&&reader.reset()}catch(e){}scanning=false;setTimeout(startScan,150)}
+let _ac;function scanBeep(){try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();const o=_ac.createOscillator(),g=_ac.createGain();o.frequency.value=1250;g.gain.value=.06;o.connect(g);g.connect(_ac.destination);o.start();o.stop(_ac.currentTime+.08)}catch(e){}navigator.vibrate?.(40)}
 function camTrack(){const s=$('#video').srcObject;return s&&s.getVideoTracks?s.getVideoTracks()[0]:null}
 function setupTorch(){const t=camTrack(),b=$('#torchBtn');torchOn=false;b.classList.remove('ok');try{if(t&&t.getCapabilities&&t.getCapabilities().torch){b.classList.add('ok');b.style.display='inline-block';$('#scanTorch2').classList.remove('hidden')}}catch(e){}}
 $('#torchBtn').addEventListener('click',async()=>{const t=camTrack();if(!t)return;try{torchOn=!torchOn;await t.applyConstraints({advanced:[{torch:torchOn}]});$('#torchBtn').classList.toggle('lit',torchOn)}catch(e){toast('Flashlight not available')}});
@@ -3377,6 +3416,18 @@ document.addEventListener('click',e=>{const x=e.target.closest('dialog .dhead .x
   const vv=window.visualViewport,kbBig=()=>vv?(innerHeight-vv.height-vv.offsetTop)>120:false;
   let t;const set=()=>{clearTimeout(t);t=setTimeout(()=>root.classList.toggle('kbOpen',isText(document.activeElement)||kbBig()),60)};
   document.addEventListener('focusin',set);document.addEventListener('focusout',set);if(vv)vv.addEventListener('resize',set);})();
+
+$('#scanCam').addEventListener('click',()=>{const t=camTrack(),cur=t&&t.getSettings?t.getSettings().deviceId:'',L=SCAN.cams;if(L.length<2)return;
+  const i=Math.max(0,L.findIndex(c=>c.deviceId===cur)),nx=L[(i+1)%L.length];try{localStorage.setItem('scanCam',nx.deviceId)}catch(e){}
+  toast((nx.label||'Next camera').replace(/^Back /,''));restartScan()});
+function syncMultiBtn(){const b=$('#scanMulti');b.classList.toggle('on',SCAN.multi);b.textContent=SCAN.multi?'Scan many: on':'Scan many: off'}
+$('#scanMulti').addEventListener('click',()=>{SCAN.multi=!SCAN.multi;try{localStorage.setItem('scanMulti',SCAN.multi?'1':'0')}catch(e){}syncMultiBtn();toast(SCAN.multi?'Camera stays open: scan pot after pot':'Camera closes after each scan')});
+syncMultiBtn();
+/* while scanning many, mirror each result onto the camera screen; stop if the app needs an answer */
+new MutationObserver(()=>{if(!scanning||!SCAN.multi)return;const st=$('#scanStatus'),hit=st.querySelector('.hit');
+  if(typeof pendingUpc!=='undefined'&&pendingUpc){stopScan();toast('New barcode: pick which paint it is');setTimeout(()=>st.scrollIntoView({behavior:'smooth',block:'center'}),150);return}
+  if(hit){$('#scanLast').innerHTML=`<span class="n">${SCAN.n}</span>${hit.innerHTML}`;$('#scanHint').textContent='Got it. Next pot!'}
+}).observe($('#scanStatus'),{childList:true,subtree:true});
 </script>
 <div id="printArea"></div>
 </body>
