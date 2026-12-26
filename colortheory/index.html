@@ -1242,6 +1242,29 @@ dialog.wide{max-width:860px;width:96vw}
 .pbsw.show .pbb{opacity:1;visibility:visible;pointer-events:auto}
 .pbsw.show{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #000a}
 .pbwrap{position:relative}
+.pbeye{display:inline-flex;align-items:center;gap:6px}.pbeye .ico{width:16px;height:16px}
+#eyeDialog{width:min(980px,96vw);padding:0}#eyeDialog::backdrop{background:#000c}#eyeDialog:focus{outline:none}
+.eyeHead{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.eyeHead b{font-size:16px}.eyeHead .seg{margin:0 auto;display:flex;gap:4px;background:#0b0d10;border:1px solid var(--line);border-radius:999px;padding:3px}
+.eyeHead .seg button{border-radius:999px;padding:7px 14px;font-size:13px;background:transparent;border:0;box-shadow:none}.eyeHead .seg button.on{background:#1f4f86;color:#fff}
+#eyeClose{width:38px;height:38px;border-radius:50%;padding:0}
+.eyeStage{position:relative;background:#000;display:flex;justify-content:center;align-items:center;min-height:240px;max-height:58vh;overflow:hidden}
+#eyeVideo,#eyePhoto{display:block;max-width:100%;max-height:58vh;object-fit:contain}#eyePhoto{cursor:crosshair;touch-action:none}
+.eyeRing{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #000;pointer-events:none}
+.eyeRing i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #000}
+.eyeStage.photo .eyeRing{display:none}.eyeStage.photo.picked .eyeRing{display:block;transition:none}
+.eyeEmpty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted)}
+.eyeTools{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.eyeTools button{background:#0d1116d9;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px}
+.eyeTools button.on{border-color:#d4a64a;color:#ffd98a}.eyeStage.photo #eyeFreeze,.eyeStage.photo #eyeWhite,.eyeStage:not(.photo) #eyeNew{display:none}
+.eyePal{display:flex;gap:8px;padding:12px 14px 0;flex-wrap:wrap;align-items:stretch}
+.eyePal .ep{flex:1 1 120px;min-width:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0e1115;text-align:left;padding:0;cursor:pointer}
+.eyePal .ep i{display:block;height:44px}.eyePal .ep:focus-visible{outline:2px solid #d4a64a}.eyePal .ep span{display:block;padding:6px 8px;font-size:12px;line-height:1.3;color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eyePal .ep small{font-weight:400}
+@media(max-width:699px){.eyePal .ep{flex:1 1 30%}.eyePal .ep i{height:34px}}.eyePal .ep small{display:block;color:var(--muted)}
+.eyePal .epGo{flex:1 1 100%}
+.eyeRead{padding:12px 14px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.eyeTop{display:flex;align-items:center;gap:12px}.eyeTop .s{width:54px;height:54px;border-radius:12px;border:2px solid #fff3;flex:0 0 auto}
+.eyeTop h3{margin:0;font-size:18px}.eyeTop small{color:var(--muted)}
+.eyeActs{display:flex;flex-wrap:wrap;gap:6px}.eyeActs button{padding:8px 14px;font-size:13px}
 .pbhint{position:absolute;left:50%;top:14px;transform:translate(-50%,-6px);z-index:4;background:#0d1116f0;color:#fff;border:1px solid #d4a64a;border-radius:999px;padding:9px 16px;font:600 13px Inter,sans-serif;white-space:nowrap;box-shadow:0 8px 22px #000c;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 .pbhint.on{opacity:1;transform:translate(-50%,0)}
 .pbsw .pblk{position:absolute;top:8px;right:8px;font-size:14px;line-height:1;padding:5px 6px;border-radius:999px;background:#000a;pointer-events:none}.pbsw.show .pblk{display:none}
@@ -1468,7 +1491,7 @@ html.wheelFull #tab-wheel #wheelInfo{display:none!important}
 
 <!-- WHEEL -->
 <section id="tab-wheel" class="tab">
-  <div class="wheelbar"><div class="chipcar" id="wheelCar"><button type="button" class="carBtn prev" aria-label="Scroll left">‹</button><div class="chips wheelchips" id="wheelChips"></div><button type="button" class="carBtn next" aria-label="Scroll right">›</button></div><div class="wtools"><button type="button" id="wheelPots" aria-pressed="true" title="Hide paint pots"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="10" height="11" rx="2"/><rect x="9" y="5" width="6" height="4" rx="1"/><path class="potsOff" d="M3 3l18 18"/></svg><span>Pots</span></button><button type="button" id="wheelPal" title="Build a palette from the wheel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="8.5" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/><path d="M20 5v14"/></svg><span>Palette</span></button><button type="button" id="wheelFs" title="Full screen" aria-label="Full screen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fsOn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fsOff" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fsTxt">Full screen</span></button></div></div>
+  <div class="wheelbar"><div class="chipcar" id="wheelCar"><button type="button" class="carBtn prev" aria-label="Scroll left">‹</button><div class="chips wheelchips" id="wheelChips"></div><button type="button" class="carBtn next" aria-label="Scroll right">›</button></div><div class="wtools"><button type="button" id="wheelEye" title="Color Eye: pick colors with the camera or a photo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Color Eye</span></button><button type="button" id="wheelPots" aria-pressed="true" title="Hide paint pots"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="10" height="11" rx="2"/><rect x="9" y="5" width="6" height="4" rx="1"/><path class="potsOff" d="M3 3l18 18"/></svg><span>Pots</span></button><button type="button" id="wheelPal" title="Build a palette from the wheel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="8.5" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/><path d="M20 5v14"/></svg><span>Palette</span></button><button type="button" id="wheelFs" title="Full screen" aria-label="Full screen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fsOn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fsOff" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fsTxt">Full screen</span></button></div></div>
   <div class="wheelwrap">
     <div class="wheelstage"><canvas id="wheel" aria-label="Color wheel of your paints"></canvas><div id="wheelPicks" class="wpicks"></div><button type="button" id="wheelPalFab" class="primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="8.5" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/><path d="M20 5v14"/></svg>Build a palette</button></div>
     <div class="card wheelinfo" id="wheelInfo"><button class="wgrip" id="wheelGrip" aria-label="Show or hide details"><i></i></button><button class="wclose" id="wheelClose" aria-label="Close details"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="wheelSide"></div></div>
@@ -1520,7 +1543,7 @@ html.wheelFull #tab-wheel #wheelInfo{display:none!important}
       <button type="button" class="primary" id="pbGo">Generate</button></div></div>
     <p class="tip">Pick a few paints you love, lock them, then hit <b>Generate</b> (or the space bar) until the rest clicks. The forge fills the open slots from your Armoury.</p>
     <div class="chips" id="pbStyle" role="group" aria-label="Palette style"></div>
-    <div class="pbpick"><input id="pbQ" type="search" placeholder="Add a paint: name, color (white), brand or code digits" autocomplete="off"><label class="chk"><input type="checkbox" id="pbBuy"> Include paints to buy</label><label class="pbbrand">Brand<select id="pbBrand" aria-label="Palette brand"></select></label></div>
+    <div class="pbpick"><input id="pbQ" type="search" placeholder="Add a paint: name, color (white), brand or code digits" autocomplete="off"><label class="chk"><input type="checkbox" id="pbBuy"> Include paints to buy</label><button type="button" id="pbEye" class="pbeye"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>From camera or photo</button><label class="pbbrand">Brand<select id="pbBrand" aria-label="Palette brand"></select></label></div>
     <div id="pbHits" class="pbhits"></div>
     <div class="pbwrap"><div id="pbStrip" class="pbstrip"></div><div id="pbHint" class="pbhint" role="status">👆 Double-tap a color to show its buttons</div></div>
     <div class="row pbsave"><button type="button" id="pbCopy">Copy list</button><input id="pbName" class="admin-only" placeholder="Name it, e.g., Frost Yeti" maxlength="60"><button type="button" class="primary admin-only" id="pbSave">Save as scheme</button></div>
@@ -1620,12 +1643,25 @@ html.wheelFull #tab-wheel #wheelInfo{display:none!important}
 <footer class="sitefoot">
   <picture><source srcset="/colortheory/brand/wordmark-900.webp" type="image/webp"><img src="/colortheory/brand/wordmark-900.png" alt="Iron Yeti Studio" loading="lazy" width="900" height="859" onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove();this.src='brand/wordmark-900.png'"></picture>
   <p>Commissioned &amp; competition miniature painting</p>
-  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26l</span></small>
+  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26m</span></small>
   <div class="admin-only" style="margin-top:14px"><button id="kitOpen2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Brand kit</button></div>
 </footer>
 
 <!-- (gallery section is inside main) -->
 <!-- Figure dialog -->
+<dialog id="eyeDialog" class="wide" aria-label="Color Eye" tabindex="-1">
+  <div class="eyeHead"><b>Color Eye</b><div class="seg" role="group" aria-label="Source"><button type="button" data-eyemode="live" class="on">Live camera</button><button type="button" data-eyemode="photo">From a photo</button></div><button type="button" id="eyeClose" aria-label="Close">✕</button></div>
+  <div class="eyeStage" id="eyeStage">
+    <video id="eyeVideo" playsinline muted autoplay></video>
+    <canvas id="eyePhoto" class="hidden"></canvas>
+    <div class="eyeRing" id="eyeRing"><i></i></div>
+    <div class="eyeEmpty hidden" id="eyeEmpty"><button type="button" class="primary" id="eyeLoad">Choose a photo</button><small>Client reference, box art, a finished model…</small></div>
+    <div class="eyeTools"><button type="button" id="eyeFreeze">Freeze</button><button type="button" id="eyeNew">New photo</button><button type="button" id="eyeWhite" title="Point at something white, then tap to correct for room lighting">Tap white</button></div>
+  </div>
+  <div class="eyePal hidden" id="eyePal"></div>
+  <div class="eyeRead" id="eyeRead"></div>
+</dialog>
+<input type="file" id="eyeFile" accept="image/*" hidden>
 <dialog id="pbModal" class="wide" aria-label="Palette builder" tabindex="-1"><div class="pbmHead"><b>Palette builder</b><small id="pbmSub"></small><button type="button" id="pbmClose" aria-label="Close">✕</button></div><div id="pbModalBody"></div></dialog>
 <dialog id="figDialog"><div id="figBody"></div></dialog>
 <!-- Theme dialog -->
@@ -2805,6 +2841,84 @@ $('#wheelSide').addEventListener('click',e=>{
   const o=e.target.closest('[data-open]');if(o){openPaint(byId(o.dataset.open));return}
   const s=e.target.closest('[data-scheme]');if(s){go('schemes');$('#pBase').value=s.dataset.scheme;resetSlots();renderSchemes()}
 });
+/* Color Eye (2026-12-26): pick a color live from the camera or from a photo, match it to your paints;
+   a photo also gives its main colors as a ready palette */
+const EYE={mode:'live',stream:null,raf:0,frozen:false,gain:[1,1,1],hex:null,last:0,pal:[]};
+const eyeCv=document.createElement('canvas'),eyeCtx=eyeCv.getContext('2d',{willReadFrequently:true});
+function eyeAvg(ctx,x,y,r){const d=ctx.getImageData(Math.max(0,x-r),Math.max(0,y-r),r*2+1,r*2+1).data;let R=0,G=0,B=0,n=0;for(let i=0;i<d.length;i+=4){R+=d[i];G+=d[i+1];B+=d[i+2];n++}return n?[R/n,G/n,B/n]:[128,128,128]}
+const eyeFix=rgb=>rgb.map((v,i)=>Math.min(255,v*EYE.gain[i]));
+function eyeMatches(hex){const own=nearest(hex).filter(x=>brandOk(x.p.brand)).slice(0,3);let buy=null;
+  if(CATALOG&&(!own[0]||own[0].d>=6)){const c=catNear(hex,12).filter(x=>brandOk(x.c.brand))[0];if(c)buy=c.c}return{own,buy}}
+function eyeRender(){const el=$('#eyeRead'),hex=EYE.hex;
+  if(!hex){el.innerHTML=`<p class="tip">${EYE.mode==='live'?'Aim the ring at a color.':'Tap the photo to read a color, or use the main colors above.'}</p>`;return}
+  const{own,buy}=eyeMatches(hex);
+  el.innerHTML=`<div class="eyeTop"><span class="s" style="background:${hex}"></span><div style="flex:1;min-width:0"><h3>${esc(colorName(hex))}</h3><small class="mono">${hex}${EYE.gain.some(g=>Math.abs(g-1)>.02)?' · lighting corrected':''}</small></div></div>
+    ${own.length?own.map(x=>nearHtml(x)).join(''):'<p class="tip">You don’t own anything close yet.</p>'}
+    ${buy?`<span class="lbl">Closest to buy${brandPick?' in this brand':''}</span>`+catRow({c:buy,st:ownState(buy)}):''}
+    <div class="eyeActs"><button type="button" data-eyeact="wheel">Show on wheel</button><button type="button" data-eyeact="mix">Mix it from my paints</button><button type="button" class="primary" data-eyeact="pal">Add to palette</button></div>`}
+function eyeSet(rgb){EYE.hex=rgbToHex(eyeFix(rgb));eyeRender()}
+async function eyeStartCam(){eyeStopCam();const v=$('#eyeVideo');
+  if(!navigator.mediaDevices?.getUserMedia){$('#eyeRead').innerHTML='<p class="tip">The camera needs the https:// site on a phone or computer with a camera. Try From a photo.</p>';return}
+  try{let c;try{c=await camConstraints()}catch(e){c={video:{facingMode:{ideal:'environment'}}}}
+    EYE.stream=await navigator.mediaDevices.getUserMedia(c);v.srcObject=EYE.stream;await v.play().catch(()=>{});EYE.frozen=false;$('#eyeFreeze').textContent='Freeze';eyeLoop()}
+  catch(e){$('#eyeRead').innerHTML='<p class="tip">Couldn’t open the camera. Allow camera access for this site, or use From a photo.</p>'}}
+function eyeStopCam(){cancelAnimationFrame(EYE.raf);if(EYE.stream){EYE.stream.getTracks().forEach(t=>t.stop());EYE.stream=null}const v=$('#eyeVideo');if(v)v.srcObject=null}
+function eyeLoop(){EYE.raf=requestAnimationFrame(eyeLoop);const v=$('#eyeVideo');if(EYE.frozen||!v.videoWidth)return;const now=performance.now();if(now-EYE.last<140)return;EYE.last=now;
+  const w=160,h=Math.round(160*v.videoHeight/v.videoWidth);eyeCv.width=w;eyeCv.height=h;eyeCtx.drawImage(v,0,0,w,h);
+  const rgb=eyeAvg(eyeCtx,w>>1,h>>1,3);$('#eyeRing').style.background='transparent';eyeSet(rgb)}
+/* main colors of a photo: k-means in Lab on a small copy, biggest groups first */
+function eyePalette(cv,k=6){const t=document.createElement('canvas'),S=72,sc=S/Math.max(cv.width,cv.height);t.width=Math.max(1,Math.round(cv.width*sc));t.height=Math.max(1,Math.round(cv.height*sc));
+  const c=t.getContext('2d');c.drawImage(cv,0,0,t.width,t.height);const d=c.getImageData(0,0,t.width,t.height).data,P=[];
+  for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const rgb=[d[i],d[i+1],d[i+2]];P.push({rgb,l:rgbToLab(rgb)})}
+  if(!P.length)return[];const dist=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;k=Math.min(8,P.length);
+  // farthest-point start so small but distinct colors get their own group
+  let C=[P[Math.floor(P.length/2)].l.slice()];while(C.length<k){let bi=0,bd=-1;P.forEach((p,i)=>{const dd=Math.min(...C.map(c=>dist(p.l,c)));if(dd>bd){bd=dd;bi=i}});C.push(P[bi].l.slice())}let as=new Array(P.length).fill(0);
+  for(let it=0;it<12;it++){P.forEach((p,i)=>{let bi=0,bd=1e9;C.forEach((cc,j)=>{const dd=dist(p.l,cc);if(dd<bd){bd=dd;bi=j}});as[i]=bi});
+    C=C.map((cc,j)=>{let s=[0,0,0],n=0;P.forEach((p,i)=>{if(as[i]===j){s[0]+=p.l[0];s[1]+=p.l[1];s[2]+=p.l[2];n++}});return n?s.map(v=>v/n):cc})}
+  const out=C.map((cc,j)=>{const m=P.filter((p,i)=>as[i]===j);if(!m.length)return null;const rgb=[0,1,2].map(ch=>m.reduce((a,p)=>a+p.rgb[ch],0)/m.length);return{hex:rgbToHex(rgb),n:m.length}}).filter(Boolean).sort((a,b)=>b.n-a.n);
+  const keep=[];out.forEach(o=>{if(o.n/P.length>=.015&&!keep.some(q=>dE(q.hex,o.hex)<12))keep.push(o)});return keep.slice(0,6)}
+function eyeRenderPal(){const el=$('#eyePal');if(EYE.mode!=='photo'||!EYE.pal.length){el.classList.add('hidden');return}el.classList.remove('hidden');
+  el.innerHTML=EYE.pal.map((o,i)=>{const m=eyeMatches(o.hex),o0=m.own[0],p=o0&&o0.d<26?Object.assign({},o0.p,{d:o0.d}):null;return`<div role="button" tabindex="0" class="ep" data-epi="${i}"><i style="background:${o.hex}"></i><span>${p?esc(p.name):m.buy?esc(m.buy.name):esc(colorName(o.hex))}<small>${p?(p.d<14?'You own it':'Closest you own'):m.buy?'To buy · '+esc(m.buy.brand.replace(/\s*\(.*?\)/,'')):'—'}</small></span></div>`}).join('')+
+  `<button type="button" class="primary epGo" data-eyeact="palall">Build a palette from these ${EYE.pal.length} colors</button>`}
+function eyeLoadPhoto(file){const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const cv=$('#eyePhoto'),sc=Math.min(1,1400/Math.max(img.width,img.height));
+  cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+  cv.classList.remove('hidden');$('#eyeEmpty').classList.add('hidden');$('#eyeStage').classList.remove('picked');EYE.hex=null;EYE.pal=eyePalette(cv);eyeRenderPal();eyeRender()};img.src=url}
+function eyeMode(m){EYE.mode=m;$$('#eyeDialog [data-eyemode]').forEach(b=>b.classList.toggle('on',b.dataset.eyemode===m));$('#eyeStage').classList.toggle('photo',m==='photo');
+  $('#eyeVideo').classList.toggle('hidden',m!=='live');EYE.hex=null;
+  if(m==='live'){$('#eyePhoto').classList.add('hidden');$('#eyeEmpty').classList.add('hidden');$('#eyeRing').style.left='';$('#eyeRing').style.top='';eyeStartCam()}
+  else{eyeStopCam();const has=$('#eyePhoto').width>0&&EYE.pal.length;$('#eyePhoto').classList.toggle('hidden',!has);$('#eyeEmpty').classList.toggle('hidden',!!has)}
+  eyeRenderPal();eyeRender()}
+function openEye(mode){if(!CATALOG)loadCatalog().then(()=>{if($('#eyeDialog').open){eyeRender();eyeRenderPal()}});
+  const host=document.fullscreenElement||document.body,dlg=$('#eyeDialog');if(dlg.parentNode!==host)host.appendChild(dlg);
+  if(!dlg.open){dlg.showModal();dlg.focus()}eyeMode(mode||EYE.mode)}
+$('#eyeDialog').addEventListener('close',eyeStopCam);
+$('#eyeClose').addEventListener('click',()=>$('#eyeDialog').close());
+$('#eyeDialog').addEventListener('click',e=>{
+  const m=e.target.closest('[data-eyemode]');if(m){eyeMode(m.dataset.eyemode);return}
+  if(e.target.closest('#eyeLoad,#eyeNew')){$('#eyeFile').click();return}
+  if(e.target.closest('#eyeFreeze')){EYE.frozen=!EYE.frozen;const v=$('#eyeVideo');EYE.frozen?v.pause():v.play().catch(()=>{});$('#eyeFreeze').textContent=EYE.frozen?'Resume':'Freeze';$('#eyeFreeze').classList.toggle('on',EYE.frozen);return}
+  if(e.target.closest('#eyeWhite')){const v=$('#eyeVideo');if(!v.videoWidth)return;const w=160,h=Math.round(160*v.videoHeight/v.videoWidth);eyeCv.width=w;eyeCv.height=h;eyeCtx.drawImage(v,0,0,w,h);
+    const raw=eyeAvg(eyeCtx,w>>1,h>>1,4);if(Math.min(...raw)<60){toast('Aim the ring at something white, like paper, then tap again');return}EYE.gain=raw.map(c=>clamp(242/c,.6,1.8));$('#eyeWhite').classList.add('on');toast('Lighting corrected. Colors read truer now');return}
+  const pi=e.target.closest('[data-epi]');if(pi){const o=EYE.pal[+pi.dataset.epi];if(o){EYE.hex=o.hex;eyeRender()}return}
+  const n=e.target.closest('.near');if(n&&!n.classList.contains('cat')&&n.dataset.id){openPaint(byId(n.dataset.id));return}
+  const ac=e.target.closest('[data-addcat]');if(ac){addToList(CATALOG[+ac.dataset.addcat],'from Color Eye');eyeRender();return}
+  const a=e.target.closest('[data-eyeact]');if(!a)return;const act=a.dataset.eyeact,hex=EYE.hex;
+  if(act==='palall'){const L=EYE.pal.map(o=>{const m=eyeMatches(o.hex);return m.own[0]&&m.own[0].d<26?pbFromPaint(m.own[0].p):m.buy?pbFromCat(m.buy):null}).filter(Boolean);
+    const seen=new Set(),U=L.filter(x=>{const k=x.src+(x.id||x.ci);if(seen.has(k))return false;seen.add(k);return true}).slice(0,8);
+    if(!U.length){toast('No paints close enough yet');return}U.forEach(x=>x.lock=true);pb.slots=U;pb.n=Math.max(2,U.length);pbKeep();$('#eyeDialog').close();openWheelPalette(false);$('#pbmSub').textContent=`${U.length} colors from your photo, locked`;try{renderPalette()}catch(x){}return}
+  if(!hex)return;
+  if(act==='wheel'){$('#eyeDialog').close();go('wheel');wheelSel=null;wheelPick=hex;wheelOpen=true;drawWheel();return}
+  if(act==='mix'){$('#eyeDialog').close();if(document.documentElement.classList.contains('wheelFull'))setWheelFull(false);mixFor(hex,colorName(hex));return}
+  if(act==='pal'){const{own,buy}=eyeMatches(hex),slot=own[0]&&own[0].d<14?pbFromPaint(own[0].p):buy?pbFromCat(buy):own[0]?pbFromPaint(own[0].p):null;if(!slot){toast('Nothing close to add');return}
+    pbAdd(slot);toast(`${slot.name} locked into your palette`)}
+});
+$('#eyeFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f){if(EYE.mode!=='photo')eyeMode('photo');eyeLoadPhoto(f)}});
+$('#eyePhoto').addEventListener('pointerdown',e=>{const cv=e.currentTarget,r=cv.getBoundingClientRect(),x=Math.round((e.clientX-r.left)*cv.width/r.width),y=Math.round((e.clientY-r.top)*cv.height/r.height);
+  const rgb=eyeAvg(cv.getContext('2d',{willReadFrequently:true}),x,y,Math.max(2,Math.round(cv.width/220)));EYE.hex=rgbToHex(rgb);
+  const st=$('#eyeStage').getBoundingClientRect(),ring=$('#eyeRing');ring.style.left=(e.clientX-st.left)+'px';ring.style.top=(e.clientY-st.top)+'px';$('#eyeStage').classList.add('picked');eyeRender()});
+$('#eyeStage').addEventListener('dblclick',()=>{if(EYE.mode==='photo')$('#eyeFile').click()});
+$('#wheelEye').addEventListener('click',()=>openEye());
+$('#pbEye').addEventListener('click',()=>{if($('#pbModal').open)$('#pbModal').close();openEye()});
 /* full screen wheel (2026-12-26): browser full screen where allowed, otherwise a full-window overlay (iPhone) */
 function setWheelFull(on){const H=document.documentElement,tab=$('#tab-wheel');H.classList.toggle('wheelFull',on);
   $('#wheelFs').title=on?'Exit full screen':'Full screen';$('#wheelFs').setAttribute('aria-label',$('#wheelFs').title);$('#wheelFs .fsTxt').textContent=on?'Exit':'Full screen';
@@ -2856,7 +2970,7 @@ async function startScan(){
   if(!navigator.mediaDevices?.getUserMedia){toast('Camera needs the https:// site on a phone browser');return}
   const hints=new Map();hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E,ZXing.BarcodeFormat.EAN_8]);
   reader=new ZXing.BrowserMultiFormatReader(hints);scanning=true;
-  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26l';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
+  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26m';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
   clearTimeout(window._scanSlow);window._scanSlow=setTimeout(()=>{if(scanning){$('#videoBox').classList.add('slow');$('#scanHint').textContent='Not catching it? Move back a little, add light, or type it in'}},15000);
   setTimeout(setupTorch,900);
   SCAN.n=0;SCAN.last={};$('#scanLast').innerHTML='';
