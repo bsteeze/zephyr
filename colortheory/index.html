@@ -1336,7 +1336,9 @@ dialog.wide{max-width:860px;width:96vw}
 .sheetbtn .ico{color:#34a853}.sheetbtn.nolink{opacity:.8}
 .sheetlink{display:grid;gap:8px;margin:6px 0 12px}.sheetlink .sheetbtn{justify-self:start}.sheetlink .row input{flex:1;min-width:0}
 .wheelstage{position:relative}
-.wtools{position:absolute;top:4px;right:4px;z-index:3;display:flex;gap:6px}
+.wheelbar{display:flex;align-items:center;gap:12px;margin-bottom:8px}.wheelbar .chipcar{flex:1 1 auto;min-width:0}.wheelbar .wheelchips{padding-bottom:4px}
+.wtools{display:flex;gap:6px;flex:0 0 auto}
+@media(max-width:699px){.wheelbar{flex-wrap:wrap;gap:6px}.wheelbar .wtools{order:-1;margin-left:auto}.wheelbar .chipcar{flex:1 1 100%}}
 .wtools button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font-size:12px;background:#0d1116cc;border:1px solid var(--line);color:var(--text);backdrop-filter:blur(4px)}
 .wtools .ico{width:16px;height:16px}
 .chipcar{position:relative;min-width:0}
@@ -1349,11 +1351,11 @@ dialog.wide{max-width:860px;width:96vw}
 .carBtn{position:absolute;top:calc(50% - 5px);transform:translateY(-50%);z-index:2;width:32px;height:32px;border-radius:50%;padding:0;font-size:20px;line-height:1;display:none;align-items:center;justify-content:center;background:#0d1116e6;border:1px solid var(--line);color:var(--text)}
 .carBtn.prev{left:0}.carBtn.next{right:0}
 .chipcar.canL .carBtn.prev,.chipcar.canR .carBtn.next{display:flex}
-#wheelLoupe{position:fixed;left:0;top:0;z-index:3000;width:120px;pointer-events:none;opacity:0;transition:opacity .12s;display:flex;flex-direction:column;align-items:center;gap:4px}
+#wheelLoupe{position:fixed;left:0;top:0;z-index:3000;width:170px;will-change:transform;pointer-events:none;opacity:0;transition:opacity .12s;display:flex;flex-direction:column;align-items:center;gap:4px}
 #wheelLoupe.on{opacity:1}
-#wheelLoupe canvas{width:120px;height:120px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #000,0 8px 22px #000c;background:#111}
-#wheelLoupe i{position:absolute;top:50px;left:50px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #000}
-#wheelLoupe b{font:600 12px Inter,sans-serif;color:#fff;background:#000c;padding:3px 9px;border-radius:999px;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+#wheelLoupe canvas{width:170px;height:170px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #000,0 8px 22px #000c;background:#111}
+#wheelLoupe i{position:absolute;top:73px;left:73px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #000}
+#wheelLoupe b{font:600 12px Inter,sans-serif;color:#fff;background:#000c;padding:3px 9px;border-radius:999px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
 #wheelPalFab{display:none}
 html.wheelFull #wheelPal,html.wheelFull .wpHead .wpSend{display:none!important}
 html.wheelFull #wheelPalFab{display:inline-flex;align-items:center;gap:8px;position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px #000c}
@@ -1366,9 +1368,8 @@ html.wheelFull,html.wheelFull body{overflow:hidden}
 html.wheelFull #tab-wheel{display:block!important;position:fixed;inset:0;z-index:2000;margin:0;max-width:none;background:radial-gradient(circle at 50% 40%,#16202b,#07090c 75%);overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
 html.wheelFull #tab-wheel .wheelwrap{display:block}
 html.wheelFull #tab-wheel #wheelInfo{display:none!important}
-html.wheelFull #tab-wheel .chipcar{margin:0 190px 6px 0}
-@media(max-width:699px){html.wheelFull #tab-wheel .chipcar{margin:50px 0 6px 0}}
-html.wheelFull .wtools{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px}
+
+
 @media(min-width:900px){html.wheelFull .wheelstage{flex-wrap:nowrap!important;align-items:flex-start;justify-content:center;gap:18px}html.wheelFull .wheelstage>.wpicks{flex:0 0 360px!important;max-height:calc(100vh - 90px);overflow:auto}}
 .wpHead .wpSend{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12px}
 .wpHead .wpSend .ico{width:15px;height:15px}
@@ -1462,9 +1463,9 @@ html.wheelFull .wtools{position:fixed;top:calc(10px + env(safe-area-inset-top));
 
 <!-- WHEEL -->
 <section id="tab-wheel" class="tab">
-  <div class="chipcar" id="wheelCar"><button type="button" class="carBtn prev" aria-label="Scroll left">‹</button><div class="chips wheelchips" id="wheelChips"></div><button type="button" class="carBtn next" aria-label="Scroll right">›</button></div>
+  <div class="wheelbar"><div class="chipcar" id="wheelCar"><button type="button" class="carBtn prev" aria-label="Scroll left">‹</button><div class="chips wheelchips" id="wheelChips"></div><button type="button" class="carBtn next" aria-label="Scroll right">›</button></div><div class="wtools"><button type="button" id="wheelPots" aria-pressed="true" title="Hide paint pots"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="10" height="11" rx="2"/><rect x="9" y="5" width="6" height="4" rx="1"/><path class="potsOff" d="M3 3l18 18"/></svg><span>Pots</span></button><button type="button" id="wheelPal" title="Build a palette from the wheel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="8.5" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/><path d="M20 5v14"/></svg><span>Palette</span></button><button type="button" id="wheelFs" title="Full screen" aria-label="Full screen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fsOn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fsOff" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fsTxt">Full screen</span></button></div></div>
   <div class="wheelwrap">
-    <div class="wheelstage"><div class="wtools"><button type="button" id="wheelPots" aria-pressed="true" title="Hide paint pots"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="10" height="11" rx="2"/><rect x="9" y="5" width="6" height="4" rx="1"/><path class="potsOff" d="M3 3l18 18"/></svg><span>Pots</span></button><button type="button" id="wheelPal" title="Build a palette from the wheel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="8.5" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/><path d="M20 5v14"/></svg><span>Palette</span></button><button type="button" id="wheelFs" title="Full screen" aria-label="Full screen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fsOn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fsOff" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fsTxt">Full screen</span></button></div><canvas id="wheel" aria-label="Color wheel of your paints"></canvas><div id="wheelPicks" class="wpicks"></div><button type="button" id="wheelPalFab" class="primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="8.5" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/><path d="M20 5v14"/></svg>Build a palette</button></div>
+    <div class="wheelstage"><canvas id="wheel" aria-label="Color wheel of your paints"></canvas><div id="wheelPicks" class="wpicks"></div><button type="button" id="wheelPalFab" class="primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="8.5" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/><path d="M20 5v14"/></svg>Build a palette</button></div>
     <div class="card wheelinfo" id="wheelInfo"><button class="wgrip" id="wheelGrip" aria-label="Show or hide details"><i></i></button><button class="wclose" id="wheelClose" aria-label="Close details"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="wheelSide"></div></div>
   </div>
 </section>
@@ -1614,7 +1615,7 @@ html.wheelFull .wtools{position:fixed;top:calc(10px + env(safe-area-inset-top));
 <footer class="sitefoot">
   <picture><source srcset="/colortheory/brand/wordmark-900.webp" type="image/webp"><img src="/colortheory/brand/wordmark-900.png" alt="Iron Yeti Studio" loading="lazy" width="900" height="859" onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove();this.src='brand/wordmark-900.png'"></picture>
   <p>Commissioned &amp; competition miniature painting</p>
-  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26j</span></small>
+  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26k</span></small>
   <div class="admin-only" style="margin-top:14px"><button id="kitOpen2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Brand kit</button></div>
 </footer>
 
@@ -2750,21 +2751,28 @@ function wheelAt(clientX,clientY){const cv=$('#wheel'),r=cv.getBoundingClientRec
   const dx=x-cx,dy=y-cy,rr=Math.hypot(dx,dy);let hex=null;if(rr<=R){let h=Math.atan2(dy,dx)*180/Math.PI;if(h<0)h+=360;hex=rgbToHex(hslToRgb(h,rr/R*100,50))}
   return{x,y,k,best,hex,inside:rr<=R}}
 /* touch magnifier (2026-12-26): a loupe floats above the fingertip while dragging; lifting the finger picks that spot */
-const loupe=document.createElement('div');loupe.id='wheelLoupe';loupe.innerHTML='<canvas width="240" height="240"></canvas><i></i><b></b>';document.body.appendChild(loupe);
+const loupe=document.createElement('div');loupe.id='wheelLoupe';loupe.innerHTML='<canvas width="360" height="360"></canvas><i></i><b></b>';document.body.appendChild(loupe);
 let loupeOn=false,loupeId=null,loupeSkipClick=0;
-function showLoupe(e){const a=wheelAt(e.clientX,e.clientY),cv=$('#wheel'),lc=loupe.querySelector('canvas'),c=lc.getContext('2d'),src=46*a.k;
-  c.clearRect(0,0,240,240);c.imageSmoothingEnabled=true;c.drawImage(cv,a.x-src/2,a.y-src/2,src,src,0,0,240,240);
+function showLoupe(e){const host=document.fullscreenElement||document.body;if(loupe.parentNode!==host)host.appendChild(loupe);const a=wheelAt(e.clientX,e.clientY),cv=$('#wheel'),lc=loupe.querySelector('canvas'),c=lc.getContext('2d'),src=44*a.k;
+  c.fillStyle='#111';c.fillRect(0,0,360,360);c.imageSmoothingEnabled=true;c.drawImage(cv,a.x-src/2,a.y-src/2,src,src,0,0,360,360);
   const pot=a.best&&byId(a.best.id),hex=pot?pot.hex:a.hex;
   loupe.querySelector('i').style.background=hex||'transparent';
-  loupe.querySelector('b').textContent=pot?pot.name:hex?colorName(hex):'Off the wheel';
-  const S=120,gap=34;let lx=e.clientX-S/2,ly=e.clientY-S-gap-28;
+  loupe.querySelector('b').textContent=pot?pot.name:hex?colorName(hex)+' · '+hex:'Off the wheel';
+  const S=170,gap=46;let lx=e.clientX-S/2,ly=e.clientY-S-gap-30;
   if(ly<8)ly=e.clientY+gap;lx=Math.max(6,Math.min(innerWidth-S-6,lx));
   loupe.style.transform=`translate(${lx}px,${ly}px)`;loupe.classList.add('on');loupeOn=true}
 function hideLoupe(){loupe.classList.remove('on');loupeOn=false;loupeId=null}
-$('#wheel').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;loupeId=e.pointerId;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}showLoupe(e)});
-$('#wheel').addEventListener('pointermove',e=>{if(e.pointerId!==loupeId)return;e.preventDefault();showLoupe(e)});
-$('#wheel').addEventListener('pointerup',e=>{if(e.pointerId!==loupeId)return;hideLoupe();loupeSkipClick=Date.now();wheelChoose(e.clientX,e.clientY)});
-$('#wheel').addEventListener('pointercancel',hideLoupe);
+// fingers: touch events with preventDefault, so the page never scrolls while you drag across the wheel (iPhone + Android)
+let loupeLast=null;
+$('#wheel').addEventListener('touchstart',e=>{if(e.touches.length!==1){hideLoupe();return}e.preventDefault();const t=e.touches[0];loupeId='t';loupeLast=t;showLoupe(t)},{passive:false});
+$('#wheel').addEventListener('touchmove',e=>{if(loupeId!=='t')return;e.preventDefault();const t=e.touches[0];loupeLast=t;showLoupe(t)},{passive:false});
+$('#wheel').addEventListener('touchend',e=>{if(loupeId!=='t')return;e.preventDefault();const t=e.changedTouches[0]||loupeLast;hideLoupe();loupeSkipClick=Date.now();if(t)wheelChoose(t.clientX,t.clientY)},{passive:false});
+$('#wheel').addEventListener('touchcancel',hideLoupe);
+// pen / stylus (S Pen): pointer events
+$('#wheel').addEventListener('pointerdown',e=>{if(e.pointerType!=='pen')return;loupeId=e.pointerId;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}showLoupe(e)});
+$('#wheel').addEventListener('pointermove',e=>{if(e.pointerType!=='pen'||e.pointerId!==loupeId)return;showLoupe(e)});
+$('#wheel').addEventListener('pointerup',e=>{if(e.pointerType!=='pen'||e.pointerId!==loupeId)return;hideLoupe();loupeSkipClick=Date.now();wheelChoose(e.clientX,e.clientY)});
+$('#wheel').addEventListener('pointercancel',e=>{if(e.pointerType==='pen')hideLoupe()});
 function wheelChoose(clientX,clientY){const a=wheelAt(clientX,clientY);
   if(a.best){wheelSel=a.best.id;wheelPick=null}else if(a.inside){wheelPick=a.hex;wheelSel=null}else return;
   wheelOpen=true;drawWheel()}
@@ -2833,7 +2841,7 @@ async function startScan(){
   if(!navigator.mediaDevices?.getUserMedia){toast('Camera needs the https:// site on a phone browser');return}
   const hints=new Map();hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E,ZXing.BarcodeFormat.EAN_8]);
   reader=new ZXing.BrowserMultiFormatReader(hints);scanning=true;
-  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26j';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
+  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26k';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
   clearTimeout(window._scanSlow);window._scanSlow=setTimeout(()=>{if(scanning){$('#videoBox').classList.add('slow');$('#scanHint').textContent='Not catching it? Move back a little, add light, or type it in'}},15000);
   setTimeout(setupTorch,900);
   SCAN.n=0;SCAN.last={};$('#scanLast').innerHTML='';
