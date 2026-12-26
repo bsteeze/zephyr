@@ -1224,6 +1224,28 @@ dialog.wide{max-width:860px;width:96vw}
 }
 
 /* ===== owned / on list / buy tags ===== */
+/* palette builder (2026-12-26) */
+.pbhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pbhead h2{margin:0}
+.pbtools{display:flex;gap:8px;align-items:center}
+.pbcount{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px}
+.pbcount button{width:34px;height:34px;border-radius:50%;padding:0;font-size:18px;min-height:0!important}.pbcount b{min-width:20px;text-align:center}
+#pbStyle{margin:10px 0}
+.pbpick{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pbpick input[type=search]{flex:1 1 260px}
+.pbhits{display:flex;flex-direction:column;gap:2px;margin-top:6px;max-height:260px;overflow:auto}.pbhits:empty{display:none}
+.pbstrip{display:flex;gap:0;margin:14px 0 12px;border-radius:14px;overflow:hidden;border:1px solid #0008;min-height:300px}
+.pbsw{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 10px;transition:flex .25s}
+.pbsw:hover{flex-grow:1.25}
+.pbsw .pbn{font-weight:800;font-size:15px;line-height:1.2;word-break:break-word}
+.pbsw small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.pbsw .otag{align-self:flex-start;margin-top:6px}
+.pbsw .pbb{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:center;gap:4px;opacity:.0;transition:opacity .2s}
+.pbsw:hover .pbb,.pbsw.lk .pbb,.pbsw:focus-within .pbb{opacity:1}
+.pbsw .pbb button{width:34px;height:34px;min-height:0!important;padding:0;border-radius:50%;background:#000a;border:1px solid #fff4;color:#fff;font-size:15px}
+.pbsw.lk .pbb [data-pblock]{background:#000a;border-color:currentColor}
+.pbsw.empty{background:repeating-linear-gradient(45deg,#ffffff08 0 10px,transparent 10px 20px);color:var(--muted);justify-content:center;text-align:center}
+.pbsave input{flex:1 1 200px}
+@media(hover:none){.pbsw .pbb{opacity:1}}
+@media(max-width:640px){.pbstrip{flex-direction:column;min-height:0}.pbsw{flex:none;min-height:74px;padding:10px 12px 10px 14px;justify-content:center}.pbsw .pbb{top:50%;transform:translateY(-50%);left:auto;right:8px;opacity:1}.pbsw .pbn,.pbsw small{padding-right:118px}.pbsw .otag{margin-top:4px}}
 .otag{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid;flex:none}
 .o-owned{color:#7fe0a0;border-color:#2c6b44;background:#0f2418}
 .o-list{color:var(--gold3);border-color:var(--gold2);background:#221a0a}
@@ -1356,7 +1378,7 @@ dialog.wide{max-width:860px;width:96vw}
 <section id="tab-armoury" class="tab on">
   <div class="ribbon" id="ribbon" title="Your whole collection, by spectrum. Tap a color."></div>
   <div class="toolbar">
-    <input id="q" type="search" placeholder="Search paints, brands, colors…">
+    <input id="q" type="search" placeholder="Search: name, color (white), brand or a few code digits">
     <select id="fType"><option value="">All types</option></select>
     <div class="viewsw" role="group" aria-label="View"><button data-view="cards" class="on">Cards</button><button data-view="table">Table</button></div>
     <select id="sortBy">
@@ -1430,6 +1452,17 @@ dialog.wide{max-width:860px;width:96vw}
       <label>Client / commission<input id="pClient" placeholder="optional"></label>
       <button class="primary" id="pSave">Save scheme</button>
     </div>
+  </div>
+  <div class="card" id="pbCard">
+    <div class="pbhead"><h2>Palette builder</h2>
+      <div class="pbtools"><div class="pbcount" role="group" aria-label="Number of colors"><button type="button" id="pbLess" aria-label="Fewer colors">−</button><b id="pbN">5</b><button type="button" id="pbMore" aria-label="More colors">+</button></div>
+      <button type="button" class="primary" id="pbGo">Generate</button></div></div>
+    <p class="tip">Pick a few paints you love, lock them, then hit <b>Generate</b> (or the space bar) until the rest clicks. The forge fills the open slots from your Armoury.</p>
+    <div class="chips" id="pbStyle" role="group" aria-label="Palette style"></div>
+    <div class="pbpick"><input id="pbQ" type="search" placeholder="Add a paint: name, color (white), brand or code digits" autocomplete="off"><label class="chk"><input type="checkbox" id="pbBuy"> Include paints to buy</label></div>
+    <div id="pbHits" class="pbhits"></div>
+    <div id="pbStrip" class="pbstrip"></div>
+    <div class="row pbsave"><button type="button" id="pbCopy">Copy list</button><input id="pbName" class="admin-only" placeholder="Name it, e.g., Frost Yeti" maxlength="60"><button type="button" class="primary admin-only" id="pbSave">Save as scheme</button></div>
   </div>
   <div class="card"><h2>Saved schemes &amp; recipes</h2><div id="saved"></div></div>
   <div class="card" id="mixCard">
@@ -1821,6 +1854,26 @@ function family(hex){
 function groupOf(p){if(SUPPLY_TYPES.includes(p.type))return'Supplies';if(p.type==='Metallic')return'Metallics';if(p.type==='Colorshift'||(p.shift&&p.shift.length))return'Colorshift';if(p.type==='Shade / Wash'||p.type==='Ink')return'Shades & Washes';return family(p.hex)}
 function specKey(p){const g=GROUPS.indexOf(groupOf(p));const[h,s,l]=rgbToHsl(hexToRgb(p.hex));const hh=(h+15)%360;return g*100000+(['Greys & Neutrals','Flesh & Bone','Metallics','Shades & Washes'].includes(groupOf(p))?(100-l)*100:hh*100+(100-l))}
 const spectrum=list=>[...list].sort((a,b)=>specKey(a)-specKey(b));
+/* ---------- smart search (2026-12-26): words in any order, partial words, color families, partial codes ---------- */
+// "white" finds Immaculate White and any near-white pot; "4417" finds codes/UPCs containing those digits (dots and dashes ignored); one typo forgiven on longer words.
+const COLOR_WORDS={grey:'gray',gray:'gray',silver:'silver',gold:'gold',bronze:'bronze',copper:'copper'};
+function colorTags(hex){if(!/^#[0-9a-f]{6}$/i.test(hex||''))return'';const[h,s,l]=rgbToHsl(hexToRgb(hex));const t=[colorName(hex),family(hex)];
+  if(l>82&&s<35)t.push('white');if(l<14)t.push('black');if(l>=14&&l<=86&&(s<12||(s<20&&l>20)))t.push('grey gray neutral');
+  if(l>70&&s>=35)t.push('light pastel');if(l<30&&l>=10)t.push('dark deep');if(s>70&&l>35&&l<65)t.push('bright vivid');
+  return t.join(' ').toLowerCase()}
+function lev1(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++e>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1}
+function searchIndex(name,extra,hex,codes){const n=String(name||'').toLowerCase();return{name:n,text:(n+' '+String(extra||'').toLowerCase()),color:colorTags(hex),digits:String(codes||'').replace(/[^0-9]/g,' ').replace(/\s+/g,' '),dense:String(codes||'').replace(/[^0-9a-z]/gi,'').toLowerCase(),toks:(n+' '+String(extra||'').toLowerCase()).split(/[^a-z0-9]+/).filter(x=>x.length>3)}}
+// 0 = no match, higher = better (name hits beat color-family hits)
+function searchScore(ix,q){const words=String(q||'').toLowerCase().split(/\s+/).filter(Boolean);if(!words.length)return 1;let sc=0;
+  for(const w0 of words){const w=COLOR_WORDS[w0]||w0;let s=0;
+    if(ix.name.split(/[^a-z0-9]+/).some(t=>t.startsWith(w)))s=5;else if(ix.name.includes(w))s=4;else if(ix.text.includes(w0)||ix.text.includes(w))s=3;
+    else if(/\d/.test(w)&&w.replace(/[^0-9a-z]/g,'').length>=2&&ix.dense.includes(w.replace(/[^0-9a-z]/g,'')))s=3;
+    else if(ix.color.split(/\s+/).some(t=>t===w||(w.length>=3&&t.startsWith(w))))s=2;
+    else if(w.length>=5&&ix.toks.some(t=>lev1(t,w)))s=1;
+    if(!s)return 0;sc+=s}
+  return sc}
+const paintIx=p=>p._ix&&p._ix.k===p.name+p.hex+(p.brand||'')+(p.upc||'')?p._ix:(Object.defineProperty(p,'_ix',{value:Object.assign(searchIndex(p.name,[p.brand,p.line,p.hex,p.notes,p.thin,p.type,attrs(p).finish,attrs(p).chem,attrs(p).app].join(' '),p.hex,[p.upc,p.notes].join(' ')),{k:p.name+p.hex+(p.brand||'')+(p.upc||'')}),configurable:true,writable:true}),p._ix);
+const catIx=c=>c._ix||(c._ix=searchIndex(c.name,c.brand+' '+(c.line||'')+' '+(c.code||''),c.hex,c.code));
 
 /* ---------- state ---------- */
 let state=load();
@@ -1929,7 +1982,7 @@ function renderArmoury(){
   $('#ribbon').classList.toggle('hidden',!P.length);
   $('#empty').classList.toggle('hidden',!!P.length);
   const q=$('#q').value.trim().toLowerCase(),t=$('#fType').value,low=$('#fLow').checked,air=$('#fAir').checked,sort=$('#sortBy').value;
-  const list=P.filter(p=>(!q||[p.name,p.brand,p.line,p.hex,p.upc,p.notes,p.thin,attrs(p).finish,attrs(p).chem,attrs(p).app].join(' ').toLowerCase().includes(q))&&(!t||p.type===t)&&(!low||isLow(p))&&(!air||attrs(p).airOk));
+  const list=P.filter(p=>(!q||searchScore(paintIx(p),q)>0)&&(!t||p.type===t)&&(!low||isLow(p))&&(!air||attrs(p).airOk));
   let html='';
   if(sort==='spectrum'){
     const g={};spectrum(list).forEach(p=>(g[groupOf(p)]=g[groupOf(p)]||[]).push(p));
@@ -2295,6 +2348,7 @@ $('#bPaints').addEventListener('click',e=>{
 function resetSlots(){slotOffsets={}}
 function paintOptions(sel,val,blank){const opts=spectrum(state.paints).map(p=>`<option value="${p.id}">${esc(p.name)}${p.brand?' — '+esc(p.brand):''}</option>`).join('');sel.innerHTML=(blank?`<option value="">${blank}</option>`:'')+opts;if(val!==undefined&&[...sel.options].some(o=>o.value===val))sel.value=val}
 function renderSchemes(){
+  try{renderPalette()}catch(e){}
   const bv=$('#pBase').value;paintOptions($('#pBase'),bv,'— custom color —');
   if(!CATALOG)loadCatalog().then(()=>{if($('#tab-schemes').classList.contains('on'))renderSchemes()});
   $('#hChips').innerHTML=Object.entries(HARM).map(([k,v])=>`<button data-h="${k}" class="${k===harmony?'on':''}">${v.label}</button>`).join('');
@@ -2340,9 +2394,89 @@ $('#pSave').addEventListener('click',()=>{
     items:buildSlots().map(s=>({role:s.role,target:s.target,paintId:s.paint?.id||null,hex:s.paint?.hex||s.target,name:s.paint?.name||'(need to buy)',brand:s.paint?.brand||''}))});
   $('#pName').value='';$('#pClient').value='';save();toast('Scheme saved');
 });
+/* ---------- palette builder (2026-12-26): Coolors-style. Lock what you like, regenerate the rest from paints you own ---------- */
+const PB_STYLES={auto:'Surprise me',analogous:'Analogous',complementary:'Complementary',split:'Split-complementary',triadic:'Triadic',tonal:'Tonal'};
+let pb={n:5,style:'auto',buy:false,slots:[]};
+try{const x=JSON.parse(localStorage.getItem('forgePalette'));if(x&&Array.isArray(x.slots))pb=Object.assign(pb,x)}catch(e){}
+function pbKeep(){try{localStorage.setItem('forgePalette',JSON.stringify(pb))}catch(e){}}
+const pbOwnPool=()=>state.paints.filter(p=>p.qty>0&&!SUPPLY_TYPES.includes(p.type)&&!['Shade / Wash','Ink','Metallic','Colorshift'].includes(p.type)&&!p.colorUnknown&&/^#[0-9a-f]{6}$/i.test(p.hex||''));
+function pbFromPaint(p){return{src:'own',id:p.id,hex:p.hex,name:p.name,brand:p.brand||'',lock:false}}
+function pbFromCat(c){return{src:'cat',ci:CATALOG.indexOf(c),hex:c.hex,name:c.name,brand:c.brand,lock:false}}
+function pbState(s){if(s.src==='own'){const p=byId(s.id);return p&&p.qty>0?'owned':'list'}const c=CATALOG&&CATALOG[s.ci];return c?ownState(c):'buy'}
+const pbRand=(a,b)=>a+Math.random()*(b-a);
+function pbTargets(anchor,k,style,taken){
+  const[h,s,l]=rgbToHsl(hexToRgb(anchor));
+  if(style==='auto')style=['analogous','complementary','split','triadic','tonal'][Math.floor(Math.random()*5)];
+  const offs={analogous:[-30,30,-60,60,0],complementary:[180,0,180,0,180],split:[150,210,0,150,210],triadic:[120,240,0,120,240],tonal:[0,0,0,0,0]}[style];
+  // spread lightness across the palette so it reads dark → light, like a painter's range
+  const lv=[];for(let i=0;i<k;i++)lv.push(k===1?pbRand(25,75):14+i*(72/(k-1))+pbRand(-6,6));lv.sort(()=>Math.random()-.5);
+  const out=[];for(let i=0;i<k;i++){const hh=(h+offs[i%offs.length]+pbRand(-10,10)+360)%360,ss=clamp(style==='tonal'?s+pbRand(-20,10):s+pbRand(-25,15),8,95);
+    out.push(rgbToHex(hslToRgb(hh,ss,clamp(lv[i],6,92))))}
+  return{style,targets:out}}
+function pbGenerate(){
+  if(!pbOwnPool().length&&!pb.buy){toast('Add some paints to your Armoury first');return}
+  if(pb.buy&&!CATALOG){loadCatalog().then(pbGenerate);return}
+  while(pb.slots.length<pb.n)pb.slots.push(null);pb.slots.length=pb.n;
+  const locked=pb.slots.filter(s=>s&&s.lock),open=pb.slots.map((s,i)=>s&&s.lock?-1:i).filter(i=>i>=0);
+  if(!open.length){toast('Everything is locked. Unlock a color to reroll it.');return}
+  const own=pbOwnPool();
+  let anchor=locked.length?locked[Math.floor(Math.random()*locked.length)].hex:(own.length?own[Math.floor(Math.random()*own.length)].hex:'#3a6f9a');
+  const usedOwn=new Set(locked.filter(s=>s.src==='own').map(s=>s.id)),usedCat=new Set(locked.filter(s=>s.src==='cat').map(s=>s.ci));
+  const R=pbTargets(anchor,open.length,pb.style),T=R.targets,picks=[];
+  if(!locked.length&&own.length){const a=own.find(p=>p.hex===anchor);if(a){picks.push(pbFromPaint(a));usedOwn.add(a.id);T.shift()}}
+  const near=(hex)=>{const c=[];for(const p of own)if(!usedOwn.has(p.id))c.push({s:pbFromPaint(p),d:dE(hex,p.hex)});
+    if(pb.buy&&CATALOG)for(let i=0;i<CATALOG.length;i++){const x=CATALOG[i];if(usedCat.has(i)||NOT_PAINT.test(x.name+' '+(x.line||''))||SUPPLY_TYPES.includes(catType(x.line,x.brand))||ownState(x)==='owned')continue;const d=dE(hex,x.hex)+6;if(d<40)c.push({s:pbFromCat(x),d})}
+    // keep colors apart from the ones already in the palette
+    return c.filter(x=>![...locked,...picks].some(o=>dE(o.hex,x.s.hex)<9)).sort((a,b)=>a.d-b.d)};
+  for(const t of T){const c=near(t);if(!c.length)continue;const top=c.slice(0,3).filter(x=>x.d<c[0].d+8),w=top[Math.floor(Math.random()*top.length)].s;picks.push(w);if(w.src==='own')usedOwn.add(w.id);else usedCat.add(w.ci)}
+  open.forEach((i,k)=>{pb.slots[i]=picks[k]||null});
+  pb.lastStyle=R.style;pbKeep();renderPalette()}
+function renderPalette(){
+  if(!$('#pbCard'))return;
+  $('#pbN').textContent=pb.n;$('#pbBuy').checked=!!pb.buy;
+  $('#pbStyle').innerHTML=Object.entries(PB_STYLES).map(([k,v])=>`<button data-pbs="${k}" class="${k===pb.style?'on':''}">${v}</button>`).join('');
+  while(pb.slots.length<pb.n)pb.slots.push(null);pb.slots.length=pb.n;
+  $('#pbStrip').innerHTML=pb.slots.map((s,i)=>{if(!s)return`<div class="pbsw empty"><small>Open slot<br>Generate or add a paint</small></div>`;
+    const[h,ss,l]=rgbToHsl(hexToRgb(s.hex)),fg=l>58?'#111':'#fff',st=pbState(s);
+    return`<div class="pbsw${s.lock?' lk':''}" style="background:${s.hex};color:${fg}"><div class="pbb"><button data-pblock="${i}" aria-label="${s.lock?'Unlock':'Lock'} ${esc(s.name)}" title="${s.lock?'Unlock':'Lock'}">${s.lock?'🔒':'🔓'}</button><button data-pbnext="${i}" aria-label="Try the next closest paint" title="Next closest">⇄</button><button data-pbdel="${i}" aria-label="Remove" title="Remove">✕</button></div>
+      <div class="pbn">${esc(s.name)}</div><small>${esc(s.brand)}${s.brand?' · ':''}${esc(colorName(s.hex))}</small>${otag(st)}</div>`}).join('');
+}
+function pbHits(){
+  const q=$('#pbQ').value.trim(),el=$('#pbHits');if(q.length<2){el.innerHTML='';return}
+  const own=state.paints.filter(p=>!SUPPLY_TYPES.includes(p.type)).map(p=>({p,s:searchScore(paintIx(p),q)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||b.p.qty-a.p.qty).slice(0,8);
+  let h=own.map(x=>`<div class="near" data-pbaddp="${x.p.id}"><div class="s" style="background:${x.p.hex}"></div><div style="flex:1;min-width:0"><b>${esc(x.p.name)}</b><small>${esc(x.p.brand||'')}${x.p.brand?' · ':''}${esc(colorName(x.p.hex))}</small></div>${otag(x.p.qty>0?'owned':'list')}</div>`).join('');
+  if(pb.buy||own.length<4){if(!CATALOG){loadCatalog().then(pbHits);}else{
+    const cat=CATALOG.map(c=>({c,s:searchScore(catIx(c),q)})).filter(x=>x.s>0&&ownState(x.c)!=='owned').sort((a,b)=>b.s-a.s).slice(0,8-Math.min(own.length,4));
+    h+=cat.map(x=>`<div class="near cat" data-pbaddc="${CATALOG.indexOf(x.c)}"><div class="s" style="background:${x.c.hex}"></div><div style="flex:1;min-width:0"><b>${esc(x.c.name)}</b><small>${esc(x.c.brand)}${x.c.code?' · '+esc(x.c.code):''} · ${esc(colorName(x.c.hex))}</small></div>${otag(ownState(x.c))}</div>`).join('')}}
+  el.innerHTML=h||'<p class="tip">No match. Try a color word or fewer letters.</p>'}
+function pbAdd(slot){slot.lock=true;let i=pb.slots.findIndex(s=>!s||!s.lock);if(i<0){if(pb.n>=8){toast('Palette is full. Unlock or remove a color first.');return}pb.n++;pb.slots.push(null);i=pb.n-1}
+  pb.slots[i]=slot;$('#pbQ').value='';$('#pbHits').innerHTML='';pbKeep();renderPalette();toast(`${slot.name} locked in`)}
+$('#pbQ').addEventListener('input',()=>{clearTimeout(window._pbt);window._pbt=setTimeout(pbHits,150)});
+$('#pbHits').addEventListener('click',e=>{const a=e.target.closest('[data-pbaddp]'),c=e.target.closest('[data-pbaddc]');
+  if(a){const p=byId(a.dataset.pbaddp);if(p)pbAdd(pbFromPaint(p))}if(c&&CATALOG){pbAdd(pbFromCat(CATALOG[+c.dataset.pbaddc]))}});
+$('#pbGo').addEventListener('click',pbGenerate);
+$('#pbLess').addEventListener('click',()=>{if(pb.n<=2)return;const i=pb.slots.map((s,k)=>s&&s.lock?-1:k).filter(k=>k>=0).pop();if(i===undefined){toast('Unlock a color to make room');return}pb.slots.splice(i,1);pb.n--;pbKeep();renderPalette()});
+$('#pbMore').addEventListener('click',()=>{if(pb.n>=8)return;pb.n++;pb.slots.push(null);pbKeep();renderPalette();pbGenerate()});
+$('#pbBuy').addEventListener('change',e=>{pb.buy=e.target.checked;pbKeep();if(pb.buy)loadCatalog();pbHits()});
+$('#pbStyle').addEventListener('click',e=>{const b=e.target.closest('[data-pbs]');if(!b)return;pb.style=b.dataset.pbs;pbKeep();renderPalette();pbGenerate()});
+$('#pbStrip').addEventListener('click',e=>{const l=e.target.closest('[data-pblock]'),n=e.target.closest('[data-pbnext]'),d=e.target.closest('[data-pbdel]');
+  if(l){const s=pb.slots[+l.dataset.pblock];if(s)s.lock=!s.lock}
+  if(d)pb.slots[+d.dataset.pbdel]=null;
+  if(n){const i=+n.dataset.pbnext,s=pb.slots[i];if(!s)return;const others=pb.slots.filter((x,k)=>x&&k!==i);
+    const c=pbOwnPool().filter(p=>!others.some(o=>o.src==='own'&&o.id===p.id)&&!(s.src==='own'&&s.id===p.id)).map(p=>({p,d:dE(s.hex,p.hex)})).sort((a,b)=>a.d-b.d);
+    s._skip=(s._skip||0);const pick=c[s._skip%Math.max(c.length,1)];if(pick){const keep=s.lock;pb.slots[i]=Object.assign(pbFromPaint(pick.p),{lock:keep,_skip:(s._skip||0)+1})}}
+  pbKeep();renderPalette()});
+document.addEventListener('keydown',e=>{if(e.code!=='Space'||!$('#tab-schemes').classList.contains('on'))return;const t=e.target;if(t.closest&&t.closest('input,textarea,select,button,[contenteditable]'))return;e.preventDefault();pbGenerate()});
+const PB_ROLES=['main','second','accent','spot','accent','accent','accent','accent'];
+function pbList(){return pb.slots.filter(Boolean)}
+$('#pbCopy').addEventListener('click',()=>{const L=pbList();if(!L.length){toast('Generate a palette first');return}copy('Paint Forge palette\n'+L.map((s,i)=>`${i+1}. ${s.name}${s.brand?' ('+s.brand+')':''} ${s.hex}${pbState(s)==='owned'?'':' — need to buy'}`).join('\n'))});
+$('#pbSave').addEventListener('click',()=>{const L=pbList();if(!L.length){toast('Generate a palette first');return}if(!guard())return;
+  const name=$('#pbName').value.trim()||L.slice(0,3).map(s=>s.name).join(' · ');
+  state.palettes.unshift({id:uid(),name,client:'',mode:'builder',created:Date.now(),items:L.map((s,i)=>({role:(ROLE[PB_ROLES[i]]||ROLE.accent).name,target:s.hex,paintId:s.src==='own'?s.id:null,hex:s.hex,name:s.name+(pbState(s)==='owned'?'':' (need to buy)'),brand:s.brand}))});
+  $('#pbName').value='';save();toast('Palette saved to your schemes')});
 function renderSaved(){
   const L=state.palettes;
-  $('#saved').innerHTML=L.length?L.map(pl=>`<div class="saved" id="pal-${pl.id}"><header><div><b>${esc(pl.name)}</b><br><small>${HARM[pl.mode]?.label||''}${pl.client&&editable()?' · for '+esc(pl.client):''} · ${new Date(pl.created).toLocaleDateString()}</small><span class="lvl">${SKILL[skill].label}</span></div>
+  $('#saved').innerHTML=L.length?L.map(pl=>`<div class="saved" id="pal-${pl.id}"><header><div><b>${esc(pl.name)}</b><br><small>${pl.mode==='builder'?'Palette builder':(HARM[pl.mode]?.label||'')}${pl.client&&editable()?' · for '+esc(pl.client):''} · ${new Date(pl.created).toLocaleDateString()}</small><span class="lvl">${SKILL[skill].label}</span></div>
     <div style="display:flex;gap:6px"><button data-copyp="${pl.id}" aria-label="Copy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button><button class="danger admin-only" data-delp="${pl.id}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header>
     ${(()=>{const its=palItems(pl);return`<div class="strip">${its.map(it=>`<i style="background:${it.hex}" title="${esc(it.name)}"></i>`).join('')}</div>
     <ol class="how">${stepsHtml(its.map(it=>({key:it.key,name:it.name+(it.brand?' ('+it.brand+')':''),hex:it.hex})),skill)}</ol>`})()}${(()=>{const b=savedBasing(pl);return(b?`<div class="bsaved"><b>Basing · ${BSTYLE[b.style].n}</b><ol class="how">${bStepsHtml(basingSteps(b,b.paints||[],skill,true))}</ol></div>`:'')+(basing.style!=='none'?`<button class="addbase admin-only" data-basep="${pl.id}">${b?'Replace basing with':'Add basing'}: ${BSTYLE[basing.style].n}</button>`:'')})()}</div>`).join('')
@@ -2698,8 +2832,7 @@ function renderCatalog(){
   const q=$('#catQ').value.trim().toLowerCase(),b=$('#catBrand').value,el=$('#catResults');
   if(!CATALOG){el.innerHTML='<p class="tip">Loading catalog…</p>';loadCatalog().then(renderCatalog);return}
   if(q.length<2&&!b){el.innerHTML='';return}
-  const words=q.split(/\s+/).filter(Boolean);
-  const list=CATALOG.filter(c=>(!b||c.brand===b)&&words.every(w=>(c.name+' '+c.line+' '+c.code+' '+c.brand).toLowerCase().includes(w))).slice(0,40);
+  const list=CATALOG.filter(c=>!b||c.brand===b).map(c=>({c,s:searchScore(catIx(c),q)})).filter(x=>x.s>0).sort((x,y)=>y.s-x.s||x.c.name.localeCompare(y.c.name)).slice(0,40).map(x=>x.c);
   el.innerHTML=list.length?list.map((c,i)=>{const own=state.paints.some(p=>nrm(p.name)===c.key&&(p.brand||'')===c.brand);
     return`<div class="near" data-cat="${CATALOG.indexOf(c)}"><div class="s" style="background:${c.hex}"></div><div style="flex:1;min-width:0"><b>${esc(c.name)}</b><small><b style="display:inline;color:#d9dce2;font-size:12px">${colorName(c.hex)}</b> · ${esc(c.brand)}${c.line?' · '+esc(c.line):''}${c.code?' · '+esc(c.code):''}</small></div>${own?'<span class="own">OWNED</span>':`<span class="addic">${ICO.plus}</span>`}</div>`}).join('')
     :'<p class="tip">No catalog match. Try fewer words, or add it by hand.</p>';
