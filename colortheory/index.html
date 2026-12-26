@@ -1296,6 +1296,19 @@ dialog.wide{max-width:860px;width:96vw}
 .askRep b{font-size:18px}.askRep small{color:var(--muted)}.askBtns{display:flex;gap:8px;margin-top:4px}.askBtns button{flex:1}
 .scanAsk{position:absolute;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:5}
 .scanAsk.hidden{display:none}.scanAsk .askRep{background:#000d;color:#fff}.scanAsk small{color:#ddd}
+.wpicks{margin:14px 0 6px}.wpicks:empty{display:none}
+.wpHead{display:flex;align-items:baseline;gap:8px;margin:0 2px 8px}.wpHead b{font-size:16px}.wpHead small{color:var(--muted)}
+.wpDot{width:14px;height:14px;border-radius:50%;align-self:center;box-shadow:0 0 0 1px #fff6}
+.wpGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.wpCard{all:unset;cursor:pointer;display:block;border-radius:12px}
+.wpCard:focus-visible{outline:2px solid var(--ice)}
+.wpCard .bigSw{min-height:112px;padding:12px}
+.wpCard .bn{font-size:18px}.wpCard .bc{font-size:12px}
+.wpRole{position:absolute;top:10px;left:12px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.wpCard .bBadge{top:8px;right:8px;font-size:9px;padding:3px 7px}
+@media(max-width:699px){.wpicks{margin-bottom:96px}}
+.wheelstage{flex-wrap:wrap}
+.wheelstage>.wpicks{flex:0 0 100%;width:100%;max-width:100%;order:9}
 </style>
 </head>
 <body>
@@ -1375,7 +1388,7 @@ dialog.wide{max-width:860px;width:96vw}
 <section id="tab-wheel" class="tab">
   <div class="chips wheelchips" id="wheelChips"></div>
   <div class="wheelwrap">
-    <div class="wheelstage"><canvas id="wheel" aria-label="Color wheel of your paints"></canvas></div>
+    <div class="wheelstage"><canvas id="wheel" aria-label="Color wheel of your paints"></canvas><div id="wheelPicks" class="wpicks"></div></div>
     <div class="card wheelinfo" id="wheelInfo"><button class="wgrip" id="wheelGrip" aria-label="Show or hide details"><i></i></button><button class="wclose" id="wheelClose" aria-label="Close details"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="wheelSide"></div></div>
   </div>
 </section>
@@ -1510,7 +1523,7 @@ dialog.wide{max-width:860px;width:96vw}
 <footer class="sitefoot">
   <picture><source srcset="/colortheory/brand/wordmark-900.webp" type="image/webp"><img src="/colortheory/brand/wordmark-900.png" alt="Iron Yeti Studio" loading="lazy" width="900" height="859" onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove();this.src='brand/wordmark-900.png'"></picture>
   <p>Commissioned &amp; competition miniature painting</p>
-  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26</span></small>
+  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26b</span></small>
   <div class="admin-only" style="margin-top:14px"><button id="kitOpen2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Brand kit</button></div>
 </footer>
 
@@ -2422,7 +2435,22 @@ function drawWheel(){
 }
 function renderWheelChips(){if(harmony==='recipe')harmony='mono';$('#wheelChips').innerHTML=Object.entries(HARM).filter(([k])=>k!=='recipe').map(([k,v])=>`<button data-h="${k}" class="${k===harmony?'on':''}">${v.label}</button>`).join('')}
 function nearHtml(n){const[c,l]=n.d>=26?['b-miss','Poor match']:n.d>=14?['b-kinda','Rough match']:matchBadge(n.d);return`<div class="near" data-id="${n.p.id}"><div class="s" style="background:${swBg(n.p.hex,n.p.shift)}"></div><div style="flex:1;min-width:0"><b>${esc(n.p.name)}</b><small>${paintColor(n.p)} · ${esc(n.p.brand||'')}</small></div>${otag(n.p.qty>0?'owned':'list')}<span class="badge ${c}">${l}</span></div>`}
+/* Highlighted pots shown big under the wheel: name and color on each swatch, brand badge, tap to open */
+const ROLE_LBL={main:'Your pick',second:'Second',accent:'Accent',spot:'Spot color'};
+function wpCard(p,label,extra){const fg=ink(p.hex||'#808080');
+  return`<button type="button" class="wpCard" data-wpopen="${p.id}"><div class="bigSw" style="background:${swBg(p.hex,p.shift)};color:${fg}"><span class="wpRole">${esc(label)}</span><span class="bn">${esc(p.name)}</span><span class="bc">${paintColor(p)}${extra?' · '+extra:''}</span>${brandBadge(p.brand)}</div></button>`}
+function renderWheelPicks(){const box=$('#wheelPicks');if(!box)return;const sel=byId(wheelSel);
+  if(sel){const roles=(HARM[harmony]&&HARM[harmony].roles)||[],T=targets(sel.hex,harmony),used=[sel.id],cards=[wpCard(sel,'Your pick')];
+    T.forEach((t,i)=>{if(i===0&&t===sel.hex)return;const n=nearest(t,used)[0];if(!n)return;used.push(n.p.id);
+      const q=n.d>=26?'poor match':n.d>=14?'rough match':'';cards.push(wpCard(n.p,ROLE_LBL[roles[i]]||'Match',q))});
+    box.innerHTML=`<div class="wpHead"><b>${esc(HARM[harmony].label)}</b><small>from your paints</small></div><div class="wpGrid">${cards.join('')}</div>`;return}
+  if(wheelPick){const L=nearest(wheelPick).slice(0,4);
+    box.innerHTML=`<div class="wpHead"><span class="wpDot" style="background:${wheelPick}"></span><b>Closest to ${colorName(wheelPick)}</b><small>from your paints</small></div><div class="wpGrid">${L.map((n,i)=>wpCard(n.p,i?'Also close':'Closest')).join('')||'<small>Nothing close yet.</small>'}</div>`;return}
+  box.innerHTML='';
+}
+$('#wheelPicks').addEventListener('click',e=>{const b=e.target.closest('[data-wpopen]');if(!b)return;const p=byId(b.dataset.wpopen);if(p)openPaint(p)});
 function renderWheelSide(){
+  renderWheelPicks();
   const el=$('#wheelSide'),sel=byId(wheelSel);
   if(sel){
     const used=[sel.id],list=targets(sel.hex,harmony).filter(t=>t!==sel.hex).map(t=>{const n=nearest(t,used)[0];if(n)used.push(n.p.id);return n}).filter(Boolean);
@@ -2478,7 +2506,7 @@ async function startScan(){
   if(!navigator.mediaDevices?.getUserMedia){toast('Camera needs the https:// site on a phone browser');return}
   const hints=new Map();hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E,ZXing.BarcodeFormat.EAN_8]);
   reader=new ZXing.BrowserMultiFormatReader(hints);scanning=true;
-  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
+  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26b';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
   clearTimeout(window._scanSlow);window._scanSlow=setTimeout(()=>{if(scanning){$('#videoBox').classList.add('slow');$('#scanHint').textContent='Not catching it? Move back a little, add light, or type it in'}},15000);
   setTimeout(setupTorch,900);
   SCAN.n=0;SCAN.last={};$('#scanLast').innerHTML='';
@@ -2538,7 +2566,7 @@ $('#upcGo').addEventListener('click',()=>{const c=$('#upcIn').value.replace(/\D/
 $('#upcIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#upcGo').click()}});
 const cleanUpc=c=>String(c||'').replace(/\D/g,'').replace(/^0+(?=\d{12}$)/,'');
 function onCode(code){
-  code=cleanUpc(code);
+  code=cleanUpc(code);pendingUpc=null;pendingGuess=null;
   navigator.vibrate?.(60);
   const have=state.paints.find(p=>p.upc&&normUpc(p.upc)===normUpc(code));
   if(have){quickAdd({upc:code,name:have.name,brand:have.brand});$('#scanStatus').innerHTML=bigHit(have,`Now ${have.qty} pots. Scan the next one!`);return}
@@ -3456,7 +3484,9 @@ $('#scanMulti').addEventListener('click',()=>{SCAN.multi=!SCAN.multi;try{localSt
 syncMultiBtn();
 /* while scanning many, mirror each result onto the camera screen; stop if the app needs an answer */
 new MutationObserver(()=>{if(!scanning||!SCAN.multi)return;const st=$('#scanStatus'),hit=st.querySelector('.hit');
-  if(typeof pendingUpc!=='undefined'&&pendingUpc){stopScan();toast('New barcode: pick which paint it is');setTimeout(()=>st.scrollIntoView({behavior:'smooth',block:'center'}),150);return}
+  const big=st.querySelector('.hit.big');
+  if(big){$('#scanLast').innerHTML=`${big.outerHTML}<span class="n">${SCAN.n}</span>`;$('#scanHint').textContent='Got it. Next pot!';return}
+  if(typeof pendingUpc!=='undefined'&&pendingUpc&&hit){stopScan();toast('New barcode: pick which paint it is');setTimeout(()=>st.scrollIntoView({behavior:'smooth',block:'center'}),150);return}
   if(hit){$('#scanLast').innerHTML=`${hit.outerHTML}<span class="n">${SCAN.n}</span>`;$('#scanHint').textContent='Got it. Next pot!'}
 }).observe($('#scanStatus'),{childList:true,subtree:true});
 
