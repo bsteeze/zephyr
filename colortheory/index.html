@@ -160,7 +160,7 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px}
 @media(max-width:699px){.wheelwrap{grid-template-columns:1fr}}
 @media(min-width:700px) and (max-width:1000px){.wheelwrap{grid-template-columns:minmax(0,1.1fr) 1fr;gap:14px}}
 .wheelbox{display:flex;justify-content:center}
-#wheel{border-radius:50%;cursor:crosshair;touch-action:manipulation;max-width:100%}
+#wheel{border-radius:50%;cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;max-width:100%}
 .near{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;cursor:pointer}
 .near:hover{background:var(--panel2)}
 .near .own{font-size:11px;color:var(--lime);font-weight:700}
@@ -1339,13 +1339,35 @@ dialog.wide{max-width:860px;width:96vw}
 .wtools{position:absolute;top:4px;right:4px;z-index:3;display:flex;gap:6px}
 .wtools button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font-size:12px;background:#0d1116cc;border:1px solid var(--line);color:var(--text);backdrop-filter:blur(4px)}
 .wtools .ico{width:16px;height:16px}
+.chipcar{position:relative;min-width:0}
+.chipcar .wheelchips{scroll-snap-type:x proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.chipcar .wheelchips>*{scroll-snap-align:center;flex:0 0 auto}
+.chipcar .wheelchips>:first-child{margin-left:auto}.chipcar .wheelchips>:last-child{margin-right:auto}
+.chipcar.canL .wheelchips{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 44px);mask-image:linear-gradient(90deg,transparent 0,#000 44px)}
+.chipcar.canR .wheelchips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+.chipcar.canL.canR .wheelchips{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 44px,#000 calc(100% - 44px),transparent)}
+.carBtn{position:absolute;top:calc(50% - 5px);transform:translateY(-50%);z-index:2;width:32px;height:32px;border-radius:50%;padding:0;font-size:20px;line-height:1;display:none;align-items:center;justify-content:center;background:#0d1116e6;border:1px solid var(--line);color:var(--text)}
+.carBtn.prev{left:0}.carBtn.next{right:0}
+.chipcar.canL .carBtn.prev,.chipcar.canR .carBtn.next{display:flex}
+#wheelLoupe{position:fixed;left:0;top:0;z-index:3000;width:120px;pointer-events:none;opacity:0;transition:opacity .12s;display:flex;flex-direction:column;align-items:center;gap:4px}
+#wheelLoupe.on{opacity:1}
+#wheelLoupe canvas{width:120px;height:120px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #000,0 8px 22px #000c;background:#111}
+#wheelLoupe i{position:absolute;top:50px;left:50px;width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #000}
+#wheelLoupe b{font:600 12px Inter,sans-serif;color:#fff;background:#000c;padding:3px 9px;border-radius:999px;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+#wheelPalFab{display:none}
+html.wheelFull #wheelPal,html.wheelFull .wpHead .wpSend{display:none!important}
+html.wheelFull #wheelPalFab{display:inline-flex;align-items:center;gap:8px;position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px #000c}
+html.wheelFull #wheelPalFab .ico{width:18px;height:18px}
+html.wheelFull #tab-wheel{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+#wheelPots .potsOff{display:none}#wheelPots.off .potsOff{display:inline}#wheelPots.off{border-color:#d4a64a;color:#ffd98a}
 #wheelFs .fsOff{display:none}html.wheelFull #wheelFs .fsOn{display:none}html.wheelFull #wheelFs .fsOff{display:inline}
 @media(max-width:699px){.wtools span{display:none}.wtools button{padding:9px}}
 html.wheelFull,html.wheelFull body{overflow:hidden}
 html.wheelFull #tab-wheel{display:block!important;position:fixed;inset:0;z-index:2000;margin:0;max-width:none;background:radial-gradient(circle at 50% 40%,#16202b,#07090c 75%);overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
 html.wheelFull #tab-wheel .wheelwrap{display:block}
 html.wheelFull #tab-wheel #wheelInfo{display:none!important}
-html.wheelFull #tab-wheel .wheelchips{justify-content:center;margin:0 120px 6px 0}
+html.wheelFull #tab-wheel .chipcar{margin:0 190px 6px 0}
+@media(max-width:699px){html.wheelFull #tab-wheel .chipcar{margin:50px 0 6px 0}}
 html.wheelFull .wtools{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px}
 @media(min-width:900px){html.wheelFull .wheelstage{flex-wrap:nowrap!important;align-items:flex-start;justify-content:center;gap:18px}html.wheelFull .wheelstage>.wpicks{flex:0 0 360px!important;max-height:calc(100vh - 90px);overflow:auto}}
 .wpHead .wpSend{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12px}
@@ -1440,9 +1462,9 @@ html.wheelFull .wtools{position:fixed;top:calc(10px + env(safe-area-inset-top));
 
 <!-- WHEEL -->
 <section id="tab-wheel" class="tab">
-  <div class="chips wheelchips" id="wheelChips"></div>
+  <div class="chipcar" id="wheelCar"><button type="button" class="carBtn prev" aria-label="Scroll left">‹</button><div class="chips wheelchips" id="wheelChips"></div><button type="button" class="carBtn next" aria-label="Scroll right">›</button></div>
   <div class="wheelwrap">
-    <div class="wheelstage"><div class="wtools"><button type="button" id="wheelPal" title="Build a palette from the wheel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="8.5" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/><path d="M20 5v14"/></svg><span>Palette</span></button><button type="button" id="wheelFs" title="Full screen" aria-label="Full screen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fsOn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fsOff" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fsTxt">Full screen</span></button></div><canvas id="wheel" aria-label="Color wheel of your paints"></canvas><div id="wheelPicks" class="wpicks"></div></div>
+    <div class="wheelstage"><div class="wtools"><button type="button" id="wheelPots" aria-pressed="true" title="Hide paint pots"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="10" height="11" rx="2"/><rect x="9" y="5" width="6" height="4" rx="1"/><path class="potsOff" d="M3 3l18 18"/></svg><span>Pots</span></button><button type="button" id="wheelPal" title="Build a palette from the wheel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="8.5" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/><path d="M20 5v14"/></svg><span>Palette</span></button><button type="button" id="wheelFs" title="Full screen" aria-label="Full screen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fsOn" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fsOff" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fsTxt">Full screen</span></button></div><canvas id="wheel" aria-label="Color wheel of your paints"></canvas><div id="wheelPicks" class="wpicks"></div><button type="button" id="wheelPalFab" class="primary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="8.5" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/><path d="M20 5v14"/></svg>Build a palette</button></div>
     <div class="card wheelinfo" id="wheelInfo"><button class="wgrip" id="wheelGrip" aria-label="Show or hide details"><i></i></button><button class="wclose" id="wheelClose" aria-label="Close details"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="wheelSide"></div></div>
   </div>
 </section>
@@ -1592,7 +1614,7 @@ html.wheelFull .wtools{position:fixed;top:calc(10px + env(safe-area-inset-top));
 <footer class="sitefoot">
   <picture><source srcset="/colortheory/brand/wordmark-900.webp" type="image/webp"><img src="/colortheory/brand/wordmark-900.png" alt="Iron Yeti Studio" loading="lazy" width="900" height="859" onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove();this.src='brand/wordmark-900.png'"></picture>
   <p>Commissioned &amp; competition miniature painting</p>
-  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26g</span></small>
+  <small>Paint Forge · © <span id="yr"></span> Iron Yeti Studio · <span class="ver">v2026.12.26j</span></small>
   <div class="admin-only" style="margin-top:14px"><button id="kitOpen2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Brand kit</button></div>
 </footer>
 
@@ -1746,9 +1768,14 @@ const STORE='ironyeti.forge.v1', PINKEY='ironyeti.forge.pin';
 
 const FINISHES=['Matte','Satin','Gloss','Metallic','Color-shift','Fluorescent','Transparent'];
 const CHEMS=['Acrylic','Enamel','Lacquer','Oil','Alcohol ink','Other'];
+/* brands whose whole range works by brush and airbrush (2026-12-26: Pro Acryl) */
+const BOTH_BRANDS=/pro\s*acryl/i;
+let bothFixQueued=false;
+function fixBothBrands(){if(bothFixQueued||!editable())return;const L=state.paints.filter(p=>BOTH_BRANDS.test(p.brand||'')&&(p.app!=='Both'||!p.air));if(!L.length)return;
+  bothFixQueued=true;setTimeout(()=>{bothFixQueued=false;state.paints.filter(p=>BOTH_BRANDS.test(p.brand||'')).forEach(p=>{p.app='Both';p.air=true});save()},0)}
 function attrs(p){ // fills sensible defaults for older paints (non-destructive)
   const t=p.type||'',low=((p.name||'')+' '+(p.notes||'')+' '+(p.line||'')).toLowerCase();
-  const app=p.app||(t==='Air'?'Airbrush':p.air?'Both':'Brush');
+  const app=BOTH_BRANDS.test(p.brand||'')?'Both':p.app||(t==='Air'?'Airbrush':p.air?'Both':'Brush');
   const finish=p.finish||(t==='Metallic'?'Metallic':t==='Colorshift'||(p.shift&&p.shift.length)?'Color-shift':/fluor|neon/.test(low)?'Fluorescent':/gloss/.test(low)?'Gloss':/satin/.test(low)?'Satin':['Shade / Wash','Ink','Contrast'].includes(t)?'Satin':'Matte');
   const chem=p.chem||(t==='Enamel'?'Enamel':t==='Lacquer'||/lacquer|mr\. ?colou?r|real colou?r/.test(low)?'Lacquer':'Acrylic');
   return{app,finish,chem,airOk:app!=='Brush'};
@@ -2039,6 +2066,7 @@ function renderSheetLink(){const u=sheetUrl();
 function goSheetSettings(){const d=$('#sheetUrlIn')&&$('#sheetUrlIn').closest('details');go('scan');if(d)d.open=true;setTimeout(()=>{$('#sheetUrlIn').scrollIntoView({block:'center',behavior:'smooth'});$('#sheetUrlIn').focus()},50)}
 document.addEventListener('click',e=>{const a=e.target.closest('#sheetOpen,#sheetOpen2');if(a&&!sheetUrl()){e.preventDefault();goSheetSettings()}});
 function renderArmoury(){
+  try{fixBothBrands()}catch(e){}
   try{renderSheetLink()}catch(e){}
   const P=state.paints;
   $('#empty').classList.toggle('hidden',!!P.length);
@@ -2608,6 +2636,7 @@ function renderMixer(){
 
 /* ---------- wheel: frozen instrument ---------- */
 let wheelImg=null,wheelW=0,dots=[],wheelSel=null,wheelPick=null,wheelOpen=false;
+let wheelPots=true;try{wheelPots=localStorage.getItem('forgeWheelPots')!=='0'}catch(e){}
 const HUE_LABELS=[[0,'RED'],[60,'YELLOW'],[120,'GREEN'],[180,'CYAN'],[240,'BLUE'],[300,'MAGENTA']];
 function wheelGeom(cv){const W=cv.width,dpr=W/parseFloat(cv.style.width||W);const B=24*dpr;return{W,dpr,cx:W/2,cy:W/2-9*dpr,R:W/2-B-14*dpr,B}}
 function drawWheel(){
@@ -2654,7 +2683,7 @@ function drawWheel(){
       ctx.setLineDash([7*dpr,6*dpr]);ctx.lineWidth=2*dpr;ctx.strokeStyle='#ffffffd0';ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(tx,ty);ctx.stroke();ctx.setLineDash([]);
       ctx.beginPath();ctx.arc(tx,ty,13*dpr,0,7);ctx.lineWidth=3*dpr;ctx.strokeStyle='#000a';ctx.stroke();ctx.lineWidth=2*dpr;ctx.strokeStyle='#bfe6ff';ctx.shadowColor='#3fa9ff';ctx.shadowBlur=10*dpr;ctx.stroke();ctx.shadowBlur=0;
       ctx.beginPath();ctx.arc(tx,ty,6*dpr,0,7);ctx.fillStyle=t;ctx.fill();
-      const n=nearest(t,used)[0];if(n){used.push(n.p.id);matches.push(n.p.id);const[mx,my]=pos(n.p.hex);ctx.setLineDash([2*dpr,4*dpr]);ctx.strokeStyle='#bfe6ffaa';ctx.lineWidth=1.5*dpr;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(mx,my);ctx.stroke();ctx.setLineDash([])}})}
+      const n=nearest(t,used)[0];if(n){used.push(n.p.id);matches.push(n.p.id);if(!wheelPots)return;const[mx,my]=pos(n.p.hex);ctx.setLineDash([2*dpr,4*dpr]);ctx.strokeStyle='#bfe6ffaa';ctx.lineWidth=1.5*dpr;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(mx,my);ctx.stroke();ctx.setLineDash([])}})}
   // paint pots
   dots=[];
   const pot=(x,y,hex,k,shift,isSel,isMatch,metal)=>{const w=10*k,h=11*k,cw=7*k,ch=4*k;
@@ -2666,12 +2695,19 @@ function drawWheel(){
     ctx.lineWidth=(isSel?2.2:1.4)*k;ctx.strokeStyle=isSel?'#ffffff':metal?'#f3dc9a':'#e9eef2';ctx.stroke();
     ctx.beginPath();ctx.roundRect(x-cw/2,y-h/2-ch/2,cw,ch,1.2*k);ctx.fillStyle='#1b1f25';ctx.fill();ctx.lineWidth=1*k;ctx.strokeStyle='#8d97a2';ctx.stroke();
     ctx.beginPath();ctx.rect(x-w/2+1.6*k,y-h/2+ch/2+1.6*k,1.4*k,h-4*k);ctx.fillStyle='#ffffff55';ctx.fill()};
-  state.paints.filter(p=>!SUPPLY_TYPES.includes(p.type)).forEach(p=>{const[x,y]=pos(p.hex);dots.push({x,y,id:p.id});const isSel=p.id===wheelSel,isM=matches.includes(p.id);
+  if(wheelPots)state.paints.filter(p=>!SUPPLY_TYPES.includes(p.type)).forEach(p=>{const[x,y]=pos(p.hex);dots.push({x,y,id:p.id});const isSel=p.id===wheelSel,isM=matches.includes(p.id);
     pot(x,y,p.hex,(isSel?1.75:isM?1.5:1.3)*dpr,p.shift,isSel,isM,p.type==='Metallic')});
   if(wheelPick){const[x,y]=pos(wheelPick);ctx.beginPath();ctx.arc(x,y,11*dpr,0,7);ctx.lineWidth=3*dpr;ctx.strokeStyle='#000';ctx.stroke();ctx.lineWidth=2*dpr;ctx.strokeStyle='#fff';ctx.stroke();ctx.beginPath();ctx.arc(x,y,5*dpr,0,7);ctx.fillStyle=wheelPick;ctx.fill()}
   renderWheelChips();renderWheelSide();
 }
-function renderWheelChips(){if(harmony==='recipe')harmony='mono';$('#wheelChips').innerHTML=Object.entries(HARM).filter(([k])=>k!=='recipe').map(([k,v])=>`<button data-h="${k}" class="${k===harmony?'on':''}">${v.label}</button>`).join('')}
+function renderWheelChips(){if(harmony==='recipe')harmony='mono';const el=$('#wheelChips'),keep=el.scrollLeft;el.innerHTML=Object.entries(HARM).filter(([k])=>k!=='recipe').map(([k,v])=>`<button data-h="${k}" class="${k===harmony?'on':''}">${v.label}</button>`).join('');el.scrollLeft=keep;requestAnimationFrame(()=>carCenter(el,el.querySelector('.on')))}
+/* pill carousel (2026-12-26): swipe or use the arrows when the pills don't fit; the chosen pill slides to the middle */
+function carUpdate(el){const car=el.closest('.chipcar');if(!car)return;const max=el.scrollWidth-el.clientWidth;car.classList.toggle('canL',el.scrollLeft>4);car.classList.toggle('canR',el.scrollLeft<max-4)}
+function carCenter(el,b){if(!b){carUpdate(el);return}const want=b.offsetLeft-el.offsetLeft-(el.clientWidth-b.offsetWidth)/2;el.scrollTo({left:Math.max(0,want),behavior:'smooth'});setTimeout(()=>carUpdate(el),350)}
+document.querySelectorAll('.chipcar').forEach(car=>{const el=car.querySelector('.chips');
+  el.addEventListener('scroll',()=>carUpdate(el),{passive:true});addEventListener('resize',()=>carUpdate(el));
+  car.querySelector('.prev').addEventListener('click',()=>el.scrollBy({left:-el.clientWidth*.7,behavior:'smooth'}));
+  car.querySelector('.next').addEventListener('click',()=>el.scrollBy({left:el.clientWidth*.7,behavior:'smooth'}));carUpdate(el)});
 function nearHtml(n){const[c,l]=n.d>=26?['b-miss','Poor match']:n.d>=14?['b-kinda','Rough match']:matchBadge(n.d);return`<div class="near" data-id="${n.p.id}"><div class="s" style="background:${swBg(n.p.hex,n.p.shift)}"></div><div style="flex:1;min-width:0"><b>${esc(n.p.name)}</b><small>${paintColor(n.p)} · ${esc(n.p.brand||'')}</small></div>${otag(n.p.qty>0?'owned':'list')}<span class="badge ${c}">${l}</span></div>`}
 /* Highlighted pots shown big under the wheel: name and color on each swatch, brand badge, tap to open */
 const ROLE_LBL={main:'Your pick',second:'Second',accent:'Accent',spot:'Spot color'};
@@ -2709,13 +2745,30 @@ function renderWheelSide(){
   }
   $('#wheelInfo').classList.toggle('open',wheelOpen);
 }
-$('#wheel').addEventListener('click',e=>{
-  const cv=e.currentTarget,r=cv.getBoundingClientRect(),k=cv.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k,{cx,cy,R}=wheelGeom(cv);
+function wheelAt(clientX,clientY){const cv=$('#wheel'),r=cv.getBoundingClientRect(),k=cv.width/r.width,x=(clientX-r.left)*k,y=(clientY-r.top)*k,{cx,cy,R}=wheelGeom(cv);
   let best=null,bd=(matchMedia('(pointer:coarse)').matches?22:15)*k;dots.forEach(d=>{const dd=Math.hypot(d.x-x,d.y-y);if(dd<bd){bd=dd;best=d}});
-  if(best){wheelSel=best.id;wheelPick=null}
-  else{const dx=x-cx,dy=y-cy,rr=Math.hypot(dx,dy);if(rr>R)return;let h=Math.atan2(dy,dx)*180/Math.PI;if(h<0)h+=360;wheelPick=rgbToHex(hslToRgb(h,rr/R*100,50));wheelSel=null}
-  wheelOpen=true;drawWheel();
-});
+  const dx=x-cx,dy=y-cy,rr=Math.hypot(dx,dy);let hex=null;if(rr<=R){let h=Math.atan2(dy,dx)*180/Math.PI;if(h<0)h+=360;hex=rgbToHex(hslToRgb(h,rr/R*100,50))}
+  return{x,y,k,best,hex,inside:rr<=R}}
+/* touch magnifier (2026-12-26): a loupe floats above the fingertip while dragging; lifting the finger picks that spot */
+const loupe=document.createElement('div');loupe.id='wheelLoupe';loupe.innerHTML='<canvas width="240" height="240"></canvas><i></i><b></b>';document.body.appendChild(loupe);
+let loupeOn=false,loupeId=null,loupeSkipClick=0;
+function showLoupe(e){const a=wheelAt(e.clientX,e.clientY),cv=$('#wheel'),lc=loupe.querySelector('canvas'),c=lc.getContext('2d'),src=46*a.k;
+  c.clearRect(0,0,240,240);c.imageSmoothingEnabled=true;c.drawImage(cv,a.x-src/2,a.y-src/2,src,src,0,0,240,240);
+  const pot=a.best&&byId(a.best.id),hex=pot?pot.hex:a.hex;
+  loupe.querySelector('i').style.background=hex||'transparent';
+  loupe.querySelector('b').textContent=pot?pot.name:hex?colorName(hex):'Off the wheel';
+  const S=120,gap=34;let lx=e.clientX-S/2,ly=e.clientY-S-gap-28;
+  if(ly<8)ly=e.clientY+gap;lx=Math.max(6,Math.min(innerWidth-S-6,lx));
+  loupe.style.transform=`translate(${lx}px,${ly}px)`;loupe.classList.add('on');loupeOn=true}
+function hideLoupe(){loupe.classList.remove('on');loupeOn=false;loupeId=null}
+$('#wheel').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;loupeId=e.pointerId;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}showLoupe(e)});
+$('#wheel').addEventListener('pointermove',e=>{if(e.pointerId!==loupeId)return;e.preventDefault();showLoupe(e)});
+$('#wheel').addEventListener('pointerup',e=>{if(e.pointerId!==loupeId)return;hideLoupe();loupeSkipClick=Date.now();wheelChoose(e.clientX,e.clientY)});
+$('#wheel').addEventListener('pointercancel',hideLoupe);
+function wheelChoose(clientX,clientY){const a=wheelAt(clientX,clientY);
+  if(a.best){wheelSel=a.best.id;wheelPick=null}else if(a.inside){wheelPick=a.hex;wheelSel=null}else return;
+  wheelOpen=true;drawWheel()}
+$('#wheel').addEventListener('click',e=>{if(Date.now()-loupeSkipClick<700)return;wheelChoose(e.clientX,e.clientY)});
 $('#wheelChips').addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(h){harmony=h.dataset.h;resetSlots();drawWheel()}});
 $('#wheelGrip').addEventListener('click',()=>{wheelOpen=!wheelOpen;$('#wheelInfo').classList.toggle('open',wheelOpen)});
 $('#wheelClose').addEventListener('click',()=>{wheelOpen=false;$('#wheelInfo').classList.remove('open')});
@@ -2758,7 +2811,11 @@ function openWheelPalette(seed){const card=$('#pbCard');if(!card)return;
   try{$('#pbBrand').innerHTML=brandOptions();renderPalette()}catch(e){}
   if(!$('#pbModal').open){$('#pbModal').showModal();$('#pbModal').focus()}
   if(cols.length&&(pb.slots.length<pb.n||pb.slots.some(x=>!x)))pbGenerate();}
+function syncPotsBtn(){const b=$('#wheelPots');if(!b)return;b.setAttribute('aria-pressed',String(wheelPots));b.classList.toggle('off',!wheelPots);b.title=wheelPots?'Hide paint pots':'Show paint pots';b.querySelector('span').textContent=wheelPots?'Pots':'Pots off'}
+$('#wheelPots').addEventListener('click',()=>{wheelPots=!wheelPots;try{localStorage.setItem('forgeWheelPots',wheelPots?'1':'0')}catch(e){}syncPotsBtn();drawWheel();toast(wheelPots?'Paint pots shown':'Paint pots hidden. Tap anywhere to pick a color')});
+syncPotsBtn();
 $('#wheelPal').addEventListener('click',()=>openWheelPalette(!!(wheelSel||wheelPick)));
+$('#wheelPalFab').addEventListener('click',()=>openWheelPalette(!!(wheelSel||wheelPick)));
 $('#pbmClose').addEventListener('click',()=>$('#pbModal').close());
 $('#pbModal').addEventListener('click',e=>{if(e.target===e.currentTarget)$('#pbModal').close()});
 $('#pbModal').addEventListener('close',()=>{const card=$('#pbCard');if(card&&pbHome){pbHome.parent.insertBefore(card,pbHome.next);card.classList.remove('inModal')}});
@@ -2776,7 +2833,7 @@ async function startScan(){
   if(!navigator.mediaDevices?.getUserMedia){toast('Camera needs the https:// site on a phone browser');return}
   const hints=new Map();hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E,ZXing.BarcodeFormat.EAN_8]);
   reader=new ZXing.BrowserMultiFormatReader(hints);scanning=true;
-  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26g';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
+  $('#videoBox').classList.add('on');document.documentElement.classList.add('scanopen');$('#scanHint').textContent='Hold the pot about 6 inches away · v2026.12.26j';$('#scanBtn').innerHTML=ICO.stop+'Stop';$('#scanStatus').textContent='';
   clearTimeout(window._scanSlow);window._scanSlow=setTimeout(()=>{if(scanning){$('#videoBox').classList.add('slow');$('#scanHint').textContent='Not catching it? Move back a little, add light, or type it in'}},15000);
   setTimeout(setupTorch,900);
   SCAN.n=0;SCAN.last={};$('#scanLast').innerHTML='';
